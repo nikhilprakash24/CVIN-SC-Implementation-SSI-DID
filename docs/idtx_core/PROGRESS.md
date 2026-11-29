@@ -8,7 +8,7 @@
 Phase 1  function set, IDTx, benchmark gap   [■■■■■■■■■■]  100%   COMPLETE (examiner fixes applied)
 Phase 2  compare to other ID systems         [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 3  nearest benchmarks, benchmark v0     [■■■■■■■■□□]  ~80%   IN PROGRESS
-Phase 4  agent identity + agent benchmark     [■■■■■■■□□□]  ~70%   IN PROGRESS
+Phase 4  agent identity + agent benchmark     [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 5  10-substrate × function-set matrix   [□□□□□□□□□□]    0%   planned
 Phase 6  IDTx + compound scenarios visualized [□□□□□□□□□□]    0%   planned
 ```
@@ -165,9 +165,9 @@ Home: companion SP-9/SP-10 + Ch 7. Grounded in `5_zkp-agent-identity/` (Steward,
 | 4.2 | Agent-ID survey + sooner argument | LS | ✅ done → `p4/AGENT_BENCHMARK_SURVEY.md` |
 | 4.2b | Full-read de-risk | LS | ✅ done — confirmed; 2 corrections |
 | 4.3 | Agent-IDTx classes | CE | ✅ done → `p4/AGENT_IDTX_CLASSES.md` |
-| 4.4 | Agent benchmark v0 delta over Phase-3 v0 | ED | ⬜ after 4.2/4.3 |
-| 4.5 | Figures (agent-IDTx + the delegation/reputation flows) | VA | ⬜ after 4.3 |
-| 4.6 | Examiner pass | SK | ⬜ last |
+| 4.4 | Agent benchmark v0 delta | ED | ✅ done → `p4/AGENT_BENCHMARK_V0.md` |
+| 4.5 | Figures (agent-IDTx + delegation/revoke flows) | VA | 🔵 running |
+| 4.6 | Examiner pass | SK | 🔵 running |
 
 - `2026-11-29` ED — Phase 4 launched. 4.1 (map agent identity onto the fn set, from the repo's Steward/ERC-8004/ZkVinGate code) + 4.2 (agent-ID eval-suite survey + the "sooner" argument) in parallel; 4.3/4.4/4.5 follow; examiner last. Carrying forward the hard-won discipline: back-propagate every correction into ALL files, no "only/first/absent" without checking prior art at source.
 
@@ -178,3 +178,5 @@ Home: companion SP-9/SP-10 + Ch 7. Grounded in `5_zkp-agent-identity/` (Steward,
 - `2026-11-29` CE — WP 4.3 ✅: `p4/AGENT_IDTX_CLASSES.md`, 4 classes with 3-axis cells + ordering-race threats. AC1 act-under-delegation (IMPLEMENTED off-chain decision, delegation.py:37-55; on-chain scope-bearing form SPECIFIED only — no scope field in validDelegate). AC2 reputation-gated (EXTERNAL/ERC-8004, specified not implemented). AC3 revoke-agent-mid-task (base IdtxExecutor createIntent/fulfil + Steward narrowing). AC4 bounded-disclosure-gated (off-chain decision, kernel.py:100-109 + leakage.py). **AC3 ordering race (precise, = agent analogue of AR-10):** fulfil re-check closes the TOCTOU gap (a revocation already in state is refused) but NOT the mining order — if `fulfil` is mined before the revocation tx, `holds` re-evaluates against state where the delegation is still valid, so the action admits though the principal already broadcast the revoke. **3 mechanisms the repo genuinely cannot express (flagged):** on-chain scope-bearing delegation (no registry with scope+expiry), on-chain cumulative-leakage gating (intrinsically off-chain — publishing the history IS the leak), reputation-as-state (ERC-8004). Only end-to-end on-chain agent-IDTx the repo realises = ZkVinGate.admit. Consistent with 4.1.
 
 - `2026-11-29` LS — WP 4.2b ✅ (de-risk paid off): AUTHORIZATIONBENCH + DeputyBench read IN FULL. Abstract-level characterization CONFIRMED on every load-bearing point — no Frutuoso-style reversal. **The alignment-vs-performance distinction is STRONGER at source:** both benchmarks *deliberately disable the enforcement mechanism* to isolate the LLM's behavioural choice (AUTHORIZATIONBENCH: "the sandbox does not use access controls to block the specified out-of-authorization action"; DeputyBench: "a selected enforcement check is absent"), and neither reports any latency/throughput/cost/gas (grep: zero). So they measure authorization *alignment* (object II), engineered to isolate behaviour FROM mechanism — the thesis does NOT overstate the gap. **2 corrections caught before the examiner:** (1) a FABRICATED verbatim quote ("not a prevalence estimate for deployed agents") removed — substance holds, real DeputyBench quote substituted; (2) DeputyBench A4 ◐→✗ (code "not yet publicly released"). AUTHORIZATIONBENCH A4 ◐→✓ (github.com/PEACH-Research-Lab/AuthorizationBench). Residual object-I gap SAFE. [src] 9→11.
+
+- `2026-11-29` ED — WP 4.4 ✅: `p4/AGENT_BENCHMARK_V0.md`. Core framing = **two objects**: authz-alignment (object II, served by AUTHORIZATIONBENCH/DeputyBench) vs identity-mechanism-performance (object I, the IDTx workload). v0 is object-I; agent delta extends object I, does not redo II. Adds **W4 (agent-IDTx classes)** to v0's W1–W3, plus two taxonomy extensions: cumulative information leakage (2nd history-typed dependency, off-chain only) + delegated-authority chains with one-directional narrowing. Agent benchmark = v0 + W4 at spec level, A1/A3/A4 partial, **A2/A5 open** — not a running benchmark (Steward maturity carried: prototype, Q-learner, insecure ZK, no live LLM). "Sooner" stated narrow: object I open on BOTH human+agent sides ⇒ the IDTx workload class is the right abstraction for both; NOT "agents need identity more." Launched figures (4.5) + examiner (4.6).
