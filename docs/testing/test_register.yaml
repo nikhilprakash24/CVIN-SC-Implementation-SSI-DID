@@ -5,12 +5,12 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 35
-  L2u:F:asserted: 120
-  L2u:G:asserted: 37
+  L2u:A:asserted: 38
+  L2u:F:asserted: 127
+  L2u:G:asserted: 38
   L2u:L:asserted: 2
-  L2u:N:asserted: 151
-  L2u:W:asserted: 15
+  L2u:N:asserted: 155
+  L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
   SSI:F:pass: 279
@@ -11463,6 +11463,186 @@ tests:
   verdict: pass
   location: 2_w3c-ssi-layer/mobi-vid/tests/test_vin_cipher.py::test_wrong_secret_fails
   source: sandbox/grand/report/py_layers.json
+- id: TC-scenario-trust-registry-K1-N-12d4aa3c
+  layer: L2u
+  sut: scenario-trust-registry
+  op: K1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:253
+  title: rejects an issuer authorised for another corridor, or only via an unrecognised registry
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-R3-F-aa37ef57
+  layer: L2u
+  sut: scenario-trust-registry
+  op: R3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:137
+  title: WA recognises BC for TITLE_HISTORY but NOT REGISTRATION
+  mapped_by: class default; op title:resolve|DID document|resolution|getKeys|history|query|queries|enumerat|aggregat
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-A-170ecb7e
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:95
+  title: a non-governor cannot grant, revoke, recognise or appoint governors
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-F-c2b6c16d
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:149
+  title: a revocation in the recognised registry propagates on the next query
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-F-dc1653c9
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:174
+  title: recognition revoked -> federated grant no longer counts
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-F-fc2c895c
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:73
+  title: revoke -> not authorized; emits Revoked
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-N-c16a728c
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:244
+  title: rejects after the registry revokes the grant, with X1's reason code (5)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-A-e86aace9
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:122
+  title: a removed governor loses write access; GovernorSet is emitted
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-A-edbfc6be
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:111
+  title: the governor of framework A cannot write framework B
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-F-24ee2b53
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:62
+  title: grant -> authorized for that exact (action, resource, framework) only; emits Granted
+  mapped_by: class default; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-F-26922b23
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:236
+  title: admits a ministry-authorised issuer and settles the toll
+  mapped_by: class default; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-F-fe29c21f
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:155
+  title: no transitive recognition beyond depth 1 (WA -> BC -> AB does not reach AB)
+  mapped_by: class default; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-G-7ab0a660
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:263
+  title: 'gas profile: isAuthorized (local hit, federated hit, miss) and payToll TR vs X1'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-N-231dd2cb
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:81
+  title: 'expiry: authorized at validUntil, not one second after; a past expiry is rejected'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-N-54369140
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:163
+  title: mutual recognition cannot loop; self-recognition and duplicates are rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-W-96845635
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: W
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:184
+  title: a non-conforming recognised registry is treated as 'no', and the list is capped
+  mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x1-K1-A-d0e0ae45
   layer: L2u
   sut: scenario-x1
