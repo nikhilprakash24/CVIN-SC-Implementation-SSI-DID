@@ -57,7 +57,7 @@ provenance and must not be cited in chapters.
 | Which latency and gas figures may be compared? | `docs/testing/LATENCY_CHARTER.md`, `docs/testing/GAS_CHARTER.md` | generated, CI-checked |
 | What can run with no answer from the author? | `docs/planning/UNBLOCKED_WORK_2026-10-23.md` | U1 to U12, each marked done or open |
 | Candidate side papers | `SIDE_PAPERS.md` | — |
-| What could the research become next, why, and in what order? | `docs/PLAN_RESEARCH_EXPANSION.md` (phased plan, author decisions AD-1–AD-6), `docs/research-expansion/` (`IDEAS.md` catalogue X/P/M, `WHY.md` rationale, `SOURCES.md`, `PROMPT_PACK.md` per-WP prompts) | 2026-10-15; scenario X1 (toll corridor) built: `1_blockchain-identity/contracts/Scenarios/`, `cv2x-testbed/scenarios/toll_corridor.py`; its numbers are proposed register #55/#56, not yet V |
+| What could the research become next, why, and in what order? | `docs/PLAN_RESEARCH_EXPANSION.md` (phased plan, author decisions AD-1–AD-6), `docs/research-expansion/` (`IDEAS.md` catalogue X/P/M, `WHY.md` rationale, `SOURCES.md`, `PROMPT_PACK.md` per-WP prompts) | 2026-10-15; scenario X1 (toll corridor) built: `1_blockchain-identity/contracts/Scenarios/`, `cv2x-testbed/scenarios/toll_corridor.py`; its numbers are proposed register #63/#64, not yet V |
 | Thesis outline and chapter drafts | `docs/thesis/SCAFFOLD.md`, `docs/thesis/chapter*/` | ch. 2 is a stub pending the citation set |
 
 ## Historical (keep, do not cite)

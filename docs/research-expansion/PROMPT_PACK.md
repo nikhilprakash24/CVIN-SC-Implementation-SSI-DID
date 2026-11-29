@@ -71,7 +71,7 @@ Work package 0.2: register rows for scenario X1.
    the settleBatch gas line) and `python cv2x-testbed/scenarios/toll_corridor.py --rpc ...`.
    Run the Python scenario 30 times and report the median and 95% CI of read_ms_median,
    using the bootstrap the repo already uses in 4_comparison-framework (find it).
-2. Draft rows #55 (X1 gas: payToll; settleBatch at 1, 10, 25 per ticket; tag M1) and #56
+2. Draft rows #63 (X1 gas: payToll; settleBatch at 1, 10, 25 per ticket; tag M1) and #64
    (X1 gate read: VP verify + eth_call over HTTP; tag M1-H/HTTP; single host). Explain the
    ~12-gas run-to-run variance: fresh keys change calldata zero bytes. Show it by running
    with fixed keys, where gas becomes deterministic.

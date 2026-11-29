@@ -29,7 +29,7 @@ The catalogue holds about 35 items. They split into three tracks so that scope i
 
 - Commits are author-attributed, with no AI co-author trailers. Commit and push at every work-package boundary.
 - No test is skipped, weakened or deleted. CI fails on any Python skip.
-- A number enters a chapter only with a V-status row in `docs/MEASUREMENT_CONDITIONS.md`. Next free row on the merged tree: **#55** (#40–#54 are taken). Fetch before numbering; parallel sessions have collided before.
+- A number enters a chapter only with a V-status row in `docs/MEASUREMENT_CONDITIONS.md`. Next free row on the merged tree: **#63** (#40–#62 are taken; 2026-11-29). Fetch before numbering; parallel sessions have collided before.
 - Pre-register any new hypothesis threshold **before** building the thing it tests. Report PASS/FAIL as observed and label post-hoc explanations as post hoc.
 - Author framing decisions are listed, not taken.
 - New canonical docs get a row in `docs/INDEX.md`.
@@ -43,8 +43,8 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 | WP | Item | Deliverables | DoD |
 |---|---|---|---|
 | 0.1 | **X1 toll corridor** | Contracts, 20 Hardhat + 4 pytest tests, results JSON, docs | ✅ CLOSED in this session. Hardhat 389/23 pending, Python 362, compliance 94.3% |
-| 0.2 | X1 register rows | Proposed #55 (X1 gas: `payToll`, batch 1/10/25) and #56 (X1 gate read, M1-H/HTTP), with the condition caveat that fresh keys change calldata | Rows added with V status after a clean-tree run; or an author decision to defer |
-| 0.3 | P6 on-chain `_resolve_ethr` | `did_resolver.py` reads ERC-1056 logs when a provider is given; offline mode unchanged | New tests against a node; DID suite re-run; checker re-run, delta recorded |
+| 0.2 | X1 register rows ✅ CLOSED 2026-11-29 (`results/P0.2.md`: N=30, drafts #63/#64) | Proposed #63 (X1 gas: `payToll`, batch 1/10/25) and #64 (X1 gate read, M1-H/HTTP), with the condition caveat that fresh keys change calldata | Rows added with V status after a clean-tree run; or an author decision to defer |
+| 0.3 | P6 on-chain `_resolve_ethr` ✅ CLOSED 2026-11-29: covered by the trunk (`results/P0.3.md`) | `did_resolver.py` reads ERC-1056 logs when a provider is given; offline mode unchanged | New tests against a node; DID suite re-run; checker re-run, delta recorded |
 | 0.4 | P1 EIP-712 migration | Typed-data variants of CVIN-Combined `addClaim`, ERC-735 `addClaim`, MOBI `attestEvent`; old paths kept | New attack cell "cross-contract replay" DEFENDED on the new paths and demonstrated on the old ones; gas delta table |
 | 0.5 | P2 Bitstring Status List | `BitstringStatusListRegistry` beside the existing registry; verifier supports both | W3C structure tests; verify ms and bytes at 131,072 entries; checker delta |
 | 0.6 | P7 trust-registry contract | TRQP-shaped `isAuthorized`; the corridor can read it | Gas per query; federation (scoped recognition) tests |
@@ -131,7 +131,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 |---|---|---|
 | AD-1 | Which tracks to adopt (T only, T+S, all) | T plus P5 from S |
 | AD-2 | Adopt RQ5–RQ7 / H6–H8 (`WHY.md` §7)? | Adopt RQ5 + H6 (X1 already supports it); decide RQ6/RQ7 after Phase 1 |
-| AD-3 | Register #55/#56 for X1 now, or after P14 | Now, so chapters can cite X1 |
+| AD-3 | Register #63/#64 for X1 now, or after P14 | Now, so chapters can cite X1 |
 | AD-4 | Restore `docs/SCOPE_CHANGES.md` SC-01…SC-13 by appending from `d53126e` | Yes, append-only |
 | AD-5 | Add a ZK toolchain (circom, snarkjs) to CI, or keep ZK tests opt-in | Commit the verifier and keep proof generation out of CI; CI verifies committed proofs |
 | AD-6 | Live network calls (vPIC) | Never in CI; a recorded-fixture lane only |
@@ -151,7 +151,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 | Date | WP | Result | Commit |
 |---|---|---|---|
 | 2026-10-15 | 0.1 X1 | CLOSED. 20 Hardhat + 4 pytest. `payToll` 110.6k gas; 56.2k/ticket at batch 25; gate read ≈21–23 ms (M1-H/HTTP, one host). Findings: split-brain revocation, DID-level linkability | `1133737` |
-| 2026-10-22 | Merge + re-run | Merged the default branch (`claude/clone-cvin-id-scs-…`, incl. PR #3 layer 5) into this branch, no conflicts. Merged tree: Hardhat 579 passing / 34 pending, Python 431, layer 5 49, compliance 94.3%. X1 fix: deadlines now use chain time (a shared node is fast-forwarded by other suites; wall-clock deadlines expired every ticket). X1 re-run: 4 admitted, the same two denials, 56.2k gas/ticket at batch 25, gate read 26 ms (one run). X1 rows renumbered to proposed #55/#56 (#40–#54 are taken on the merged register) | this commit |
+| 2026-10-22 | Merge + re-run | Merged the default branch (`claude/clone-cvin-id-scs-…`, incl. PR #3 layer 5) into this branch, no conflicts. Merged tree: Hardhat 579 passing / 34 pending, Python 431, layer 5 49, compliance 94.3%. X1 fix: deadlines now use chain time (a shared node is fast-forwarded by other suites; wall-clock deadlines expired every ticket). X1 re-run: 4 admitted, the same two denials, 56.2k gas/ticket at batch 25, gate read 26 ms (one run). X1 rows renumbered to proposed #63/#64 (#40–#54 are taken on the merged register) | this commit |
 
 ## 9. Status against work on other branches (survey 2026-10-22)
 
