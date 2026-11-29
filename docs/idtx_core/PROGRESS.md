@@ -166,7 +166,7 @@ Home: companion SP-9/SP-10 + Ch 7. Grounded in `5_zkp-agent-identity/` (Steward,
 | 4.2b | Full-read de-risk | LS | ✅ done — confirmed; 2 corrections |
 | 4.3 | Agent-IDTx classes | CE | ✅ done → `p4/AGENT_IDTX_CLASSES.md` |
 | 4.4 | Agent benchmark v0 delta | ED | ✅ done → `p4/AGENT_BENCHMARK_V0.md` |
-| 4.5 | Figures (agent-IDTx + delegation/revoke flows) | VA | 🔵 running |
+| 4.5 | Figures (agent-IDTx + revoke race + 2 objects) | VA | ✅ done → `figures/p4_*.svg` |
 | 4.6 | Examiner pass | SK | 🔵 running |
 
 - `2026-11-29` ED — Phase 4 launched. 4.1 (map agent identity onto the fn set, from the repo's Steward/ERC-8004/ZkVinGate code) + 4.2 (agent-ID eval-suite survey + the "sooner" argument) in parallel; 4.3/4.4/4.5 follow; examiner last. Carrying forward the hard-won discipline: back-propagate every correction into ALL files, no "only/first/absent" without checking prior art at source.
