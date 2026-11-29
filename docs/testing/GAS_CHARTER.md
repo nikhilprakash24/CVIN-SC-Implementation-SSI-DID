@@ -46,7 +46,7 @@ Of **119** transaction cells (36 iterations each: 1 exact + 5 warm-up + 30 sampl
 | erc725 | `C2_create_with_attributes` | 1,496,440 | 1,496,404 | 1,496,452 | 0 | 0 | calldata zero bytes | execution-deterministic | G-mode |
 | erc725xy | `P1_create_presentation` | 72,369 | 72,357 | 72,369 | 0 | 0 | calldata zero bytes | execution-deterministic | G-mode |
 | erc725xy | `V1_issuer_key_anchor` | 49,745 | 49,721 | 49,745 | 0 | 0 | calldata zero bytes | execution-deterministic | G-mode |
-| erc735 | `C2_create_with_attributes` | 2,558,484 | 2,558,460 | 2,558,509 | 25 | 8 | calldata zero bytes; execution path differs (EVM steps vary) | execution varies | G-mode |
+| erc735 | `C2_create_with_attributes` | 2,558,496 | 2,558,472 | 2,558,521 | 25 | 8 | calldata zero bytes; execution path differs (EVM steps vary) | execution varies | G-mode |
 | erc735 | `D2_revoke_attribute` | 96,611 | 96,601 | 96,611 | 2 | 0 | calldata zero bytes; value-dependent opcode cost (same EVM steps) | execution varies | G-mode |
 | erc735 | `P1_create_presentation` | 294,868 | 294,844 | 294,893 | 25 | 8 | calldata zero bytes; execution path differs (EVM steps vary) | execution varies | G-mode |
 | erc735 | `U3_set_attribute` | 318,054 | 318,005 | 318,054 | 25 | 8 | calldata zero bytes; execution path differs (EVM steps vary) | execution varies | G-mode |
@@ -75,6 +75,7 @@ Of **119** transaction cells (36 iterations each: 1 exact + 5 warm-up + 30 sampl
 | #1 | G-exact | Hardhat test suite, fixed signers |
 | #3 | G-exact | gas-reporter average over the suite's calls; exact for the suite, not a single operation |
 | #6 | G-derived | ratio of exact creation costs (#25) |
+| #21 | G-range | testbed ERC1056Registry writes in the PKI-vs-ERC-1056 experiment: receipt gas over 50 iterations varies by calldata zero bytes; the row quotes the maximum with the range in the result file |
 | #22 | G-range | the row reports 37,767–37,791 from calldata zero bytes |
 | #25 | G-exact | benchmark_gas.js with fixed signers and its own run-to-run determinism check |
 | #26 | G-derived | scaling and lifetime figures built from exact per-operation costs |
@@ -93,6 +94,7 @@ Of **119** transaction cells (36 iterations each: 1 exact + 5 warm-up + 30 sampl
 | #47 | G-range | I4 over declared seeds 1–30; seed 1 exact (WM-2 B1) |
 | #49 | G-mode | metrics harness storage and log counts; gas column inherits §2 |
 | #50 | G-mode | metrics harness: ERC-1056 U5 varies 62,634–62,646 (calldata only); U3 exact |
-| #53 | G-mode | metrics harness: P1 and X1 cells are modes; re-run on the merged tree, run 2026-10-21T03-28-59Z_a9e2a28 |
+| #54 | G-mode | metrics harness: P1 and X1 cells are modes; re-run on the merged tree, run 2026-10-21T03-28-59Z_a9e2a28 |
+| #58 | G-exact | layer 5 measure_gas.js: fixed proof and signers, receipt gas; view rows are eth_estimateGas |
 
-22 rows classified; every V row whose claim mentions gas (20) has a class.
+24 rows classified; every V row whose claim mentions gas (22) has a class.

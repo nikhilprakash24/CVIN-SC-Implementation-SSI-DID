@@ -1,6 +1,6 @@
 # Self-Sovereign Identity for Connected Vehicles — Results, Work and Implementation
 
-**Presentation report, draft 1.** Author: Nikhil Prakash (MASc, UBC ECE). Generated from committed data at snapshot commit `6d1af2e` by `docs/presentation/make_presentation.py`; every result below is read from the results of record and carries its claim-register row (`docs/MEASUREMENT_CONDITIONS.md`). What draft 2 adds is in `docs/presentation/EXPANSION_PLAN_DRAFT2.md`.
+**Presentation report, draft 1.** Author: Nikhil Prakash (MASc, UBC ECE). Generated from committed data at snapshot commit `cea9cf0` by `docs/presentation/make_presentation.py`; every result below is read from the results of record and carries its claim-register row (`docs/MEASUREMENT_CONDITIONS.md`). What draft 2 adds is in `docs/presentation/EXPANSION_PLAN_DRAFT2.md`.
 
 > Scope of every number: smart-contract gas is exact `receipt.gasUsed` on a local Hardhat chain (condition M1); latency is in-process cryptography with simulated mobility and no radio (condition M0). Nothing here was measured on a public network or a real road.
 
@@ -9,12 +9,12 @@
 | Question | Answer (measured) | Register |
 |---|---|---|
 | How many identity standards were implemented and measured? | 10 (nine base standards and the MOBI VID V2 profile) | #25 |
-| How far apart is the cost of creating an identity? | 33.7× (CVIN-Combined 52,216 gas to ERC-735 1,757,881) | #25 |
-| Does identity verification fit a V2V message budget? | SSI warm verify 0.153 ms [0.151, 0.154], N = 30 runs; budget 100 ms | #27 |
+| How far apart is the cost of creating an identity? | 33.7× (CVIN-Combined 52,216 gas to ERC-735 1,757,893) | #25 |
+| Does identity verification fit a V2V message budget? | SSI warm verify 0.142 ms [0.141, 0.143], N = 30 runs; budget 100 ms | #27 |
 | Do the identities meet W3C DID / VC? | internal checker 94.3 % (41 pass, 1 partial, 2 fail of 44); external DID suite 335/336 | #4, #24 |
 | Are the identity contracts attack-resistant? | 43 of 43 applicable attack cells defended (11 not applicable), strict harness | #28 |
-| Can infrastructure (RSUs, controllers) use the same identity layer? | I1 outside band, not falsified (SPaT/BSM warm ratio 1.226), I2 PASS (15 registered checks), I3 PASS (revocation within k − 1 messages) | #44–#46 |
-| How large is the test and evidence base? | 559 Hardhat tests, 365 Python-layer tests, 92 feature demos (1,752 steps); 37 verified register rows | grand report |
+| Can infrastructure (RSUs, controllers) use the same identity layer? | I1 PASS (SPaT/BSM warm ratio 1.197), I2 PASS (15 registered checks), I3 PASS (revocation within k − 1 messages) | #44–#46 |
+| How large is the test and evidence base? | 563 Hardhat tests, 376 Python-layer tests, 92 feature demos (1,758 steps); 45 verified register rows | grand report |
 
 ## 2. Research questions and hypotheses
 
@@ -32,7 +32,7 @@
 | C1 CAV identity substrate | partial | 7 | 2 |
 | C2 Secure V2V messaging | partial | 5 | 2 |
 | C3 Infrastructure messaging (V2I and infrastructure-to-infrastructure) | partial | 5 | 5 |
-| C4 Revocation freshness | partial | 2 | 3 |
+| C4 Revocation freshness | partial | 4 | 3 |
 | C5 W3C conformance | partial | 2 | 2 |
 | C6 MOBI VID lifecycle | partial | 2 | 1 |
 | C7 Privacy and linkability | partial | 1 | 1 |
@@ -46,14 +46,14 @@
 | Standard | deploy | create | update | update via 4337 | delegate / claim | revoke | transfer |
 |---|---|---|---|---|---|---|---|
 | ERC-1056 | 958,726 | 52,594 | 35,494 | — | 54,831 | 35,046 | 51,754 |
-| ERC-721 | 2,787,288 | 545,101 | 119,737 | — | 48,302 | 27,677 | 174,670 |
+| ERC-721 | 2,787,276 | 545,101 | 119,737 | — | 48,302 | 27,677 | 174,670 |
 | ERC-725 | — | 519,384 | 137,096 | — | 119,996 | 43,388 | 28,390 |
 | ERC-725xy | — | 1,680,816 | 49,937 | — | — | — | 28,834 |
-| ERC-735 | — | 1,757,881 | 83,341 | — | 298,358 | 72,195 | 28,812 |
+| ERC-735 | — | 1,757,893 | 83,341 | — | 298,358 | 72,195 | 28,812 |
 | ERC-1155 | 2,871,435 | 107,729 | 51,199 | — | 80,131 | 33,049 | 86,298 |
 | ERC-4337 | 456,294 | 759,088 | 49,343 | 96,173 | 47,557 | 25,429 | 28,539 |
 | LSP8 | 1,670,271 | 152,644 | 55,133 | — | — | 42,116 | 80,568 |
-| MOBI-VID-V2 | 4,309,419 | 299,143 | 307,210 | — | 35,321 | 75,382 | 200,111 |
+| MOBI-VID-V2 | 4,370,866 | 299,165 | 307,254 | — | 57,667 | 75,404 | 200,155 |
 | CVIN-Combined | 1,531,487 | 52,216 | 35,116 | — | 291,977 | 73,248 | 51,747 |
 *Exact gas, condition M1 (`4_comparison-framework/results/gas_benchmark.json`). — = operation not offered by the standard.*
 
@@ -68,8 +68,8 @@
 | ERC-1056 | 1,450,146 | 751,370 | 2,148,922 |
 | ERC-1155 | 1,865,183 | 986,456 | 2,743,910 |
 | CVIN-Combined | 9,831,477 | 4,941,847 | 14,721,108 |
-| MOBI-VID-V2 | 9,856,260 | 5,077,702 | 14,634,819 |
-| ERC-735 | 11,692,092 | 6,724,987 | 16,659,198 |
+| MOBI-VID-V2 | 9,858,020 | 5,078,593 | 14,637,448 |
+| ERC-735 | 11,692,104 | 6,724,999 | 16,659,210 |
 *A model over an assumed 15-year event profile, not a measurement; band ±50 % event frequency.*
 
 ![Dot and range per standard for lifetime gas](figures/f2_lifetime.png)
@@ -84,7 +84,7 @@
 | ERC-735 | 295,242 | 295,277 | 295,289 (native) | 5/5 |
 | ERC-1155 | 107,729 | 80,131 | 63,031 (emulated) | 3/5 |
 | CVIN-Combined | 51,766 | 34,690 | 336,896 (native) | 5/5 |
-| MOBI-VID-V2 | 299,143 | 307,210 | 215,428 (native) | 5/5 |
+| MOBI-VID-V2 | 299,165 | 307,254 | 222,070 (native) | 5/5 |
 *`4_comparison-framework/results/mobi_vid_backends.json`.*
 
 ### 3.4 Security (register #28)
@@ -119,9 +119,9 @@
 
 | Path | Sign (ms) | Cold verify (ms) | Warm verify (ms) |
 |---|---|---|---|
-| SSI (blockchain credential) | 0.224 [0.221, 0.227] | 0.399 [0.381, 0.411] | 0.153 [0.151, 0.154] |
-| PKI (IEEE 1609.2-style) | 0.078 [0.075, 0.078] | 0.220 [0.218, 0.223] | 0.094 [0.093, 0.095] |
-*Median of 30 seeded-run medians, 95 % bootstrap CI; 50 vehicles; 1,650,318 verifications; 150 failures, all injected attacks. Condition: M0, simulated mobility, real cryptography.*
+| SSI (blockchain credential) | 0.209 [0.208, 0.211] | 0.363 [0.355, 0.387] | 0.142 [0.141, 0.143] |
+| PKI (IEEE 1609.2-style) | 0.081 [0.080, 0.082] | 0.210 [0.204, 0.214] | 0.090 [0.089, 0.091] |
+*Median of 30 seeded-run medians, 95 % bootstrap CI; 50 vehicles; 1,650,318 verifications; 210 failures, all injected attacks. Condition: M0, simulated mobility, real cryptography.*
 
 ![Dot and interval per path](figures/f3_v2v_latency.png)
 
@@ -131,10 +131,10 @@
 
 | k | Full refresh median (ms) | Full refresh p95 | Probe refresh median (ms) | Probe refresh p95 |
 |---|---|---|---|---|
-| 1 | 10.946 | 16.153 | 3.298 | 5.769 |
-| 5 | 0.456 | 10.479 | 0.522 | 3.875 |
-| 25 | 0.425 | 0.764 | 0.522 | 1.260 |
-| ∞ | 0.428 | 0.631 | 0.540 | 0.975 |
+| 1 | 14.284 | 17.089 | 3.617 | 4.709 |
+| 5 | 0.397 | 15.202 | 0.418 | 3.828 |
+| 25 | 0.371 | 0.674 | 0.370 | 0.518 |
+| ∞ | 0.346 | 0.415 | 0.396 | 0.714 |
 *A cached verifier re-checks the chain every k-th message; k trades revocation staleness (k − 1 messages) for latency. Two runs on one host type; host-dependence is an open item (crux C4).*
 
 ![Two lines of median verify latency against k](figures/f4_freshness_k.png)
@@ -145,13 +145,13 @@
 
 | Experiment | Pre-registered claim | Verdict | Measured |
 |---|---|---|---|
-| M4 lifecycle parity: birth | centralized >= 10x faster (median) | PASS | ratio 4,732.234 |
-| M4 lifecycle parity: lifecycle_event | centralized >= 10x faster (median) | PASS | ratio 2,088.098 |
-| M4 lifecycle parity: ownership_transfer | centralized >= 10x faster (median) | PASS | ratio 3,257.797 |
-| M4 lifecycle parity: history_query_cached | equal once cached (median ratio in [0.5, 2.0]) | FAIL | ratio 0.054 |
-| M4 lifecycle parity: history_query | reported, no pre-registered verdict | (outside band) | ratio 781.401 |
-| M4 lifecycle parity: history_query_cached_validated | reported, no pre-registered verdict | (outside band) | ratio 113.823 |
-| M4 lifecycle parity: history_query_cached vs centralized unserialised (post-hoc diagnostic) | post-hoc diagnostic, no verdict | (outside band) | ratio 9.544 |
+| M4 lifecycle parity: birth | centralized >= 10x faster (median) | PASS | ratio 8,053.443 |
+| M4 lifecycle parity: lifecycle_event | centralized >= 10x faster (median) | PASS | ratio 2,299.854 |
+| M4 lifecycle parity: ownership_transfer | centralized >= 10x faster (median) | PASS | ratio 4,724.235 |
+| M4 lifecycle parity: history_query_cached | equal once cached (median ratio in [0.5, 2.0]) | FAIL | ratio 0.070 |
+| M4 lifecycle parity: history_query | reported, no pre-registered verdict | (outside band) | ratio 1,092.814 |
+| M4 lifecycle parity: history_query_cached_validated | reported, no pre-registered verdict | (outside band) | ratio 150.939 |
+| M4 lifecycle parity: history_query_cached vs centralized unserialised (post-hoc diagnostic) | post-hoc diagnostic, no verdict | (outside band) | ratio 17.566 |
 | M5 pseudonym pool: gas | ≈ 1,444,380 gas per epoch (±10 %) | FAIL | 1,113,456, 1,096,368, 1,096,368 |
 | M5 pseudonym pool: linkability | delegate pool fully linkable from chain data | PASS | linkable |
 *Failed and out-of-band verdicts are shown, not hidden.*
@@ -163,7 +163,7 @@
 | cost | erc1056, erc1056w |
 | costRead | erc1056, erc1056w, erc1155, erc725xy |
 | all | erc1056, erc1056w, erc721, erc1155, erc725xy, erc4337 |
-*Run of record `2026-10-21T03-28-59Z_a9e2a28`; criteria: Lifetime gas, Zero→nonzero SSTOREs, R3 RPC calls at h=50, R3 median ms after lifecycle, Core ops supported, O(1) on-chain credential check (view).*
+*Run of record `2026-10-24T12-29-26Z_7a59058`; criteria: Lifetime gas, Zero→nonzero SSTOREs, R3 RPC calls at h=50, R3 median ms after lifecycle, Core ops supported, O(1) on-chain credential check (view).*
 
 ### 3.10 Infrastructure messaging, V2I and I2I (registers #44–#48)
 
@@ -171,11 +171,11 @@ Roadside units (RSUs), signal controllers and a traffic-management centre (TMC) 
 
 | Exp. | Question | Result | Verdict |
 |---|---|---|---|
-| I1 | Does a warm SPaT verify cost what a warm BSM verify does? | ratio 1.226 [1.219, 1.238]; SPaT 0.184 ms vs BSM 0.149 ms | outside band, not falsified |
+| I1 | Does a warm SPaT verify cost what a warm BSM verify does? | ratio 1.197 [1.193, 1.201]; SPaT 0.173 ms vs BSM 0.144 ms | PASS |
 | I2 | Are registered attacks rejected for the right reason? | 15 checks, 30/30 runs | PASS |
 | I3 | How long is a revoked RSU trusted by a cached verifier? | k=1: 0 (≤ 0) · k=5: 4 (≤ 4) · k=25: 24 (≤ 24) · k=inf: 100 messages | PASS |
 | I4 | What does an RSU identity cost on chain? | key anchor 52,582–52,606 gas; hand to authority 51,742–51,754 | reported |
-| I5 | What do the I2I operations add? | 0.900 ms, a sum of operation costs (not a path latency) | reported |
+| I5 | What do the I2I operations add? | 0.805 ms, a sum of operation costs (not a path latency) | reported |
 
 | I2 check | Expected rejection reason |
 |---|---|
@@ -244,10 +244,10 @@ flowchart LR
 
 | Layer | What it contains | How it is tested |
 |---|---|---|
-| Contracts | ERC-1056, ERC-721, ERC-725, ERC-725xy, ERC-735, ERC-1155, ERC-4337, LSP8, CVIN-Combined; MOBI VID V2 profile | 559 Hardhat tests (L1 mechanisms, L2 system, security harness) |
-| W3C SSI layer | VC issuance and verification, DID resolution, MOBI VID I/II | Python layers (365 tests: L3, L4 and the SSI-layer suites); external DID suite 335/336 |
+| Contracts | ERC-1056, ERC-721, ERC-725, ERC-725xy, ERC-735, ERC-1155, ERC-4337, LSP8, CVIN-Combined; MOBI VID V2 profile | 563 Hardhat tests (L1 mechanisms, L2 system, security harness) |
+| W3C SSI layer | VC issuance and verification, DID resolution, MOBI VID I/II | Python layers (376 tests: L3, L4 and the SSI-layer suites); external DID suite 335/336 |
 | V2X testbed | identity providers, message-path harness, infrastructure layer, trace and renderers | seeded 30-run statistics; no-change gates; 31 infrastructure tests |
-| Comparison and sandbox | producers of the results of record; per-option sandboxes with adapters and demos | grand runner; 92 demos, 1,752 steps |
+| Comparison and sandbox | producers of the results of record; per-option sandboxes with adapters and demos | grand runner; 92 demos, 1,758 steps |
 | Documents | claim register, defect log, crux register, test register, dashboard, stale-figure check | regenerated and compared in CI |
 
 ## 5. The work: work milestone WM-1
@@ -274,7 +274,7 @@ flowchart LR
 | Severity | Fixed | Partly fixed | Open |
 |---|---|---|---|
 | High | 16 | 1 | 0 |
-| Medium | 16 | 4 | 10 |
+| Medium | 17 | 4 | 9 |
 | Low | 9 | 1 | 9 |
 *Defect log D1–D36 by severity and status (`docs/DEFECT_LOG.md`). Open items wait for author decisions (§C).*
 

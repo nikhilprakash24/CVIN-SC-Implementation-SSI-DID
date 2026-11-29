@@ -59,7 +59,7 @@ citation set). Chapters 3–7 are grounded in the measured artifacts.
 ### RQ1: Performance
 **Question**: How do different blockchain identity standards compare in transaction cost, latency, and throughput?
 
-**Answer (measured, H1 supported)**: identity-creation gas spans 33.7× across the nine standards (CVIN-Combined 52,216 to ERC-735 1,757,881; ERC-725xy 1,680,816 second; register #25), condition M1 (solc 0.8.24, optimizer 200 + viaIR, evm cancun, OpenZeppelin 5.0.2, Hardhat local, re-executed 2026-10-04 after the defect fixes). ERC-1056's bare `createIdentity` (52,594) is ~10× cheaper than ERC-721's VIN-bound `mintVehicle` (545,101) and ERC-725 (519,384); with the VIN bound on both sides (`createVehicleDID`, 78,068) the ratio is ≈7×. A bare ERC-721 `mint` on the lighter `CVIN_NFT_DID_ERC721` contract costs 102,804 and is *not* the create-identity operation (no VIN binding) — the two figures are reconciled in `docs/MEASUREMENT_CONDITIONS.md` #6/#25. ERC-4337 EntryPoint indirection adds 46,830 gas/op. Gas is deterministic (repeated runs byte-identical; N is a reproducibility check, not a confidence interval).
+**Answer (measured, H1 supported)**: identity-creation gas spans 33.7× across the nine standards (CVIN-Combined 52,216 to ERC-735 1,757,893; ERC-725xy 1,680,816 second; register #25), condition M1 (solc 0.8.24, optimizer 200 + viaIR, evm cancun, OpenZeppelin 5.0.2, Hardhat local, re-executed 2026-10-04 after the defect fixes). ERC-1056's bare `createIdentity` (52,594) is ~10× cheaper than ERC-721's VIN-bound `mintVehicle` (545,101) and ERC-725 (519,384); with the VIN bound on both sides (`createVehicleDID`, 78,068) the ratio is ≈7×. A bare ERC-721 `mint` on the lighter `CVIN_NFT_DID_ERC721` contract costs 102,804 and is *not* the create-identity operation (no VIN binding) — the two figures are reconciled in `docs/MEASUREMENT_CONDITIONS.md` #6/#25. ERC-4337 EntryPoint indirection adds 46,830 gas/op. Gas is deterministic (repeated runs byte-identical; N is a reproducibility check, not a confidence interval).
 
 ### RQ2: Security
 **Question**: Which architecture provides strongest security guarantees for V2X communication?
@@ -75,6 +75,11 @@ citation set). Chapters 3–7 are grounded in the measured artifacts.
 **Question**: Are blockchain identities viable for real-time safety-critical V2V?
 
 **Answer (measured, H3 supported)**: Yes for the cryptographic path. SSI warm verify is 0.153 ms [0.151, 0.154] (N=30, re-executed 2026-10-04, register #27) against the ~100 ms V2V budget (~650× margin); cold full-credential verify 0.399 ms. Caveat: excludes radio/MAC/network-stack latency; mobility is simulated.
+
+### RQ5: Zero-Knowledge Privacy and Its Operation (extension, adopted 2026-10-22)
+**Question**: Can zero-knowledge proofs provide the deferred VIN privacy tier and identity-dependent knowledge checks within the budgets used for RQ1 and RQ4, and what does operating them safely require?
+
+**Answer (measured, H6 partly supported)**: feasible at registration and session time, not per V2V message. The ZK-VIN Groth16 proof (3,498 constraints) proves in a median 398.6 ms and verifies in 18.42 ms off chain (register #56–#57, M0); on-chain admission costs 301,163 gas (#58, M1), against a 0.153 ms warm V2V verify (#27). An unsalted VIN hash is reversed in 3.58 s (#60), which is why the privacy tier needs a hiding commitment, not a hash. Operating the proofs needs a custodian: a bounded agent (the Steward) holds a twenty-questions attack to ≤ 3.0 bits on every seeded run but misses its pre-registered 90 % honest-service floor (Z-E6 FAIL; #61, Sim). Sources: `docs/zkp/REPORT_A_ZKP_INTEGRATION.md`, `REPORT_C_AGENT_WRAPPED_IDENTITY.md`.
 
 ## Writing Guidelines
 

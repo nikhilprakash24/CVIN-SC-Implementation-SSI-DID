@@ -33,7 +33,7 @@
   },
   "ERC-721": {
     "deployRegistry": {
-      "gasUsed": 2787288,
+      "gasUsed": 2787276,
       "txCount": 1,
       "notes": "Single shared NFT contract; deployer receives DEFAULT_ADMIN_ROLE and MANUFACTURER_ROLE in constructor."
     },
@@ -134,7 +134,7 @@
       "notes": "No shared registry in ERC-735: each vehicle identity is its own claim-holder contract. Deployment cost is counted under createIdentity."
     },
     "createIdentity": {
-      "gasUsed": 1757881,
+      "gasUsed": 1757893,
       "txCount": 1,
       "notes": "Per-vehicle claim-holder contract deployment (constructor stores VIN + vinHash, deployer becomes owner). Paid once per identity."
     },
@@ -262,32 +262,32 @@
   },
   "MOBI-VID-V2": {
     "deployRegistry": {
-      "gasUsed": 4309419,
+      "gasUsed": 4370866,
       "txCount": 1,
       "notes": "Single shared registry (V2 = ERC-1056 base + MOBI VID I birth certificates + VID II lifecycle events); deployer becomes registry authority + authorized manufacturer."
     },
     "createIdentity": {
-      "gasUsed": 299143,
+      "gasUsed": 299165,
       "txCount": 1,
       "notes": "registerVehicleBirth (MOBI VID I birth certificate): VIN hash + encrypted VIN + cert hash + first owner. birthAttributes left empty to avoid known V1 validity-overflow bug."
     },
     "updateAttribute": {
-      "gasUsed": 307210,
+      "gasUsed": 307254,
       "txCount": 1,
       "notes": "recordLifecycleEvent (MOBI VID II, MAINTENANCE): stores full event struct + VC hash + counters on-chain. Issuer authorization excluded as setup."
     },
     "addDelegateOrClaim": {
-      "gasUsed": 35321,
+      "gasUsed": 57667,
       "txCount": 1,
-      "notes": "Inherited ERC-1056 addDelegate (sigAuth, 1 year). V2-native multi-party attestEvent (claim analogue, 65-byte signature stored) measured separately: 215428 gas."
+      "notes": "Inherited ERC-1056 addDelegate (sigAuth, 1 year). V2-native multi-party attestEvent (claim analogue, 65-byte signature stored) measured separately: 222070 gas."
     },
     "transferOwnership": {
-      "gasUsed": 200111,
+      "gasUsed": 200155,
       "txCount": 1,
       "notes": "transferVehicleOwnership: appends odometer-stamped ownership record + ERC-1056 changeOwner. Called by current owner."
     },
     "revoke": {
-      "gasUsed": 75382,
+      "gasUsed": 75404,
       "txCount": 1,
       "notes": "revokeIdentity (inherited ERC-1056 extension): permanently flags the vehicle DID as revoked (decommissioning)."
     }
@@ -326,10 +326,10 @@
   },
   "metadata": {
     "solcVersion": "0.8.24",
-    "commit": "1445b9b",
-    "commitFull": "1445b9b36e9cd99eda5c434085547f0e4f6b1ce5",
+    "commit": "7a59058",
+    "commitFull": "7a5905803a0219119fa6b59368461d0f7e203e13",
     "dirty": false,
-    "dirtyAnyFile": false,
+    "dirtyAnyFile": true,
     "scope": "1_blockchain-identity/scripts/benchmark_gas.js",
     "scopeFiles": 7,
     "scopeSha": "80feb0d10db2",
@@ -343,7 +343,7 @@
       "viaIR": true
     },
     "ozVersion": "5.0.2",
-    "date": "2026-10-21T03:15:18.910Z",
+    "date": "2026-10-24T12:29:04.178Z",
     "network": "hardhat-local",
     "chainId": 31337,
     "operations": [

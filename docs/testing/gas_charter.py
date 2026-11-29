@@ -38,6 +38,7 @@ ROWS = {
     3: ("G-exact", "gas-reporter average over the suite's calls; exact for the suite, not a single operation"),
     6: ("G-derived", "ratio of exact creation costs (#25)"),
     22: ("G-range", "the row reports 37,767–37,791 from calldata zero bytes"),
+    21: ("G-range", "testbed ERC1056Registry writes in the PKI-vs-ERC-1056 experiment: receipt gas over 50 iterations varies by calldata zero bytes; the row quotes the maximum with the range in the result file"),
     25: ("G-exact", "benchmark_gas.js with fixed signers and its own run-to-run determinism check"),
     26: ("G-derived", "scaling and lifetime figures built from exact per-operation costs"),
     28: ("G-exact", "security scenarios with fixed accounts; the attestEvent gas is a single run"),
@@ -53,9 +54,10 @@ ROWS = {
     43: ("G-history", "gas moved by the pass-06 fixes"),
     47: ("G-range", "I4 over declared seeds 1–30; seed 1 exact (WM-2 B1)"),
     39: ("G-mode", "metrics harness over HTTP-RPC: gas identical to the in-process run of record (#29, #34, #35); modes as there"),
+    58: ("G-exact", "layer 5 measure_gas.js: fixed proof and signers, receipt gas; view rows are eth_estimateGas"),
     49: ("G-mode", "metrics harness storage and log counts; gas column inherits §2"),
     50: ("G-mode", "metrics harness: ERC-1056 U5 varies 62,634–62,646 (calldata only); U3 exact"),
-    53: ("G-mode", "metrics harness: P1 and X1 cells are modes; re-run on the merged tree, run 2026-10-21T03-28-59Z_a9e2a28"),
+    54: ("G-mode", "metrics harness: P1 and X1 cells are modes; re-run on the merged tree, run 2026-10-21T03-28-59Z_a9e2a28"),
 }
 
 

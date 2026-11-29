@@ -16,7 +16,7 @@ Register #35 (lifecycle gas), #49 (zero→nonzero SSTOREs, log bytes); harness r
 | ERC-721 | 92 | 4,288 | 2,706,685 |
 | ERC-725xy | 38 | 3,744 | 2,956,507 (excl. 2 n/a) |
 | ERC-725 | 83 | 3,072 | 3,155,103 |
-| ERC-735 | 149 | 12,960 | 5,797,549 (excl. 3 n/a) |
+| ERC-735 | 149 | 12,960 | 5,797,561 (excl. 3 n/a) |
 
 ## F1-2 Read cost against history (`figures/f1_read_cost_vs_history.svg`)
 Register #31 (ERC-1056), #51 (all columns).
@@ -32,12 +32,12 @@ Register #33 (committed 2026-10-04 re-run; D60). Conditions: centralized registr
 
 | Operation | centralized (ms) | MOBI-VID-V2 on chain (ms) |
 |---|---:|---:|
-| birth | 0.0086 | 40.7422 |
-| lifecycle event | 0.0092 | 19.2063 |
-| ownership transfer | 0.0051 | 16.7646 |
-| history query | 0.1799 | 140.54 |
-| history query cached | n/a | 0.0097 |
-| history query cached validated | n/a | 20.4717 |
+| birth | 0.0041 | 33.0513 |
+| lifecycle event | 0.0066 | 15.225 |
+| ownership transfer | 0.003 | 14.0948 |
+| history query | 0.1022 | 111.699 |
+| history query cached | n/a | 0.0072 |
+| history query cached validated | n/a | 15.4277 |
 
 ## F3-1 Direct and relayed writes (`figures/f3_write_paths.svg`)
 Register #50, #34.
@@ -54,6 +54,6 @@ three separately measured costs from different runs and hosts; not comparable as
 
 | What is measured | median (ms) | unit | condition | host | register |
 |---|---:|---|---|---|---|
-| verify one V2V message, warm cached credential, no chain contact (SSI) | 0.1528 | per message | M0 | Xeon @ 2.10GHz, kernel fc | #27 |
-| one probe refresh: an eth_call to check the identity is unchanged | 2.758 | per refresh, not per message | M1 | Xeon @ 2.80GHz, kernel fc | #37 (predates the D51 fix) |
-| verify one message with an uncached ERC-1056 resolution (key replayed from event logs) | 9.654 | per message | M1 | Xeon @ 2.10GHz, kernel fc | #21 (predates the D51 fix) |
+| verify one V2V message, warm cached credential, no chain contact (SSI) | 0.1422 | per message | M0 | Xeon @ 2.10GHz, kernel fc | #27 |
+| one probe refresh: an eth_call to check the identity is unchanged | 3.222 | per refresh, not per message | M1 | Xeon @ 2.10GHz, kernel fc | #37 (predates the D51 fix) |
+| verify one message with an uncached ERC-1056 resolution (key replayed from event logs) | 15.513 | per message | M1 | Xeon @ 2.10GHz, kernel fc | #21 (predates the D51 fix) |
