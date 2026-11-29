@@ -8,7 +8,7 @@
 Phase 1  function set, IDTx, benchmark gap   [■■■■■■■■■■]  100%   COMPLETE (examiner fixes applied)
 Phase 2  compare to other ID systems         [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 3  nearest benchmarks, benchmark v0     [■■■■■■■■□□]  ~80%   IN PROGRESS
-Phase 4  same, for AI agents                  [□□□□□□□□□□]    0%   planned
+Phase 4  agent identity + agent benchmark     [■■□□□□□□□□]  ~15%   IN PROGRESS
 Phase 5  10-substrate × function-set matrix   [□□□□□□□□□□]    0%   planned
 Phase 6  IDTx + compound scenarios visualized [□□□□□□□□□□]    0%   planned
 ```
@@ -153,3 +153,19 @@ Re-examination verdict: **defensible at a defense.** F1 genuinely resolved — t
 **Honest standing claim:** the on-chain identity-gated-transfer mechanism exists, is shipped (T-REX), deployed at scale; the gap is a complete A1–A5 benchmark packaging it + the broader IDTx taxonomy as a workload. v0 = A1/A3/A4(partial), A2/A5 open.
 
 **Next:** Phase 4 (agent-identity benchmark — ERC-8004, delegation, the Steward; argue why it's more urgent + likely sooner) ready on your word — here or in the chat sidecar.
+
+---
+
+## PHASE 4 — agent identity + the agent-identity benchmark (started 2026-11-29)
+Home: companion SP-9/SP-10 + Ch 7. Grounded in `5_zkp-agent-identity/` (Steward, ZkVinGate) + `docs/zkp/REPORT_C_AGENT_WRAPPED_IDENTITY.md`.
+
+| WP | Task | Agent | Status |
+|---|---|---|---|
+| 4.1 | Map agent identity onto the function set (ERC-8004 Set C, delegation creds, the Steward, agent-wrapped identity) | RC+SS | 🔵 running |
+| 4.2 | Survey agent-ID efforts + any eval suites; argue why an agent-ID benchmark arrives sooner than a human-ID one | LS | 🔵 running |
+| 4.3 | Agent-IDTx classes (act under delegation; reputation-gated action; revoke an agent mid-task) | CE | ⬜ after 4.1 |
+| 4.4 | Agent benchmark v0 delta over Phase-3 v0 | ED | ⬜ after 4.2/4.3 |
+| 4.5 | Figures (agent-IDTx + the delegation/reputation flows) | VA | ⬜ after 4.3 |
+| 4.6 | Examiner pass | SK | ⬜ last |
+
+- `2026-11-29` ED — Phase 4 launched. 4.1 (map agent identity onto the fn set, from the repo's Steward/ERC-8004/ZkVinGate code) + 4.2 (agent-ID eval-suite survey + the "sooner" argument) in parallel; 4.3/4.4/4.5 follow; examiner last. Carrying forward the hard-won discipline: back-propagate every correction into ALL files, no "only/first/absent" without checking prior art at source.
