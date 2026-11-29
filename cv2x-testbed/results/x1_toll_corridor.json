@@ -1,4 +1,12 @@
 {
+  "generated_at": "2026-11-29T23:48:23+00:00",
+  "python_version": "3.13.18",
+  "commit": "6b620390e5338c15f11c87ffc2ab1ec57537708f",
+  "code_dirty": false,
+  "tree_dirty": false,
+  "scope": "cv2x-testbed/scenarios/toll_corridor.py",
+  "scope_files": 11,
+  "scope_sha": "fd7a8c31b191",
   "scenario": "X1 endorsed passage, paid write",
   "corridor": "BC-HWY-99-NB",
   "condition": "M1 Hardhat node over HTTP; read_ms includes VP verify + eth_call; host-dependent",
@@ -9,7 +17,7 @@
       "suspended-5": "vp_invalid",
       "revoked-6": "onchain_code_7"
     },
-    "read_ms_median": 26.345,
+    "read_ms_median": 31.351,
     "revenue_cusd": 12.75,
     "identifiers_exposed": {
       "ev-1": [
@@ -61,9 +69,9 @@
   },
   "reconciled_revenue_cusd": 24.25,
   "gas": {
-    "settleBatch": 296875,
-    "settle_per_ticket": 74219,
-    "sponsor_addDelegateSigned_total": 596700,
-    "escrow_deposit_total": 402738
+    "settleBatch": 296851,
+    "settle_per_ticket": 74213,
+    "sponsor_addDelegateSigned_total": 596712,
+    "escrow_deposit_total": 402726
   }
 }
