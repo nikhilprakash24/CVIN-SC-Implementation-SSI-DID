@@ -47,7 +47,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 | 0.3 | P6 on-chain `_resolve_ethr` ✅ CLOSED 2026-11-29: covered by the trunk (`results/P0.3.md`) | `did_resolver.py` reads ERC-1056 logs when a provider is given; offline mode unchanged | New tests against a node; DID suite re-run; checker re-run, delta recorded |
 | 0.4 | P1 EIP-712 migration | Typed-data variants of CVIN-Combined `addClaim`, ERC-735 `addClaim`, MOBI `attestEvent`; old paths kept | New attack cell "cross-contract replay" DEFENDED on the new paths and demonstrated on the old ones; gas delta table |
 | 0.5 | P2 Bitstring Status List | `BitstringStatusListRegistry` beside the existing registry; verifier supports both | W3C structure tests; verify ms and bytes at 131,072 entries; checker delta |
-| 0.6 | P7 trust-registry contract | TRQP-shaped `isAuthorized`; the corridor can read it | Gas per query; federation (scoped recognition) tests |
+| 0.6 | P7 trust-registry contract ✅ CLOSED 2026-11-29 (`results/P0.6.md`, 16 tests; draft #67) | TRQP-shaped `isAuthorized`; the corridor can read it | Gas per query; federation (scoped recognition) tests |
 | 0.7 | Scope-log repair | `docs/SCOPE_CHANGES.md` was truncated by commit `760913c` (SC-01…SC-13 removed); the full table is at `d53126e` | **Author decision.** Restore by appending, never by rewriting history |
 
 ### Phase 1 — Transition and legacy (T) — target: 2–3 sessions
