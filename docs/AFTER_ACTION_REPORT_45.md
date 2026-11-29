@@ -3,6 +3,8 @@
 **Author:** Nikhil Prakash (MASc, UBC ECE)
 **Opened:** 2026-11-29, after report 44 closed (CI green on `9a8e9f9`). **Brief (the author):** "continue".
 **Claim, pushed before the work:** this pass merges the default branch's three commits into the trunk; no producer re-run.
+**As it happened:** another session made the same merge first (`842cb56`, 23:41 UTC) while this report was being
+opened, without a report of its own. This report records that merge and verifies it rather than repeating it.
 
 ## 1. Relation written before merging (guide rule 1.3.6)
 | Side | Head | Only here |
@@ -17,3 +19,12 @@ author's to merge: #23 (simulation visuals, kept apart by B-2), #24 (smart contr
 
 ## 2. Execution log
 - 2026-11-29 — report opened.
+- **The merge, verified.** `842cb56` (another session) merged the default branch at `af4838d`: `f570d10` and `badbe52`
+  are on the trunk. Its one conflict, DWG-005, is a drawing generated from the workflows and was regenerated; the
+  pre-push guard auto-merged with both guard sets. On this checkout after the rebase: the pre-push guard passes,
+  including the two newly wired guards (the test-register completeness guard and the charter citation guard).
+- **B-3 is overtaken.** Report 44 recorded "review after WM-2 closes" for the two remaining commits; the author's merge
+  of PR #26 took them instead. The decision sheet and the branch review now say so. The TSR series is wholly on the
+  trunk.
+- **Environment note.** This container started from a shallow clone again; the stamp gate needs full history
+  (`git fetch --unshallow`) and says so in its error.
