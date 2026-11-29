@@ -8,7 +8,7 @@
 Phase 1  function set, IDTx, benchmark gap   [■■■■■■■■■■]  100%   COMPLETE (examiner fixes applied)
 Phase 2  compare to other ID systems         [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 3  nearest benchmarks, benchmark v0     [■■■■■■■■□□]  ~80%   IN PROGRESS
-Phase 4  agent identity + agent benchmark     [■■■■□□□□□□]  ~35%   IN PROGRESS
+Phase 4  agent identity + agent benchmark     [■■■■■□□□□□]  ~50%   IN PROGRESS
 Phase 5  10-substrate × function-set matrix   [□□□□□□□□□□]    0%   planned
 Phase 6  IDTx + compound scenarios visualized [□□□□□□□□□□]    0%   planned
 ```
@@ -162,7 +162,8 @@ Home: companion SP-9/SP-10 + Ch 7. Grounded in `5_zkp-agent-identity/` (Steward,
 | WP | Task | Agent | Status |
 |---|---|---|---|
 | 4.1 | Map agent identity onto the fn set | RC+SS | ✅ done → `p4/AGENT_IDENTITY_MAP.md` |
-| 4.2 | Survey agent-ID efforts + any eval suites; argue why an agent-ID benchmark arrives sooner than a human-ID one | LS | 🔵 running |
+| 4.2 | Agent-ID survey + sooner argument | LS | ✅ done → `p4/AGENT_BENCHMARK_SURVEY.md` |
+| 4.2b | Full-read AUTHORIZATIONBENCH/DeputyBench (de-risk [abs]) | LS | 🔵 running |
 | 4.3 | Agent-IDTx classes | CE | 🔵 running |
 | 4.4 | Agent benchmark v0 delta over Phase-3 v0 | ED | ⬜ after 4.2/4.3 |
 | 4.5 | Figures (agent-IDTx + the delegation/reputation flows) | VA | ⬜ after 4.3 |
@@ -171,3 +172,5 @@ Home: companion SP-9/SP-10 + Ch 7. Grounded in `5_zkp-agent-identity/` (Steward,
 - `2026-11-29` ED — Phase 4 launched. 4.1 (map agent identity onto the fn set, from the repo's Steward/ERC-8004/ZkVinGate code) + 4.2 (agent-ID eval-suite survey + the "sooner" argument) in parallel; 4.3/4.4/4.5 follow; examiner last. Carrying forward the hard-won discipline: back-propagate every correction into ALL files, no "only/first/absent" without checking prior art at source.
 
 - `2026-11-29` RC+SS — WP 4.1 ✅: `p4/AGENT_IDENTITY_MAP.md`. 4 distinct agent-identity properties grounded in Steward code: P1 delegated authority (delegation.py:37-55), P2 bounded scope+TTL+leakage budget (no `reveal` primitive), P3 mid-task revoke + one-directional narrowing (LLM can never widen authority, policy.py:155-182), P4 non-human key custody in sealed Vault. **ERC-8004 verified at source: does NOT provide bounded/revocable/on-behalf-of delegation** — only ERC-721 operator mgmt, "no scope or expiry model", no agent-revocation fn; its registries (Identity/Reputation/Validation) are complementary to the Steward, not a substitute. **Steward is off-chain (authorising kernel = identity-dependent *decisions*, not txns); the only true on-chain agent-IDTx is `ZkVinGate.admit`** (knowledge-of-opening × L3 commitment+Groth16 × in-tx). Taxonomy extension found: cumulative information leakage as a second history-typed dependency beyond freshness. 5 agent EXTENSIONS to the fn set (delegate-with-constraints, prove-on-behalf-of, reputation-update, bounded-disclosure, tamper-evident log); **EXT-3 reputation is the open gap (ERC-8004's territory, not in repo)**. Maturity NOT overclaimed: prototype, tabular Q-learner, insecure ZK setup, no live LLM. Launched 4.3.
+
+- `2026-11-29` LS — WP 4.2 ✅: `p4/AGENT_BENCHMARK_SURVEY.md`, 35 sources. **Decisive, Phase-3-style finding (no manufactured gap):** authorization benchmarks DO exist (AUTHORIZATIONBENCH arXiv 2610.27548 — 286 tasks, Out-of-Authorization Rate, "task completion ≠ authorization"; DeputyBench; IETF agent-security-benchmark draft). BUT they measure authorization *alignment* (does the LLM respect granted scope), NOT identity-mechanism *performance* (cost/latency of register/resolve/delegate/revoke + identity-gated txns — the IDTx workload analogue). Mainstream agent benchmarks (AgentBench/τ-bench/GAIA/AgentHarm) touch none of it. Only single-author studies (AgentDID ICDCS26, AIP) report identity-mechanism performance — each fails A2+A5 like Satybaldy/Frutuoso. **Residual gap mirrors the human-SSI gap one-to-one.** ERC-8004: deployed, forge unit tests only, no perf/conformance benchmark. A2A v1.0 (Mar 2026): has a TCK but protocol/transport conformance, defines no auth scheme of its own. **Calibrated "sooner" verdict:** MORE URGENT = yes (high conf); ARRIVES SOONER = qualified yes for authorization-alignment only, NOT for identity-performance; steel-manned counter (Otsuka 2604.23280: 5 structural gaps "engineering alone will not close"; OAuth-agent IETF draft expired; ERC-8004 Validation Registry mid-rework). Honest caveat: AUTHORIZATIONBENCH/DeputyBench characterized from abstracts [abs] — launched 4.2b full-read to de-risk (the Phase-3 Frutuoso lesson).
