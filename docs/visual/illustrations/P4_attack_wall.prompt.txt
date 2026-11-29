@@ -1,0 +1,11 @@
+**P4 — Attack board as a wall.**
+"A flat illustration of a concrete-coloured wall rendered in light grey, with
+seven white paper notices pasted in a column, each a short bold monospace
+headline: 'TAMPERED PKI BSM', 'TAMPERED SSI BSM', 'STALE PKI BSM', 'STALE SSI
+BSM', 'REPLAYED PKI BSM', 'REPLAYED SSI BSM', 'UNCREDENTIALED SENDER'. Across
+each notice a single stencilled stamp in safety orange (#ff3d00) reading
+'REJECTED', slightly rotated. Nothing else on the wall. Documentary, restrained,
+not grungy."
+
+Sent to Gamma generate_image (type illustration, social-portrait, no theme) on 2026-11-29 with this text:
+Flat documentary illustration. A plain light-grey concrete wall, smooth and clean, not grungy, filling the frame. Seven white paper notices are pasted on it in a single vertical column, evenly spaced. Each notice has one short bold monospace headline in black: "TAMPERED PKI BSM", "TAMPERED SSI BSM", "STALE PKI BSM", "STALE SSI BSM", "REPLAYED PKI BSM", "REPLAYED SSI BSM", "UNCREDENTIALED SENDER". Across each notice is a single stencilled stamp in safety orange (#ff3d00) reading "REJECTED", slightly rotated. Nothing else on the wall: no numbers, no logos, no people, no graffiti, no texture noise. Restrained, academic, off-white light.

@@ -409,3 +409,15 @@ Next: Phases 6–8 (deck and poster, illustrations, final QA).
   slide is a native chart from the results of record (#25).
 
 Next: Phase 7 (illustrations from prompts P1–P5) and Phase 8 (final QA).
+
+**Phase 7 (2026-11-29):** done (`illustrations/`).
+
+- **P1–P3:** hand-built SVGs with exact labels and no data.
+- **P4:** attack wall, from an image model; it passes the checks.
+- **P5:** title composition, from an image model; rejected for road artefacts.
+  The drawn road motif on the deck and poster covers it.
+
+Every illustration has its prompt beside it and a README saying where it may
+appear: never in chapter 5.
+
+Next: Phase 8 (final visual QA).

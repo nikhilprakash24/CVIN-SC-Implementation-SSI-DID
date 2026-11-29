@@ -1,0 +1,11 @@
+**P3 — Methodology schematic, "two verification paths".**
+"A clean swim-lane diagram with two lanes, PKI (ochre) and SSI (blue), each
+with a 'cold' column and a 'warm' column. PKI cold: load certificate → verify
+against CA → validity window + CRL → ECDSA verify → cache key. PKI warm: ECDSA
+verify against cached key. SSI cold: verify W3C Verifiable Credential (issuer
+signature recovery, trusted issuer, validity, revocation) → check subject equals
+sender DID → recover BSM signer → bind to DID → cache address. SSI warm: recover
+signer, compare to cached address. Boxes with thin black outlines, monospace
+labels, no icons, paper background."
+
+Realised as a hand-built SVG by make_diagrams.py (labels drawn exactly; no image model).
