@@ -17,7 +17,10 @@ CREATE_GAS = [  # register #25, re-executed 2026-10-04, M1 cancun
 
 
 def bp101():
-    s = Sheet("BP-101", "Cryptographic primitive library", "Exploded view and parts list — the parts every higher sheet is built from",
+    s = Sheet("BP-101", "Cryptographic primitive library", rev="D",
+              revisions=[("A", "INITIAL RELEASE", DATE), ("B", "P1 NUMBER AUDIT (AUDIT_REV_B.md)", DATE_B),
+                         ("C", "P2 DATA-BOUND VALUES (data.py)", DATE_C), ("D", "DETAIL A: VC DIGEST IS SHA-256 (P3)", "2026-11-29")],
+              subtitle="Exploded view and parts list — the parts every higher sheet is built from",
               notes=["The adversary is assumed unable to break any part on this sheet (THREAT_MODEL §2). Everything above is conditional on that.",
                      "Parts ①–⑤ are the same parts a value transfer on the same chain uses: a vehicle's claim and a $2B transfer are verified by the same ecrecover.",
                      "Parts ⑦–⑨ are application-layer additions (MOBI VID privacy); they are not inherited from the ledger."],
@@ -54,7 +57,7 @@ def bp101():
     # the signing / verifying chain (what every proof on every sheet does)
     bx, by = 560, 470
     s.section_label(bx, by, "DETAIL A — THE ONE MECHANISM EVERY PROOF USES")
-    steps = [("message m", "VC, BSM, claim, userOp"), ("canonical bytes", "⑥ canonical JSON / abi.encodePacked"), ("digest", "① keccak256 (or ⑤ EIP-191 prefix first)"),
+    steps = [("message m", "VC, BSM, claim, userOp"), ("canonical bytes", "⑥ canonical JSON / abi.encodePacked"), ("digest", "① keccak256 (chain) or ⑦ SHA-256 (VC), then ⑤ EIP-191"),
              ("signature (r,s,v)", "③ sign with sk, off-chain"), ("recovered addr", "④ ecrecover(digest, v, r, s)"), ("compare", "== expected signer → accept")]
     x = bx
     for i, (t, sub) in enumerate(steps):

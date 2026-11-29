@@ -26,13 +26,14 @@ OUT = HERE / "sheets"
 
 def builders():
     import sheets_000 as s000
+    import sheets_atlas as satl
     import sheets_100 as s100
     import sheets_200 as s200
     import sheets_300 as s300
     import sheets_400 as s400
     import sheets_500 as s500
     out = []
-    for mod in (s000, s100, s200, s300, s400, s500):
+    for mod in (s000, satl, s100, s200, s300, s400, s500):
         out.extend(mod.SHEETS)
     return out
 
