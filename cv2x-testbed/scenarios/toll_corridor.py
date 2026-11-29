@@ -353,7 +353,13 @@ class TollCorridorScenario:
                 "identifiers_exposed": r.identifiers_exposed,
             }
 
+        sys.path.insert(0, str(ROOT / "tools" / "run_identity"))
+        from stamp import stamp  # shared run stamp (WM-2 A2): commit, code_dirty, scope
+        import platform, datetime as _dt
         return {
+            "generated_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+            "python_version": platform.python_version(),
+            **stamp(__file__),
             "scenario": "X1 endorsed passage, paid write",
             "corridor": CORRIDOR_ID,
             "condition": "M1 Hardhat node over HTTP; read_ms includes VP verify + eth_call; host-dependent",

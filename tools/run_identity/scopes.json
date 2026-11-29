@@ -211,6 +211,25 @@
     "4_comparison-framework/security-analysis/results/security_matrix"
    ]
   },
+  "cv2x-testbed/scenarios/toll_corridor.py": {
+   "imports": 6,
+   "paths": [
+    "1_blockchain-identity/contracts",
+    "1_blockchain-identity/hardhat.config.js",
+    "1_blockchain-identity/package-lock.json",
+    "1_blockchain-identity/package.json",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_verifier.py",
+    "cv2x-testbed/contracts",
+    "cv2x-testbed/scenarios/toll_corridor.py",
+    "tools/run_identity/stamp.py"
+   ],
+   "results": [
+    "cv2x-testbed/results/x1_toll_corridor"
+   ]
+  },
   "cv2x-testbed/scripts/experiment_freshness_k.py": {
    "imports": 8,
    "paths": [

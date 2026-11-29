@@ -50,7 +50,7 @@ Baseline to keep green: `npx hardhat test` = 579 passing / 34 pending (merged tr
 
 Reference implementation to imitate: scenario X1 (toll corridor):
   1_blockchain-identity/contracts/Scenarios/CVINTollCorridor.sol
-  1_blockchain-identity/test/Scenarios/TollCorridor.test.js
+  1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js
   cv2x-testbed/scenarios/toll_corridor.py, cv2x-testbed/tests/test_x1_toll_corridor.py
 
 Finish by: re-running all three baselines and reporting the new counts; appending a row to
@@ -67,7 +67,7 @@ condition, findings, caveats, author decisions needed); then commit and push.
 
 ```text
 Work package 0.2: register rows for scenario X1.
-1. Re-run X1 on a clean tree: `npx hardhat test test/Scenarios/TollCorridor.test.js` (capture
+1. Re-run X1 on a clean tree: `npx hardhat test test/L2-identity-system/scenarios/TollCorridor.test.js` (capture
    the settleBatch gas line) and `python cv2x-testbed/scenarios/toll_corridor.py --rpc ...`.
    Run the Python scenario 30 times and report the median and 95% CI of read_ms_median,
    using the bootstrap the repo already uses in 4_comparison-framework (find it).

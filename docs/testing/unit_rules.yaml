@@ -8,6 +8,7 @@ about: >-
 sources:                    # bodies the trunk's register does not yet cover (A7 covers 2_w3c-ssi-layer and sandbox/py-suites)
   mocha:
     - 1_blockchain-identity/test/L2-identity-system/per-option
+    - 1_blockchain-identity/test/L2-identity-system/scenarios
     - 1_blockchain-identity/test/benchmarks
     - phase2/idtx/test
     - 5_zkp-agent-identity/test-contracts
@@ -24,6 +25,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [phase2/idtx/, phase2-idtx]
   - [phase2/backends/, phase2-backends]
   - [tools/run_identity/, pipeline]
+  - [L2-identity-system/scenarios/, scenario-x1]       # composed scenarios (docs/research-expansion)
   - [per-option/CVINCombined/, cvin-combined]
   - [per-option/ERC1056/CVINVehicleDIDRegistry, erc-1056-vehicle]
   - [per-option/ERC1056/ERC1056Registry, mobi-vid]          # the MOBI layer's own ERC-1056 registry
@@ -42,6 +44,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [verifiable-credentials/tests/test_s3_key_binding, did-resolver]
   - [verifiable-credentials/tests/, vc-layer]
   - [mobi-vid/tests/, mobi-vid]
+  - [cv2x-testbed/tests/test_x1_toll_corridor, scenario-x1]  # composed scenario X1 (docs/research-expansion)
   - [cv2x-testbed/tests/test_pki_certificate_chain, baseline-pki]
   - [cv2x-testbed/tests/test_lifecycle_parity, baseline-centralized]
   - [cv2x-testbed/tests/test_mobi_vid_verify, mobi-vid]
@@ -137,6 +140,8 @@ op_rules:                   # [regex (case-insensitive), op or ops separated by 
 
 file_op_defaults:           # applied when no op rule fires
   - [test_figures_check, pipeline-stats]
+  - [L2-identity-system/scenarios/, misc]
+  - [test_x1_toll_corridor, misc]
   - [test_steward, misc]
   - [5_zkp-agent-identity, K11]
   - [test_sumo_replay_cache, M3]

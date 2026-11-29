@@ -19,7 +19,7 @@ The expansion turns the thesis from "the parts are good" into "the parts compose
 
 ## 2. Why composition is a research contribution, not a demo
 
-**Unit results do not imply system results.** H3 says verifying a message takes 0.153 ms. H1 says creating an identity costs 52k gas. Neither says what happens when a revocation lives in two places, or when a privacy-preserving pseudonym is used to pay a bill that names the owner. Those are emergent properties of the composition, and they are where real systems fail.
+**Unit results do not imply system results.** H3 says verifying a message takes 0.142 ms (register #27). H1 says creating an identity costs 52k gas. Neither says what happens when a revocation lives in two places, or when a privacy-preserving pseudonym is used to pay a bill that names the owner. Those are emergent properties of the composition, and they are where real systems fail.
 
 **X1 already proved this.** Building the toll corridor surfaced two findings that no per-primitive measurement in the repo could have produced:
 

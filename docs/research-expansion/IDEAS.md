@@ -68,7 +68,7 @@ Legacy cars without a wallet go through an ANPR plate lane in the same corridor.
 
 **Built.**
 - `1_blockchain-identity/contracts/Scenarios/CVINTollCorridor.sol`, `CVINTestStable.sol`
-- `test/Scenarios/TollCorridor.test.js`: 20 tests, including 14 attack cells:
+- `test/L2-identity-system/scenarios/TollCorridor.test.js`: 20 tests, including 14 attack cells:
   - replay, wrong gantry, self-endorsement, class downgrade
   - stolen endorsement, thief signer, revoked endorsement, rogue revoker
   - expired endorsement or ticket, price cap, empty escrow

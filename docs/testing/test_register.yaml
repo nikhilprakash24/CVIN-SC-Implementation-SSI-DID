@@ -5,9 +5,9 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 21
-  L2u:F:asserted: 115
-  L2u:G:asserted: 36
+  L2u:A:asserted: 35
+  L2u:F:asserted: 120
+  L2u:G:asserted: 37
   L2u:L:asserted: 2
   L2u:N:asserted: 151
   L2u:W:asserted: 15
@@ -17,7 +17,7 @@ counts:
   demo:F:pass: 92
   py:A:asserted: 38
   py:D:asserted: 20
-  py:F:asserted: 85
+  py:F:asserted: 89
   py:I:asserted: 6
   py:N:asserted: 40
 tests:
@@ -11463,6 +11463,271 @@ tests:
   verdict: pass
   location: 2_w3c-ssi-layer/mobi-vid/tests/test_vin_cipher.py::test_wrong_secret_fails
   source: sandbox/grand/report/py_layers.json
+- id: TC-scenario-x1-K1-A-d0e0ae45
+  layer: L2u
+  sut: scenario-x1
+  op: K1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:181
+  title: 'class downgrade: edited vehicleClass breaks the issuer signature binding'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-K5-A-95b93dc7
+  layer: L2u
+  sut: scenario-x1
+  op: K5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:195
+  title: thief signs for a DID it does not control
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:holder binding|holder control|identity theft|thief
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-M7-A-dcaf7154
+  layer: L2u
+  sut: scenario-x1
+  op: M7
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:234
+  title: pseudonym after its epoch ends, and the old owner after a DID ownership change
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:pseudonym
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-M7-F-9bb0e154
+  layer: L2u
+  sut: scenario-x1
+  op: M7
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:106
+  title: 'pseudonym path: a live ERC-1056 veriKey delegate pays for the DID (register #38 tie-in)'
+  mapped_by: class default; op title:pseudonym
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-U5-F-a40c8504
+  layer: L2u
+  sut: scenario-x1
+  op: U5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:122
+  title: 'gasless top-up: a relayer submits the vehicle''s EIP-2612 permit'
+  mapped_by: class default; op title:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V1-A-cba5059a
+  layer: L2u
+  sut: scenario-x1
+  op: V1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:175
+  title: self-endorsement by an untrusted issuer (e.g. to claim the emergency class)
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e
+    (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V3-F-50fc8c47
+  layer: py
+  sut: scenario-x1
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:49
+  title: endorsement bound to vc content — A VC edited after the ministry signed its EIP-712 twin no longer matches the anchored digest.
+  mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V5-A-6263e414
+  layer: L2u
+  sut: scenario-x1
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:201
+  title: revoked endorsement (issuer self-revokes; one-bit status list)
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V5-A-8ae69bc2
+  layer: L2u
+  sut: scenario-x1
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:208
+  title: a non-issuer cannot revoke someone's endorsement
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V5-F-5dd6ea87
+  layer: py
+  sut: scenario-x1
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:23
+  title: mixed fleet admits valid and denies revoked
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-3ac7609c
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:225
+  title: price above the vehicle's cap, and an empty escrow
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-440afd25
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:260
+  title: a batch with one bad ticket settles nothing
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-580efd74
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:168
+  title: ticket bound to gantry A submitted by gantry B, and by a non-gantry
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-780d4394
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:248
+  title: only the DID's current owner can withdraw the escrow
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-9658e276
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:253
+  title: endorsement digest swapped inside a ticket
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-a48401f0
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:214
+  title: expired endorsement and expired ticket
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-c8f4df63
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:161
+  title: replay of a settled ticket
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-ce7110d8
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:189
+  title: 'stolen endorsement: another vehicle presents vehicle 1''s endorsement'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-1a8aee53
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:92
+  title: 'owner-signed ticket: read says OK, write debits the class fee and emits no PII'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-2513c5cf
+  layer: py
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:43
+  title: batch settles once and treasury matches
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-34298029
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:144
+  title: batch settlement across vehicles from one gantry
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-b9ee2421
+  layer: py
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:34
+  title: privacy exposure differs by lane
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-d32cf626
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:114
+  title: emergency class is endorsed at fee 0 and passes without escrow
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-G-3cddd357
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:271
+  title: single payToll and per-ticket cost in batches of 1, 10, 25
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
 - id: TC-v2v-path-K12-A-11427cbb
   layer: py
   sut: v2v-path
