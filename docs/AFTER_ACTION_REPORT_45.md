@@ -28,3 +28,10 @@ author's to merge: #23 (simulation visuals, kept apart by B-2), #24 (smart contr
   trunk.
 - **Environment note.** This container started from a shallow clone again; the stamp gate needs full history
   (`git fetch --unshallow`) and says so in its error.
+- **CI at `a278826`: the contracts job red, caused by this pass.** This container had no compiled contracts; the pre-push
+  guard regenerated the feature-asymmetry matrix from no ABIs, the degraded file was staged with the report, and the
+  guard then compared the staged file with itself and passed. The commit that opened this report (`dc0ee9a`) carried
+  it. Restored from `842cb56`; on a compiled tree the generator reproduces the restored file exactly. **The guard now
+  refuses to run without compiled contracts** ("run npm ci and npx hardhat compile in 1_blockchain-identity first"),
+  shown to fire on this container before the build. Report 37 met the same hazard and reverted by hand; it is now a
+  check.
