@@ -234,6 +234,7 @@ class CredentialIssuer:
         revocable: bool = True,
         enforce_schema: bool = True,
         extra_contexts: Optional[List[str]] = None,
+        status_lists: Optional[List[Any]] = None,
     ) -> Dict[str, Any]:
         """
         Issue a signed Verifiable Credential.
@@ -247,6 +248,11 @@ class CredentialIssuer:
                 salted claim digests instead of raw claims; the returned
                 envelope includes the disclosure map for the holder.
             revocable: include a credentialStatus entry.
+            status_lists: optional W3C Bitstring Status Lists
+                (bitstring_status_list.BitstringStatusList); a random
+                index is allocated in each and a BitstringStatusListEntry
+                is added to credentialStatus (beside the registry entry
+                when ``revocable``). Omitted: behaviour unchanged.
 
         Returns:
             {"verifiableCredential": <signed VC>,
@@ -301,6 +307,12 @@ class CredentialIssuer:
             credential["credentialStatus"] = (
                 self.revocation_registry.status_entry(credential_id)
             )
+        if status_lists:
+            entries = [lst.entry() for lst in status_lists]
+            if revocable:
+                entries.insert(0, credential["credentialStatus"])
+            credential["credentialStatus"] = \
+                entries[0] if len(entries) == 1 else entries
 
         credential["proof"] = self._create_proof(
             credential, proof_purpose="assertionMethod"

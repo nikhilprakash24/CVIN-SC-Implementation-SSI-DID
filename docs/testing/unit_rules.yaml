@@ -148,6 +148,7 @@ file_op_defaults:           # applied when no op rule fires
   - [test_sumo_replay_cache, M3]
   - [test_vin_cipher, K11]
   - [test_t3_testbed_trusted_issuers, V1]
+  - [test_bitstring_status_list, V6]
   - [test_lifecycle_parity, L02]
   - [tools/run_identity, pipeline-stats]
   - [phase2/backends, L02]
