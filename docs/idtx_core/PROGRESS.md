@@ -9,7 +9,7 @@ Phase 1  function set, IDTx, benchmark gap   [■■■■■■■■■■]  1
 Phase 2  compare to other ID systems         [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 3  nearest benchmarks, benchmark v0     [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 4  agent identity + agent benchmark     [■■■■■■■■□□]  ~80%   IN PROGRESS
-Phase 5  10-substrate x fn-set measured matrix [■■■■■■■■□□]  ~80%   examiner running
+Phase 5  10-substrate x fn-set measured matrix [■■■■■■■■■■]  100%  COMPLETE (defensible)
 Phase 6  IDTx + compound scenarios visualized [□□□□□□□□□□]    0%   planned
 ```
 
@@ -204,7 +204,7 @@ Home: Ch 5 (system of record) + App. G-H. Grounded in the committed run of recor
 | 5.1 | Measured matrix (gas #35, state #49, reads #51) | ED/CE | ✅ done → `p5/MEASURED_MATRIX.md` |
 | 5.2 | Figures (cost×coverage, footprint×read, ranking) | VA | ✅ done → `figures/p5_*.svg` |
 | 5.3 | Nearest Phase-2 system per substrate | SS | ✅ done → `p5/MEASURED_MATRIX.md` §1E |
-| 5.4 | Examiner pass | SK | 🔵 running |
+| 5.4 | Examiner pass + fixes | SK/ED | ✅ done — no FATAL; number integrity clean |
 
 - `2026-11-30` ED — Phase 5 launched. Pure data-assembly from committed tables (run 1f4ace0): analysis_basic_set (A6 coverage — only ERC-4337 is native 12/12), lifecycle_totals, crud_gas, scale. No new runs; no web. Matrix + nearest-system links, then figures + examiner.
 
@@ -213,3 +213,14 @@ Home: Ch 5 (system of record) + App. G-H. Grounded in the committed run of recor
 - `2026-11-30` SS — WP 5.3 ✅: §1E nearest-system column filled. **Strong (architecture not analogy):** ERC-1056(+wrapper)→S7 SSI (literally did:ethr); the ERC-725/735/725xy/CVIN cluster→S8 ERC-3643/ONCHAINID (ERC-725 keys + ERC-735 claims = ONCHAINID — a non-coincidental 4-substrate cluster); ERC-4337→S7 (native-executing self-sovereign account); ERC-1155→S5 mDL (soulbound issuer credential). **Forced / honest gap:** ERC-721 + LSP8 are transferable token-identities and NO Phase-2 system models a transferable identity (real IDs are never bearer instruments) — flagged as the mirror image of COMPARISON's "createPresentation has no native ERC" gap (here a native EVM primitive has no identity-world analogue). Closing note: the mapping makes each measured profile a quantitative proxy for "what this architecture would cost on-chain" (S7≈1.05M/8 SSTOREs = SSI floor; S8 ERC-735 at 5.80M/149 = contract-readable-claim premium), caveated (COMPARISON §3 T5) as marginal on-chain cost, not TCO (eIDAS/mDL/V2X run off-ledger). Figures (5.2) still running.
 
 - `2026-11-30` VA — WP 5.2 ✅: `figures/make_p5_figures.py` + `FIGURES_P5.md`. P5-1 cost×coverage scatter (ERC-4337 top-right on coverage, dashed drop-line to "rank 5 on gas" — ADMISSION≠COST), P5-2 footprint×read paired bars (ERC-1056 8 SSTOREs/112 calls; ERC-735 worst both; ERC-1155 flat O(1)), P5-3 cost ranking (ERC-4337 marked mid-table). Every plotted number traces to a committed table of run 1f4ace0 (spot-checked 2,221,290 / 5,797,549 / 1,025,469 against lifecycle_gas). All 4 --checks green, SVGs parse, 0 viewBox overflow. Launched examiner (5.4).
+
+## PHASE 5 COMPLETE — 2026-11-30
+Examiner verdict: **defensible as-is; NO FATAL.** Number integrity clean — all ~120 matrix + ~60 figure cells match source exactly, matrix and FIGURES_P5 agree cell-for-cell (the dimension that would be fatal for a measured contribution). 2 MAJOR + 7 minor, all fixed + verified at source:
+- **M1 (SP-6 reconciliation):** DEMONSTRATED with backend data — 5/5 backends = {ERC-735 885808, CVIN-Combined 423352, MOBI-VID-V2 828477}; CVIN-Combined cheapest; ERC-4337 absent from the backend axis. **[Author check] resolved — SP-6 is safe as written (backend-axis optimality, not full-lifecycle).**
+- **M2:** quantitative-proxy claim restricted to S7/S8 (where the EVM substrate IS the architecture); S5/S6 off-ledger prices "an EVM re-implementation," not the architecture.
+- m1 "steepest growth" → "highest absolute count, tied Δ98 with CVIN"; m2 ERC-735 12 zero→nonzero (13 opcodes); m3 ERC-1155 † = delegate-add+key-rotation; m4 coverage/17 caveat; m5 F5 dominance survives dropping the ms axis (verified: ERC-4337 better on gas/SSTOREs/h=50/core-ops, ties O(1)); m6 lead with the bulletproof "two full-lifecycle substrates cheaper than the 12/12"; m7 18-vs-17 denominator note.
+grep-the-tree discipline applied: no corrected claim survives in old form (clean). All 4 figure --checks + links green.
+**Headline findings (all measured, run 1f4ace0):** ADMISSION ≠ COST (ERC-4337 only native 12/12 but ≥2 full-lifecycle substrates cheaper); ERC-1056 low footprint bought with event-replay reads; ERC-735 worst on state+logbytes+reads; ERC-1155 only O(1) read path. Nearest-system cluster: ERC-725/735/725xy/CVIN → ONCHAINID; ERC-721/LSP8 transferable-identity gap has no Phase-2 analogue.
+**Deliverables:** `p5/MEASURED_MATRIX.md`, figures `p5_1/p5_2/p5_3` + `FIGURES_P5.md`.
+
+**Next:** Phase 6 (compound IDTx scenarios — C-V2X + agentic, all visualized) is the last phase. Ready on your word.

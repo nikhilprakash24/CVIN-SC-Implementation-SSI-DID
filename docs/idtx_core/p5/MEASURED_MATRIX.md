@@ -57,7 +57,7 @@ credential ops `{V1, V3, V5, V6, P1}`. Admission in A6 = **native** primitive fo
 |---:|---|---:|---|
 | 1 | ERC-1056 (wrapper) | 1,025,469 | |
 | 2 | ERC-1056 | 1,050,809 | baseline |
-| 3 | ERC-1155 | 1,261,575 | † excl. 2 n/a events (no U2/U5 delegate ops) |
+| 3 | ERC-1155 | 1,261,575 | † excl. 2 n/a events (delegate-add #11, key-rotation #12 — no delegate / key-manager primitive) |
 | 4 | LSP8 | 1,508,413 | † excl. 3 n/a events |
 | 5 | **ERC-4337** | **2,221,290** | the only native 12/12 — **not** the cheapest |
 | 6 | CVIN-Combined | 2,559,537 | |
@@ -189,18 +189,23 @@ analogy. The evidence tag is that of the Phase-2 cell being matched to.
 - **No substrate is left unplaceable**, but the two token-identities (ERC-721, LSP8) have **no good analogue** on their
   defining property and are placed only approximately; every other substrate has a genuine architectural home.
 
-**What the cross-domain mapping buys.** With §1E filled, each measured EVM profile (§1A–1D) becomes a **quantitative proxy
-for "what would this identity architecture cost if realized on-chain."** The event-sourced SSI point (S7) is priced by
-ERC-1056 — the cheapest substrate at ~1.05M lifetime gas (§1B) and lowest footprint at 8 SSTOREs (§1C) — so "did:ethr-style
-self-sovereign identity on an EVM" has a measured floor. The contract-readable trusted-issuer claim architecture (S8/ONCHAINID)
-is priced by the ERC-725/735/CVIN cluster, where ERC-735's claim machinery is the single most expensive substrate (5.80M gas,
-149 SSTOREs, §1B/§1C) — so the mapping quantifies the on-chain premium of contract-readable claims over event-sourced
-attributes. The non-transferable device-credential point (S5/mDL) is priced by ERC-1155's genuinely O(1) read path (3 calls /
-908 B flat, §1D). **Caveat (ties to COMPARISON §3 T5):** these numbers price the *on-chain EVM realization* of each architecture,
-not the real-world system's actual cost — S4 eIDAS, S5 mDL and S6 V2X run off-ledger with no gas at all, paying instead in
-amortized PKI/infrastructure capital. The mapping therefore reads strictly as: *if you rebuilt this identity architecture as
-an EVM substrate, this is the measured gas/footprint/read cost it would carry* — a marginal-cost proxy, per T5's two-cost-view
-caveat, never a total-cost-of-ownership claim about the Phase-2 system itself.
+**What the cross-domain mapping buys.** The quantitative-proxy reading holds **only for the two Phase-2 systems whose
+architecture *is* the EVM substrate** — S7 SSI (`did:ethr` = ERC-1056) and S8 ERC-3643/ONCHAINID (ERC-725 keys + ERC-735
+claims). For those two, each measured EVM profile (§1A–1D) is a genuine **quantitative proxy for "what this identity
+architecture costs on-chain,"** because the architecture and the measured substrate are the same object. The event-sourced
+SSI point (S7) is priced by ERC-1056 — the cheapest substrate at ~1.05M lifetime gas (§1B) and lowest footprint at 8 SSTOREs
+(§1C) — so "did:ethr-style self-sovereign identity on an EVM" has a measured floor. The contract-readable trusted-issuer claim
+architecture (S8/ONCHAINID) is priced by the ERC-725/735/CVIN cluster, where ERC-735's claim machinery is the single most
+expensive substrate (5.80M gas, 149 SSTOREs, §1B/§1C) — so the mapping quantifies the on-chain premium of contract-readable
+claims over event-sourced attributes. **For the off-ledger systems the mapping does NOT price the architecture.** S5 mDL and
+S6 V2X/SCMS are off-ledger, zero-gas PKI systems; where a substrate (ERC-1155 → S5) merely resembles their credential *pattern*,
+the measured gas (e.g. ERC-1155's genuinely O(1) read path, 3 calls / 908 B flat, §1D) prices **an EVM re-implementation of a
+superficially similar pattern**, not the real S5/S6 architecture, which carries no gas of any kind. **Caveat (ties to COMPARISON
+§3 T5):** even for S7/S8 these numbers price the *on-chain EVM realization*, not any system's total cost — S4 eIDAS, S5 mDL and
+S6 V2X run off-ledger with no gas at all, paying instead in amortized PKI/infrastructure capital. The mapping therefore reads
+strictly as: *for an EVM-native architecture (S7/S8), this is its measured on-chain gas/footprint/read cost; for an off-ledger
+one (S5/S6), this is only what a superficially similar EVM pattern would cost* — a marginal-cost proxy, per T5's two-cost-view
+caveat, never a total-cost-of-ownership claim about the Phase-2 system itself, and never a TCO claim about an off-ledger system.
 
 ---
 
@@ -210,23 +215,32 @@ Each finding states the numbers that support it; all from §1 cells above.
 
 **F1 — The only native 12/12 substrate is not the cheapest.** ERC-4337 is the sole substrate that is
 natively `Admitted` (Set A 12/12, Set B 5/5; A6), because it is the only identity that can also *act*
-(`X1 execute`). Yet its lifetime gas is **2,221,290** (#35) — rank 5 of 10, **2.11×** the ERC-1056
-baseline and **2.17×** the cheapest (ERC-1056 wrapper, 1,025,469). Native completeness and cost are
-orthogonal: admission does not predict the frontier.
+(`X1 execute`). Yet its lifetime gas is **2,221,290** (#35) — and **at least two full-lifecycle substrates
+(both ERC-1056 variants, full 17-event totals with no † exclusion) are cheaper** than the sole native 12/12:
+ERC-1056 wrapper at 1,025,469 and ERC-1056 at 1,050,809, i.e. **2.17×** and **2.11×** below ERC-4337. (It
+sits at **rank 5 of 10** overall, but ranks 3–4 above it — ERC-1155 1,261,575†, LSP8 1,508,413† — are
+**†-partial totals** that omit n/a-by-design events and are *not directly comparable* with full totals, so
+the headline deliberately leans on the two full-total variants, not on rank 5.) Native completeness and cost are
+orthogonal: admission does not predict the frontier. (Figure P5-1 plots this as coverage/17 vs gas; that
+y-axis is **native function-set coverage** — an n/a-by-design op counts as not-covered, so the coverage
+axis is not an apples-to-apples completeness ranking the way the gas axis, with its † n/a flags, is; see §4
+caveat 4 and FIGURES_P5 P5-1.)
 
 **F2 — ERC-1056's low state footprint is bought with history-dependent read cost.** ERC-1056 has the
 lowest on-chain write footprint of all ten — **8** zero→nonzero SSTOREs over the lifecycle (#49), vs
 92 (ERC-721), 149 (ERC-735). It keeps attributes in **events**, which no contract can directly read.
 The cost reappears on the read path: R3 resolution grows in RPC calls with history, **14 → 32 → 112**
-calls at h = 1/10/50 (#51), the steepest call-count growth of any substrate. CVIN-Combined inherits
-the same event-replay shape (9 → 27 → 107). The footprint is not saved, it is **moved** from write-state
+calls at h = 1/10/50 (#51) — the **highest absolute read-call count**, tied in absolute call growth
+(Δ98) with CVIN-Combined, which inherits the same event-replay shape (9 → 27 → 107, also Δ98; multiplicatively
+8.0× for ERC-1056 vs 11.9× for CVIN). The footprint is not saved, it is **moved** from write-state
 to read-path.
 
 **F3 — ERC-735 is the worst on both state and log cost.** ERC-735 has the highest SSTORE footprint
 (**149**, 18.63× baseline per `analysis_ratios.md`) *and* the highest log-bytes (**12,960**, #49), *and*
 the fastest-growing read bytes (13,774 → 44,398 → **180,558** B at h = 1/10/50, #51), *and* the most
-expensive lifetime gas (5,797,549†, #35). Its per-op U3 footprint alone is 13 SSTOREs / 1,024 log
-bytes (#49) — the per-claim issuer-registry + sticky-revocation machinery (register #25 K-2).
+expensive lifetime gas (5,797,549†, #35). Its per-op U3 footprint alone is 12 zero→nonzero SSTOREs
+(13 SSTORE opcodes executed) / 1,024 log bytes (#49) — the per-claim issuer-registry + sticky-revocation
+machinery (register #25 K-2).
 
 **F4 — ERC-1155 is the only genuinely O(1) read path.** R3 stays **3 calls / 908 bytes flat** across
 all h (#51) — it stores one credential-badge slot, no document to replay. It pays for this with the
@@ -234,12 +248,20 @@ narrowest coverage tier (Set A 8/12, Set B 4/5; A6: soulbound, holder cannot pre
 
 **F5 — CVIN-Combined on the fidelity-per-gas frontier.** From the Pareto/dominance table
 (`analysis_pareto.md` = A3): on the two cost axes (lifetime gas, SSTOREs) CVIN-Combined is **dominated
-by** ERC-1056, ERC-1056 (wrapper), ERC-1155, LSP8 and ERC-4337; on all six criteria it is **dominated
-by ERC-4337** specifically. Its coverage is 11/12 Set A + 5/5 Set B (one short of ERC-4337's 12/12),
-but ERC-4337 is both cheaper (2,221,290 vs 2,559,537, #35) and lower-footprint (37 vs 81 SSTOREs, #49),
-so ERC-4337 Pareto-dominates CVIN-Combined. The hybrid's claim storage is the cost driver: lifecycle
-event 3 (credential anchor) costs **294,157** vs ERC-1056's 33,918 (`lifecycle_gas.md`). Only ERC-1056
-and ERC-1056 (wrapper) are on the frontier for *every* criterion set (A3 "Dominated by" = "—").
+by** ERC-1056, ERC-1056 (wrapper), ERC-1155, LSP8 and ERC-4337. **ERC-4337 dominates CVIN-Combined
+even after dropping the R3-median-ms axis** that §4 caveat 1 disavows (it is a local JSON-RPC hop, not
+network latency): on each of the five remaining criteria ERC-4337 is at least as good and strictly
+better on four — cheaper (2,221,290 vs 2,559,537 gas, #35), lower-footprint (37 vs 81 SSTOREs, #49),
+fewer h=50 read calls (61 vs 107, #51) and more core ops (18 vs 17, A3), tying only on the O(1)
+on-chain credential check (both yes). The dominance therefore does not rest on the disavowed ms axis.
+Its coverage is 11/12 Set A + 5/5 Set B (one short of ERC-4337's 12/12), yet ERC-4337 is both cheaper
+and lower-footprint, so ERC-4337 Pareto-dominates CVIN-Combined. The hybrid's claim storage is the cost
+driver: lifecycle event 3 (credential anchor) costs **294,157** vs ERC-1056's 33,918 (`lifecycle_gas.md`).
+Only ERC-1056 and ERC-1056 (wrapper) are on the frontier for *every* criterion set (A3 "Dominated by" = "—").
+(Note on two coverage counts: A3's "Core ops supported" uses an **18-op** denominator — 18 for ERC-1056/ERC-4337 —
+whereas Figure P5-1's coverage/17 gives ERC-4337 17/17 and ERC-1056 16/17. The two differ only by the **extension
+ops (R2/U4/U5)**, which A3 counts and the basic Set A+B /17 does not; they move in the same direction for every
+substrate, so this is a denominator difference, not a contradiction.)
 
 > **Reconciliation with SP-6 (demonstrated, not asserted — examiner M1).** The SP-6 side-paper calls CVIN-Combined
 > "Pareto-optimal on the fidelity-per-gas frontier," meaning *lowest total gas of any **5/5-fidelity MOBI-VID credential
@@ -276,7 +298,7 @@ The basic set answers one question — admit or reject. On that question nine of
 2. ERC-1056 1,050,809
 3. ERC-1155 1,261,575†
 4. LSP8 1,508,413†
-5. ERC-4337 2,221,290  ← the only native 12/12 sits mid-table
+5. ERC-4337 2,221,290  ← the only native 12/12; rank 5 (ranks 3–4 are †-partial totals, so the robust statement is that both full-total ERC-1056 variants at ranks 1–2 are cheaper)
 6. CVIN-Combined 2,559,537
 7. ERC-721 2,706,685
 8. ERC-725xy 2,956,507†

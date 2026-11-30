@@ -11,6 +11,8 @@
 ## P5-1 Cost vs coverage (`p5_1_cost_vs_coverage.svg`)
 x = 17-event lifetime gas (#35); y = function-set coverage = Set A ops supported + Set B ops supported, out of 17 (A6). ERC-4337 (the only native 12/12) is marked with a star + green ring; † flags the excl.-n/a totals. The centerpiece: admission is not the cost frontier (F1).
 
+**Y-axis caveat (native function-set coverage, not apples-to-apples completeness).** Coverage/17 is **native function-set coverage**: an op a substrate cannot support because it is structurally impossible for that standard (an n/a-by-design op, e.g. a delegate op on a single-key credential) is counted here as *not covered*, exactly as if it were a missing feature. Unlike the gas axis — whose † marks and "excl. k n/a" totals flag the n/a-by-design gaps — the coverage axis carries no such per-point mark, so a low coverage number mixes "chose not to implement" with "cannot by design." Read P5-1 as a native-coverage-vs-cost plot, **not** as an apples-to-apples completeness ranking; the n/a-by-design distinction is the one in MEASURED_MATRIX §4 caveat 4.
+
 | Substrate | Lifetime gas (#35) | Set A (A6) | Set B (A6) | Coverage /17 | Native 12/12 |
 |---|---:|---:|---:|---:|:--:|
 | ERC-1056 | 1,050,809 | 11/12 | 5/5 | 16/17 | no |
@@ -42,7 +44,7 @@ Per substrate (ordered by SSTOREs ascending): write footprint = zero->nonzero SS
 | ERC-721 | 92 | 7 | 31,388 |
 | ERC-735 † | 149 | 3 | 180,558 |
 
-**F2.** ERC-1056 has the lowest write footprint (**8** SSTOREs) — attributes live in events, which no contract can read — so R3 resolution grows in RPC calls with history (**14 -> 32 -> 112** at h=1/10/50, the steepest call-count growth; CVIN-Combined inherits the shape, 9 -> 27 -> 107). The footprint is **moved** from write-state to read-path, not saved. **F3.** ERC-735 is worst on BOTH: highest SSTOREs (**149**) and fastest-growing read bytes (**180,558 B** at h=50). **F4.** ERC-1155 is the only genuinely O(1) read path (**3 calls / 908 B** flat across all h), paid for with the narrowest coverage tier (Set A 8/12, Set B 4/5).
+**F2.** ERC-1056 has the lowest write footprint (**8** SSTOREs) — attributes live in events, which no contract can read — so R3 resolution grows in RPC calls with history (**14 -> 32 -> 112** at h=1/10/50, the highest absolute read-call count — tied in absolute growth (Δ98) with CVIN-Combined, which inherits the shape, 9 -> 27 -> 107, also Δ98). The footprint is **moved** from write-state to read-path, not saved. **F3.** ERC-735 is worst on BOTH: highest SSTOREs (**149**) and fastest-growing read bytes (**180,558 B** at h=50). **F4.** ERC-1155 is the only genuinely O(1) read path (**3 calls / 908 B** flat across all h), paid for with the narrowest coverage tier (Set A 8/12, Set B 4/5).
 
 ## P5-3 Lifetime-gas cost ranking (`p5_3_cost_ranking.svg`)
 Ten substrates ranked cheapest -> dearest lifetime gas (#35); ERC-4337 (native 12/12) marked at its rank.

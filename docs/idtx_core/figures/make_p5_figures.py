@@ -317,7 +317,7 @@ def fig_p5_2():
                      size=7.0, color=INK2))
 
     body.append(footer(w, h - 30, [
-        "Reading. The on-chain footprint is MOVED, not saved. ERC-1056 keeps attributes in events (lowest write footprint, 8 zero->nonzero SSTOREs, #49), which no contract can read; R3 resolution then grows in RPC calls with history — 14 -> 32 -> 112 at h=1/10/50 (#51), the steepest call-count growth of any substrate (CVIN-Combined inherits the same event-replay shape). "
+        "Reading. The on-chain footprint is MOVED, not saved. ERC-1056 keeps attributes in events (lowest write footprint, 8 zero->nonzero SSTOREs, #49), which no contract can read; R3 resolution then grows in RPC calls with history — 14 -> 32 -> 112 at h=1/10/50 (#51), the highest absolute read-call count, tied in absolute growth (Delta 98) with CVIN-Combined, which inherits the same event-replay shape (9 -> 27 -> 107). "
         "ERC-735 is worst on BOTH channels: highest SSTORE footprint (149) and fastest-growing read bytes (180,558 B at h=50). ERC-1155 is the only genuinely O(1) read path (3 calls / 908 B flat), paid for with the narrowest coverage tier (Set A 8/12, Set B 4/5, A6).",
         "Bars normalised to the per-channel maximum (ERC-735). Blue = write footprint, orange = read path; each bar also carries its exact value + RPC call count, so position + label encode the data and colour is never the only channel. Source: MEASURED_MATRIX.md §1C (#49), §1D (#51), F2/F3/F4."]))
     return "p5_2_footprint_vs_read.svg", doc(w, h, "\n".join(body), "P5-2 Footprint vs read-path tradeoff")
@@ -412,6 +412,14 @@ def markdown():
           "x = 17-event lifetime gas (#35); y = function-set coverage = Set A ops supported + Set B ops supported, out "
           "of 17 (A6). ERC-4337 (the only native 12/12) is marked with a star + green ring; † flags the excl.-n/a "
           "totals. The centerpiece: admission is not the cost frontier (F1).", "",
+          "**Y-axis caveat (native function-set coverage, not apples-to-apples completeness).** Coverage/17 is "
+          "**native function-set coverage**: an op a substrate cannot support because it is structurally impossible for "
+          "that standard (an n/a-by-design op, e.g. a delegate op on a single-key credential) is counted here as *not "
+          "covered*, exactly as if it were a missing feature. Unlike the gas axis — whose † marks and \"excl. k n/a\" "
+          "totals flag the n/a-by-design gaps — the coverage axis carries no such per-point mark, so a low coverage "
+          "number mixes \"chose not to implement\" with \"cannot by design.\" Read P5-1 as a native-coverage-vs-cost "
+          "plot, **not** as an apples-to-apples completeness ranking; the n/a-by-design distinction is the one in "
+          "MEASURED_MATRIX §4 caveat 4.", "",
           "| Substrate | Lifetime gas (#35) | Set A (A6) | Set B (A6) | Coverage /17 | Native 12/12 |", "|---|---:|---:|---:|---:|:--:|"]
     for name, g, A, B, ss, rc, rb, dag, native, _dx, _dy in SUBS:
         L.append(f"| {name}{' †' if dag else ''} | {g:,} | {A}/12 | {B}/5 | {A+B}/17 | {'**yes**' if native else 'no'} |")
@@ -431,7 +439,8 @@ def markdown():
     L += ["",
           "**F2.** ERC-1056 has the lowest write footprint (**8** SSTOREs) — attributes live in events, which no "
           "contract can read — so R3 resolution grows in RPC calls with history (**14 -> 32 -> 112** at h=1/10/50, the "
-          "steepest call-count growth; CVIN-Combined inherits the shape, 9 -> 27 -> 107). The footprint is **moved** "
+          "highest absolute read-call count — tied in absolute growth (Δ98) with CVIN-Combined, which inherits the "
+          "shape, 9 -> 27 -> 107, also Δ98). The footprint is **moved** "
           "from write-state to read-path, not saved. **F3.** ERC-735 is worst on BOTH: highest SSTOREs (**149**) and "
           "fastest-growing read bytes (**180,558 B** at h=50). **F4.** ERC-1155 is the only genuinely O(1) read path "
           "(**3 calls / 908 B** flat across all h), paid for with the narrowest coverage tier (Set A 8/12, Set B 4/5).", ""]
