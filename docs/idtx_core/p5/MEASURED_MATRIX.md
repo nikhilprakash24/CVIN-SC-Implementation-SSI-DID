@@ -104,12 +104,103 @@ RPC calls / bytes at h = 1 · 10 · 50.
 | ERC-4337 | 12 / 2,288 | 21 / 5,204 | 61 / 18,164 | grows in calls |
 | CVIN-Combined | 9 / 8,962 | 27 / 23,102 | 107 / 85,978 | grows in calls |
 
-### 1E — Nearest real-world ID system (Phase-2 placement) — **STUB**
+### 1E — Nearest real-world ID system (Phase-2 placement)
 
-Not part of the measured run of record. To be filled from `docs/idtx_core/p2/COMPARISON.md` §2
-(the ten reference systems S1–S10: OIDC, SAML, LDAP/SCIM, eIDAS, mDL/ISO 18013-5, V2X/SCMS, X.509/OCSP,
-etc.) and §4 ("where the thesis's on-chain SSI sits"). These are `[src]`/`[sec]` qualitative cells,
-not M1-H measurements, and must not be reported as measured. Left as a stub per WP 5.1 scope.
+**Not part of the measured run of record.** Every cell here is a `[src]`/`[sec]` *qualitative* placement
+against the ten Phase-2 reference systems of `docs/idtx_core/p2/COMPARISON.md` (S1 OAuth/OIDC, S2 SAML,
+S3 X.509 PKI, S4 eIDAS/EUDI, S5 mDL, S6 V2X/SCMS, S7 SSI DID+VC, S8 ERC-3643/ONCHAINID, S9 WebAuthn/FIDO2,
+S10 ledgerless SSI). **These are not M1-H measurements and must not be reported as measured.** Each substrate
+is mapped to the Phase-2 system it most resembles in **identity architecture** — the trust locus, the place
+identity state lives, and how a verifier reads it (COMPARISON §1's two-dimensional plane) — not by superficial
+analogy. The evidence tag is that of the Phase-2 cell being matched to.
+
+| Substrate | Nearest Phase-2 system | Shared identity-architecture property | Strength |
+|---|---|---|---|
+| ERC-1056 | **S7 SSI (DID+VC)** `[src]` | Event-sourced on-chain DID registry, key-is-identifier, document rebuilt by append-only log replay — **is** did:ethr | **identity** (not analogy) |
+| ERC-1056 (wrapper) | **S7 SSI (DID+VC)** `[src]` | Same event-sourced DID method; a VIN→DID namespace index adds an eIDAS-style binding to an external legal identifier | strong |
+| ERC-721 | **S5 mDL** `[src]` (breaks) | Issuer-minted credential bound to an owner, ownership = control — but **transferability has no Phase-2 counterpart** | **forced / breaks** |
+| ERC-725 | **S8 ERC-3643/ONCHAINID** `[src]` | Contract-as-identity with purpose-scoped on-chain keys (MGMT/ACTION/CLAIM) — the ONCHAINID key-manager half | strong |
+| ERC-735 | **S8 ERC-3643/ONCHAINID** `[src]` | Claim registry gated by a trusted-issuer set — ERC-735 **is** the ONCHAINID claim standard; off-chain twin is S3 X.509 | strong |
+| ERC-1155 | **S5 mDL** `[src]` | Soulbound (non-transferable) issuer-signed credential badge, presented/checked as-is — a faithful device-credential fit | moderate |
+| ERC-725xy | **S8 ERC-3643/ONCHAINID** `[src]` | ERC-725 contract-identity with a generic attribute store **and** native `execute` (ERC-725X) — the ONCHAINID account | strong |
+| LSP8 | **S5 mDL** `[src]` (breaks) | Authority-written credential record bound to a token — but it is a **transferable** token-identity, same break as ERC-721 | **forced / breaks** |
+| **ERC-4337** | **S7 SSI (DID+VC)** `[src]` | Self-sovereign account that both authenticates (`validateUserOp`) and acts (`execute`) natively — realizes S7's S9-key + S8-action combination | strong |
+| CVIN-Combined | **S8 ERC-3643/ONCHAINID** `[src]` | S7 event-sourced base **plus** contract-readable claims gated by trusted issuers (`hasValidClaim`) — the ONCHAINID `isVerified` model | strong |
+
+**Per-mapping justification (one paragraph each; tag is the matched Phase-2 cell's).**
+
+- **ERC-1056 → S7 SSI (DID+VC).** This is not an analogy but an *identity*: COMPARISON §1 defines S7 as "`did:ethr`
+  over ERC-1056." The shared architecture is the event-sourced DID registry — every key is an identifier, the DID
+  document is reconstructed by replaying an append-only on-chain log (COMPARISON §2 `resolve` footnote 4; matrix §1D,
+  read grows 14→32→112 calls in history). `[src: ERC-1056; DID Core 1.0; VC DM 2.0]`
+- **ERC-1056 (wrapper) → S7 SSI (DID+VC).** The same registry/event-sourced DID method as pure ERC-1056, so the base
+  placement is identical S7. The one architectural difference — the VIN→DID index (`getDIDFromVIN`, FUNCTION_MAP F:resolve)
+  — binds the self-created identifier to a legally meaningful external identifier, a lean toward S4 eIDAS's "identifier
+  bound to a proofed entity"; but trust still sits on the controlling key, so S7 is nearest. `[src: ERC-1056]`
+- **ERC-721 → S5 mDL (the analogy breaks).** ERC-721 is issuer-minted (`mintVehicle`) and resolved by `ownerOf`, which
+  looks like S5's authority-provisioned, holder-bound credential. **But its defining property — the identity token is a
+  freely transferable bearer instrument (`transferFrom` = change of control) — has no counterpart anywhere in Phase-2:
+  no real-world ID is transferable (you cannot sell your driving licence).** S5 is therefore only the *nearest* system,
+  and the match is forced; the transferable-identity model is a genuine gap in the Phase-2 set. `[src: AAMVA v1.6 §2/§3.8]`
+- **ERC-725 → S8 ERC-3643/ONCHAINID.** ONCHAINID is built on ERC-725 + ERC-735; ERC-725 is the key-manager half.
+  The shared architecture is a contract-as-identity carrying purpose-scoped on-chain keys (MANAGEMENT/ACTION/CLAIM,
+  FUNCTION_MAP F:delegate/F:attribute) — exactly S8's key model. `[src: ERC-3643 §Identity Registry; ERC-725 §ERC725X]`
+- **ERC-735 → S8 ERC-3643/ONCHAINID.** ERC-735 *is* the ONCHAINID claim standard; S8 reads `addClaim` claims on-chain
+  and gates on a Trusted Issuers Registry (`authorizeIssuer`, FUNCTION_MAP F:issueCredential). The shared property is a
+  contract-readable claim registry with trusted-issuer attestation. Its off-chain twin is S3 X.509 (CA-signed attribute
+  claims verified against a trust root), the pre-ledger original of "issue → verify → revoke." `[src: ERC-3643 §Trusted Issuers Registry; RFC 5280 §4.1]`
+- **ERC-1155 → S5 mDL.** A soulbound (non-transferable) issuer-minted credential badge: the holder has no write or
+  presentation path (P1 n/a, §1A), the credential is checked by a single `hasCredential` read (§1D, O(1) 3 calls / 908 B
+  flat). This matches S5's issuer-signed, holder-bound, non-transferable device credential well — the non-transferability
+  is the faithful part. It breaks only on richness: S5 supports holder-driven selective disclosure (`createPresentation`
+  Native), which the badge cannot. `[src: AAMVA v1.6 §4.2 selective data release]`
+- **ERC-725xy → S8 ERC-3643/ONCHAINID.** The same ERC-725/ONCHAINID lineage as ERC-725, distinguished by a working
+  generic data store (`setData`) and a real `execute` (ERC-725X OPERATION_CALL, FUNCTION_MAP F:execute — Native here,
+  a stub in plain ERC-725). S8's own `execute` cell is Composed over ERC-725X, so this is the direct standard match.
+  `[src: ERC-725 §ERC725X execute]`
+- **LSP8 → S5 mDL (the analogy breaks).** LSP8 attaches an authority-written per-token data record (`setDataForTokenId`,
+  "authority-written only") to the identity, which resembles S5/eIDAS's authority-issued credential — indeed LSP8 is
+  *more* centralized than SSI (the holder cannot self-assert). **But, like ERC-721, the identity lives in a transferable
+  token (`transfer`), and that transferability has no Phase-2 counterpart.** Nearest = S5, forced on the same gap as ERC-721.
+  `[src: AAMVA v1.6 §2/§3.8]`
+- **ERC-4337 → S7 SSI (DID+VC).** ERC-4337 is the only substrate that is natively 12/12 (§1A) because it is the only
+  identity that can also *act*: a self-sovereign account that both validates its own operations (`validateUserOp`) and
+  executes (`execute`). Within Phase-2 only S7 has native `execute` (COMPARISON §2), and S7's own distinction (COMPARISON
+  §4) is the combination of FIDO2-like self-created key control (S9) with on-chain action (S8) — which ERC-4337 realizes
+  most fully. The pluggable-validation architecture (signature scheme decoupled from a fixed EOA) echoes S9/WebAuthn's
+  programmable authenticator, but S9 cannot act, so S7 is the nearest whole-system match. `[src: ERC-4337/725x execute; WebAuthn §4]`
+- **CVIN-Combined → S8 ERC-3643/ONCHAINID.** The thesis hybrid carries an S7 event-sourced base (it inherits ERC-1056's
+  event-replay read shape, §1D 9→27→107 calls) *plus* the one architectural feature that distinguishes S8 from S7:
+  **contract-readable claims gated by trusted issuers** (`hasValidClaim`, FUNCTION_MAP F:verifyCredential) — precisely S8's
+  `isVerified` ONCHAINID model, and the capability COMPARISON §2 note AR-1 names as the one place S8 out-capabilities the
+  thesis's own ERC-1056 base. `[src: ERC-3643 isVerified]`
+
+**Honest summary — strong vs forced, and the one real gap.**
+- **Strong (architecture shared, not merely analogous):** ERC-1056 and ERC-1056 (wrapper) → **S7** (ERC-1056 *is* S7's
+  definition); the ERC-725 / ERC-735 / ERC-725xy / CVIN-Combined cluster → **S8** (this is the ONCHAINID lineage —
+  ERC-725 keys + ERC-735 claims = ONCHAINID, so the cluster genuinely lands on S8, not by coincidence); ERC-4337 → **S7**
+  (native-executing self-sovereign account); ERC-1155 → **S5** (non-transferable issuer credential, a clean fit).
+- **Forced / the analogy breaks:** **ERC-721 and LSP8**. Both are *transferable token-identities*, and **no Phase-2
+  system models a transferable identity** — real-world IDs are never bearer instruments you can hand to another party.
+  S5 is only their nearest neighbour (issuer-provisioned holder credential); the transfer semantics are a true gap in the
+  reference set, flagged honestly rather than papered over. (This is the matrix's counterpart to COMPARISON §2's own
+  finding that `createPresentation` has *no* native ERC — here it is the reverse: a native EVM primitive, token transfer,
+  with no identity-world analogue.)
+- **No substrate is left unplaceable**, but the two token-identities (ERC-721, LSP8) have **no good analogue** on their
+  defining property and are placed only approximately; every other substrate has a genuine architectural home.
+
+**What the cross-domain mapping buys.** With §1E filled, each measured EVM profile (§1A–1D) becomes a **quantitative proxy
+for "what would this identity architecture cost if realized on-chain."** The event-sourced SSI point (S7) is priced by
+ERC-1056 — the cheapest substrate at ~1.05M lifetime gas (§1B) and lowest footprint at 8 SSTOREs (§1C) — so "did:ethr-style
+self-sovereign identity on an EVM" has a measured floor. The contract-readable trusted-issuer claim architecture (S8/ONCHAINID)
+is priced by the ERC-725/735/CVIN cluster, where ERC-735's claim machinery is the single most expensive substrate (5.80M gas,
+149 SSTOREs, §1B/§1C) — so the mapping quantifies the on-chain premium of contract-readable claims over event-sourced
+attributes. The non-transferable device-credential point (S5/mDL) is priced by ERC-1155's genuinely O(1) read path (3 calls /
+908 B flat, §1D). **Caveat (ties to COMPARISON §3 T5):** these numbers price the *on-chain EVM realization* of each architecture,
+not the real-world system's actual cost — S4 eIDAS, S5 mDL and S6 V2X run off-ledger with no gas at all, paying instead in
+amortized PKI/infrastructure capital. The mapping therefore reads strictly as: *if you rebuilt this identity architecture as
+an EVM substrate, this is the measured gas/footprint/read cost it would carry* — a marginal-cost proxy, per T5's two-cost-view
+caveat, never a total-cost-of-ownership claim about the Phase-2 system itself.
 
 ---
 
@@ -222,9 +313,10 @@ cost surface, and the admitted substrate (ERC-4337) is top of neither ranking.
    "excl. k n/a" lifetime totals (#35) omit exactly these events and are not directly comparable with
    full totals. Every non-admitted substrate is still fully measured; each gap is carried as a finding.
 5. **No requested cell is "not in the run of record".** All coverage, lifetime-gas, SSTORE, log-byte
-   and read-cost cells requested for §1 are present in the committed `latest/` tables. The only
-   deliberately empty column is §1E (nearest real-world system), which is Phase-2 qualitative and
-   stubbed by design, not a missing measurement.
+   and read-cost cells requested for §1 are present in the committed `latest/` tables. The one
+   non-measured column, §1E (nearest real-world system), is now filled — but every cell there is an
+   explicitly `[src]`/`[sec]` **Phase-2 qualitative placement**, not an M1-H measurement, and is marked
+   as such; it adds no measured value and must never be reported as one.
 
 ### Cross-check: A6 coverage vs FUNCTION_MAP.md
 

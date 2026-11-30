@@ -9,7 +9,7 @@ Phase 1  function set, IDTx, benchmark gap   [■■■■■■■■■■]  1
 Phase 2  compare to other ID systems         [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 3  nearest benchmarks, benchmark v0     [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 4  agent identity + agent benchmark     [■■■■■■■■□□]  ~80%   IN PROGRESS
-Phase 5  10-substrate x fn-set measured matrix [■■■■■□□□□□]  ~45%   IN PROGRESS
+Phase 5  10-substrate x fn-set measured matrix [■■■■■■□□□□]  ~60%   IN PROGRESS
 Phase 6  IDTx + compound scenarios visualized [□□□□□□□□□□]    0%   planned
 ```
 
@@ -203,9 +203,11 @@ Home: Ch 5 (system of record) + App. G-H. Grounded in the committed run of recor
 |---|---|---|---|
 | 5.1 | Measured matrix (gas #35, state #49, reads #51) | ED/CE | ✅ done → `p5/MEASURED_MATRIX.md` |
 | 5.2 | Figures (measured per-substrate profile) | VA | 🔵 running |
-| 5.3 | Nearest Phase-2 system per substrate | SS | 🔵 running |
+| 5.3 | Nearest Phase-2 system per substrate | SS | ✅ done → `p5/MEASURED_MATRIX.md` §1E |
 | 5.4 | Examiner pass | SK | ⬜ last |
 
 - `2026-11-30` ED — Phase 5 launched. Pure data-assembly from committed tables (run 1f4ace0): analysis_basic_set (A6 coverage — only ERC-4337 is native 12/12), lifecycle_totals, crud_gas, scale. No new runs; no web. Matrix + nearest-system links, then figures + examiner.
 
 - `2026-11-30` ED/CE — WP 5.1 ✅: `p5/MEASURED_MATRIX.md`, all cells from run 1f4ace0, no A6-vs-FUNCTION_MAP disagreement, no cell missing (only the nearest-system column stubbed for 5.3). Headlines: **ERC-4337 is the only native 12/12 but ranks 5/10 on cost (2.11× the ERC-1056 baseline) — admission ≠ cost**. Cost ranking cheapest→dearest: ERC-1056-wrapper 1.03M, ERC-1056 1.05M, ERC-1155, LSP8, **ERC-4337 2.22M (mid)**, CVIN-Combined 2.56M, ERC-721, ERC-725xy, ERC-725, ERC-735 5.80M. ERC-1056's 8 SSTOREs bought with event-replay reads (14→32→112 calls, #51). ERC-735 worst on state+logbytes+readbytes simultaneously. ERC-1155 only O(1) read path (3 calls/908B flat). **Flagged cross-doc tension (caught pre-examiner):** SP-6 calls CVIN-Combined "Pareto-optimal" but F5 shows it full-lifecycle-dominated by ERC-4337 — reconciled in-doc (SP-6 = best 5/5 credential *backend* at 421,263 gas, a narrower candidate set; F5 = full-lifecycle over all 10 incl. the 12/12 account). Both hold; **author-check flag left** in case SP-6 intends full-lifecycle optimality (then it needs revising). Launched 5.2 + 5.3.
+
+- `2026-11-30` SS — WP 5.3 ✅: §1E nearest-system column filled. **Strong (architecture not analogy):** ERC-1056(+wrapper)→S7 SSI (literally did:ethr); the ERC-725/735/725xy/CVIN cluster→S8 ERC-3643/ONCHAINID (ERC-725 keys + ERC-735 claims = ONCHAINID — a non-coincidental 4-substrate cluster); ERC-4337→S7 (native-executing self-sovereign account); ERC-1155→S5 mDL (soulbound issuer credential). **Forced / honest gap:** ERC-721 + LSP8 are transferable token-identities and NO Phase-2 system models a transferable identity (real IDs are never bearer instruments) — flagged as the mirror image of COMPARISON's "createPresentation has no native ERC" gap (here a native EVM primitive has no identity-world analogue). Closing note: the mapping makes each measured profile a quantitative proxy for "what this architecture would cost on-chain" (S7≈1.05M/8 SSTOREs = SSI floor; S8 ERC-735 at 5.80M/149 = contract-readable-claim premium), caveated (COMPARISON §3 T5) as marginal on-chain cost, not TCO (eIDAS/mDL/V2X run off-ledger). Figures (5.2) still running.
