@@ -5,21 +5,22 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 65
-  L2u:F:asserted: 127
-  L2u:G:asserted: 38
+  L2u:A:asserted: 67
+  L2u:F:asserted: 138
+  L2u:G:asserted: 39
   L2u:L:asserted: 2
-  L2u:N:asserted: 155
+  L2u:N:asserted: 157
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
   SSI:F:pass: 279
   demo:F:pass: 92
-  py:A:asserted: 40
+  py:A:asserted: 42
   py:D:asserted: 20
-  py:F:asserted: 93
+  py:F:asserted: 110
+  py:G:asserted: 1
   py:I:asserted: 6
-  py:N:asserted: 44
+  py:N:asserted: 46
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
@@ -11820,6 +11821,428 @@ tests:
   location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:184
   title: a non-conforming recognised registry is treated as 'no', and the list is capped
   mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-C2-F-9dd0688a
+  layer: py
+  sut: scenario-used-car-sale
+  op: C2
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:49
+  title: engine decode mismatch birth certificate vs vpic
+  mapped_by: class default; op title:with all attributes|with attributes|birth|setVehicleAttributes|setDataBatch
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-D3-F-370dff17
+  layer: py
+  sut: scenario-used-car-sale
+  op: D3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:71
+  title: 'engine washed title chain decommission vs clean title — A DECOMMISSION on chain with a CLEAN title: the title was washed out of the oracle''s sources.'
+  mapped_by: class default; op title:deactivat|burn|end-of-life|end of life|decommission|revokeVehicle|renounce
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-K12-F-ec4e40d6
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: K12
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:202
+  title: 'stale oracle report: observed before the buyer''s freshness bound'
+  mapped_by: class default; op title:freshness|refresh|probe|staleness|chain.?time|clock
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-K4-F-8b6a732e
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: K4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:240
+  title: 'seller not identity owner: an impostor signs as seller of someone else''s DID'
+  mapped_by: class default; op title:impostor|unknown vehicle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-A-65bc6592
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:215
+  title: fraud replayed sale
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-A-7c1f30f7
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:188
+  title: 'cloned VIN: active theft record gives THEFT, refused even if the buyer accepts every brand'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-A-9583d1f4
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:79
+  title: engine open theft report vs clean title and recovery closes it
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-A-c3e770e8
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:231
+  title: 'replayed sale: the same signed sale cannot settle twice, even after the car returns to the seller'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-013f372c
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:196
+  title: fraud buyer underpays
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-02375c1b
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:93
+  title: engine accepted brand is a warning not a silent pass
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-0632305b
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:159
+  title: fraud odometer rollback
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-06ee8dc0
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:141
+  title: settles with the buyer's EIP-2612 permit in the same transaction (no prior approve)
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-0cb4cae8
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:170
+  title: fraud washed title
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-22d1e2a9
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:119
+  title: happy modern clean car settles atomically
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-25d54dfa
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:178
+  title: 'odometer rollback: declared reading below the highest on record'
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-367296ed
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:41
+  title: engine clean inputs pass every check
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-3f5a938a
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:55
+  title: engine decode oracle mismatch
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-4eb270df
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:217
+  title: 'buyer underpays (signs a lower price than the seller): seller signature does not cover the terms'
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-51798920
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:183
+  title: 'washed title: oracle reports SALVAGE, buyer accepts CLEAN only'
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-58f188df
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:193
+  title: 'oracle quorum-1: a single node''s report is not accepted, so the sale has no report'
+  mapped_by: class default; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-6027e772
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:156
+  title: a buyer who knowingly accepts a SALVAGE brand can buy the washed-title car
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-6c45a7e8
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:224
+  title: fraud seller not identity owner
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-72862061
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:126
+  title: 'settles a clean car atomically: pays seller, moves the DID, emits the DMV credential digest'
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-82369606
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:209
+  title: fraud deadline passed
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-8545f8ca
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:179
+  title: fraud cloned vin
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-8c685910
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:224
+  title: deadline passed
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-a1c779c1
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:248
+  title: registration grant not signed by the DMV
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-c5e92764
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:129
+  title: happy legacy car via bridge credential
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-cd95bb23
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:102
+  title: engine legacy without bridge is blocked
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-d08a3164
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:187
+  title: fraud oracle quorum minus one
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-f759264f
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:86
+  title: engine rollback detector is reused across sources
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-G-64dc64f9
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:258
+  title: gas atomic vs separate steps
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-N-172e2799
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:208
+  title: 'buyer underpays (allowance below price): the stablecoin pull reverts the whole sale'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-N-a7d5b6f0
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:61
+  title: engine missing sources are unavailable never pass
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-V3-G-61ec0fc6
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: V3
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:269
+  title: measures settle() against transfer + changeOwner + anchorRegistration
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-V5-F-05e13d2e
+  layer: py
+  sut: scenario-used-car-sale
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:144
+  title: fraud legacy car with revoked bridge cert
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-misc-N-a78b744c
+  layer: py
+  sut: scenario-used-car-sale
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:236
+  title: 'fraud partial failure is atomic — Payment succeeds inside the tx, then the DID transfer fails: nothing may persist.'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-misc-N-ea6f523a
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:253
+  title: 'partial-failure atomicity: the last step (DID transfer) fails after payment; balances AND owner unchanged'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-vin-oracle-K3-A-28bcc9db
   layer: py
