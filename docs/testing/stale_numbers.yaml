@@ -315,3 +315,10 @@ entries:
 - pattern: '5797549'
   current: 5,797,561 ERC-735 lifetime (report 38)
   row: 35
+# PR #24, ZkVinGate front-running fix: the proof's challenge is bound to (service, identity, action, submitter), so
+# admit pays for one keccak256 and a mod r more (+497 gas). Old value of record:
+- pattern: '301163'
+  current: 301,660 ZkVinGate.admit with on-chain Groth16 verification (PR #24, front-running fix)
+  row: 58
+  pending: ['docs/thesis/*/*.md']
+  pending_reason: chapter edits are WM-2 D1, which waits on decision D-1

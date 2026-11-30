@@ -80,7 +80,7 @@ CARDS = {
     33: ("mobi", "M4 lifecycle parity", "≈1,850–5,930×", "MOBI writes against the centralized baseline; cached history ratio 0.072", "writes ≥10×: PASS ×3; equal once cached: FAIL"),
     56: ("zk", "ZK-VIN circuit", "3,498 constraints", "1,667 non-linear, 1,831 linear; 3,505 wires; circom 2.2.2", None),
     57: ("zk", "ZK-VIN proof, prove and verify", "prove median 398.6 ms", "verify median 18.42 ms; proof 256 B as calldata; insecure single-party setup", "Z-E1, Z-E2, Z-E4 PASS"),
-    58: ("zk", "ZK-VIN admission on chain", "301,163", "gas for admit with on-chain Groth16 verification; anchor 51,558; Schnorr proof of knowledge 28,775", "Z-E3 PASS"),
+    58: ("zk", "ZK-VIN admission on chain", "301,660", "gas for admit with on-chain Groth16 verification; anchor 51,558; Schnorr proof of knowledge 28,775", "Z-E3 PASS"),
     59: ("zk", "Sigma-protocol primitives", "exact group-operation counts", "Schnorr, Pedersen, Chaum–Pedersen, OR, range and threshold proofs; pure-Python reference code", None),
     60: ("zk", "Unsalted VIN hash reversed", "3.58 s", "10⁶ candidates at 279,587 hashes/s on one core; extrapolations are estimates", "Z-E7 PASS"),
     61: ("zk", "Twenty-questions attack against the Steward", "≤ 3.0 bits", "adversary leakage on all runs; honest service below 90 % on 25/60 (minimum 70.0 %); undefended: exact within 5 queries", "Z-E5 PASS; Z-E6 FAIL"),

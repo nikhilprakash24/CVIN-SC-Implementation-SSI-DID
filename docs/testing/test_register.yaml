@@ -5,8 +5,8 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 21
-  L2u:F:asserted: 115
+  L2u:A:asserted: 22
+  L2u:F:asserted: 116
   L2u:G:asserted: 36
   L2u:L:asserted: 2
   L2u:N:asserted: 153
@@ -12122,7 +12122,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:88
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:112
   title: rejects a tampered proof whose signals all match
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
@@ -12133,8 +12133,19 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:32
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:36
   title: the generated verifier accepts the fixture proof and rejects a tampered one
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-zkp-vin-K1-A-9e13db82
+  layer: L2u
+  sut: zkp-vin
+  op: K1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:100
+  title: 'a proof copied from the mempool cannot be front-run: another submitter or another action is rejected'
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
 - id: TC-zkp-vin-K1-A-f326fe98
@@ -12144,7 +12155,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:102
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:126
   title: Schnorr proof of key knowledge verifies on chain through ecrecover; tampering fails
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
@@ -12177,7 +12188,7 @@ tests:
   class: F
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:41
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:45
   title: admits a valid proof submitted by anyone (here the owner's agent), once per scope
   mapped_by: class default; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
@@ -12222,7 +12233,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:57
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:61
   title: a proof made for one service cannot be used at another (scope bound)
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:issue|issuance|sign_document|proof
@@ -12355,7 +12366,7 @@ tests:
   class: F
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:49
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:53
   title: the same vehicle has a different, unlinkable nullifier in another scope
   mapped_by: class default; op file:5_zkp\-agent\-identity
   source: docs/testing/unit_rules.yaml
@@ -12422,10 +12433,21 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:74
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:79
   title: only the governor configures services; unknown services and a changed region are rejected
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op file:5_zkp\-agent\-identity
+  source: docs/testing/unit_rules.yaml
+- id: TC-zkp-vin-K5-F-64bb36ef
+  layer: L2u
+  sut: zkp-vin
+  op: K5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:93
+  title: 'binds each proof to one call: the fixture''s challenge is bindingChallenge for its submitter and action'
+  mapped_by: class default; op title:(?<!re)presentation|\bVP\b|challenge|domain
   source: docs/testing/unit_rules.yaml
 - id: TC-zkp-vin-K5-F-fcb65034
   layer: py
@@ -12445,7 +12467,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:63
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:67
   title: rejects a proof against another identity's commitment, a changed root, threshold or challenge
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:(?<!re)presentation|\bVP\b|challenge|domain
@@ -12468,7 +12490,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:94
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:118
   title: only the identity's ERC-1056 owner anchors; after an ownership transfer the old owner cannot
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim

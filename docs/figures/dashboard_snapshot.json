@@ -1941,7 +1941,7 @@
     "58": {
       "row": 58,
       "status": "V",
-      "claim": "(Layer 5 (ZKP and agent-wrapped identity; Plan 1, Plan 3), was proposed row Z3) ZK-VIN on chain: `ZkVinGate.admit` with on-chain Groth16 verification 301,163 gas; anchor commitment 51,558; `verifyProof` view estimate 256…",
+      "claim": "(Layer 5 (ZKP and agent-wrapped identity; Plan 1, Plan 3), was proposed row Z3) ZK-VIN on chain: `ZkVinGate.admit` with on-chain Groth16 verification 301,660 gas; anchor commitment 51,558; `verifyProof` view estimate 256…",
       "tag": "M1 (Hardhat 2.28.6, solc 0.8.24, optimizer 200 + viaIR, cancun)"
     },
     "59": {

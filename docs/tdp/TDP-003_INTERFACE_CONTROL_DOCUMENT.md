@@ -153,7 +153,7 @@ carries no requirement on them.
 ## 9. Layer 5 interfaces (IF-14, IF-15)
 
 IF-14: the vehicle anchors a commitment with `anchorCommitment` and is admitted by `admit`, which verifies a Groth16
-proof on chain (301,163 gas, #58) against the 3,498-constraint ZK-VIN circuit (#56). The Groth16 keys come from a
+proof on chain (301,660 gas, #58) against the 3,498-constraint ZK-VIN circuit (#56). The Groth16 keys come from a
 single-party setup that is insecure for deployment (#57). IF-15: the Steward turns the owner's rules into a signed
 policy, computes the proofs and bounds what verifiers learn; in simulation it holds leakage to 3.0 bits or less but
 serves fewer than 90 percent of honest requests on 25 of 60 runs, so Z-E6 FAILed (#61). Both are held by the CI

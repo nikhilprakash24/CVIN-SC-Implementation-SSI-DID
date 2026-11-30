@@ -127,7 +127,7 @@ contract ZkVinGate {
     /// @param identity The admitted identity.
     /// @param serviceId The service admitted to.
     /// @param nullifier The nullifier now spent in the service's scope.
-    /// @param action Caller-chosen action tag (not bound into the proof).
+    /// @param action Caller-chosen action tag; bound into the proof through {bindingChallenge} (with the submitter), so a copied proof cannot be reused for another action.
     event Admitted(address indexed identity, bytes32 indexed serviceId, uint256 nullifier, bytes32 action);
 
     /// @notice Caller is not the identity's current ERC-1056 owner.

@@ -34,7 +34,7 @@ bash bench/run_all.sh                      # runs of record, from a clean tree
 | Headline (commit of record in each results file) | Value | Condition |
 |---|---|---|
 | ZK-VIN prove / verify (median) | 398.6 ms / 18.42 ms | M0 |
-| `ZkVinGate.admit` with Groth16 verification | 301,163 gas | M1 |
+| `ZkVinGate.admit` with Groth16 verification | 301,660 gas | M1 |
 | Unsalted VIN hash reversed (serial unknown) | 3.58 s for 10⁶ | M0 |
 | Undefended twenty-questions attack | exact on 30/30 seeds | Sim |
 | Steward under single, Sybil and insider attacks | ≤ 3.0 bits on 90/90 runs | Sim |

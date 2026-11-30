@@ -23,7 +23,7 @@ identity (SSI); and confronts the reality of identity data that is stored on, or
 reports a working instance inside a six-year research programme on vehicle identity: **ZK-VIN**, a circuit that proves a
 vehicle's manufacturer is authorised, its model year meets a threshold and its region matches, against a commitment
 anchored on chain, without revealing the VIN. On this host the proof is generated in a median 399 ms and verified in
-18.4 ms off chain (M0), and verified on chain inside an identity-dependent transaction for 301,163 gas (M1). The paper
+18.4 ms off chain (M0), and verified on chain inside an identity-dependent transaction for 301,660 gas (M1). The paper
 closes with two findings that carry into Report C. Operating zero-knowledge identity by hand is not tedious but
 infeasible (one ZK-VIN proof is estimated at about 124,500 working years of hand computation, status E). And
 zero knowledge per proof is not privacy per session: a verifier that asks many individually zero-knowledge questions
@@ -365,8 +365,8 @@ identity analogue proves that a hidden attribute obeys a policy, and the ledger 
 **Verification as a transaction.** Since EIP-196/197 a contract can verify a Groth16 proof [@EIP196; @EIP197]; after
 EIP-1108 a four-pair pairing check costs 45,000 + 4 × 34,000 = 181,000 gas [@EIP1108], to which a verifier adds about
 6,150 gas per public input (one ECMUL and one ECADD) and the transaction base. That arithmetic predicts a little under
-250,000 gas for ZK-VIN's seven public signals; the measured `eth_estimateGas` of a bare `verifyProof` call was 256,038,
-and the full `ZkVinGate.admit` transaction, with its signal checks and nullifier write, 301,163 (M1,
+250,000 gas for ZK-VIN's seven public signals; the measured `eth_estimateGas` of a bare `verifyProof` call was 256,026,
+and the full `ZkVinGate.admit` transaction, with its signal checks and nullifier write, 301,660 (M1,
 `results/gas_zk.json`). The derivation is labelled as such; the two measured values are exact.
 
 **Nullifiers and one-use semantics.** Semaphore's nullifier lets a group member act once per "external nullifier"
@@ -620,7 +620,7 @@ verifies in 18.4 ms. It now knows four things: the car is from an authorised man
 is registered in the stated region, and its nullifier for the insurer's scope is a particular number. It does not know
 the VIN, the exact year or the manufacturer. If the insurer wants the decision recorded, it submits the proof to
 `ZkVinGate`, which checks every public signal against the chain, rejects a reused nullifier, and verifies the proof
-with the pairing precompile, all for 301,163 gas (M1).
+with the pairing precompile, all for 301,660 gas (M1).
 
 That afternoon the car passes a toll gantry operated under a different scope. The same agent proves the same kind of
 statement; the toll operator receives a different nullifier, and no computation on the two nullifiers links them,
@@ -767,7 +767,8 @@ answers partition D into at most |buckets| cells.
 
 Gas of `admit` ≈ 21,000 (base) + calldata (8 proof elements, 7 signals, 2 addresses or identifiers) + storage
 reads (service fields, anchored commitment, root, nullifier flag) + one cold SSTORE for the nullifier + ℓ·(6,000 + 150) for vk_x + 181,000
-(pairing) + the event. The measured 301,163 gas (M1) is consistent with this decomposition; the decomposition itself is
+(pairing) + the event + one keccak256 and a mod r reduction for the call-bound challenge (+497, since the
+PR #24 front-running fix). The measured 301,660 gas (M1) is consistent with this decomposition; the decomposition itself is
 a derivation, not a measurement.
 
 ---

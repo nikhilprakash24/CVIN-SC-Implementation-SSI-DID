@@ -19,7 +19,7 @@ viaIR, evm cancun). Condition tags: **M0** in-process, no chain; **M1** Hardhat 
 
 Zero knowledge is now a working layer of the project. A vehicle can prove, against a commitment anchored on chain, that
 its manufacturer is authorised, its model year meets a threshold and its region matches, without revealing its VIN;
-the proof is verified off chain in 18.4 ms and on chain, inside an identity-dependent transaction, for 301,163 gas.
+the proof is verified off chain in 18.4 ms and on chain, inside an identity-dependent transaction, for 301,660 gas.
 A Steward agent wraps the identity, compiles plain-English rules into a signed policy, computes the proofs, refuses
 everything outside the policy, survives prompt injection, and bounds what any set of verifiers can learn. Six of the
 seven pre-registered expectations passed. **Z-E6 failed:** the leakage bound held on all 60 attack runs, but honest
@@ -31,7 +31,7 @@ service fell below 90 % on 25 of them.
 |---|---|---|---|---|
 | Z-E1 | ZK-VIN verify < 100 ms (median, N=30, M0) | 18.42 ms (min 15.45, max 26.59) | **PASS** | `zkvin_bench.json` |
 | Z-E2 | ZK-VIN prove < 10 s (median, N=10, M0) | 398.6 ms (min 360.2, max 431.5) | **PASS** | `zkvin_bench.json` |
-| Z-E3 | On-chain verification in the gate < 350,000 gas (M1) | 301,163 gas (`admit`) | **PASS** | `gas_zk.json` |
+| Z-E3 | On-chain verification in the gate < 350,000 gas (M1) | 301,660 gas (`admit`) | **PASS** | `gas_zk.json` |
 | Z-E4 | Proof < 1 KiB as calldata | 256 bytes (8 field elements) | **PASS** | `zkvin_bench.json` |
 | Z-E5 | Undefended narrowing attack recovers model year exactly in ≤ 5 queries, every seed | 30/30 exact, ≤ 5 queries | **PASS** | `attacks.json` |
 | Z-E6 | Steward: adversary leakage ≤ 3.0 bits **and** honest service ≥ 90 %, every seed, both variants | leakage bound held 60/60; service < 90 % on 25/60 (minimum 70.0 %) | **FAIL** | `attacks.json` |
@@ -130,12 +130,12 @@ rejects tampering.
 | Operation | Gas |
 |---|---:|
 | Deploy Groth16 verifier | 500,396 |
-| Deploy `ZkVinGate` | 529,395 |
+| Deploy `ZkVinGate` | 580,616 |
 | Anchor a VIN commitment | 51,558 |
-| Register a service | 138,474 |
-| `verifyProof` (view, estimate) | 256,038 |
-| **`admit` with Groth16 verification** | **301,163** |
-| Deploy Schnorr verifier | 211,332 |
+| Register a service | 138,496 |
+| `verifyProof` (view, estimate) | 256,026 |
+| **`admit` with Groth16 verification** | **301,660** |
+| Deploy Schnorr verifier | 211,320 |
 | Schnorr proof of key knowledge (transaction) | 28,775 |
 | Schnorr verify (view, estimate) | 27,388 |
 
@@ -251,7 +251,7 @@ partial].
 |---|---|---|---|
 | Prove (M0) | 398.6 ms | 64.2 ms | 7.4 ms |
 | Verify off chain (M0) | 18.4 ms | 68.8 ms | 4.5 ms |
-| Verify on chain (M1) | 301,163 gas in `admit` | not built | 28,775 gas (tx) |
+| Verify on chain (M1) | 301,660 gas in `admit` | not built | 28,775 gas (tx) |
 | Proof size | 256 B | 1,362 B | 65 B |
 | Statement | maker ∈ set, year ≥ t, region = r, opening of anchored commitment, scoped nullifier | year ≥ t on a Pedersen commitment | knowledge of a key |
 | Setup | circuit-specific (INSECURE dev) | none | none |

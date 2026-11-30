@@ -210,7 +210,7 @@ Emitted when a proof is accepted; this event is the gated action.
 | `identity` | `address` | The admitted identity. |
 | `serviceId` | `bytes32` | The service admitted to. |
 | `nullifier` | `uint256` | The nullifier now spent in the service's scope. |
-| `action` | `bytes32` | Caller-chosen action tag (not bound into the proof). |
+| `action` | `bytes32` | Caller-chosen action tag; bound into the proof through {bindingChallenge} (with the submitter), so a copied proof cannot be reused for another action. |
 
 ### Errors
 
