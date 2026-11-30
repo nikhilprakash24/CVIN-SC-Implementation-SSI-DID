@@ -291,7 +291,7 @@ entries:
   pending: ['docs/thesis/*/*.md']
   pending_reason: chapter edits are WM-2 D1, which waits on decision D-1
 - pattern: '2751406|3952603'
-  current: ERC-721 deploy 2,787,276; MOBI-VID-V2 4,370,866
+  current: ERC-721 deploy 2,787,288; MOBI-VID-V2 4,370,866
   row: 25
   pending: ['docs/thesis/*/*.md']
   pending_reason: chapter edits are WM-2 D1, which waits on decision D-1
@@ -302,8 +302,10 @@ entries:
 - pattern: '4370878'
   current: 4,370,866 MOBI-VID-V2 deploy (report 38, metadata)
   row: 25
-- pattern: '2787288'
-  current: 2,787,276 ERC-721 deploy (report 38, metadata)
+# PR #24 (mintVehicle re-entrancy fix) moved the ERC-721 deploy back by +12 (metadata hash again; execution
+# unchanged): 2,787,288 is current again and the report-38 value 2,787,276 is the old one.
+- pattern: '2787276'
+  current: 2,787,288 ERC-721 deploy (PR #24, mintVehicle fix, metadata)
   row: 34
 - pattern: '11692092|16659198|6724987'
   current: 11,692,104 ERC-735 lifetime (band 6,724,999 to 16,659,210; report 38)
