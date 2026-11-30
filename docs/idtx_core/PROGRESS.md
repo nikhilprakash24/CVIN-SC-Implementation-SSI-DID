@@ -9,7 +9,7 @@ Phase 1  function set, IDTx, benchmark gap   [■■■■■■■■■■]  1
 Phase 2  compare to other ID systems         [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 3  nearest benchmarks, benchmark v0     [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 4  agent identity + agent benchmark     [■■■■■■■■□□]  ~80%   IN PROGRESS
-Phase 5  10-substrate × function-set matrix   [□□□□□□□□□□]    0%   planned
+Phase 5  10-substrate x fn-set measured matrix [■■□□□□□□□□]  ~15%   IN PROGRESS
 Phase 6  IDTx + compound scenarios visualized [□□□□□□□□□□]    0%   planned
 ```
 
@@ -193,3 +193,17 @@ Re-examination verdict: **defensible at a defense.** F1 relabel confirmed in all
 **Deliverables:** `p4/AGENT_IDENTITY_MAP.md`, `p4/AGENT_IDTX_CLASSES.md`, `p4/AGENT_BENCHMARK_SURVEY.md`, `p4/AGENT_BENCHMARK_V0.md`, `p4/EXAMINER_REVIEW_P4.md`; figures `p4_1/p4_2/p4_3` + `FIGURES_P4.md`.
 
 **Next:** Phase 5 (the 10-substrate × function-set matrix with measured register rows) + Phase 6 (compound IDTx scenarios) remain — ready on your word.
+
+---
+
+## PHASE 5 — the 10-substrate x function-set MEASURED matrix (started 2026-11-30)
+Home: Ch 5 (system of record) + App. G-H. Grounded in the committed run of record (2026-10-23T00-49-12Z_1f4ace0) — real CSVs, not web research. New discipline: grep the WHOLE docs/idtx_core tree for any changed claim before declaring a fix done.
+
+| WP | Task | Agent | Status |
+|---|---|---|---|
+| 5.1 | Assemble the 10-substrate × function-set matrix with MEASURED numbers (gas #35, state/logbytes #49, read cost #51) from the latest tables; every cell cites its CSV + register row | ED/CE | 🔵 running |
+| 5.2 | Figures (per-substrate measured profile; the fn-set coverage heat already in A6) | VA | ⬜ after 5.1 |
+| 5.3 | Link each substrate to its nearest Phase-2 system (ERC-735≈X.509 claim-ext, ERC-4337≈account-with-execute, etc.) | SS | ⬜ after 5.1 |
+| 5.4 | Examiner pass | SK | ⬜ last |
+
+- `2026-11-30` ED — Phase 5 launched. Pure data-assembly from committed tables (run 1f4ace0): analysis_basic_set (A6 coverage — only ERC-4337 is native 12/12), lifecycle_totals, crud_gas, scale. No new runs; no web. Matrix + nearest-system links, then figures + examiner.
