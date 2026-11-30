@@ -35,3 +35,10 @@ author's to merge: #23 (simulation visuals, kept apart by B-2), #24 (smart contr
   refuses to run without compiled contracts** ("run npm ci and npx hardhat compile in 1_blockchain-identity first"),
   shown to fire on this container before the build. Report 37 met the same hazard and reverted by hand; it is now a
   check.
+
+## 3. Closing
+The default branch's PR #26 is on the trunk (merged by another session, verified here); B-3 is overtaken by the
+author's merge; the pre-push guard no longer passes on an uncompiled checkout. Open pull requests #23, #24 and #25
+are the author's to merge.
+
+**CI green on `aa7890d`** (all four workflows). Report 45 is closed.
