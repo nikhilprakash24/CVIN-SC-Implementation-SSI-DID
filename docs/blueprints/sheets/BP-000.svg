@@ -61,139 +61,179 @@
 <text x="800.0" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="middle" letter-spacing="3">UNCLASSIFIED // THESIS RESEARCH — MEASURED</text>
 <text x="800.0" y="990" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="middle" letter-spacing="3">UNCLASSIFIED // THESIS RESEARCH — MEASURED</text>
 <text x="28" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" letter-spacing="2">CVIN-SSI PROGRAMME</text>
-<text x="1572" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="end" letter-spacing="2">BP-000  REV D</text>
-<text x="56" y="284" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">DRAWING INDEX</text>
-<line x1="56" y1="289" x2="166.5" y2="289" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
-<rect x="56" y="298" width="780" height="19" rx="0" fill="#071d41" stroke="#b9c9e8" stroke-width="1.0" opacity="1.0"/>
-<text x="62" y="311" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">NO.</text>
-<text x="142" y="311" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">TITLE</text>
-<text x="702" y="311" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">NOTATION</text>
-<rect x="56" y="317" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="330" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-000</text>
-<text x="142" y="330" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Drawing index, legend, how to read a sheet</text>
-<text x="702" y="330" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">index</text>
-<rect x="56" y="336" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="349" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-001</text>
-<text x="142" y="349" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">General arrangement — the layer ladder (inboard profile)</text>
-<text x="702" y="349" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">GA / OV-1</text>
-<rect x="56" y="355" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="368" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-100</text>
-<text x="142" y="368" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Primitive and function atlas — ops → F1–F12 → primitives (large sheet)</text>
-<text x="702" y="368" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">atlas / SV-4</text>
-<rect x="56" y="374" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="387" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-101</text>
-<text x="142" y="387" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Cryptographic primitive library — parts list</text>
-<text x="702" y="387" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">exploded + BoM</text>
-<rect x="56" y="393" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="406" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-102</text>
-<text x="142" y="406" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">EVM primitives and the gas schedule the registries pay</text>
-<text x="702" y="406" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">exploded + BoM</text>
-<rect x="56" y="412" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="425" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-103</text>
-<text x="142" y="425" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-1056 registry — section through the engine</text>
-<text x="702" y="425" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="431" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="444" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-104</text>
-<text x="142" y="444" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">The basic digital-ID set — IMinimalSSI F1–F12 and catalogue ops</text>
-<text x="702" y="444" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-4 / CV-2</text>
-<rect x="56" y="450" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="463" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-105</text>
-<text x="142" y="463" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">CVIN-Combined hybrid — section through the thesis engine</text>
-<text x="702" y="463" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="469" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="482" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-106</text>
-<text x="142" y="482" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Nine substrates — comparative sections, state model, create gas</text>
-<text x="702" y="482" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">comparative</text>
-<rect x="56" y="488" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="501" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-107</text>
-<text x="142" y="501" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-721 vehicle NFT — section</text>
-<text x="702" y="501" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="507" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="520" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-108</text>
-<text x="142" y="520" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-725 basic proxy — section</text>
-<text x="702" y="520" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="526" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="539" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-109</text>
-<text x="142" y="539" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-725 X+Y smart account — section</text>
-<text x="702" y="539" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="545" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="558" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-110</text>
-<text x="142" y="558" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-735 claim holder — section</text>
-<text x="702" y="558" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="564" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="577" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-111</text>
-<text x="142" y="577" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-1155 soulbound credentials — section</text>
-<text x="702" y="577" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="583" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="596" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-112</text>
-<text x="142" y="596" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-4337 account + minimal EntryPoint — section</text>
-<text x="702" y="596" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="602" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="615" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-113</text>
-<text x="142" y="615" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">LSP8 identifiable asset (minimal) — section</text>
-<text x="702" y="615" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
-<rect x="56" y="621" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="634" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-201</text>
-<text x="142" y="634" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">DID resolution assembly — did:ethr event walk</text>
-<text x="702" y="634" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">schematic</text>
-<rect x="56" y="640" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="653" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-202</text>
-<text x="142" y="653" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Verifiable credential — structure and six-stage verify pipeline</text>
-<text x="702" y="653" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">structure + IDEF0</text>
-<rect x="56" y="659" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="672" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-203</text>
-<text x="142" y="672" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Selective disclosure and presentation — challenge / domain binding</text>
-<text x="702" y="672" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">schematic</text>
-<rect x="56" y="678" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="691" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-204</text>
-<text x="142" y="691" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">MOBI VID I birth certificate — VIN privacy data flow</text>
-<text x="702" y="691" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">DFD</text>
-<rect x="56" y="697" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="710" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-205</text>
-<text x="142" y="710" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">MOBI VID II lifecycle event and on-chain attestation</text>
-<text x="702" y="710" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">detail + sequence</text>
-<rect x="56" y="716" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="729" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-301</text>
-<text x="142" y="729" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — vehicle birth registration</text>
-<text x="702" y="729" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
-<rect x="56" y="735" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="748" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-302</text>
-<text x="142" y="748" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — V2V BSM verification at 10 Hz, freshness-k cache</text>
-<text x="702" y="748" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
-<rect x="56" y="754" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="767" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-303</text>
-<text x="142" y="767" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — ownership transfer and key rotation</text>
-<text x="702" y="767" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
-<rect x="56" y="773" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="786" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-304</text>
-<text x="142" y="786" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">State machine — vehicle identity over its life</text>
-<text x="702" y="786" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">UML state</text>
-<rect x="56" y="792" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="805" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-401</text>
-<text x="142" y="805" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Threat model — adversaries, trust bulkheads, security goals</text>
-<text x="702" y="805" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">hull integrity</text>
-<rect x="56" y="811" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="824" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-402</text>
-<text x="142" y="824" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Security-guarantee inheritance — ledger gives, application adds</text>
-<text x="702" y="824" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">inheritance ladder</text>
-<rect x="56" y="830" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="843" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-403</text>
-<text x="142" y="843" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Attack matrix — 54 cells, 43/43 applicable defended</text>
-<text x="702" y="843" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">matrix</text>
-<rect x="56" y="849" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="862" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-501</text>
-<text x="142" y="862" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Gas ladder — create-identity cost, ten substrates</text>
-<text x="702" y="862" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">instrument panel</text>
-<rect x="56" y="868" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="881" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-502</text>
-<text x="142" y="881" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Latency budget — J2945/1, P*(f), freshness-k curve</text>
-<text x="702" y="881" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">instrument panel</text>
-<rect x="56" y="887" width="780" height="19" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="900" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-601</text>
-<text x="142" y="900" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Deployment and test harness — the shipyard</text>
-<text x="702" y="900" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-1 / wiring</text>
-<line x1="136" y1="298" x2="136" y2="906" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<line x1="696" y1="298" x2="696" y2="906" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="1572" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="end" letter-spacing="2">BP-000  REV E</text>
+<text x="56" y="278" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">DRAWING INDEX</text>
+<line x1="56" y1="283" x2="166.5" y2="283" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
+<rect x="56" y="292" width="780" height="15" rx="0" fill="#071d41" stroke="#b9c9e8" stroke-width="1.0" opacity="1.0"/>
+<text x="62" y="301" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">NO.</text>
+<text x="142" y="301" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">TITLE</text>
+<text x="702" y="301" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">NOTATION</text>
+<rect x="56" y="307" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="316" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-000</text>
+<text x="142" y="316" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Drawing index, legend, how to read a sheet</text>
+<text x="702" y="316" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">index</text>
+<rect x="56" y="322" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="331" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-001</text>
+<text x="142" y="331" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">General arrangement — the layer ladder (inboard profile)</text>
+<text x="702" y="331" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">GA / OV-1</text>
+<rect x="56" y="337" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="346" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-100</text>
+<text x="142" y="346" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Primitive and function atlas — ops → F1–F12 → primitives (large sheet)</text>
+<text x="702" y="346" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">atlas / SV-4</text>
+<rect x="56" y="352" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="361" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-101</text>
+<text x="142" y="361" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Cryptographic primitive library — parts list</text>
+<text x="702" y="361" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">exploded + BoM</text>
+<rect x="56" y="367" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="376" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-102</text>
+<text x="142" y="376" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">EVM primitives and the gas schedule the registries pay</text>
+<text x="702" y="376" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">exploded + BoM</text>
+<rect x="56" y="382" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="391" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-103</text>
+<text x="142" y="391" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-1056 registry — section through the engine</text>
+<text x="702" y="391" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="397" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="406" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-104</text>
+<text x="142" y="406" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">The basic digital-ID set — IMinimalSSI F1–F12 and catalogue ops</text>
+<text x="702" y="406" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-4 / CV-2</text>
+<rect x="56" y="412" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-105</text>
+<text x="142" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">CVIN-Combined hybrid — section through the thesis engine</text>
+<text x="702" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="427" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="436" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-106</text>
+<text x="142" y="436" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Nine substrates — comparative sections, state model, create gas</text>
+<text x="702" y="436" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">comparative</text>
+<rect x="56" y="442" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="451" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-107</text>
+<text x="142" y="451" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-721 vehicle NFT — section</text>
+<text x="702" y="451" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="457" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="466" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-108</text>
+<text x="142" y="466" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-725 basic proxy — section</text>
+<text x="702" y="466" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="472" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="481" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-109</text>
+<text x="142" y="481" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-725 X+Y smart account — section</text>
+<text x="702" y="481" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="487" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="496" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-110</text>
+<text x="142" y="496" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-735 claim holder — section</text>
+<text x="702" y="496" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="502" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="511" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-111</text>
+<text x="142" y="511" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-1155 soulbound credentials — section</text>
+<text x="702" y="511" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="517" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="526" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-112</text>
+<text x="142" y="526" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-4337 account + minimal EntryPoint — section</text>
+<text x="702" y="526" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="532" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="541" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-113</text>
+<text x="142" y="541" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">LSP8 identifiable asset (minimal) — section</text>
+<text x="702" y="541" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">section / detail</text>
+<rect x="56" y="547" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="556" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-201</text>
+<text x="142" y="556" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">DID resolution assembly — did:ethr event walk</text>
+<text x="702" y="556" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">schematic</text>
+<rect x="56" y="562" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="571" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-202</text>
+<text x="142" y="571" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Verifiable credential — structure and six-stage verify pipeline</text>
+<text x="702" y="571" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">structure + IDEF0</text>
+<rect x="56" y="577" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="586" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-203</text>
+<text x="142" y="586" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Selective disclosure and presentation — challenge / domain binding</text>
+<text x="702" y="586" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">schematic</text>
+<rect x="56" y="592" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="601" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-204</text>
+<text x="142" y="601" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">MOBI VID I birth certificate — VIN privacy data flow</text>
+<text x="702" y="601" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">DFD</text>
+<rect x="56" y="607" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="616" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-205</text>
+<text x="142" y="616" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">MOBI VID II lifecycle event and on-chain attestation</text>
+<text x="702" y="616" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">detail + sequence</text>
+<rect x="56" y="622" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="631" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-301</text>
+<text x="142" y="631" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — vehicle birth registration</text>
+<text x="702" y="631" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="637" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="646" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-302</text>
+<text x="142" y="646" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — V2V BSM verification at 10 Hz, freshness-k cache</text>
+<text x="702" y="646" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="652" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="661" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-303</text>
+<text x="142" y="661" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — ownership transfer and key rotation</text>
+<text x="702" y="661" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="667" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="676" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-304</text>
+<text x="142" y="676" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">State machine — vehicle identity over its life</text>
+<text x="702" y="676" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">UML state</text>
+<rect x="56" y="682" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="691" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-305</text>
+<text x="142" y="691" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — regular maintenance (UC 2)</text>
+<text x="702" y="691" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="697" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="706" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-306</text>
+<text x="142" y="706" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — insurance claim after an accident (UC 4)</text>
+<text x="702" y="706" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="712" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="721" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-307</text>
+<text x="142" y="721" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — manufacturer recall across a fleet (UC 5)</text>
+<text x="702" y="721" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="727" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="736" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-308</text>
+<text x="142" y="736" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — cross-border import with presentation (UC 6)</text>
+<text x="702" y="736" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="742" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="751" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-309</text>
+<text x="142" y="751" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — fleet management (UC 7)</text>
+<text x="702" y="751" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="757" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="766" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-310</text>
+<text x="142" y="766" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — emissions testing and renewal (UC 8)</text>
+<text x="702" y="766" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="772" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="781" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-311</text>
+<text x="142" y="781" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — theft and recovery (UC 9)</text>
+<text x="702" y="781" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="787" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="796" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-312</text>
+<text x="142" y="796" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — autonomous-vehicle data sharing (UC 10)</text>
+<text x="702" y="796" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="802" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="811" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-313</text>
+<text x="142" y="811" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — dealership trade-in and resale (UC 11)</text>
+<text x="702" y="811" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="817" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="826" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-314</text>
+<text x="142" y="826" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Sequence — end-of-life decommission (UC 12)</text>
+<text x="702" y="826" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-10c</text>
+<rect x="56" y="832" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="841" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-401</text>
+<text x="142" y="841" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Threat model — adversaries, trust bulkheads, security goals</text>
+<text x="702" y="841" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">hull integrity</text>
+<rect x="56" y="847" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="856" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-402</text>
+<text x="142" y="856" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Security-guarantee inheritance — ledger gives, application adds</text>
+<text x="702" y="856" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">inheritance ladder</text>
+<rect x="56" y="862" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="871" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-403</text>
+<text x="142" y="871" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Attack matrix — 54 cells, 43/43 applicable defended</text>
+<text x="702" y="871" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">matrix</text>
+<rect x="56" y="877" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="886" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-501</text>
+<text x="142" y="886" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Gas ladder — create-identity cost, ten substrates</text>
+<text x="702" y="886" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">instrument panel</text>
+<rect x="56" y="892" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="901" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-502</text>
+<text x="142" y="901" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Latency budget — J2945/1, P*(f), freshness-k curve</text>
+<text x="702" y="901" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">instrument panel</text>
+<rect x="56" y="907" width="780" height="15" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="916" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-601</text>
+<text x="142" y="916" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Deployment and test harness — the shipyard</text>
+<text x="702" y="916" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-1 / wiring</text>
+<line x1="136" y1="292" x2="136" y2="922" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<line x1="696" y1="292" x2="696" y2="922" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="870" y="190" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">LEGEND — LINE AND SYMBOL CONVENTIONS</text>
 <line x1="870" y1="195" x2="1176.0" y2="195" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
 <line x1="870" y1="220" x2="960" y2="220" stroke="#f2f6ff" stroke-width="2.4" opacity="1.0"/>
@@ -260,7 +300,7 @@
 <text x="54" y="178" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   / untrusted or adversary-reachable.</text>
 <text x="54" y="192" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">4. Balloon ③ on this sheet is BP-xxx/③ when cited from</text>
 <text x="54" y="206" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   another sheet.</text>
-<rect x="1134" y="46" width="420" height="110" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<rect x="1134" y="46" width="420" height="128" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="1142" y="60" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="2">REVISIONS</text>
 <line x1="1134" y1="66" x2="1554" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1142" y="79" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">REV</text>
@@ -278,8 +318,11 @@
 <text x="1142" y="151" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">D</text>
 <text x="1184" y="151" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">INDEX: BP-100, BP-107…113; LAYOUT</text>
 <text x="1464" y="151" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-11-30</text>
-<line x1="1178" y1="66" x2="1178" y2="156" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
-<line x1="1458" y1="66" x2="1458" y2="156" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1142" y="169" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">E</text>
+<text x="1184" y="169" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">INDEX: BP-305…314</text>
+<text x="1464" y="169" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-11-30</text>
+<line x1="1178" y1="66" x2="1178" y2="174" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<line x1="1458" y1="66" x2="1458" y2="174" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 
 <rect x="1034" y="782" width="520" height="48" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.0" opacity="0.95"/>
 <text x="1042" y="795" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="1">REFERENCE DOCUMENTS / SOURCE OF TRUTH</text>
@@ -295,7 +338,7 @@
 <text x="1342" y="861" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">BP-000</text>
 <text x="1042" y="878" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">TITLE</text>
 <text x="1042" y="894" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">DRAWING INDEX, LEGEND AND HOW TO READ A SHEET</text>
-<text x="1042" y="908" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">Set: CVIN-SSI identity system, 31 sheets</text>
+<text x="1042" y="908" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">Set: CVIN-SSI identity system, 41 sheets</text>
 <text x="1040" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DRAWN</text>
 <text x="1040" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">N. PRAKASH</text>
 <line x1="1144" y1="914" x2="1144" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
@@ -312,6 +355,6 @@
 <text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
 <line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
-<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1 OF 31</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1 OF 41</text>
 <line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 </svg>
