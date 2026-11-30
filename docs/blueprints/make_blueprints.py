@@ -32,8 +32,9 @@ def builders():
     import sheets_300 as s300
     import sheets_400 as s400
     import sheets_500 as s500
+    import sheets_sections as ssec
     out = []
-    for mod in (s000, satl, s100, s200, s300, s400, s500):
+    for mod in (s000, satl, s100, ssec, s200, s300, s400, s500):
         out.extend(mod.SHEETS)
     return out
 
