@@ -49,6 +49,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [verifiable-credentials/tests/, vc-layer]
   - [mobi-vid/tests/, mobi-vid]
   - [cv2x-testbed/tests/test_x1_toll_corridor, scenario-x1]  # composed scenario X1 (docs/research-expansion)
+  - [cv2x-testbed/tests/test_x4_dual_stack, scenario-x4]       # composed scenario X4 (docs/research-expansion)
   - [cv2x-testbed/tests/test_pki_certificate_chain, baseline-pki]
   - [cv2x-testbed/tests/test_lifecycle_parity, baseline-centralized]
   - [cv2x-testbed/tests/test_mobi_vid_verify, mobi-vid]
@@ -154,6 +155,7 @@ file_op_defaults:           # applied when no op rule fires
   - [L2-identity-system/scenarios/, misc]
   - [test_x1_toll_corridor, misc]
   - [test_steward, misc]
+  - [test_x4_dual_stack, M3]
   - [5_zkp-agent-identity, K11]
   - [test_sumo_replay_cache, M3]
   - [test_vin_cipher, K11]

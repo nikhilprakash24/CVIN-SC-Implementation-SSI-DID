@@ -32,6 +32,7 @@
     "cv2x-testbed/sumo/run_v2v_stats.py": {"inputs": ["@testbed-chain", "cv2x-testbed/sumo/sumo_identity_integration.py"], "results": ["cv2x-testbed/sumo/results/v2v_latency_stats"]},
     "cv2x-testbed/sumo/run_infra_stats.py": {"inputs": ["@testbed-chain"], "results": ["cv2x-testbed/sumo/results/infrastructure_"]},
     "cv2x-testbed/sumo/run_verify_scaling.py": {"inputs": [], "results": ["4_comparison-framework/results/scaling_verify"]},
+    "cv2x-testbed/sumo/run_dual_stack_sweep.py": {"inputs": ["@testbed-chain"], "results": ["cv2x-testbed/sumo/results/dual_stack/"]},
     "cv2x-testbed/sumo/render_trace.py": {"inputs": [], "results": ["cv2x-testbed/sumo/results/figures/"]},
     "cv2x-testbed/scripts/experiment_pki_vs_erc1056.py": {"inputs": ["@testbed-chain"], "results": ["cv2x-testbed/results/pki_vs_erc1056"]},
     "cv2x-testbed/scripts/experiment_freshness_k.py": {"inputs": ["@testbed-chain"], "results": ["cv2x-testbed/results/freshness_k"]},
