@@ -17,9 +17,10 @@ counts:
   demo:F:pass: 92
   py:A:asserted: 38
   py:D:asserted: 20
-  py:F:asserted: 85
-  py:I:asserted: 6
-  py:N:asserted: 40
+  py:F:asserted: 91
+  py:I:asserted: 17
+  py:N:asserted: 42
+  py:S:asserted: 1
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
@@ -7870,6 +7871,18 @@ tests:
   title: check fires on stale data
   mapped_by: class path:test_figures_check; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
   source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-M3-N-00eca9ab
+  layer: py
+  sut: pipeline
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:64
+  title: a budget that cannot be met returns the floor and no critical messages returns none
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
+  source: docs/testing/unit_rules.yaml
 - id: TC-pipeline-pipeline-stats-D-1869405d
   layer: py
   sut: pipeline
@@ -8035,6 +8048,39 @@ tests:
   title: check passes on current data
   mapped_by: class path:test_figures_check; op file:test_figures_check
   source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-F-05e1f96d
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:48
+  title: headroom is capped by utilisation
+  mapped_by: class default; op file:test_cav_queue
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-F-2c952826
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:56
+  title: headroom falls when first contacts carry an extra cost
+  mapped_by: class default; op file:test_cav_queue
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-F-99e03aa1
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:19
+  title: sojourn matches a hand computed queue
+  mapped_by: class default; op file:test_cav_queue
+  source: docs/testing/unit_rules.yaml
 - id: TC-pipeline-pipeline-stats-F-aba47fc2
   layer: L2u
   sut: pipeline
@@ -8046,6 +8092,28 @@ tests:
   title: normalCdf is symmetric and monotone
   mapped_by: class default; op title:rpc snapshot|benchmark uses|untimed|normalCdf|mann|percentile|bootstrap
   source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-F-bd534d71
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:41
+  title: headroom of a periodic stream is the analytic value
+  mapped_by: class default; op file:test_cav_queue
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-F-cacb1f2f
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:25
+  title: an idle server adds no wait
+  mapped_by: class default; op file:test_cav_queue
+  source: docs/testing/unit_rules.yaml
 - id: TC-pipeline-pipeline-stats-F-f394a5f9
   layer: L2u
   sut: pipeline
@@ -8056,6 +8124,17 @@ tests:
   location: 1_blockchain-identity/test/benchmarks/stats.test.js:6
   title: normalCdf matches standard normal reference values
   mapped_by: class default; op title:rpc snapshot|benchmark uses|untimed|normalCdf|mann|percentile|bootstrap
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-F-f96f646f
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:70
+  title: meets is monotone in the slowdown
+  mapped_by: class default; op file:test_cav_queue
   source: docs/testing/unit_rules.yaml
 - id: TC-pipeline-pipeline-stats-L-acfc75ba
   layer: L2u
@@ -8078,6 +8157,29 @@ tests:
   location: 1_blockchain-identity/test/benchmarks/stats.test.js:32
   title: percentile interpolates linearly
   mapped_by: class title:latenc|throughput|p95|percentile|bootstrap|mann|timing; op title:rpc snapshot|benchmark uses|untimed|normalCdf|mann|percentile|bootstrap
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-N-71b1b826
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:36
+  title: unsorted arrivals are refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_cav_queue
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-S-550699f0
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: S
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:30
+  title: slowdown scales service and extra is not scaled
+  mapped_by: class title:scale|scaling|O\(1\)|grows|history length|slope; op file:test_cav_queue
   source: docs/testing/unit_rules.yaml
 - id: TC-py-aggregator-checks-equal-reading-is-not-a-rollback
   layer: SSI
@@ -11617,6 +11719,28 @@ tests:
   title: defaults are on
   mapped_by: class default; op describe:freshness|refresh|probe|staleness|chain.?time|clock
   source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-K12-I-49022d5b
+  layer: py
+  sut: v2v-path
+  op: K12
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:96
+  title: c1 revocation is bounded by the refresh interval
+  mapped_by: class path:test_cav_scenarios; op title:freshness|refresh|probe|staleness|chain.?time|clock
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-K12-I-6e7cdc0e
+  layer: py
+  sut: v2v-path
+  op: K12
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:68
+  title: refresh every must be a positive integer
+  mapped_by: class path:test_cav_scenarios; op title:freshness|refresh|probe|staleness|chain.?time|clock
+  source: docs/testing/unit_rules.yaml
 - id: TC-v2v-path-K12-N-9727b998
   layer: py
   sut: v2v-path
@@ -11757,6 +11881,83 @@ tests:
   title: signed bytes cover timestamp
   mapped_by: class default; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
   source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-M3-I-0e22f0c3
+  layer: py
+  sut: v2v-path
+  op: M3
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:53
+  title: every scenario has a main arm and every critical class a sourced budget
+  mapped_by: class path:test_cav_scenarios; op file:test_cav_scenarios
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-M3-I-35668706
+  layer: py
+  sut: v2v-path
+  op: M3
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:113
+  title: c3 spat is delivered and each forgery is refused for its own reason
+  mapped_by: class path:test_cav_scenarios; op file:test_cav_scenarios
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-M3-I-95a333a9
+  layer: py
+  sut: v2v-path
+  op: M3
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:104
+  title: c2 warning reaches the followers and replays are refused
+  mapped_by: class path:test_cav_scenarios; op file:test_cav_scenarios
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-M3-I-a5b4b987
+  layer: py
+  sut: v2v-path
+  op: M3
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:134
+  title: 'c4 without the identity check the intruder is granted — The counterfactual: the refusals above are the identity check''s doing.'
+  mapped_by: class path:test_cav_scenarios; op file:test_cav_scenarios
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-M3-I-b26b072d
+  layer: py
+  sut: v2v-path
+  op: M3
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:157
+  title: c6 grid load and replay flood
+  mapped_by: class path:test_cav_scenarios; op file:test_cav_scenarios
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-M3-I-bf0920d8
+  layer: py
+  sut: v2v-path
+  op: M3
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:148
+  title: c5 merge is agreed and forged answers are refused
+  mapped_by: class path:test_cav_scenarios; op file:test_cav_scenarios
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-M3-I-ccd615e2
+  layer: py
+  sut: v2v-path
+  op: M3
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:124
+  title: c4 preemption is granted to the emergency vehicle only
+  mapped_by: class path:test_cav_scenarios; op file:test_cav_scenarios
+  source: docs/testing/unit_rules.yaml
 - id: TC-v2v-path-M3-N-01844774
   layer: py
   sut: v2v-path
@@ -11888,6 +12089,28 @@ tests:
   title: standard future rejected
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-V5-I-2f9efea2
+  layer: py
+  sut: v2v-path
+  op: V5
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:76
+  title: c1 platoon join ghost and revocation
+  mapped_by: class path:test_cav_scenarios; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-v2v-path-V5-I-690e5f63
+  layer: py
+  sut: v2v-path
+  op: V5
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_scenarios.py:141
+  title: c4 a revoked role stops being granted
+  mapped_by: class path:test_cav_scenarios; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
   source: docs/testing/unit_rules.yaml
 - id: TC-vc-layer-K5-A-62f96549
   layer: py

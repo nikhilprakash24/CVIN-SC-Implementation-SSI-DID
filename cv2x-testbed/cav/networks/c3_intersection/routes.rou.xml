@@ -1,0 +1,16 @@
+<routes>
+    <!-- C3: a four-leg signalised intersection; each approach carries 600 veh/h (400 straight, 100 left, 100 right). -->
+    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="8.0" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="13.89"/>
+    <flow id="ns" type="car" from="n2c" to="c2s" begin="0" end="120" vehsPerHour="400" departLane="best" departSpeed="max"/>
+    <flow id="nl" type="car" from="n2c" to="c2e" begin="0" end="120" vehsPerHour="100" departLane="best" departSpeed="max"/>
+    <flow id="nr" type="car" from="n2c" to="c2w" begin="0" end="120" vehsPerHour="100" departLane="best" departSpeed="max"/>
+    <flow id="ss" type="car" from="s2c" to="c2n" begin="0" end="120" vehsPerHour="400" departLane="best" departSpeed="max"/>
+    <flow id="sl" type="car" from="s2c" to="c2w" begin="0" end="120" vehsPerHour="100" departLane="best" departSpeed="max"/>
+    <flow id="sr" type="car" from="s2c" to="c2e" begin="0" end="120" vehsPerHour="100" departLane="best" departSpeed="max"/>
+    <flow id="es" type="car" from="e2c" to="c2w" begin="0" end="120" vehsPerHour="400" departLane="best" departSpeed="max"/>
+    <flow id="el" type="car" from="e2c" to="c2n" begin="0" end="120" vehsPerHour="100" departLane="best" departSpeed="max"/>
+    <flow id="er" type="car" from="e2c" to="c2s" begin="0" end="120" vehsPerHour="100" departLane="best" departSpeed="max"/>
+    <flow id="ws" type="car" from="w2c" to="c2e" begin="0" end="120" vehsPerHour="400" departLane="best" departSpeed="max"/>
+    <flow id="wl" type="car" from="w2c" to="c2s" begin="0" end="120" vehsPerHour="100" departLane="best" departSpeed="max"/>
+    <flow id="wr" type="car" from="w2c" to="c2n" begin="0" end="120" vehsPerHour="100" departLane="best" departSpeed="max"/>
+</routes>
