@@ -15,11 +15,11 @@ counts:
   L4:F:pass: 19
   SSI:F:pass: 279
   demo:F:pass: 92
-  py:A:asserted: 38
-  py:D:asserted: 20
-  py:F:asserted: 89
+  py:A:asserted: 39
+  py:D:asserted: 21
+  py:F:asserted: 95
   py:I:asserted: 6
-  py:N:asserted: 40
+  py:N:asserted: 41
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
@@ -12085,6 +12085,106 @@ tests:
   location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:271
   title: single payToll and per-ticket cost in batches of 1, 10, 25
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-A-8b611994
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:74
+  title: tampered ssi signature is flagged and not acted on after cutover
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-D-0e1dea13
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: D
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:119
+  title: outcomes are deterministic by seed
+  mapped_by: class title:determinis|byte-identical|\bseed|artifact|provenance|snapshot|\bstamp; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-00c13e3f
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:126
+  title: h7 verdict rule is computed
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-668dbabe
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:109
+  title: cutover makes pki only fleet advisory
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-86a40567
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:42
+  title: shadow logs disagreement only when paths differ and costs both
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-8af75816
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:61
+  title: dual envelope carries both signatures and verifies
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-c110ee1d
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:38
+  title: policy decisions
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-V5-F-be6d0bf6
+  layer: py
+  sut: scenario-x4
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:96
+  title: shadow detects every injected revocation disagreement
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-V5-N-20f1239e
+  layer: py
+  sut: scenario-x4
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:86
+  title: revoked path fails before first contact
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
   source: docs/testing/unit_rules.yaml
 - id: TC-v2v-path-K12-A-11427cbb
   layer: py
