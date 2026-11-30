@@ -25,6 +25,11 @@ jobs:
       with:
         fetch-depth: 0   # check_stamps.py verifies the stamp-only commits from history (WM-2 A2)
 
+    - name: Setup Python 3.11 (the runner's system Python is 3.14, which the pinned coincurve lacks a wheel for; report 44)
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
@@ -91,6 +96,10 @@ jobs:
         python3 -m pip install --quiet -r "$GITHUB_WORKSPACE/ci/requirements-ci.txt"
         python3 docs/figures/make_dashboard_data.py --check
         python3 docs/testing/build_register.py --check
+        python3 docs/testing/build_register.py --check-complete
+        bash docs/testing/probe_check_complete.sh
+        python3 docs/testing/check_charters.py
+        python3 docs/testing/check_charters.py --probe
         python3 docs/testing/check_docs_numbers.py
         python3 docs/testing/check_claims.py --check
         bash docs/testing/probe_check_claims.sh
