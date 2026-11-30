@@ -10,9 +10,9 @@
   "abi": "1dda699bb354bfbc9bbb2f6e299d83b8f3e252f5ff148415525cd80a8d622711"
  },
  "5_zkp-agent-identity/contracts/ZkVinGate.sol:ZkVinGate": {
-  "creation": "a888c097060b51ba832d22efa899e68a5f153e05127f60f2a63af40a848eb3dc",
-  "runtime": "5d3113207da0a535434ca1414261bb1a5c3380eae347e1954542a75531ac72b2",
-  "abi": "ab61f26945ed95a6b3ce75ffb2bb6b8f668bf019c0819fd7d48f06ec0c449e59"
+  "creation": "ee920fb5b6757486f62d1c86d7dd66254038f12177d726c83c104e54a22048a4",
+  "runtime": "3bddc7649836586669d56b7f453ebaf86857b3d7fb0922263bde849f73c3b8e9",
+  "abi": "709ad28e9fc916636a9b35bd9fe6f80588f40af470b07cde68888f1bb2c73506"
  },
  "contracts/CVINCombined/CVINCombinedIdentity.sol:CVINCombinedIdentity": {
   "creation": "5efe152dacc0b0c5f8b41dfd9aeee1f332c6c28c84e2ae76f46b1ed47d531aa0",

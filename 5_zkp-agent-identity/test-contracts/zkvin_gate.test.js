@@ -6,6 +6,7 @@ const path = require("path");
 const req = require("module").createRequire(path.resolve(__dirname, "../../1_blockchain-identity/package.json"));
 const { expect } = req("chai");
 const { ethers } = req("hardhat");
+const { loadFixture } = req("@nomicfoundation/hardhat-network-helpers");
 
 const ARTIFACT = path.resolve(__dirname, "../../1_blockchain-identity/artifacts/contracts/ERC1056/EthereumDIDRegistry.sol/EthereumDIDRegistry.json");
 const FIX = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../fixtures/zkvin_proof.json"), "utf8"));
@@ -13,7 +14,10 @@ const SCH = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../fixtures/schn
 const INSURER = ethers.id("insurer:acme"), TOLL = ethers.id("toll:A");
 const ACTION = ethers.id("issue-policy-quote");
 
-async function deployAll() {
+// Deployed once on a fresh chain and restored from a snapshot for every test (loadFixture), so the gate always sits at
+// Hardhat account #0's third deployment: the address the fixture proofs' bindingChallenge was computed for.
+const deployAll = () => loadFixture(deployFresh);
+async function deployFresh() {
   const [owner, agent, stranger] = await ethers.getSigners();
   const art = JSON.parse(fs.readFileSync(ARTIFACT, "utf8"));
   const registry = await new ethers.ContractFactory(art.abi, art.bytecode, owner).deploy();
@@ -47,28 +51,29 @@ describe("ZK-VIN on chain (layer 5)", function () {
   });
 
   it("the same vehicle has a different, unlinkable nullifier in another scope", async function () {
-    const { gate, vehicle } = await deployAll();
+    const { gate, agent, vehicle } = await deployAll();
     const T = FIX.toll;
     expect(T.pub[0]).to.not.equal(P.pub[0]);
-    await expect(gate.admit(vehicle, TOLL, T.a, T.b, T.c, T.pub, ACTION)).to.emit(gate, "Admitted");
-    await expect(gate.admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ACTION)).to.emit(gate, "Admitted");
+    await expect(gate.connect(agent).admit(vehicle, TOLL, T.a, T.b, T.c, T.pub, ACTION)).to.emit(gate, "Admitted");
+    await expect(gate.connect(agent).admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ACTION)).to.emit(gate, "Admitted");
   });
 
   it("a proof made for one service cannot be used at another (scope bound)", async function () {
-    const { gate, vehicle } = await deployAll();
-    await expect(gate.admit(vehicle, TOLL, P.a, P.b, P.c, P.pub, ACTION))
+    const { gate, agent, vehicle } = await deployAll();
+    await expect(gate.connect(agent).admit(vehicle, TOLL, P.a, P.b, P.c, P.pub, ACTION))
       .to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(5);
   });
 
   it("rejects a proof against another identity's commitment, a changed root, threshold or challenge", async function () {
-    const { gate, stranger, vehicle } = await deployAll();
-    await expect(gate.admit(stranger.address, INSURER, P.a, P.b, P.c, P.pub, ACTION))
+    const { gate, agent, stranger, vehicle } = await deployAll();
+    await expect(gate.connect(agent).admit(stranger.address, INSURER, P.a, P.b, P.c, P.pub, ACTION))
       .to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(1);
     const s = (i, v) => { const p = [...P.pub]; p[i] = v; return p; };
-    await expect(gate.admit(vehicle, INSURER, P.a, P.b, P.c, s(2, "1"), ACTION)).to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(2);
-    await expect(gate.admit(vehicle, INSURER, P.a, P.b, P.c, s(3, "2019"), ACTION)).to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(3);
+    await expect(gate.connect(agent).admit(vehicle, INSURER, P.a, P.b, P.c, s(2, "1"), ACTION)).to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(2);
+    await expect(gate.connect(agent).admit(vehicle, INSURER, P.a, P.b, P.c, s(3, "2019"), ACTION)).to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(3);
+    // rotating the service nonce changes bindingChallenge, so every outstanding proof for the service is void
     await gate.setService(INSURER, FIX.request.scope, FIX.request.minModelYear, FIX.vehicle.region, 12345);
-    await expect(gate.admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ACTION)).to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(6);
+    await expect(gate.connect(agent).admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ACTION)).to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(6);
   });
 
   it("only the governor configures services; unknown services and a changed region are rejected", async function () {
@@ -77,18 +82,37 @@ describe("ZK-VIN on chain (layer 5)", function () {
     const { gate, stranger, vehicle } = await deployAll();
     await expect(gate.connect(stranger).setService(INSURER, FIX.request.scope, FIX.request.minModelYear, FIX.vehicle.region, FIX.request.challenge))
       .to.be.revertedWithCustomError(gate, "NotGovernor");
-    await expect(gate.admit(vehicle, ethers.id("no-such-service"), P.a, P.b, P.c, P.pub, ACTION))
+    await expect(gate.connect(stranger).admit(vehicle, ethers.id("no-such-service"), P.a, P.b, P.c, P.pub, ACTION))
       .to.be.revertedWithCustomError(gate, "UnknownService");
     const otherRegion = (BigInt(FIX.vehicle.region) + 1n).toString();
     await gate.setService(INSURER, FIX.request.scope, FIX.request.minModelYear, otherRegion, FIX.request.challenge);
-    await expect(gate.admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ACTION))
+    await expect(gate.connect(stranger).admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ACTION))
       .to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(4);
   });
 
+  it("binds each proof to one call: the fixture's challenge is bindingChallenge for its submitter and action", async function () {
+    const { gate, agent, vehicle } = await deployAll();
+    expect(await gate.getAddress()).to.equal(FIX.binding.gate);
+    expect(await gate.bindingChallenge(INSURER, vehicle, ACTION, agent.address)).to.equal(BigInt(P.pub[6]));
+    expect(await gate.bindingChallenge(TOLL, vehicle, ACTION, agent.address)).to.equal(BigInt(FIX.toll.pub[6]));
+  });
+
+  it("a proof copied from the mempool cannot be front-run: another submitter or another action is rejected", async function () {
+    // Before PR #24 the challenge was a fixed per-service value, so anyone could resubmit an observed proof with
+    // their own action and spend the vehicle's nullifier for the scope.
+    const { gate, agent, stranger, vehicle } = await deployAll();
+    await expect(gate.connect(stranger).admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ACTION))
+      .to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(6);
+    await expect(gate.connect(agent).admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ethers.id("transfer-everything")))
+      .to.be.revertedWithCustomError(gate, "SignalMismatch").withArgs(6);
+    // the nullifier is untouched, so the intended call still succeeds
+    await expect(gate.connect(agent).admit(vehicle, INSURER, P.a, P.b, P.c, P.pub, ACTION)).to.emit(gate, "Admitted");
+  });
+
   it("rejects a tampered proof whose signals all match", async function () {
-    const { gate, vehicle } = await deployAll();
+    const { gate, agent, vehicle } = await deployAll();
     const badA = [P.a[0], (BigInt(P.a[1]) + 1n).toString()];
-    await expect(gate.admit(vehicle, INSURER, badA, P.b, P.c, P.pub, ACTION)).to.be.reverted;
+    await expect(gate.connect(agent).admit(vehicle, INSURER, badA, P.b, P.c, P.pub, ACTION)).to.be.reverted;
   });
 
   it("only the identity's ERC-1056 owner anchors; after an ownership transfer the old owner cannot", async function () {

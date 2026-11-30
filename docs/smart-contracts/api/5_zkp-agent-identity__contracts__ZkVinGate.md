@@ -68,8 +68,8 @@ Identity-dependent transaction gate: admits an action for an ERC-1056 identity o
 - **standard:** ERC-1056 Ethereum Lightweight Identity (https://github.com/ethereum/EIPs/issues/1056)
 - **standard:** Poseidon hash (https://eprint.iacr.org/2019/458)
 - **security:** Verifier keys come from an INSECURE single-party trusted setup with fixed entropy (circuits/build_circuit.sh): anyone can forge proofs. Research artefact only.
-- **security:** `action` and `serviceId` are not bound into the proof: a mempool observer can front-run `admit` with the same proof and a different action (or a service with identical parameters), spending the nullifier.
-- **security:** `challenge` is static per service (a session parameter, not a fresh nonce); replay is stopped only by the nullifier.
+- **security:** Fixed (PR #24): the proof's public `challenge` must equal {bindingChallenge}, a hash of this gate, the chain, `serviceId`, the service nonce, `identity`, `action` and `msg.sender`. A proof copied from the mempool therefore fails for any other submitter, action, identity, service or gate (SignalMismatch(6)); before the fix a front-runner could resubmit it with another action and spend the nullifier. No circuit change: `challenge` was already a constrained public input.
+- **security:** A proof is single-use per (submitter, action): the prover must know who submits it and what for. Replay is still stopped by the nullifier.
 - **security:** A nullifier is never cleared: one admission per (salt, scope); a second needs re-anchoring with a new salt.
 - **security:** No AR-6 equivalent: after an ERC-1056 ownership transfer the previous owner's commitment stays valid until the new owner re-anchors.
 - **security:** Groth16 proofs are malleable; replay protection is correctly keyed on the nullifier, not on proof bytes.
@@ -125,7 +125,26 @@ Creates or overwrites a service policy (always active).
 | `scope` | `uint256` | Nullifier scope. |
 | `minModelYear` | `uint256` | Minimum model year. |
 | `region` | `uint256` | Required region code. |
-| `challenge` | `uint256` | Challenge the proof must carry. |
+| `challenge` | `uint256` | Service nonce mixed into {bindingChallenge}; rotating it invalidates outstanding proofs. |
+
+#### `bindingChallenge`
+
+```solidity
+function bindingChallenge(bytes32 serviceId, address identity, bytes32 action, address submitter) public view returns (uint256)
+```
+
+The challenge a proof for this call must carry in public signal 6.
+
+*Dev:* keccak256(abi.encode(address(this), block.chainid, serviceId, services[serviceId].challenge, identity, action, submitter)) reduced modulo the BN254 scalar field. The service's stored `challenge` acts as a per-service nonce: the governor rotating it invalidates every outstanding proof for that service. Provers compute this off chain (scripts/prove_and_verify.js) or call it as a view.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `serviceId` | `bytes32` | The service the proof is for. |
+| `identity` | `address` | The ERC-1056 identity whose commitment the proof opens. |
+| `action` | `bytes32` | The action the admission authorises (emitted in Admitted). |
+| `submitter` | `address` | The address that will call {admit} (its msg.sender). |
+
+**Returns:** The field element the proof's `challenge` public input must equal.
 
 #### `admit`
 
@@ -176,7 +195,7 @@ Emitted when the governor creates or overwrites a service.
 | `scope` | `uint256` | Nullifier scope. |
 | `minModelYear` | `uint256` | Minimum model year the proof must satisfy. |
 | `region` | `uint256` | Required region code. |
-| `challenge` | `uint256` | Challenge the proof must carry. |
+| `challenge` | `uint256` | Service nonce mixed into {bindingChallenge}; rotating it invalidates outstanding proofs. |
 
 #### `Admitted`
 

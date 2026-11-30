@@ -47,9 +47,10 @@ Details and line refs are in each doc. Highlights:
 - Stub/partial implementations: `CVIN_DID_ERC725` (`execute` only emits, `approve` is empty), LSP8 subset (no LSP1 hooks/operators/ERC-165), minimal 4337 EntryPoint.
 - Spec deviations: hashed attribute/delegate names in the ERC-1056 wrappers and MOBI (invisible to a stock did:ethr resolver); 1155 transfers always revert (soulbound).
 - Security caveats, re-checked for exploitability in Phase 3 (see [06 – Security review](06-security-review.md)):
-  - **Fixed:** the re-entrancy window in `CVINVehicleNFT.mintVehicle` (a manufacturer-role receiver could mint one VIN twice; there is now a regression test).
+  - **Fixed:**
+    - the re-entrancy window in `CVINVehicleNFT.mintVehicle` (a manufacturer-role receiver could mint one VIN twice; there is now a regression test);
+    - `ZkVinGate` front-running: a copied proof could be resubmitted with another action to burn the nullifier. The proof's challenge is now bound to the submitter and action, with no circuit change.
   - **Open, documented:**
-    - `ZkVinGate`'s action is not bound into the proof, so a copied proof can be front-run and burn the nullifier (griefing). The fix needs a circuit change.
     - Groth16 single-party setup.
     - The 4337 guardian can take over instantly (a recovery-design choice).
   - **Not exploitable:**

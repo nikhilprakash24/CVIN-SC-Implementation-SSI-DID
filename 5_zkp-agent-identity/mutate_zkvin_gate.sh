@@ -29,7 +29,9 @@ mfr_root_unchecked|        if (pub[MFR_ROOT] != mfrRoot) revert SignalMismatch(M
 min_year_unchecked|        if (pub[MIN_YEAR] != s.minModelYear) revert SignalMismatch(MIN_YEAR);|
 region_unchecked|        if (pub[REGION] != s.region) revert SignalMismatch(REGION);|
 scope_unchecked|        if (pub[SCOPE] != s.scope) revert SignalMismatch(SCOPE);|
-challenge_unchecked|        if (pub[CHALLENGE] != s.challenge) revert SignalMismatch(CHALLENGE);|
+challenge_unchecked|        if (pub[CHALLENGE] != bindingChallenge(serviceId, identity, action, msg.sender)) revert SignalMismatch(CHALLENGE);|
+binding_ignores_submitter|        if (pub[CHALLENGE] != bindingChallenge(serviceId, identity, action, msg.sender)) revert SignalMismatch(CHALLENGE);|        if (pub[CHALLENGE] != bindingChallenge(serviceId, identity, action, 0x70997970C51812dc3A010C7d01b50e0d17dc79C8)) revert SignalMismatch(CHALLENGE);
+binding_ignores_action|            keccak256(abi.encode(address(this), block.chainid, serviceId, services[serviceId].challenge, identity, action, submitter))|            keccak256(abi.encode(address(this), block.chainid, serviceId, services[serviceId].challenge, identity, bytes32(0x0), submitter))
 nullifier_reuse|        if (nullifierUsed[s.scope][pub[NULLIFIER]]) revert NullifierUsed();|
 proof_unchecked|        if (!verifier.verifyProof(a, b, c, pub)) revert InvalidProof();|
 nullifier_not_spent|        nullifierUsed[s.scope][pub[NULLIFIER]] = true;|
