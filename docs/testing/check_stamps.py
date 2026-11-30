@@ -125,6 +125,40 @@ KNOWN_STALE = {
         "WM-2 C3 ran #32's and #37's configurations at their own code by design (#52)",
     "cv2x-testbed/results/freshness_k_samehost/r*_full.json": "same-host replicates at their own code (#55)",
     "cv2x-testbed/results/freshness_k_samehost/r*_probe.json": "same-host replicates at their own code (#55)",
+    "1_blockchain-identity/results/metrics/latest/meta.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "1_blockchain-identity/results/metrics-rpc/latest/meta.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/infrastructure_gas_runs/run_*.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/gas_benchmark.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/gas_benchmark_stats.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/infrastructure_gas.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/mobi_vid_backends.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/pseudonym_pool.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/scaling_lifetime.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/scaling_marginal.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/security-analysis/results/attack_results.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/security-analysis/results/onchain_security.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/security-analysis/results/security_matrix.json":
+        "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "4_comparison-framework/results/w3c_compliance.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/sumo/results/infrastructure_revocation.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/sumo/results/infrastructure_stats.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/sumo/results/v2v_latency_stats.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
 }
 COMMENT_LINE = r"^\s*(//|/\*|\*|\*/)|^\s*$"
 
