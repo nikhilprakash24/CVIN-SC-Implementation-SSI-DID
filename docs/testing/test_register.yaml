@@ -5,7 +5,7 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 38
+  L2u:A:asserted: 54
   L2u:F:asserted: 127
   L2u:G:asserted: 38
   L2u:L:asserted: 2
@@ -1524,6 +1524,184 @@ tests:
   steps: 10
   location: sandbox/options/cvin-combined/demos/vin-linkage.js
   source: sandbox/grand/report/demos.json
+- id: TC-eip712-p1-K5-A-943d0e79
+  layer: L2u
+  sut: eip712-p1
+  op: K5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:495
+  title: positive controls and gas
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-0aba6c4c
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:282
+  title: 'positive controls and gas: raw addClaim vs addClaimTyped'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-30a4ca5c
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:543
+  title: 'attack matrix: typed paths DEFENDED; old paths reported as measured'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-3924bdcc
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:525
+  title: 'crossChainReplay: attestation from chain 31337 submitted to the twin registry on chain 4242'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-402cecfa
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:510
+  title: 'crossContractReplay: attestation for registry A submitted at registry B (same event id)'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-4c259f5c
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:446
+  title: 'crossChainReplay: signature from chain 31337 submitted to the twin holder on chain 4242'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:addClaim|add claim|issueCredential|issue
+    credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-5768b32a
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:566
+  title: gas delta table (execution gas, old vs typed) matches the pins
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-63b21d59
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:408
+  title: 'positive controls and gas: EIP-191 addClaim vs addClaimTyped'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-7e74db94
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:386
+  title: 'negative: a raw-digest signature is rejected by addClaimTyped and a typed one by addClaim'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-b9daef83
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:336
+  title: 'crossChainReplay: signature from chain 31337 submitted to the twin at the same address on chain 4242'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-bdfe42ca
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:478
+  title: 'negative: unauthorized issuer and wrong-VIN attestation still rejected on the typed path'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-d0ad3930
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:431
+  title: 'crossContractReplay: signature for holder A submitted at holder B (same owner, same VIN)'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:addClaim|add claim|issueCredential|issue
+    credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-d3072519
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:356
+  title: 'malleability: a high-s copy of an accepted signature'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-f30376d5
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:318
+  title: 'crossContractReplay: signature for registry A submitted at registry B'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V5-A-767b89c6
+  layer: L2u
+  sut: eip712-p1
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:465
+  title: sticky revocation is shared across the two paths
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V5-A-bc52fba9
+  layer: L2u
+  sut: eip712-p1
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:371
+  title: 'sticky revocation is shared: content revoked by the issuer cannot be re-anchored on either path'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
 - id: TC-erc-1056-uport-C1-F
   layer: L1
   sut: erc-1056-uport

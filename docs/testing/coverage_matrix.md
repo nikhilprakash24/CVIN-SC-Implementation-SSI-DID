@@ -23,7 +23,7 @@ T = exercised by a passing demo · T* = passing demo that flags steps (DEFECT or
 Totals: G 13, N 78, T 51, T* 40.
 The two baselines (centralized registry, IEEE 1609.2-style PKI) are Python providers with no feature demos by design; their G cells are exercised by the Python suites and the experiments, not by demos.
 
-Test register: 1250 TC entries in `docs/testing/test_register.yaml`.
+Test register: 1266 TC entries in `docs/testing/test_register.yaml`.
 
 **Manifest / demo mismatches** (shown as N above):
 - erc-1056-vehicle / Claims / credentials: manifest says not applicable, but a passing demo exists
@@ -38,6 +38,7 @@ Count of registered tests (per-option contract tests, harness and stats tests, t
 | baseline-pki | 5 | 7 | 5 | · | · | · | · | · | · | 17 |
 | cv2x-erc1056 | 39 | 7 | 2 | · | · | · | · | · | · | 48 |
 | cvin-combined | 18 | 13 | 2 | · | 1 | · | · | · | · | 34 |
+| eip712-p1 | · | · | 16 | · | · | · | · | · | · | 16 |
 | erc-1056-uport | 12 | 4 | · | · | 11 | · | · | · | · | 27 |
 | erc-1056-vehicle | 15 | 12 | · | · | · | · | · | · | · | 27 |
 | erc-1155 | 4 | 27 | · | · | 7 | · | · | · | · | 38 |
@@ -57,4 +58,4 @@ Count of registered tests (per-option contract tests, harness and stats tests, t
 | vc-layer | · | · | 4 | · | · | · | · | · | · | 4 |
 | zkp-agent | 8 | 5 | 2 | · | · | · | · | · | · | 15 |
 | zkp-vin | 16 | 5 | 10 | · | · | · | · | · | · | 31 |
-| **all** | 216 | 195 | 76 | 16 | 36 | 2 | 0 | 20 | 6 | 567 |
+| **all** | 216 | 195 | 92 | 16 | 36 | 2 | 0 | 20 | 6 | 583 |
