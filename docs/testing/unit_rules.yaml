@@ -25,6 +25,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [phase2/idtx/, phase2-idtx]
   - [phase2/backends/, phase2-backends]
   - [tools/run_identity/, pipeline]
+  - [L2-identity-system/scenarios/Eip712Replay, eip712-p1]   # WP 0.4 (P1) typed-data variants and replay cells
   - [L2-identity-system/scenarios/, scenario-x1]       # composed scenarios (docs/research-expansion)
   - [per-option/CVINCombined/, cvin-combined]
   - [per-option/ERC1056/CVINVehicleDIDRegistry, erc-1056-vehicle]
@@ -140,6 +141,7 @@ op_rules:                   # [regex (case-insensitive), op or ops separated by 
 
 file_op_defaults:           # applied when no op rule fires
   - [test_figures_check, pipeline-stats]
+  - [scenarios/Eip712Replay, V3]
   - [L2-identity-system/scenarios/, misc]
   - [test_x1_toll_corridor, misc]
   - [test_steward, misc]
