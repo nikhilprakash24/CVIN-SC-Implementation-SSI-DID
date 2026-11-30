@@ -6,7 +6,7 @@
 <rect x="60" y="126" width="215" height="104" stroke="#e3ecf9" fill="none" stroke-width="1.2" rx="0"/>
 <text x="68" y="141" font-size="10" text-anchor="start" fill="#e3ecf9" font-weight="bold">1 PRODUCER</text>
 <line x1="60" y1="147" x2="275" y2="147" stroke="#e3ecf9" stroke-width="0.8"/>
-<text x="68" y="161.0" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">21 registered</text>
+<text x="68" y="161.0" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">22 registered</text>
 <text x="68" y="173.5" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">producers.json names the</text>
 <text x="68" y="186.0" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">file that runs, its inputs</text>
 <text x="68" y="198.5" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">and its result paths</text>
