@@ -5,7 +5,7 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 54
+  L2u:A:asserted: 65
   L2u:F:asserted: 127
   L2u:G:asserted: 38
   L2u:L:asserted: 2
@@ -15,11 +15,11 @@ counts:
   L4:F:pass: 19
   SSI:F:pass: 279
   demo:F:pass: 92
-  py:A:asserted: 38
+  py:A:asserted: 40
   py:D:asserted: 20
-  py:F:asserted: 89
+  py:F:asserted: 93
   py:I:asserted: 6
-  py:N:asserted: 40
+  py:N:asserted: 44
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
@@ -11820,6 +11820,243 @@ tests:
   location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:184
   title: a non-conforming recognised registry is treated as 'no', and the list is capped
   mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-28bcc9db
+  layer: py
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:74
+  title: 'attack unsalted vin hash is brute forced salted commitment is not — D64 cell, bounded to 10^5 serials: the attacker knows positions 1-11 (WMI, model, year,'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-3afdba73
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:79
+  title: signatures over a different report (lying minority edits a field) do not count
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-45928cf4
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:59
+  title: 'quorum-1: 2 of 5 signatures is rejected (InsufficientQuorum 2/3)'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-910fa9ac
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:73
+  title: 'non-oracle signer adds nothing: 2 oracle + 2 outsider signatures are rejected'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-9c772999
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:122
+  title: 'threshold change: governor-only, bounded by 1..n, and enforced on the next report'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-a8279d00
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:66
+  title: 'duplicate signer counted once: one node''s signature three times does not make a quorum'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-b2fd8767
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:103
+  title: out-of-range title brand is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-da5caf0d
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:108
+  title: 'governor-only signer changes: outsider cannot add or remove; governor can, and a removed node no longer counts'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-dd7985df
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:50
+  title: 'quorum met: 3 of 5 signatures -> report stored and readable by commitment'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-e20862d8
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:93
+  title: replayed report is rejected; an older report cannot overwrite a newer one
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-e363eea3
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:135
+  title: 'salted commitment: the same VIN under two salts gives unrelated keys; the unsalted hash is neither'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-M3-A-ac2d4aef
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: M3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:86
+  title: stale report (observedAt older than maxAge) is rejected; a future one too
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:BSM|packet|stale|future|timestamp|ages out|replay
+    cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-M3-A-e3b82f2f
+  layer: py
+  sut: scenario-vin-oracle
+  op: M3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:126
+  title: onchain stale and replayed reports rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:BSM|packet|stale|future|timestamp|ages out|replay
+    cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-F-2aa088ce
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:105
+  title: onchain quorum report is stored
+  mapped_by: class default; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-F-463d5e2e
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:37
+  title: honest reports encode each fraud pattern
+  mapped_by: class default; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-F-5e149e22
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:25
+  title: fixtures are labelled synthetic and shaped like vpic
+  mapped_by: class default; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-F-d32e4658
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:56
+  title: python signatures recover to the node addresses
+  mapped_by: class default; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-N-13b8d15f
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:51
+  title: node refuses a vin the fixture does not describe
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-N-37498bdc
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:66
+  title: minority liars cannot steer the offchain report
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-N-a3f8a0e8
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:136
+  title: onchain collusion k minus one fails k passes
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-N-c2e7b027
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:115
+  title: onchain quorum minus one duplicate and outsider rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_vin_oracle
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x1-K1-A-d0e0ae45
   layer: L2u
