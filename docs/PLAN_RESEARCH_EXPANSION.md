@@ -57,7 +57,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 | 1.1 | **X4 dual-stack intersection** | `DualStackIdentityLayer`; policies accept-either / shadow / cut-over; adoption sweep 0, 10, …, 100% | Migration-curve figure (verify ms, bytes per BSM, % actionable); shadow-mode disagreement detection with injected faults; pre-registered H7 verdict |
 | 1.2 | P13 legacy bridge ✅ CLOSED 2026-11-30 (`results/P1.2.md`, 24 tests; draft #69) | `did:web` + `did:x509`-shaped resolution; X.509 → VC bridge-credential issuer using the existing `pki_identity.py` CA | Bridge credential verifies; trust-path length reported; did:x509 adaptation caveat for the 1609.2 format stated |
 | 1.3 | P9 VIN oracle ✅ CLOSED 2026-11-30 (`results/P1.3.md`, 21 tests; draft #70) | `VINOracle.sol` (m-of-n EIP-712 reports, replay set, staleness); recorded vPIC/NMVTIS-shaped fixtures; optional live vPIC script outside CI | Collusion matrix (k−1 lying oracles fail, k pass); fixtures documented as synthetic |
-| 1.4 | **X3 used-car sale** | Consistency engine (vPIC vs birth certificate, NMVTIS vs MOBI odometer, title brand vs events); atomic settlement (4337 batch or settlement contract); paper-title bridge path | Fraud matrix: rollback, washed title, cloned VIN, oracle quorum−1. Atomic all-or-nothing tested |
+| 1.4 | **X3 used-car sale** ✅ CLOSED 2026-11-30 (`results/P1.4.md`, 38 tests; draft #71; atomic sale ≈1.48× unchecked steps) | Consistency engine (vPIC vs birth certificate, NMVTIS vs MOBI odometer, title brand vs events); atomic settlement (4337 batch or settlement contract); paper-title bridge path | Fraud matrix: rollback, washed title, cloned VIN, oracle quorum−1. Atomic all-or-nothing tested |
 
 ### Phase 2 — Privacy (T + S) — target: 2–4 sessions
 
