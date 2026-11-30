@@ -421,3 +421,27 @@ Every illustration has its prompt beside it and a README saying where it may
 appear: never in chapter 5.
 
 Next: Phase 8 (final visual QA).
+
+**Phase 8 (2026-11-30):** done; all eight phases are complete.
+
+`qa/check_figures.py` checks every committed figure against its trace and
+writes `qa/QA_REPORT.md`. Its result was **PASS**:
+
+| Check | Passed |
+|---|---|
+| A. Figures re-rendered from the documented commands, pixel-identical (matplotlib 3.11.2) | 28 / 28 |
+| B. Numbers quoted in captions, deck and poster, recounted from the traces | 18 / 18 |
+| C. Provenance and caveats: traces committed with code_dirty false; footers carry the mobility source and radio caveat | 25 / 25 |
+
+D, colour carrying meaning only with a word, is a reviewed table in the
+report. `docs/SCOPE_CHANGES.md` has an SC-22 addendum: the pre-2026-10-15
+network file never loaded in SUMO, so every earlier run was `--simulate`,
+as SC-22 already states.
+
+Run the QA script again after any change to a trace, renderer or caption:
+
+```bash
+python3 docs/visual/qa/check_figures.py
+```
+
+It exits non-zero on any failure.
