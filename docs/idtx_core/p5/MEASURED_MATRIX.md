@@ -241,18 +241,26 @@ so ERC-4337 Pareto-dominates CVIN-Combined. The hybrid's claim storage is the co
 event 3 (credential anchor) costs **294,157** vs ERC-1056's 33,918 (`lifecycle_gas.md`). Only ERC-1056
 and ERC-1056 (wrapper) are on the frontier for *every* criterion set (A3 "Dominated by" = "—").
 
-> **Reconciliation with SP-6 (must be stated — the claims are NOT contradictory but look it).** The SP-6
-> side-paper calls CVIN-Combined "Pareto-optimal on the fidelity-per-gas frontier," citing *lowest total gas of any
-> **5/5-fidelity credential backend*** (421,263 gas, from `gas_benchmark.json`/`mobi_vid_backends.json`, a
-> **backend-selection** comparison among substrates that reach full credential fidelity). The F5 dominance here is over
-> the **full 17-event identity lifecycle across all ten substrates**, where ERC-4337 — a 12/12 *account* that SP-6's
-> credential-backend comparison does not include on the same axis — dominates. So: CVIN-Combined is on the frontier
-> *among equal-fidelity credential backends* (SP-6's claim, a narrower candidate set and metric) **and** is
-> full-lifecycle-dominated by ERC-4337 *across all substrates* (F5's claim). Both hold; the thesis must present them
-> as answers to two different questions (best credential backend at 5/5 fidelity vs cheapest full identity substrate),
-> not as a single "is CVIN-Combined optimal?" verdict. Ch 5 should carry this reconciliation verbatim so the apparent
-> contradiction is pre-empted. **[Author check: confirm the 421,263 backend-comparison axis vs the full-lifecycle axis
-> is the intended framing; if SP-6 means to claim full-lifecycle optimality, F5 refutes it and SP-6 needs revising.]**
+> **Reconciliation with SP-6 (demonstrated, not asserted — examiner M1).** The SP-6 side-paper calls CVIN-Combined
+> "Pareto-optimal on the fidelity-per-gas frontier," meaning *lowest total gas of any **5/5-fidelity MOBI-VID credential
+> backend***. That candidate set is verifiable at source (`4_comparison-framework/results/mobi_vid_backends.json`,
+> commit `ddb9b05`): the backends that reach **fidelity 5/5** are **ERC-735 (885,808 gas)**, **CVIN-Combined
+> (423,352)**, and **MOBI-VID-V2 (828,477)** — summed over the three measured credential ops (birth / lifecycle /
+> third-party attestation). Among those three, **CVIN-Combined is the cheapest 5/5 backend** (423,352 < 828,477 <
+> 885,808), which is exactly SP-6's claim. The 3/5 backends (ERC-1056 148,373, ERC-1155 250,891) are cheaper but do
+> **not** reach 5/5 fidelity, so they do not refute it. **Crucially, ERC-4337 is NOT in this candidate set at all** —
+> the sweep (`scripts/mobi_vid_backend_sweep.js`) realises the MOBI-VID credential lifecycle on credential substrates;
+> ERC-4337 is a full account, not a credential-backend realisation, so it cannot be "a cheaper equal-fidelity backend."
+> SP-6's optimality therefore stands on its own axis. (Note: SP-6's quoted figures `421,263 / 798,621 / 870,577` are
+> from an earlier run; the current run of record gives `423,352 / 828,477 / 885,808` — same ordering, same conclusion,
+> a run-version difference Ch 5 should cite to the current numbers.)
+>
+> The **F5** dominance is a different question: the **full 17-event identity lifecycle across all ten substrates**,
+> where the 12/12 ERC-4337 account dominates CVIN-Combined. Both hold, as answers to two different questions — *best
+> credential backend at 5/5 fidelity* (SP-6, candidate set {ERC-735, CVIN-Combined, MOBI-VID-V2}) vs *cheapest full
+> identity substrate* (F5, all ten). Ch 5 should carry both verbatim. **The earlier `[Author check]` is resolved: SP-6
+> claims backend-axis optimality, which the data confirms; it does not claim full-lifecycle optimality, so F5 does not
+> refute it.**
 
 ---
 
