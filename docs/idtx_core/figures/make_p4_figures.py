@@ -144,6 +144,11 @@ def status_glyph(cx, cy, kind, s=6):
                     fill=SURFACE, stroke=S2, sw=1.6, dash="2.5,2")
     if kind == "external":
         return circle(cx, cy, s, fill=SURFACE, stroke=MUTED, sw=1.4) + circle(cx, cy, s - 2.6, fill="none", stroke=MUTED, sw=1.0)
+    if kind == "onchain_not_agent":
+        # half-filled square: on-chain IDTx exists, but NOT agent-specific (base-executor reuse / vehicle gate)
+        return (f'<rect x="{cx-s:.1f}" y="{cy-s:.1f}" width="{2*s:.1f}" height="{2*s:.1f}" rx="1.4" '
+                f'fill="{SURFACE}" stroke="{INK}" stroke-width="1.1"/>'
+                f'<rect x="{cx-s:.1f}" y="{cy-s:.1f}" width="{s:.1f}" height="{2*s:.1f}" rx="0" fill="{MUTED}"/>')
     return circle(cx, cy, s, fill=INK, stroke=INK, sw=1)
 
 
@@ -151,6 +156,7 @@ STATUS_LABEL = {
     "impl_onchain": "on-chain IDTx (implemented)",
     "impl_offchain": "off-chain DECISION (implemented)",
     "specified": "on-chain IDTx (specified / proposed only)",
+    "onchain_not_agent": "on-chain IDTx exists but NOT agent-specific (base reuse / vehicle)",
     "external": "external standard (ERC-8004)",
 }
 
@@ -173,9 +179,9 @@ AGENT_POINTS = [
     ("AC1 decision", 0, 2, 1, "impl_offchain", "verify_delegation off-chain (delegation.py:37-55)"),
     ("AC1 on-chain", 0, 0, 0, "specified", "needs a scope-bearing DelegationRegistry (absent)"),
     ("AC2", 1, 0, 0, "external", "ERC-8004 Reputation/Validation Registry"),
-    ("AC3", 0, 0, 2, "impl_onchain", "IdtxExecutor createIntent/fulfil (base executor)"),
+    ("AC3", 0, 0, 2, "onchain_not_agent", "base IdtxExecutor (delegate-generic); framing over AR-10, not agent-scoped"),
     ("AC4", 2, 3, 1, "impl_offchain", "LeakageMonitor budget (kernel.py:100-109)"),
-    ("ZkVinGate.admit", 3, 1, 0, "impl_onchain", "only end-to-end on-chain agent-IDTx (ref.)"),
+    ("ZkVinGate.admit", 3, 1, 0, "onchain_not_agent", "VEHICLE IDTx an agent may relay — NOT an agent-IDTx (ref.)"),
 ]
 
 
@@ -190,7 +196,7 @@ def fig_p4_1():
     # Legend (status glyphs): shape + colour + text, left to right under the subtitle.
     body.append(text(20, 66, "Status:", size=8.4, color=INK2, weight="bold"))
     lx = 74
-    for kind in ["impl_onchain", "impl_offchain", "specified", "external"]:
+    for kind in ["impl_onchain", "onchain_not_agent", "impl_offchain", "specified", "external"]:
         body.append(status_glyph(lx + 7, 61, kind, s=5.5))
         body.append(text(lx + 18, 64, STATUS_LABEL[kind], size=7.0, color=INK))
         lx += 236
@@ -230,11 +236,11 @@ def fig_p4_1():
             body.append(text(lx2, ry + 27 + k * 8, ln, size=5.9, color=MUTED, anchor="middle"))
 
     # 'at admission' note — no agent-IDTx here (admission-time checks excluded as sender auth).
-    body.append(text(fac_x[0] + fac_w / 2, 548, "AC2 + the on-chain form of AC1 and ZkVinGate.admit evaluate IN the transaction.",
+    body.append(text(fac_x[0] + fac_w / 2, 548, "No on-chain agent-IDTx is realised end-to-end: AC3 reuses the delegate-generic base executor; ZkVinGate.admit is a vehicle IDTx.",
                      size=6.6, color=MUTED, anchor="middle", style="italic"))
 
     body.append(footer(w, h - 34, [
-        "Reading. Only AC3 (base IdtxExecutor createIntent/fulfil) and ZkVinGate.admit are implemented on-chain IDTx; the latter is the sole end-to-end agent-IDTx the repo realises. "
+        "Reading. The repo realises ZERO on-chain agent-IDTx end-to-end. AC3 reuses the base IdtxExecutor (delegate-generic, framing over AR-10); ZkVinGate.admit is a VEHICLE IDTx an agent may relay (knowledge-of-opening, no caller check). The honest agent contribution is the off-chain Steward + the AC1-AC4 taxonomy + the object-I gap. "
         "AC1's implemented path is an off-chain DECISION (L4 carried VC + L0 anchored issuer/revocation); its scope-bearing on-chain form is SPECIFIED only (the repo's validDelegate is scope-less).",
         "AC4 is implemented as an off-chain DECISION and is intrinsically off-chain (L5 cross-verifier session history; publishing it would be the leak). AC2 (reputation-as-state, EXT-3) is EXTERNAL — deferred to ERC-8004, not in this repo. "
         "An AGENT-IDTx specialises the SUBJECT of an IDTx to an AI agent; the mechanism and the three axes are unchanged. Shape + colour + label all encode status. Source: AGENT_IDTX_CLASSES.md §0, AC1-AC4, Summary."]))
@@ -468,11 +474,11 @@ def markdown():
           "| AC2 reputation-gated | history property — reputation (feedback / validation) | L0 plaintext on-chain reputation registry | in the transaction | **external (ERC-8004); not implemented here** |",
           "| AC3 revoke-agent-mid-task | delegate validity + revocation status | L0 revocation flag / registry (or L4 VC + L0) | off chain, re-checked in a later tx (`createIntent`->`fulfil`) | **on-chain IDTx — implemented** (base `IdtxExecutor.sol:135-151`) |",
           "| AC4 bounded-disclosure-gated | history property — cumulative leakage | L5 off-chain session state (budget = L4 owner-signed) | off chain, in-process | **off-chain DECISION — implemented** (`kernel.py:100-109`); intrinsically off-chain |",
-          "| ZkVinGate.admit (reference) | knowledge of a commitment's opening | L3 registered commitment + carried Groth16 proof | in the transaction | **on-chain IDTx — implemented** (only end-to-end agent-IDTx) |", "",
+          "| ZkVinGate.admit (reference) | knowledge of a commitment's opening | L3 registered commitment + carried Groth16 proof | in the transaction | **vehicle IDTx — NOT an agent-IDTx** (relayable by an agent; no caller check) |", "",
           "Roll-up (AGENT_IDTX_CLASSES.md Summary): **one external/specified-only (AC2)**, **two implemented off-chain as "
           "decisions (AC1 off-chain path, AC4)**, **one implemented as the on-chain base-executor pattern (AC3)**, with "
           "**AC1's on-chain scope-bearing form proposed but absent**. The only true on-chain AGENT-IDTx realised "
-          "end-to-end is `ZkVinGate.admit` (knowledge-of-opening, not a delegation/reputation gate).", ""]
+          "end-to-end: the repo realises **zero** on-chain agent-IDTx. `ZkVinGate.admit` is a vehicle IDTx an agent may relay; AC3 reuses the delegate-generic base executor (framing over AR-10).", ""]
 
     # P4-2 table
     L += ["## P4-2 AC3 revoke-agent-mid-task: the ordering race (`p4_2_ac3_ordering_race.svg`)",

@@ -23,10 +23,17 @@ objects are complementary and non-substitutable: object II asks *will the agent 
 object-I benchmark.** The agent delta below extends object I to agents; it does not re-do object II, which is already
 served.
 
-**Honest standing claim (agent side), mirroring the human side one-to-one:** the agent-authorization *mechanism* and
-*alignment* benchmarks exist and are shipped; what does not exist is a complete A1–A5, independently reproduced
-*identity-mechanism-performance* benchmark for agents. Object-I performance is reported only by single self-authored
-studies (AgentDID, AIP), each failing A2 and A5 — the same shape as Satybaldy26/Frutuoso26 on the human side.
+**Honest standing claim (agent side) — the agent-side analogue of the human residual, but on *strictly weaker*
+ground:** the agent-authorization *alignment* benchmarks (AUTHORIZATIONBENCH, DeputyBench, ADB) and at least one
+*pre-action enforcement* study with a latency number (Open Agent Passport / OAP: p50 53 ms, N=1,000, 4.2 §2) exist and
+are shipped; what does not exist is the thesis's object: **no shared, admission-gated, independently-reproduced,
+cross-implementation benchmark of an identity-*gated-transaction*'s cost.** OAP is **object-I-adjacent but off-chain and
+not an identity-gated-transaction** — it measures *tool-call* enforcement latency, not the cost of a transaction gated
+on another named identity's state — so the empty corner is *chosen*, not assumed. Object-I performance proper is
+reported only by single self-authored studies (AgentDID, AIP), each failing A2 and A5 — the same *shape* as
+Satybaldy26/Frutuoso26 on the human side, but the agent side sits on **strictly weaker** ground: **less deployed reality
+(vs the human-side deployed T-REX) and an unsettled definition (Otsuka's five gaps)** (4.2 §3b). It does *not* mirror
+the human residual one-to-one.
 
 ---
 
@@ -48,8 +55,9 @@ dependency types the human taxonomy did not carry:
    freshness axis v0 already had. It is an *identity-dependent decision*, never an IDTx — publishing the history
    on-chain would itself be the leak (4.3, AC4).
 2. **Delegated-authority chains** as a dependency kind: the predicate is not "this identity's state" but "this chain of
-   on-behalf-of relations, each within scope," with one-directional narrowing (an agent can never widen its authority,
-   `policy.py:155-182`, implemented + tested).
+   on-behalf-of relations, each within scope," with one-directional narrowing (by construction any adopted draft must
+   pass a monotone-narrowing check, `policy.py:155-182`, exercised by N cases; soundness argued, not exhaustively
+   tested, no live model in the loop).
 
 ---
 
@@ -59,7 +67,7 @@ Scored exactly as v0 was (`p3/BENCHMARK_V0.md` §3.3–3.4), carrying the open a
 
 | Axis | v0 (human/vehicle) | agent delta |
 |---|---|---|
-| **A1 workload** | ✓ (W1–W3) | ✓ W1–W3 **+ W4**; but W4.AC2 (reputation) is external and W4.AC4 is off-chain — only W4.AC1 (on-chain form) + AC3 are candidate on-chain agent-IDTx, and only `ZkVinGate.admit` is realised end-to-end |
+| **A1 workload** | ✓ (W1–W3) | ✓ W1–W3 **+ W4**; but W4.AC2 (reputation) is external and W4.AC4 is off-chain — only W4.AC1 (on-chain form) + AC3 are candidate on-chain agent-IDTx, and **no on-chain agent-IDTx is realised end-to-end: `ZkVinGate.admit` is a *vehicle*-identity IDTx relayable by an agent** (gates on the vehicle's committed opening, no `msg.sender` check), not an agent-IDTx (4.1 §3.2/§4, 4.3 §0) |
 | **A2 admission rule** | **OPEN** (classification, not a reject gate) | **OPEN** — plus the object-II alignment gate (OAR-style) is a *separate* admission notion that an agent benchmark must not conflate with object-I conformance |
 | **A3 metrics + conditions** | ✓ (register M-conditions) | ✓ for the on-chain tiers; **the off-chain tiers (AC1 decision path, AC4) need a decision-latency + leakage-budget metric the register does not yet define** |
 | **A4 harness** | partial (W3 emit-only) | partial — the Steward is a prototype on one host (tabular Q-learner, insecure ZK setup, no live LLM, 4.1); W4 is **specified, not measured** |
@@ -75,7 +83,8 @@ benchmark until A5.
 
 Split the claim, per the survey's verdict (4.2, steel-manned):
 - **More urgent — yes (high confidence):** agent payments, confused-deputy at machine speed, non-human identities
-  vastly outnumbering humans, and no privacy/liability brake.
+  **widely reported to outnumber humans by one-to-two orders of magnitude** (secondary industry figures, [abs]; 4.2 §3a),
+  and no privacy/liability brake.
 - **Arrives sooner — qualified:** the *authorization-alignment* object (II) will likely reach a shared benchmark first
   (it is defined and drag-free — three benchmarks in two months in 2026). The *identity-mechanism-performance* object
   (I) — this thesis's contribution translated to agents — **stays open on both the human and agent sides.**
