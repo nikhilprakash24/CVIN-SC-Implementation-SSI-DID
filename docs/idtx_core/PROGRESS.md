@@ -10,7 +10,7 @@ Phase 2  compare to other ID systems         [■■■■■■■■□□]  ~
 Phase 3  nearest benchmarks, benchmark v0     [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 4  agent identity + agent benchmark     [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 5  10-substrate x fn-set measured matrix [■■■■■■■■■■]  100%  COMPLETE (defensible)
-Phase 6  IDTx + compound scenarios visualized [□□□□□□□□□□]    0%   planned
+Phase 6  compound IDTx scenarios (viz)        [■■□□□□□□□□]  ~15%   IN PROGRESS
 ```
 
 ## Phase 1 work packages
@@ -224,3 +224,20 @@ grep-the-tree discipline applied: no corrected claim survives in old form (clean
 **Deliverables:** `p5/MEASURED_MATRIX.md`, figures `p5_1/p5_2/p5_3` + `FIGURES_P5.md`.
 
 **Next:** Phase 6 (compound IDTx scenarios — C-V2X + agentic, all visualized) is the last phase. Ready on your word.
+
+---
+
+## PHASE 6 — compound IDTx scenarios, visualized (started 2026-12-03) — FINAL PHASE
+Home: App. G-I + Ch 6 (2 figures). Grounded in the repo contracts (IdtxExecutor, ZkVinGate, CVIN_NFT_DID_ERC721 payToll, MOBI) + the Phase-1 IDTx taxonomy. Each scenario = a candidate benchmark workload (Phase-3 v0 W3 tier).
+
+| WP | Task | Agent | Status |
+|---|---|---|---|
+| 6.1 | Single-IDTx sequence definitions (payToll, addClaim×2, MOBI birth, ZkVinGate, intent/fulfil) — each to its 3-axis cell + threat | CE | 🔵 running |
+| 6.2 | Compound C-V2X scenarios (transfer-then-pay race; RSU access gated on recall+insurance; revoke-during-platoon; ZK-VIN toll) | CE | ⬜ after 6.1 |
+| 6.3 | Compound agentic scenarios (agent pays toll under delegation; reputation-gated task; delegation revoked mid-intent) | CE | ⬜ after 6.1 (reuse p4 AC1-AC4) |
+| 6.4 | For each scenario: 3-axis cell(s), freshness, ordering risk, threat-table row | ED | ⬜ after 6.2/6.3 |
+| 6.5 | Mark scenarios as benchmark workload candidates (feed Phase-3 v0 W3) | ED | ⬜ after 6.4 |
+| 6.6 | Figures (single + compound sequence/flow diagrams) | VA | ⬜ after 6.4 |
+| 6.7 | Examiner pass | SK | ⬜ last |
+
+- `2026-12-03` ED — Phase 6 (final) launched. 6.1 single-IDTx sequences first (grounds the compounds), then 6.2 C-V2X + 6.3 agentic compounds, synthesis 6.4/6.5, figures 6.6, examiner 6.7. Discipline carried: everything grounded in repo contracts with file:line; IDTx definition verbatim; honest about what's implemented vs scenario-only; grep-the-tree before any fix is called done.
