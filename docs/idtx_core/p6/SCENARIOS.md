@@ -218,6 +218,14 @@ atomic AR-10 instantiated on `payToll`, not a novel race.** The owner-gated `pay
 seller's `payToll` is admitted or reverts at `:72`. `payToll` never reads `_entryTimestamps` (`:52`), so no on-chain debt exists
 and nothing economic is reassigned — only the ability to call `payToll`.)*
 
+> **Maturity of C3 (stated so it is not mistaken for a measured result).** C3 is **scenario-only**: the repo measures the
+> single-verifier freshness-k bound (register #32/#37, flagged pre-D51) but the **multi-vehicle, multi-cache composition that
+> produces the split-brain window is unbuilt and unmeasured** — it is a thought-experiment over the implemented single-verifier
+> atom, not a demonstrated exposure. So the one "genuinely composition-novel" contribution of this phase is a *predicted* emergent
+> exposure, not an observed one. Demonstrating it (an N-member platoon simulation at mixed k-phases, measuring the divergence
+> window) is the natural companion experiment for the measured IDTx study (paper P5) and is named as future work — it must not be
+> presented as a measured finding in Ch 6.
+
 **Scenarios needing a mechanism the repo cannot express (flagged, not papered over):**
 1. **A1 — on-chain scope-bearing delegated payment.** `payToll` is `ownerOf == msg.sender` only (`CVIN_NFT_DID_ERC721.sol:72`) — no operator/delegate path; the only on-chain delegation primitive is scope-less `validDelegate` (`IdtxExecutor.sol:123`). An agent paying the owner's toll under a scoped delegation cannot be expressed on chain.
 2. **C2 — on-chain conjunction with an L1 recall attribute.** ERC-1056 attributes are event-only (AR-1; `ANALYSIS.md` §2) — no contract can read a recall attribute on chain; the conjunction forces an off-chain decision unless recall is re-encoded as an L0 claim or carried as an L4 proof.
