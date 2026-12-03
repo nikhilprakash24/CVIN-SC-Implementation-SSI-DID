@@ -1,0 +1,7 @@
+non-linear constraints: 8839
+linear constraints: 9856
+public inputs: 5
+private inputs: 66
+public outputs: 2
+wires: 18733
+circom compiler 2.2.2

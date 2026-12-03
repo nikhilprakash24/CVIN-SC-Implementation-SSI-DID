@@ -1,0 +1,12 @@
+{
+  "note": "Single-party local Groth16 setup with fixed entropy: reproducible and INSECURE for production. zkey and wasm are git-ignored build output; their hashes are recorded here.",
+  "snarkjs": "0.7.6",
+  "circomlib": "2.0.5",
+  "files": {
+    "artifacts/toll_passage/toll_passage.wasm": "45597be5874f393bb0730bafdafa5530eccd37035ab0394551beca9e277c9c73",
+    "artifacts/toll_passage/toll_passage_final.zkey": "6bfadccf77777d69908f60b7e8d7d00d34b5b3b40188dedc48c09c4acfa0ea6a",
+    "artifacts/toll_passage/verification_key.json": "ea0a54e0d227d2afaf13448c2d78d8a3e2f5c1a7b9481f165f9cc5a3708f2adf",
+    "../1_blockchain-identity/contracts/Scenarios/TollPassageGroth16Verifier.sol": "c6dc98b7af532599b7092e8827083ef0e6659dda027bae373cd53c4d2a9f35bd",
+    "circuits/toll_passage.circom": "3c8bbdb4d7a49fc55d70b5f84bfc610bfdffeaacbfe808eba454b2aac23679b5"
+  }
+}

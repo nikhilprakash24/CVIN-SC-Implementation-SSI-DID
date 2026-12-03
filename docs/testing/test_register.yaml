@@ -5,11 +5,11 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 67
-  L2u:F:asserted: 138
-  L2u:G:asserted: 39
+  L2u:A:asserted: 68
+  L2u:F:asserted: 142
+  L2u:G:asserted: 40
   L2u:L:asserted: 2
-  L2u:N:asserted: 157
+  L2u:N:asserted: 162
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
@@ -12745,6 +12745,132 @@ tests:
   location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:271
   title: single payToll and per-ticket cost in batches of 1, 10, 25
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-C1-N-d0dd9f71
+  layer: L2u
+  sut: scenario-x1-zk
+  op: C1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:170
+  title: 'gate checks: unregistered gantry, disabled corridor, wrong epoch, unknown class'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:create|mint|register|deploy|constructor|new identity
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K1-F-c4323155
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:97
+  title: 'a valid proof settles: read says OK, nullifiers are recorded, one prepaid unit moves to the treasury'
+  mapped_by: class default; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K1-N-79dce0b9
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:131
+  title: a proof for class EV cannot pay as class CAR (with EV roots, or with CAR roots substituted)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K4-A-031ca2b1
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:155
+  title: a tampered public signal or ticket field fails verification
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:verify_credential|verify credential|verify|verification|verified
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K8-F-1c896532
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K8
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:75
+  title: 'fixture is bound to this network: Hardhat gantry accounts and chain id'
+  mapped_by: class default; op title:chain id|two chains|matching chain|malformed chain|chain configured
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-M3-N-a7294cb9
+  layer: L2u
+  sut: scenario-x1-zk
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:143
+  title: a stale or unknown Merkle root fails; the previous root keeps a one-update grace
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-F-2868d058
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:110
+  title: 'nullifier reuse is blocked: a second passage in the same corridor and epoch, even with a fresh note'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-F-b2920bc9
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:183
+  title: 'unlinkability: no on-chain field is equal across two trips of the same vehicle in different epochs'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-G-28ec96da
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:215
+  title: 'gas profile (N = 10 settlements): verifier, payTollZK and proof size; H8-gas computed'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-N-ec209336
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:121
+  title: 'credit exhaustion: k = 2 units pay two corridors; a third passage reusing a spent note fails'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-N-f9673e65
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:86
+  title: buyCredit charges k x fee, locks the epoch price and rejects empty or past-epoch deposits
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x4-M3-A-8b611994
   layer: py
