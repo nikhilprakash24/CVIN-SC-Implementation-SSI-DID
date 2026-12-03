@@ -15,12 +15,12 @@ counts:
   L4:F:pass: 19
   SSI:F:pass: 279
   demo:F:pass: 92
-  py:A:asserted: 43
+  py:A:asserted: 46
   py:D:asserted: 21
-  py:F:asserted: 116
+  py:F:asserted: 122
   py:G:asserted: 1
   py:I:asserted: 6
-  py:N:asserted: 47
+  py:N:asserted: 50
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
@@ -12745,6 +12745,141 @@ tests:
   location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:271
   title: single payToll and per-ticket cost in batches of 1, 10, 25
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-K1-F-fac34a41
+  layer: py
+  sut: scenario-x11
+  op: K1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:81
+  title: policy from non city issuer
+  mapped_by: class default; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-K5-N-8ccd686b
+  layer: py
+  sut: scenario-x11
+  op: K5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:121
+  title: stale receipt with fresh vp — A yesterday receipt re-signed with a fresh VP still fails on time.
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-A-23afbc60
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:129
+  title: tampered arrive time
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-A-b4cd45e7
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:111
+  title: replayed receipt next day
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-A-d27f7874
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:98
+  title: forged zone
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-3d37c358
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:49
+  title: exposure never plate address vin
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-3e8da986
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:41
+  title: compliant ev and resident exemption
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-8f69cb3e
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:87
+  title: receipt for another car
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-bf0421b3
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:136
+  title: bytes and retention
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-c6a46907
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:69
+  title: overstayed window
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-N-531bdc4a
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:63
+  title: non ev rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-N-f1724956
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:75
+  title: expired policy
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x11_parking_inversion
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x4-M3-A-8b611994
   layer: py
