@@ -2,7 +2,7 @@
 
 **Home:** Appendix G-I (home) + thesis Chapter 6. **Produced:** 2026-12-03 (Phase 6, WP 6.1–6.3, final phase).
 **Purpose.** Define the single and compound IDTx scenarios as precise, grounded sequences. Each scenario is a
-**candidate benchmark workload** (the Phase-3 v0 **W3** tier; see `docs/idtx_core/p6/PROGRESS.md` Phase 6). §1 are the
+**candidate benchmark workload** (the Phase-3 v0 **W3** tier; see `docs/idtx_core/PROGRESS.md` Phase 6). §1 are the
 atomic workloads; §2 and §3 compose them.
 **Grounds in this repo's contracts (every scenario cites `file:line`):** `phase2/idtx/contracts/IdtxExecutor.sol`;
 `1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721.sol`; `1_blockchain-identity/contracts/CVINCombined/CVINCombinedIdentity.sol`;
@@ -78,7 +78,7 @@ next-transaction intent/fulfil pattern (S6). These are the building blocks §2 a
 - **Sequence.** Actors: a **toll operator** (contract owner) first records entry via `recordEntry(tokenId, timestamp)` (`CVIN_NFT_DID_ERC721.sol:58-62`, `onlyOwner`); then the **vehicle-token holder** settles. Call: `payToll(tokenId)` payable (`:71-83`) `[src]`. **Dependency check:** `require(ownerOf(tokenId) == msg.sender, "caller is not vehicle owner")` (`:72`); `msg.value > 0` (`:73`); operator not renounced (`:76-77`, D9 fix). **Effect:** forwards `msg.value` to the operator (`:79-80`), emits `TollPaid` (`:82`).
 - **3-axis cell** (§4.4 row `payToll`): dependency kind = **ownership**; locus = **L0 plaintext** (ERC-721 `ownerOf`); evaluation point = **in the transaction**.
 - **Freshness.** None internally — ownership is read live in the same transaction (atomic); no gap.
-- **Ordering risk.** This is the atom of the **C1** compound (§2): because the gate is on **`msg.sender` = current owner**, a transfer sequenced before a `payToll` **reassigns who may (and must) pay**. See C1 for the concrete race.
+- **Ordering risk.** This is the atom of the **C1** compound (§2): because the gate at `:72` is on **`msg.sender` = current owner**, a transfer sequenced before a `payToll` **reassigns who is able to call `payToll`** — the seller's in-flight `payToll` then reverts at `:72`. See C1 for the concrete race (AR-10 instantiated on `payToll`).
 - **Repo status: IMPLEMENTED + tested.** Out-of-set exemplar (outside the ten measured substrates; `ANALYSIS.md` §4.2 note).
 - **Threat row:** **Ordering race** (the C1 transfer-then-pay race, not measured, single automine node). *Boundary note:* the gate reads `msg.sender`, so this sits at the edge of the "sender authentication" exclusion; `ANALYSIS.md` §4.2 admits it as an IDTx because the **payment effect** (who bears the cost for the **named vehicle**) depends on the vehicle's ownership state, not merely on authenticating the sender.
 
@@ -109,16 +109,17 @@ next-transaction intent/fulfil pattern (S6). These are the building blocks §2 a
 Each compound is a realistic multi-IDTx vehicle flow **built from §1 atoms**. All four are **scenario-level workload
 definitions**: the repo implements the atoms but **does not wire any compound end-to-end**.
 
-### C1 — transfer-then-pay race (the AR-10 ordering race, made concrete)
+### C1 — the owner-gated `payToll` ordering race (AR-10 instantiated on `payToll`)
 
 - **Composes:** S4 (`payToll`) + an **ERC-721 ownership transfer** (OZ `safeTransferFrom` → `_update`, `CVIN_NFT_DID_ERC721.sol:23-30`) `[src]`. Both on the same ERC-721 contract.
-- **Precise sequence.** (1) Operator records the vehicle's zone entry: `recordEntry(tokenId, t)` (`:58-62`) — the toll **obligation is now attached to the vehicle token**, not to a person. (2) The seller and buyer agree a sale; the seller (or an approved party) broadcasts `transferFrom(seller, buyer, tokenId)`. (3) The seller **also** broadcasts `payToll(tokenId)` (`:71-83`). Steps 2 and 3 sit in the mempool simultaneously.
-- **Which dependency gates which effect.** `payToll`'s effect (accepting payment) is gated on `ownerOf(tokenId) == msg.sender` (`:72`). The transfer **changes `ownerOf`**. So block order decides the outcome:
-  - `payToll` mined **first**: the seller is still owner → seller pays; then the transfer proceeds.
-  - `transfer` mined **first**: the seller's `payToll` now **reverts** at `:72` (no longer owner) → the **buyer** inherits the obligation and must pay.
+- **What the contract actually does (verified at source).** `payToll` (`:71-83`) requires only `ownerOf(tokenId) == msg.sender` (`:72`) and `msg.value > 0` (`:73`) — **an arbitrary non-zero amount**. It **never reads `_entryTimestamps` (`:52`), never requires that an entry was recorded, and never clears it.** `recordEntry` (`:58-62`) only writes a `uint256` **timestamp** (`:60`) and emits an event; it creates **no obligation, debt or amount**. So **there is no on-chain toll-settlement state and no debt that survives a transfer.**
+- **Precise sequence.** (1) The seller currently holds the vehicle token and is therefore the only address whose `payToll` would pass `:72`. (2) The seller and buyer agree a sale; the seller (or an approved party) broadcasts `transferFrom(seller, buyer, tokenId)`. (3) The seller **also** broadcasts `payToll(tokenId)` (`:71-83`). Steps 2 and 3 sit in the mempool simultaneously. (An operator `recordEntry(tokenId, t)` may precede all of this, but it only stamps a timestamp and is **immaterial** to the race — `payToll` never consults it.)
+- **Which dependency gates which effect.** `payToll`'s effect (accepting and forwarding payment) is gated on the dependency `ownerOf(tokenId)` at `:72`. The transfer is the **dependency-changing transaction** — OZ `_update` reassigns `ownerOf`. So block order decides the outcome:
+  - `payToll` mined **first**: the seller is still `ownerOf` → `:72` passes → the seller's `payToll` succeeds; the transfer then proceeds.
+  - `transfer` mined **first**: the seller is no longer `ownerOf` → the seller's in-flight `payToll` **reverts** at `:72`. The **buyer** becomes the only address whose `payToll` can pass `:72` — and, because `payToll` never reads `_entryTimestamps`, the buyer **owes nothing**; any `payToll` the buyer later chooses to send carries an arbitrary `msg.value > 0` of the buyer's own choosing.
 - **Compound 3-axis profile.** Dependency kind = **ownership** (both atoms); locus = **L0 plaintext** (ERC-721 `ownerOf` for both); evaluation point = **in the transaction** for each atom, but the **two transactions race** for block order. This is exactly `ANALYSIS.md` §4.5 "Ordering race".
-- **NEW race the composition introduces (beyond atomic AR-10).** The atomic AR-10 race only decides **admit vs deny** for one dependent transaction. Here the composition turns it into a **liability-reassignment race**: because the toll debt is recorded against the **vehicle** (`_entryTimestamps[tokenId]`, `:52`) but settlement authority is **current-owner-gated**, the transfer **transfers the unpaid liability to the buyer**. A seller can deliberately **front-run its own sale with the transfer** to shed an incurred toll onto the buyer, or conversely dodge by paying first. The outcome is not "did my tx land" but "**who bears the cost**" — an economic race the atoms do not have.
-- **Repo status: SCENARIO-ONLY.** Both atoms IMPLEMENTED (S4; OZ transfer), but **no test or harness runs the race**; it is unmeasured (single automine node, F2, `ANALYSIS.md` §4.5). The entry/obligation is a per-token timestamp with **no settlement-tracking** (`payToll` does not consult or clear `_entryTimestamps` — `:71-83` never reads `:52`), so the "obligation follows the asset" semantics are **implicit**, not enforced on chain.
+- **This IS atomic AR-10, instantiated on `payToll` — not a new race beyond it.** `ANALYSIS.md` §4.5 defines the ordering race as "a dependent transaction and the dependency's change race for block order," deciding **admit vs deny** for the one dependent transaction. That is precisely what happens here: the dependency is `ownerOf`, its change is the `transfer`, the dependent transaction is the seller's `payToll`, and the race decides whether that `payToll` is admitted or reverts at `:72`. The composition **adds no economic or liability dimension** — there is no on-chain debt to move, so nothing is "reassigned" but the *ability to call `payToll`*. C1 is the atomic AR-10 ordering race (`ANALYSIS.md` §4.5) made concrete on an owner-gated payment; it is **not** composition-novel (see C3 for the one genuinely composition-emergent exposure).
+- **Repo status: SCENARIO-ONLY.** Both atoms IMPLEMENTED (S4; OZ transfer), but **no test or harness runs the race**; it is unmeasured (single automine node, F2, `ANALYSIS.md` §4.5). `_entryTimestamps` is a per-token `uint256` timestamp that `payToll` (`:71-83`) never reads, requires or clears (`:72-73` gate only on `ownerOf` and `msg.value`), so the contract tracks **no toll settlement** at all.
 
 ### C2 — RSU access gated on recall-clear AND insurance-valid (a conjunction)
 
@@ -132,7 +133,7 @@ definitions**: the repo implements the atoms but **does not wire any compound en
 
 ### C3 — revoke-during-platoon
 
-- **Composes:** a credential-revocation atom — `revokeDelegate` (`MOBIVIDRegistry.sol:344-352`) / `removeClaim` (`CVINVehicleClaimHolder.sol:290-311`) / `revokeCommitment` (`IdtxExecutor.sol:73-78`) — **against** the off-chain V2V safety **decisions** that depend on it (T19 V2V verify, T20 freshness-k cache; `ANALYSIS.md` §4.2) `[src]`.
+- **Composes:** a credential-revocation atom — `removeClaim` (`CVINVehicleClaimHolder.sol:290-311`) / `revokeCommitment` (`IdtxExecutor.sol:73-78`) — **against** the off-chain V2V safety **decisions** that depend on it (T19 V2V verify, T20 freshness-k cache; `ANALYSIS.md` §4.2) `[src]`. It also composes the **MOBI `revokeDelegate` path** (`MOBIVIDRegistry.sol:344-352`), which stamps `delegates[identity][type][delegate] = block.timestamp` so `validDelegate` goes false — **a companion revocation path with no dedicated §1 atom** (the §1 atoms S1–S6 do not include a delegate-revocation atom; m4).
 - **Precise sequence.** A platoon of N vehicles each caches peer credentials and re-checks every k-th message (freshness-k, `#32`/`#37`). Mid-platoon, a peer's credential is revoked (one of the revoke calls above). Each member continues to accept that peer's V2X messages until its **own** next k-boundary.
 - **Which dependency gates which effect.** The peer's live credential gates each member's accept/trust decision for the safety-critical messages (gap-keeping, braking coordination).
 - **Compound 3-axis profile.** Dependency kind = **revocation status**; locus = **L0** (delegate/commitment) or **L4+L0** (claim + sticky revocation); evaluation point = **off chain, bounded-staleness** — there is **no transaction on the dependent side** (pure decisions), so AR-10's tx-ordering race does not even apply; the exposure is **purely the freshness bound**.
@@ -195,7 +196,7 @@ end-to-end** (WP 4.3 §0, Summary) `[src]`. The Steward's checks are off-chain *
 
 | Compound | Atoms | All atoms implemented? | Composition status |
 |---|---|---|---|
-| C1 transfer-then-pay | S4 payToll + ERC-721 transfer | **Yes** (both IMPLEMENTED) | SCENARIO-ONLY (race unmeasured; obligation-tracking not on chain) |
+| C1 owner-gated payToll race | S4 payToll + ERC-721 transfer | **Yes** (both IMPLEMENTED) | SCENARIO-ONLY (race unmeasured); **AR-10 instantiated on payToll, not composition-novel** |
 | C2 RSU recall ∧ insurance | S2/S3 claim + recall dep | **Partly** — insurance yes; recall-as-attribute is L1, unreadable on chain | SCENARIO-ONLY; on-chain conjunction partly INEXPRESSIBLE |
 | C3 revoke-during-platoon | revoke atoms + V2V decisions | **Yes** (atoms + single-verifier freshness measured) | SCENARIO-ONLY (multi-vehicle composition unbuilt) |
 | C4 ZK-VIN toll | S5 admit + S4 payToll | **Yes** (both IMPLEMENTED; S5 prototype) | SCENARIO-ONLY; admit→payment link INEXPRESSIBLE |
@@ -206,14 +207,16 @@ end-to-end** (WP 4.3 §0, Summary) `[src]`. The Steward's checks are off-chain *
 So: **C1, C3, C4, A3 have all atoms implemented** (A3's composition itself runs, as the base executor pattern); **C2 and A1
 have one half implemented and one half inexpressible on chain; A2 is external**. **No compound runs end-to-end in the repo.**
 
-**The single most interesting NEW race the composition introduces (beyond the atomic AR-10):** **C1's liability-reassignment
-race.** Atomic AR-10 only decides *admit vs deny* for one transaction. In C1 the transfer-then-pay ordering race turns into a
-**reassignment of who bears the toll cost**: the toll obligation is recorded against the **vehicle token**
-(`CVIN_NFT_DID_ERC721.sol:52,58-62`) but settlement is gated on the **current owner** (`:72`), so a transfer sequenced before
-`payToll` **moves the unpaid liability to the buyer** — and a seller can front-run its own sale to shed the debt. The race's
-payoff is economic (who pays), not merely liveness (did my tx land). *(Runner-up: C3's split-brain platoon — composing N
-independent freshness-caches yields a non-uniform revocation-visibility window and transient inconsistent platoon membership,
-a multi-party freshness divergence that is not AR-10 at all.)*
+**The one genuinely composition-emergent exposure: C3's split-brain platoon.** Composing **N independent** freshness-k
+caches, each sitting at a different point in its k-cycle (a different k-phase), yields a **non-uniform revocation-visibility
+window**: when a peer's credential is revoked, different platoon members drop it at different times, so for a bounded interval
+the platoon holds **inconsistent membership** — some members still trust the revoked vehicle's gap-keeping while others have
+dropped it. This divergence exists in **no single atom** and is **not AR-10 at all** — there is no transaction on the dependent
+side to race; the exposure is purely the multi-party freshness skew. C3 is the centrepiece (figure P6-2). *(By contrast, **C1 is
+atomic AR-10 instantiated on `payToll`, not a novel race.** The owner-gated `payToll` (`CVIN_NFT_DID_ERC721.sol:72`) and the
+`transfer` that changes `ownerOf` race for block order exactly as `ANALYSIS.md` §4.5 defines; the race decides only whether the
+seller's `payToll` is admitted or reverts at `:72`. `payToll` never reads `_entryTimestamps` (`:52`), so no on-chain debt exists
+and nothing economic is reassigned — only the ability to call `payToll`.)*
 
 **Scenarios needing a mechanism the repo cannot express (flagged, not papered over):**
 1. **A1 — on-chain scope-bearing delegated payment.** `payToll` is `ownerOf == msg.sender` only (`CVIN_NFT_DID_ERC721.sol:72`) — no operator/delegate path; the only on-chain delegation primitive is scope-less `validDelegate` (`IdtxExecutor.sol:123`). An agent paying the owner's toll under a scoped delegation cannot be expressed on chain.

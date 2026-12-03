@@ -258,106 +258,131 @@ def fig_p6_1():
 
 
 # =============================================================== P6-2 figure (CENTREPIECE)
+# C3 split-brain platoon. Each lane is one platoon member's freshness-k cache,
+# sitting at a DIFFERENT k-phase; the member drops a revoked peer only at its own
+# next k-boundary, so the platoon drops the revoked peer at different times -> a
+# non-uniform revocation-visibility window and transient inconsistent membership.
+# Illustrative k=6, five members at distinct phases; revocation at message 8.
+# (label, phase, k-boundaries within range) ; drop = first boundary strictly after TR.
+_P6_2_K = 6
+_P6_2_TR = 8            # revocation broadcast at this message index
+_P6_2_T = 28           # message-index axis range
+# member: (label, phase offset, list of re-check boundaries across the window)
+_P6_2_MEMBERS = [
+    ("V3", 3, [3, 9, 15, 21, 27]),    # drops at 9  (earliest)
+    ("V4", 4, [4, 10, 16, 22]),       # drops at 10
+    ("V5", 5, [5, 11, 17, 23]),       # drops at 11
+    ("V1", 0, [6, 12, 18, 24]),       # drops at 12
+    ("V2", 1, [7, 13, 19, 25]),       # drops at 13 (latest)
+]
+
+
+def _p6_2_drop(boundaries):
+    for b in boundaries:
+        if b > _P6_2_TR:
+            return b
+    return boundaries[-1]
+
+
 def fig_p6_2():
-    w, h = 1120, 760
-    body = [title_block(20, 32, "P6-2  C1 transfer-then-pay: the liability-reassignment race (CENTREPIECE)",
-                        "The vehicle token carries an unpaid-toll debt; a sale transfer and payToll race in the mempool, "
-                        "and block order decides WHO BEARS THE COST. Source: SCENARIOS.md §2 C1.")]
+    w, h = 1140, 720
+    body = [title_block(20, 32, "P6-2  C3 split-brain platoon: non-uniform revocation-visibility (CENTREPIECE)",
+                        "N independent freshness-k caches, each at a DIFFERENT k-phase, drop a revoked peer at different "
+                        "times -> transient inconsistent platoon membership. The one composition-emergent exposure (not AR-10). "
+                        "Source: SCENARIOS.md §2 C3.")]
 
     # SCENARIO-ONLY honesty band.
-    body.append(rrect(20, 44, w - 40, 18, r=4, fill=AMBER, op=0.16, stroke=AMBER, sw=1.0))
-    body.append(text(28, 56.5, "SCENARIO-ONLY — both atoms (S4 payToll; OZ ERC-721 transfer) are IMPLEMENTED, but the repo runs NO harness for the race; "
-                     "the toll obligation is a per-token timestamp (_entryTimestamps[tokenId]) with NO on-chain settlement-tracking (payToll never reads it).",
+    body.append(rrect(20, 48, w - 40, 18, r=4, fill=AMBER, op=0.16, stroke=AMBER, sw=1.0))
+    body.append(text(28, 60.5, "SCENARIO-ONLY — the revoke atoms and the SINGLE-verifier freshness-k decision are IMPLEMENTED / measured (#32, #37, #46); the "
+                     "multi-vehicle platoon composition is NOT built or measured, and the platoon-wide consistency bound is undefined.",
                      size=6.9, color=INK))
 
-    # --- t0 — the debt is attached to the vehicle token ---
-    body.append(rrect(24, 72, w - 48, 52, r=8, fill=GRID, op=0.4, stroke=AXIS, sw=1.0))
-    body.append(text(40, 92, "t0", size=9, color=MUTED, weight="bold"))
-    body.append(rrect(66, 78, 330, 40, r=6, fill=SURFACE, stroke=INK, sw=1.2))
-    body.append(text(80, 94, "operator: recordEntry(tokenId, t)", size=8, color=INK, weight="bold"))
-    body.append(text(80, 106, "onlyOwner (CVIN_NFT_DID_ERC721.sol:58-62)", size=7.2, color=INK2))
-    body.append(text(410, 90, "An unpaid-toll DEBT is now attached to the VEHICLE TOKEN, not to a person", size=8, color=INK, weight="bold"))
-    body.append(text(410, 102, "(_entryTimestamps[tokenId], :52).   ... the seller and buyer then agree a sale ...", size=7.4, color=INK2, style="italic"))
+    # Legend — shape + colour + text (colour never the only channel).
+    ly = 82
+    body.append(text(20, ly, "Legend:", size=7.8, color=INK2, weight="bold"))
+    lx = 74
+    body.append(rrect(lx, ly - 8, 14, 10, r=2, fill=RED, op=0.26, stroke=RED, sw=1.1))
+    body.append(text(lx + 20, ly, "still TRUSTS the revoked peer (stale, up to k-1 msgs)", size=7, color=INK))
+    lx += 300
+    body.append(rrect(lx, ly - 8, 14, 10, r=2, fill=S3, op=0.26, stroke=S3, sw=1.1))
+    body.append(text(lx + 20, ly, "DROPPED the revoked peer (consistent)", size=7, color=INK))
+    lx += 250
+    body.append(line(lx + 6, ly - 10, lx + 6, ly + 2, color=INK2, sw=1.4))
+    body.append(text(lx + 14, ly, "cache re-check (k-boundary, k=6 shown)", size=7, color=INK))
 
-    # --- Two lifelines broadcasting into the mempool ---
-    sx, tx = 240, 560          # seller lane x, buyer/transfer lane x
-    top = 146
-    body.append(rrect(sx - 96, top, 192, 34, r=6, fill=S1_L, stroke=INK, sw=1.3))
-    body.append(text(sx, top + 15, "Seller (current owner)", size=9, color=INK, anchor="middle", weight="bold"))
-    body.append(text(sx, top + 27, "owes the recorded toll", size=7, color=INK2, anchor="middle"))
-    body.append(rrect(tx - 96, top, 192, 34, r=6, fill=SURFACE, stroke=INK, sw=1.3))
-    body.append(text(tx, top + 15, "The sale", size=9, color=INK, anchor="middle", weight="bold"))
-    body.append(text(tx, top + 27, "moves ownerOf to the buyer", size=7, color=INK2, anchor="middle"))
+    # Plot geometry.
+    PX0, PX1 = 210, 1092
+    def xx(t):
+        return PX0 + t * (PX1 - PX0) / _P6_2_T
+    lane0, dy, lh_bar = 150, 86, 24
+    n = len(_P6_2_MEMBERS)
+    plot_bottom = lane0 + (n - 1) * dy + 40
 
-    # tx boxes
-    body.append(rrect(sx - 112, top + 54, 224, 46, r=6, fill=SURFACE, stroke=S1, sw=1.5))
-    body.append(text(sx, top + 72, "payToll(tokenId)  payable", size=8, color=S1, anchor="middle", weight="bold"))
-    body.append(text(sx, top + 86, "gated on ownerOf==msg.sender (:72)", size=7.2, color=S1, anchor="middle"))
-    body.append(rrect(tx - 112, top + 54, 224, 46, r=6, fill=SURFACE, stroke=S2, sw=1.5))
-    body.append(text(tx, top + 72, "transferFrom(seller, buyer, tokenId)", size=7.6, color=S2, anchor="middle", weight="bold"))
-    body.append(text(tx, top + 86, "OZ _update CHANGES ownerOf (:23-30)", size=7.2, color=S2, anchor="middle"))
+    drops = [_p6_2_drop(b) for (_, _, b) in _P6_2_MEMBERS]
+    d_min, d_max = min(drops), max(drops)
 
-    # --- Mempool box ---
-    memy = top + 118
-    mx, mw, mh = 60, w - 120, 86
-    body.append(rrect(mx, memy, mw, mh, r=10, fill=AMBER, op=0.10, stroke=AMBER, sw=1.5, dash="6,4"))
-    body.append(text(mx + 14, memy + 18, "MEMPOOL — payToll and transfer pending simultaneously, unordered (single automine node, unmeasured, F2)", size=8.4, color=INK, weight="bold"))
-    body.append(rrect(mx + 130, memy + 30, 250, 44, r=6, fill=SURFACE, stroke=S1, sw=1.4))
-    body.append(text(mx + 255, memy + 49, "payToll  (seller)", size=7.8, color=S1, anchor="middle", weight="bold"))
-    body.append(text(mx + 255, memy + 62, "settles against CURRENT owner", size=6.8, color=MUTED, anchor="middle"))
-    body.append(rrect(mx + 560, memy + 30, 250, 44, r=6, fill=SURFACE, stroke=S2, sw=1.4))
-    body.append(text(mx + 685, memy + 49, "transfer  (sale)", size=7.8, color=S2, anchor="middle", weight="bold"))
-    body.append(text(mx + 685, memy + 62, "reassigns CURRENT owner", size=6.8, color=MUTED, anchor="middle"))
-    body.append(text(mx + mw - 12, memy + 44, "race for", size=8, color=AMBER, anchor="end", weight="bold"))
-    body.append(text(mx + mw - 12, memy + 56, "block order", size=8, color=AMBER, anchor="end", weight="bold"))
-    body.append(line(sx, top + 100, mx + 255, memy + 30, color=S1, sw=1.4, arrow=True, marker="arb"))
-    body.append(line(tx, top + 100, mx + 685, memy + 30, color=S2, sw=1.4, arrow=True, marker="ar"))
+    # Split-brain band (earliest drop .. latest drop), behind the lanes.
+    sbx0, sbx1 = xx(d_min), xx(d_max)
+    body.append(rrect(sbx0, lane0 - 24, sbx1 - sbx0, (n - 1) * dy + lh_bar + 40, r=4,
+                      fill=AMBER, op=0.16, stroke=AMBER, sw=1.2, dash="5,4"))
+    body.append(text((sbx0 + sbx1) / 2, lane0 - 30, "SPLIT-BRAIN INTERVAL", size=8.2, color=INK, anchor="middle", weight="bold"))
+    body.append(text((sbx0 + sbx1) / 2, plot_bottom + 2, "inconsistent platoon membership", size=7, color=INK2, anchor="middle", style="italic"))
 
-    # --- Fork ---
-    forky = memy + mh + 22
-    fdx = w / 2
-    body.append(poly([(fdx, forky), (fdx + 74, forky + 26), (fdx, forky + 52), (fdx - 74, forky + 26)],
-                     fill=SURFACE, stroke=INK, sw=1.3))
-    body.append(text(fdx, forky + 23, "block builder", size=7.8, color=INK, anchor="middle", weight="bold"))
-    body.append(text(fdx, forky + 34, "picks the order", size=7.4, color=INK2, anchor="middle"))
-    body.append(line(mx + mw / 2, memy + mh, fdx, forky, color=INK2, sw=1.2, arrow=True))
+    # Revocation vertical line, full plot height.
+    rvx = xx(_P6_2_TR)
+    body.append(line(rvx, lane0 - 24, rvx, plot_bottom, color=RED, sw=1.6, dash="4,3"))
+    body.append(text(rvx, lane0 - 38, "peer credential REVOKED", size=8, color=RED, anchor="middle", weight="bold"))
+    body.append(text(rvx, lane0 - 28, "(removeClaim / revokeCommitment / MOBI revokeDelegate)", size=6.4, color=MUTED, anchor="middle"))
 
-    oy = forky + 72
-    ow = 510
-    # Outcome A: payToll mined first -> seller pays
-    ax0 = 36
-    body.append(rrect(ax0, oy, ow, 150, r=10, fill=S3, op=0.10, stroke=S3, sw=1.6))
-    body.append(text(ax0 + 16, oy + 20, "Outcome A — payToll mined FIRST", size=9.4, color=INK, weight="bold"))
-    body.append(line(ax0 + 20, oy + 30, ax0 + ow - 20, oy + 30, color=S3, sw=0.9))
-    body.append(lines(ax0 + 16, oy + 46, [
-        "1. seller is still ownerOf -> :72 passes.",
-        "2. msg.value forwarded to the operator (:79-80); TollPaid (:82).",
-        "3. the transfer then proceeds to the buyer, debt-free."], size=7.6, color=INK2, lh=12))
-    body.append(rrect(ax0 + 16, oy + 94, 300, 44, r=6, fill=SURFACE, stroke=S3, sw=1.6))
-    body.append(text(ax0 + 166, oy + 112, "SELLER PAYS  (the debtor settles)", size=8.6, color=S3, anchor="middle", weight="bold"))
-    body.append(text(ax0 + 166, oy + 128, "economic payoff: cost stays with who incurred it", size=7.0, color=INK2, anchor="middle"))
-    body.append(line(fdx - 26, forky + 52, ax0 + ow / 2, oy, color=S3, sw=1.4, arrow=True, marker="arg"))
+    # Each member lane.
+    for i, (label, phase, bnds) in enumerate(_P6_2_MEMBERS):
+        cy = lane0 + i * dy
+        drop = drops[i]
+        # lane label box
+        body.append(rrect(40, cy - 4, 150, lh_bar + 8, r=6, fill=S1_L, op=0.5, stroke=INK, sw=1.2))
+        body.append(text(54, cy + 9, f"{label}  (k-phase +{phase})", size=8, color=INK, weight="bold"))
+        body.append(text(54, cy + 20, "freshness-k cache", size=6.6, color=INK2))
+        # baseline
+        body.append(line(PX0, cy + lh_bar / 2, PX1, cy + lh_bar / 2, color=GRID, sw=0.8))
+        # k-boundary ticks across the whole window
+        for b in bnds:
+            if 0 <= b <= _P6_2_T:
+                bx = xx(b)
+                body.append(line(bx, cy - 2, bx, cy + lh_bar + 2, color=AXIS, sw=0.9))
+        # stale bar: from revocation to this member's drop boundary (still trusting)
+        body.append(rrect(rvx, cy, xx(drop) - rvx, lh_bar, r=3, fill=RED, op=0.26, stroke=RED, sw=1.2))
+        # dropped bar: from drop to end (consistent)
+        body.append(rrect(xx(drop), cy, PX1 - xx(drop), lh_bar, r=3, fill=S3, op=0.22, stroke=S3, sw=1.1))
+        # drop marker
+        body.append(circle(xx(drop), cy + lh_bar / 2, 4.6, fill=SURFACE, stroke=S3, sw=1.6))
+        body.append(text(xx(drop), cy - 6, f"drops at k-boundary #{drop}", size=6.6, color=S3, anchor="middle", weight="bold"))
+        # stale-count annotation
+        body.append(text((rvx + xx(drop)) / 2, cy + lh_bar / 2 + 3,
+                         f"accepts {drop - _P6_2_TR} more", size=6.4, color=INK, anchor="middle"))
 
-    # Outcome B: transfer mined first -> debt reassigned to buyer
-    bx0 = w - 36 - ow
-    body.append(rrect(bx0, oy, ow, 150, r=10, fill=RED, op=0.10, stroke=RED, sw=1.6))
-    body.append(text(bx0 + 16, oy + 20, "Outcome B — transfer mined FIRST", size=9.4, color=INK, weight="bold"))
-    body.append(line(bx0 + 20, oy + 30, bx0 + ow - 20, oy + 30, color=RED, sw=0.9))
-    body.append(lines(bx0 + 16, oy + 46, [
-        "1. buyer is now ownerOf; seller's payToll REVERTS at :72.",
-        "2. the debt (still on the token) is now the buyer's to settle.",
-        "3. a seller can FRONT-RUN its own sale to shed the incurred toll."], size=7.6, color=INK2, lh=12))
-    body.append(rrect(bx0 + 16, oy + 94, 340, 44, r=6, fill=SURFACE, stroke=RED, sw=1.6))
-    body.append(text(bx0 + 186, oy + 112, "DEBT REASSIGNED TO BUYER", size=8.6, color=RED, anchor="middle", weight="bold"))
-    body.append(text(bx0 + 186, oy + 128, "economic payoff: liability MOVES with the asset", size=7.0, color=INK2, anchor="middle"))
-    body.append(line(fdx + 26, forky + 52, bx0 + ow / 2, oy, color=RED, sw=1.4, arrow=True, marker="arr"))
+    # Message-index axis.
+    axy = plot_bottom + 14
+    body.append(line(PX0, axy, PX1, axy, color=AXIS, sw=1.1))
+    for t in range(0, _P6_2_T + 1, 2):
+        body.append(line(xx(t), axy, xx(t), axy + 4, color=AXIS, sw=0.9))
+        body.append(text(xx(t), axy + 14, str(t), size=6.4, color=MUTED, anchor="middle"))
+    body.append(text(PX1, axy + 26, "V2X message index  (chain time, D51)", size=7, color=INK2, anchor="end"))
 
-    body.append(footer(w, h - 40, [
-        "THE NEW RACE beyond atomic AR-10. Atomic AR-10 (S6) only decides ADMIT vs DENY for one transaction. Here the composition turns the transfer-then-pay ordering race into a LIABILITY-REASSIGNMENT race: because the toll debt is recorded against the VEHICLE TOKEN (:52, :58-62) "
-        "but settlement authority is CURRENT-OWNER-gated (:72), a transfer sequenced before payToll MOVES the unpaid liability to the buyer. The outcome is not 'did my tx land' but 'WHO BEARS THE COST' — an economic race the atoms do not have.",
-        "A seller can deliberately front-run its own sale with the transfer to shed an incurred toll onto the buyer, or dodge by paying first. Position (timeline), label and colour each encode the fork; colour is never the only channel. "
-        "SCENARIO-ONLY: both atoms are implemented, no test or harness runs the race (single automine node, F2), and the 'obligation follows the asset' semantics are IMPLICIT — payToll (:71-83) never consults or clears _entryTimestamps (:52). Source: SCENARIOS.md §2 C1, ANALYSIS.md §4.5."]))
-    return "p6_2_c1_liability_race.svg", doc(w, h, "\n".join(body), "P6-2 C1 transfer-then-pay liability-reassignment race")
+    # Takeaway panel.
+    ty = axy + 40
+    body.append(rrect(36, ty, w - 72, 54, r=8, fill=S3, op=0.08, stroke=S3, sw=1.3))
+    body.append(text(50, ty + 18, "COMPOSITION-EMERGENT (not AR-10).", size=9, color=INK, weight="bold"))
+    body.append(lines(50, ty + 33, [
+        f"Each member drops the revoked peer at its OWN next k-boundary, so the platoon drops it across messages #{d_min}..#{d_max}: for that interval some members still trust the",
+        "revoked vehicle's gap-keeping while others have dropped it. There is NO transaction on the dependent side to race (pure off-chain decisions), so AR-10's tx-ordering race does not apply."],
+        size=7.2, color=INK2, lh=11))
+
+    body.append(footer(w, h - 30, [
+        "THE ONE COMPOSITION-EMERGENT EXPOSURE. A single freshness-k cache accepts up to k-1 messages after a revocation (#32, #37, bounded in chain time by D51). Composing N INDEPENDENT caches at different k-phases yields a NON-UNIFORM revocation-visibility window: "
+        "the revoked peer is dropped by different members at different times, so for a bounded interval the platoon holds INCONSISTENT MEMBERSHIP. This emergent divergence exists in no single atom and is NOT AR-10 at all — there is no dependent transaction to race.",
+        "Companion revocation paths: removeClaim (CVINVehicleClaimHolder.sol:290-311), revokeCommitment (IdtxExecutor.sol:73-78), and the MOBI revokeDelegate path (MOBIVIDRegistry.sol:344-352) which has NO dedicated §1 atom. Position (timeline), bar colour and text label each encode state; colour is never the only channel. "
+        "SCENARIO-ONLY: the single-verifier freshness-k decision is measured, but the multi-vehicle platoon composition is unbuilt and its platoon-wide consistency bound is undefined. Source: SCENARIOS.md §2 C3, ANALYSIS.md §4.5."]))
+    return "p6_2_c3_split_brain_platoon.svg", doc(w, h, "\n".join(body), "P6-2 C3 split-brain platoon: non-uniform revocation-visibility")
 
 
 # =============================================================== P6-3 figure data
@@ -370,17 +395,17 @@ def fig_p6_2():
 # express: "no" none / implicit; "part" partial; "yes" needs a mechanism the repo CANNOT express.
 # (id, family, name, atoms_used{S1..S6}, companion, status, status_note, new_race, express, express_note)
 COMPOUNDS = [
-    ("C1", "C-V2X", "transfer-then-pay",
+    ("C1", "C-V2X", "owner-gated payToll race",
      {"S4": "d"}, "+ OZ ERC-721 transfer", "all", "SCENARIO-ONLY (race unmeasured)",
-     "LIABILITY-REASSIGNMENT race: debt moves to the buyer (beyond admit/deny)",
-     "no", "obligation-tracking only IMPLICIT on chain (payToll never reads :52)"),
+     "AR-10 on payToll: transfer changes ownerOf, seller's payToll reverts at :72 (admit vs deny; NOT novel)",
+     "no", "payToll never reads _entryTimestamps (:52); no on-chain debt, nothing economic reassigned"),
     ("C2", "C-V2X", "RSU: recall-clear ∧ insurance-valid",
      {"S2": "d", "S3": "d"}, "+ recall dependency (L1)", "half", "SCENARIO-ONLY; partly INEXPRESSIBLE",
      "multi-dependency FRESHNESS-SKEW: only as fresh as the stalest conjunct",
      "yes", "recall-as-ERC-1056-attribute is L1, unreadable by any contract (AR-1)"),
-    ("C3", "C-V2X", "revoke-during-platoon",
-     {"S2": "r", "S3": "r", "S6": "r"}, "+ V2V verify / freshness-k decisions (off chain)", "all", "SCENARIO-ONLY (multi-vehicle unbuilt)",
-     "SPLIT-BRAIN platoon: non-uniform revocation-visibility window; inconsistent membership",
+    ("C3", "C-V2X", "revoke-during-platoon (CENTREPIECE)",
+     {"S2": "r", "S3": "r", "S6": "r"}, "+ V2V freshness-k decisions (off chain); + MOBI revokeDelegate (MOBIVIDRegistry.sol:344-352, no §1 atom)", "all", "SCENARIO-ONLY (multi-vehicle unbuilt)",
+     "SPLIT-BRAIN platoon: N caches at different k-phases -> non-uniform revocation-visibility; inconsistent membership (composition-emergent, not AR-10)",
      "no", "single-verifier freshness-k measured; platoon-wide consistency bound undefined"),
     ("C4", "C-V2X", "ZK-VIN toll",
      {"S4": "d", "S5": "d"}, "(S5 prototype)", "all", "SCENARIO-ONLY; link INEXPRESSIBLE",
@@ -533,7 +558,7 @@ def fig_p6_3():
 
     body.append(footer(w, h - 44, [
         "Reading. NO compound runs end-to-end in the repo. C1, C3, C4, A3 have ALL §1 atoms implemented (A3's composition itself runs, as the base createIntent/fulfil executor pattern); C2 and A1 have one half implemented and one half INEXPRESSIBLE on chain; A2 is EXTERNAL (reputation absent, deferred to ERC-8004). "
-        "The single most interesting NEW race is C1's LIABILITY-REASSIGNMENT race (see P6-2); the runner-up is C3's split-brain platoon (a multi-party freshness divergence that is not AR-10 at all).",
+        "The one genuinely composition-emergent exposure is C3's SPLIT-BRAIN platoon (see P6-2): N independent freshness-k caches at different k-phases give a non-uniform revocation-visibility window and transient inconsistent membership, which is not AR-10 at all. By contrast C1 is atomic AR-10 instantiated on the owner-gated payToll (transfer changes ownerOf, the seller's payToll reverts at :72) -- not a novel race; payToll never reads _entryTimestamps (:52), so no on-chain debt exists.",
         "Four flagged mechanisms the repo CANNOT express (red barred circle): C2 on-chain conjunction with an L1 recall attribute (AR-1); C4 binding ZK admission to an owner-gated payment; A1 on-chain scope-bearing delegated payToll; A2 reputation-as-state entirely. A3 is partial — the base pattern runs but the Delegate dependency kind is scope-less. "
         "Atom dots, status badges and inexpressibility badges each use shape + colour + a text note; colour is never the only channel. Source: SCENARIOS.md §2 (C1-C4), §3 (A1-A3), Synthesis table."]))
     return "p6_3_compound_scenario_map.svg", doc(w, h, "\n".join(body), "P6-3 The compound scenario map (7 compounds)")
@@ -580,22 +605,30 @@ def markdown():
           "mempool ordering race). No §1 atom evaluates *at admission*. **§1 count: 6 atoms, all IMPLEMENTED (S5 prototype).**", ""]
 
     # P6-2 table
-    L += ["## P6-2 C1 transfer-then-pay: the liability-reassignment race (`p6_2_c1_liability_race.svg`)",
-          "**CENTREPIECE.** Composes **S4 `payToll`** + an **OZ ERC-721 ownership transfer** on the same contract. At t0 the "
-          "operator records zone entry (`recordEntry`, `CVIN_NFT_DID_ERC721.sol:58-62`), attaching an unpaid-toll debt to the "
-          "**vehicle token** (`_entryTimestamps[tokenId]`, `:52`). The seller's `payToll` and the sale's `transfer` then race in "
-          "the mempool; `payToll` settlement is gated on the **current** owner (`:72`), and the transfer changes that owner.", "",
-          "| Block order | `ownerOf` at `payToll` | On-chain result | Economic payoff |", "|---|---|---|---|",
-          "| **A — `payToll` mined first** | seller (unchanged) | `:72` passes; `msg.value` forwarded to operator (`:79-80`), `TollPaid` (`:82`); transfer then proceeds | **SELLER PAYS** — cost stays with who incurred it |",
-          "| **B — `transfer` mined first** | buyer (reassigned) | seller's `payToll` **REVERTS** at `:72`; the debt (still on the token) is now the buyer's | **DEBT REASSIGNED TO BUYER** — liability moves with the asset; a seller can **front-run its own sale** to shed the toll |", "",
-          "**The NEW race beyond atomic AR-10.** Atomic AR-10 (S6) only decides **admit vs deny** for one transaction. Here the "
-          "transfer-then-pay ordering race becomes a **liability-reassignment race**: the toll debt is recorded against the "
-          "**vehicle** (`:52`, `:58-62`) but settlement is **current-owner-gated** (`:72`), so a transfer sequenced before "
-          "`payToll` **moves the unpaid liability to the buyer**. The outcome is not 'did my tx land' but **who bears the cost** — "
-          "an economic race the atoms do not have.", "",
-          "**Repo status: SCENARIO-ONLY.** Both atoms are IMPLEMENTED (S4; OZ transfer), but **no test or harness runs the race** "
-          "(unmeasured, single automine node, F2). The 'obligation follows the asset' semantics are **implicit, not enforced**: "
-          "`payToll` (`:71-83`) never consults or clears `_entryTimestamps` (`:52`). Source: SCENARIOS.md §2 C1, `ANALYSIS.md` §4.5.", ""]
+    L += ["## P6-2 C3 split-brain platoon: non-uniform revocation-visibility (`p6_2_c3_split_brain_platoon.svg`)",
+          "**CENTREPIECE — the one genuinely composition-emergent exposure.** Composes the credential-revocation atoms "
+          "(`removeClaim`, `CVINVehicleClaimHolder.sol:290-311`; `revokeCommitment`, `IdtxExecutor.sol:73-78`; and the MOBI "
+          "`revokeDelegate` path, `MOBIVIDRegistry.sol:344-352`, which has **no dedicated §1 atom**) against the off-chain V2V "
+          "freshness-k safety decisions that depend on them. A platoon of **N** members each caches peer credentials and "
+          "re-checks every **k**-th message, but each sits at a **different k-phase**. When a peer's credential is revoked, each "
+          "member keeps accepting that peer's messages until its **own** next k-boundary (illustrative `k=6`, five members, "
+          "revocation at message #8).", "",
+          "| Member | k-phase | Drops revoked peer at | Messages accepted after revocation |", "|---|---|---|---|",
+          "| V3 | +3 | #9 (earliest) | 1 |",
+          "| V4 | +4 | #10 | 2 |",
+          "| V5 | +5 | #11 | 3 |",
+          "| V1 | +0 | #12 | 4 |",
+          "| V2 | +1 | #13 (latest) | 5 |", "",
+          "**The composition-emergent exposure (NOT AR-10).** A single freshness-k cache accepts up to **k − 1** messages after a "
+          "revocation (`#32`, `#37`, bounded in chain time by D51). Composing **N independent** caches at different k-phases "
+          "yields a **non-uniform revocation-visibility window**: the revoked peer is dropped by different members at different "
+          "times (here across messages #9..#13), so for a bounded **split-brain interval** the platoon holds **inconsistent "
+          "membership** — some members still trust the revoked vehicle's gap-keeping while others have dropped it. There is **no "
+          "transaction on the dependent side** (pure off-chain decisions), so AR-10's tx-ordering race does not even apply; this "
+          "divergence exists in no single atom.", "",
+          "**Repo status: SCENARIO-ONLY.** The revoke atoms and the **single-verifier** freshness-k decision are "
+          "IMPLEMENTED / measured (`#32`, `#37`, `#46`); the **multi-vehicle platoon composition is not built or measured**, and "
+          "the platoon-wide consistency bound is undefined. Source: SCENARIOS.md §2 C3, `ANALYSIS.md` §4.5.", ""]
 
     # P6-3 table
     L += ["## P6-3 The compound scenario map (`p6_3_compound_scenario_map.svg`)",
@@ -614,10 +647,12 @@ def markdown():
           "**Roll-up (SCENARIOS.md Synthesis).** **C1, C3, C4, A3 have all §1 atoms implemented** (A3's composition itself runs, "
           "as the base `createIntent`/`fulfil` executor pattern); **C2 and A1 have one half implemented and one half inexpressible "
           "on chain; A2 is external.** **No compound runs end-to-end in the repo.**", "",
-          "**The single most interesting NEW race:** **C1's liability-reassignment race** (P6-2) — atomic AR-10 only decides "
-          "*admit vs deny*; C1 turns the transfer-then-pay race into a reassignment of *who bears the toll cost*. *(Runner-up: "
-          "C3's split-brain platoon — composing N independent freshness-caches yields a non-uniform revocation-visibility window "
-          "and transient inconsistent platoon membership, a multi-party freshness divergence that is not AR-10 at all.)*", "",
+          "**The one genuinely composition-emergent exposure:** **C3's split-brain platoon** (P6-2) — composing N independent "
+          "freshness-k caches at different k-phases yields a non-uniform revocation-visibility window and transient inconsistent "
+          "platoon membership, a multi-party freshness divergence that is **not AR-10 at all** (no dependent transaction races). "
+          "*(By contrast, **C1 is atomic AR-10 instantiated on the owner-gated `payToll`**, not a novel race: the `transfer` "
+          "changes `ownerOf` (`CVIN_NFT_DID_ERC721.sol:72`) and the seller's `payToll` reverts, deciding only admit vs deny. "
+          "`payToll` never reads `_entryTimestamps` (`:52`), so no on-chain debt exists and nothing economic is reassigned.)*", "",
           "**Four mechanisms the repo CANNOT express (flagged, not papered over).** (1) **A1** — on-chain scope-bearing delegated "
           "payment: `payToll` is `ownerOf == msg.sender` only (`CVIN_NFT_DID_ERC721.sol:72`), the only on-chain delegation "
           "primitive is scope-less `validDelegate` (`IdtxExecutor.sol:123`). (2) **C2** — on-chain conjunction with an L1 recall "

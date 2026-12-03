@@ -42,8 +42,8 @@
 <text x="26.0" y="128.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="bold" font-style="normal">§2 — COMPOUND C-V2X (realistic multi-IDTx vehicle flows over implemented atoms)</text>
 <line x1="22.0" y1="212.0" x2="1162.0" y2="212.0" stroke="#e4e3df" stroke-width="0.6"/>
 <text x="28.0" y="154.0" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="bold" font-style="normal">C1</text>
-<text x="28.0" y="168.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal"></text>
-<text x="28.0" y="177.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">transfer-then-pay</text>
+<text x="28.0" y="168.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">owner-gated</text>
+<text x="28.0" y="177.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">payToll race</text>
 <circle cx="128.0" cy="154.0" r="1.4" fill="#e4e3df" stroke="#e4e3df" stroke-width="0.6"/>
 <circle cx="158.0" cy="154.0" r="1.4" fill="#e4e3df" stroke="#e4e3df" stroke-width="0.6"/>
 <circle cx="188.0" cy="154.0" r="1.4" fill="#e4e3df" stroke="#e4e3df" stroke-width="0.6"/>
@@ -55,13 +55,14 @@
 <text x="560.0" y="168.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="middle" font-weight="normal" font-style="normal">SCENARIO-ONLY</text>
 <text x="560.0" y="176.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="middle" font-weight="normal" font-style="normal">(race</text>
 <text x="560.0" y="184.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="middle" font-weight="normal" font-style="normal">unmeasured)</text>
-<text x="616.0" y="152.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="bold" font-style="normal">LIABILITY-REASSIGNMENT race: debt moves to the buyer</text>
-<text x="616.0" y="162.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="normal" font-style="normal">(beyond admit/deny)</text>
+<text x="616.0" y="152.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="bold" font-style="normal">AR-10 on payToll: transfer changes ownerOf, seller's</text>
+<text x="616.0" y="162.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="normal" font-style="normal">payToll reverts at :72 (admit vs deny; NOT novel)</text>
 <circle cx="1030.0" cy="152.0" r="7.0" fill="#fcfcfb" stroke="#1baf7a" stroke-width="1.5"/><line x1="1025.8" y1="152.0" x2="1034.2" y2="152.0" stroke="#1baf7a" stroke-width="1.8"/>
-<text x="1046.0" y="148.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">obligation-tracking</text>
-<text x="1046.0" y="156.4" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">only IMPLICIT on chain</text>
-<text x="1046.0" y="164.8" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">(payToll never reads</text>
-<text x="1046.0" y="173.2" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">:52)</text>
+<text x="1046.0" y="148.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">payToll never reads</text>
+<text x="1046.0" y="156.4" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">_entryTimestamps</text>
+<text x="1046.0" y="164.8" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">(:52); no on-chain</text>
+<text x="1046.0" y="173.2" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">debt, nothing economic</text>
+<text x="1046.0" y="181.6" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">reassigned</text>
 <line x1="22.0" y1="292.0" x2="1162.0" y2="292.0" stroke="#e4e3df" stroke-width="0.6"/>
 <text x="28.0" y="234.0" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="bold" font-style="normal">C2</text>
 <text x="28.0" y="248.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">RSU:</text>
@@ -90,22 +91,25 @@
 <text x="28.0" y="314.0" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="bold" font-style="normal">C3</text>
 <text x="28.0" y="328.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal"></text>
 <text x="28.0" y="337.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">revoke-during-platoon</text>
+<text x="28.0" y="346.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">(CENTREPIECE)</text>
 <circle cx="128.0" cy="314.0" r="1.4" fill="#e4e3df" stroke="#e4e3df" stroke-width="0.6"/>
 <circle cx="158.0" cy="314.0" r="5.2" fill="#fcfcfb" stroke="#2a78d6" stroke-width="1.6"/>
 <circle cx="188.0" cy="314.0" r="5.2" fill="#fcfcfb" stroke="#2a78d6" stroke-width="1.6"/>
 <circle cx="218.0" cy="314.0" r="1.4" fill="#e4e3df" stroke="#e4e3df" stroke-width="0.6"/>
 <circle cx="248.0" cy="314.0" r="1.4" fill="#e4e3df" stroke="#e4e3df" stroke-width="0.6"/>
 <circle cx="278.0" cy="314.0" r="5.2" fill="#fcfcfb" stroke="#2a78d6" stroke-width="1.6"/>
-<text x="314.0" y="312.0" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">+ V2V verify /</text>
-<text x="314.0" y="321.0" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">freshness-k decisions</text>
-<text x="314.0" y="330.0" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">(off chain)</text>
+<text x="314.0" y="312.0" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">+ V2V freshness-k</text>
+<text x="314.0" y="321.0" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">decisions (off chain);</text>
+<text x="314.0" y="330.0" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">+ MOBI revokeDelegate</text>
+<text x="314.0" y="339.0" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">(MOBIVIDRegistry.sol:344-352,</text>
+<text x="314.0" y="348.0" font-family="DejaVu Sans, sans-serif" font-size="6.6" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">no §1 atom)</text>
 <rect x="553.5" y="305.5" width="13.0" height="13.0" rx="1.4" fill="#2a78d6" stroke="#0b0b0b" stroke-width="1.1"/>
 <text x="560.0" y="328.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="middle" font-weight="normal" font-style="normal">SCENARIO-ONLY</text>
 <text x="560.0" y="336.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="middle" font-weight="normal" font-style="normal">(multi-vehicle</text>
 <text x="560.0" y="344.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="middle" font-weight="normal" font-style="normal">unbuilt)</text>
-<text x="616.0" y="312.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="bold" font-style="normal">SPLIT-BRAIN platoon: non-uniform</text>
-<text x="616.0" y="322.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="normal" font-style="normal">revocation-visibility window; inconsistent</text>
-<text x="616.0" y="332.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="normal" font-style="normal">membership</text>
+<text x="616.0" y="312.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="bold" font-style="normal">SPLIT-BRAIN platoon: N caches at different k-phases</text>
+<text x="616.0" y="322.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="normal" font-style="normal">-&gt; non-uniform revocation-visibility; inconsistent</text>
+<text x="616.0" y="332.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0b0b0b" text-anchor="start" font-weight="normal" font-style="normal">membership (composition-emergent, not AR-10)</text>
 <circle cx="1030.0" cy="312.0" r="7.0" fill="#fcfcfb" stroke="#1baf7a" stroke-width="1.5"/><line x1="1025.8" y1="312.0" x2="1034.2" y2="312.0" stroke="#1baf7a" stroke-width="1.8"/>
 <text x="1046.0" y="308.0" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">single-verifier</text>
 <text x="1046.0" y="316.4" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">freshness-k measured;</text>
@@ -211,5 +215,5 @@
 <text x="1046.0" y="664.8" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">runs, but the Delegate</text>
 <text x="1046.0" y="673.2" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">dependency kind is</text>
 <text x="1046.0" y="681.6" font-family="DejaVu Sans, sans-serif" font-size="5.9" fill="#52514e" text-anchor="start" font-weight="normal" font-style="normal">SCOPE-LESS</text>
-<text x="14.0" y="716.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">Reading. NO compound runs end-to-end in the repo. C1, C3, C4, A3 have ALL §1 atoms implemented (A3's composition itself runs, as the base createIntent/fulfil executor pattern); C2 and A1 have one half implemented and one half INEXPRESSIBLE on chain; A2 is EXTERNAL (reputation absent, deferred to ERC-8004). The single most interesting NEW race is C1's LIABILITY-REASSIGNMENT race (see P6-2); the runner-up is C3's split-brain platoon (a multi-party freshness divergence that is not AR-10 at all).</text><text x="14.0" y="726.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">Four flagged mechanisms the repo CANNOT express (red barred circle): C2 on-chain conjunction with an L1 recall attribute (AR-1); C4 binding ZK admission to an owner-gated payment; A1 on-chain scope-bearing delegated payToll; A2 reputation-as-state entirely. A3 is partial — the base pattern runs but the Delegate dependency kind is scope-less. Atom dots, status badges and inexpressibility badges each use shape + colour + a text note; colour is never the only channel. Source: SCENARIOS.md §2 (C1-C4), §3 (A1-A3), Synthesis table.</text>
+<text x="14.0" y="716.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">Reading. NO compound runs end-to-end in the repo. C1, C3, C4, A3 have ALL §1 atoms implemented (A3's composition itself runs, as the base createIntent/fulfil executor pattern); C2 and A1 have one half implemented and one half INEXPRESSIBLE on chain; A2 is EXTERNAL (reputation absent, deferred to ERC-8004). The one genuinely composition-emergent exposure is C3's SPLIT-BRAIN platoon (see P6-2): N independent freshness-k caches at different k-phases give a non-uniform revocation-visibility window and transient inconsistent membership, which is not AR-10 at all. By contrast C1 is atomic AR-10 instantiated on the owner-gated payToll (transfer changes ownerOf, the seller's payToll reverts at :72) -- not a novel race; payToll never reads _entryTimestamps (:52), so no on-chain debt exists.</text><text x="14.0" y="726.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#898781" text-anchor="start" font-weight="normal" font-style="normal">Four flagged mechanisms the repo CANNOT express (red barred circle): C2 on-chain conjunction with an L1 recall attribute (AR-1); C4 binding ZK admission to an owner-gated payment; A1 on-chain scope-bearing delegated payToll; A2 reputation-as-state entirely. A3 is partial — the base pattern runs but the Delegate dependency kind is scope-less. Atom dots, status badges and inexpressibility badges each use shape + colour + a text note; colour is never the only channel. Source: SCENARIOS.md §2 (C1-C4), §3 (A1-A3), Synthesis table.</text>
 </svg>
