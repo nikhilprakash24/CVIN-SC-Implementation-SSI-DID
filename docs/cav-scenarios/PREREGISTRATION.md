@@ -134,3 +134,21 @@ arm is not re-run. The atlas reports the breakdown (runs with a refusal, runs wi
 result files and labels it as read after the runs. A per-receiver record of first trust would be needed to test the
 hypothesis as worded; the result files do not hold one. One run (seed 8) has no join: the joining truck never came
 within the request distance of the platoon's tail.
+
+**A3 (2026-12-03), written before the run it concerns: H-6b, the re-test of H-6 as worded.** The author asked for
+H-6 to be tested as its text reads. H-6 keeps its FAIL; H-6b is a new hypothesis with its own run.
+
+- **Disclosure.** This is written after the H-6 data and after a diagnostic look at seeds 1 and 8 (amendment A2). The
+  pattern H-6b tests has therefore been seen. H-6b confirms or refutes it with a per-receiver record on all 30 seeds;
+  it is not a blind prediction.
+- **Run.** C1 main, seeds 1 to 30, the unchanged engine and scenario (`cv2x-testbed/cav/engine.py`, `c1_platoon.py`),
+  driven by a new script `cv2x-testbed/cav/h6_retest.py` that reads the engine's delivery trace. Counts only, so the
+  runs may be parallel. Result: `cv2x-testbed/cav/results_h6/h6_retest.json`.
+- **Definitions.** For the revoked member and each SSI layer (role: platoon-control class; vehicle: BSM class), a
+  receiver is **trusting** if it accepted at least one message of that layer from the member before the revocation
+  time, and **late** if its first message of that layer from the member arrives at or after the revocation time.
+- **H-6b threshold.** In every one of the 30 runs and on both layers: at least one trusting receiver exists; every
+  trusting receiver refuses no message from the member after the revocation; and every trusting receiver accepts at
+  least one in the last second of the run. Any refusal by a trusting receiver in any run is a FAIL.
+- **Reported without a threshold.** The number of late receivers per run and how many of them refuse the member's
+  first message.

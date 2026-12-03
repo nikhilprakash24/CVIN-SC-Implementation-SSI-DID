@@ -211,6 +211,41 @@
     "4_comparison-framework/security-analysis/results/security_matrix"
    ]
   },
+  "cv2x-testbed/cav/h6_retest.py": {
+   "imports": 26,
+   "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_verifier.py",
+    "cv2x-testbed/cav/__init__.py",
+    "cv2x-testbed/cav/engine.py",
+    "cv2x-testbed/cav/h6_retest.py",
+    "cv2x-testbed/cav/networks",
+    "cv2x-testbed/cav/registry.py",
+    "cv2x-testbed/cav/requirements.py",
+    "cv2x-testbed/cav/scenarios/__init__.py",
+    "cv2x-testbed/cav/scenarios/c1_platoon.py",
+    "cv2x-testbed/cav/scenarios/c2_eebl.py",
+    "cv2x-testbed/cav/scenarios/c3_intersection.py",
+    "cv2x-testbed/cav/scenarios/c4_preemption.py",
+    "cv2x-testbed/cav/scenarios/c5_merge.py",
+    "cv2x-testbed/cav/scenarios/c6_grid.py",
+    "cv2x-testbed/cav/vqueue.py",
+    "cv2x-testbed/identity/base.py",
+    "cv2x-testbed/identity/centralized_provider.py",
+    "cv2x-testbed/identity/centralized_vehicle_registry.py",
+    "cv2x-testbed/identity/freshness.py",
+    "cv2x-testbed/identity/w3c_verifiable_credentials.py",
+    "cv2x-testbed/sumo/infrastructure_layer.py",
+    "cv2x-testbed/sumo/run_v2v_stats.py",
+    "cv2x-testbed/sumo/sumo_identity_integration.py",
+    "tools/run_identity/stamp.py"
+   ],
+   "results": [
+    "cv2x-testbed/cav/results_h6/"
+   ]
+  },
   "cv2x-testbed/cav/run_cav_stats.py": {
    "imports": 26,
    "paths": [

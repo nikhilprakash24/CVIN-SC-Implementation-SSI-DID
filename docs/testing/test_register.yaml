@@ -19,7 +19,7 @@ counts:
   py:D:asserted: 20
   py:F:asserted: 91
   py:I:asserted: 17
-  py:N:asserted: 42
+  py:N:asserted: 43
   py:S:asserted: 1
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
@@ -8157,6 +8157,18 @@ tests:
   location: 1_blockchain-identity/test/benchmarks/stats.test.js:32
   title: percentile interpolates linearly
   mapped_by: class title:latenc|throughput|p95|percentile|bootstrap|mann|timing; op title:rpc snapshot|benchmark uses|untimed|normalCdf|mann|percentile|bootstrap
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-N-488d4b95
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:78
+  title: 'h6b analysis separates trusting from late receivers and fires on a refusal — The H-6b per-receiver reading (amendment A3): a late receiver''s refusal does not fail the'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_cav_queue
   source: docs/testing/unit_rules.yaml
 - id: TC-pipeline-pipeline-stats-N-71b1b826
   layer: py

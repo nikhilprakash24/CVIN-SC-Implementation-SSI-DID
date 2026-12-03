@@ -73,3 +73,22 @@ def test_meets_is_monotone_in_the_slowdown():
     rx = [_rx(arr, rng.uniform(0.1, 0.5, 5000))]
     verdicts = [vqueue.meets(rx, s, 20.0) for s in (0.5, 1, 2, 4, 8, 16, 32, 64)]
     assert verdicts == sorted(verdicts, reverse=True)       # once it fails it keeps failing
+
+
+def test_h6b_analysis_separates_trusting_from_late_receivers_and_fires_on_a_refusal():
+    """The H-6b per-receiver reading (amendment A3): a late receiver's refusal does not fail the
+    hypothesis; a trusting receiver's refusal, or its silence at the end, does."""
+    from cav.h6_retest import analyse
+    t_rev, t_end = 45.0, 60.0
+    base = [(40.0, "a", "SSI-role", True), (50.0, "a", "SSI-role", True), (59.5, "a", "SSI-role", True),
+            (46.0, "late", "SSI-role", False), (47.0, "late", "SSI-role", False),
+            (40.0, "a", "SSI-vehicle", True), (59.9, "a", "SSI-vehicle", True)]
+    r = analyse(base, t_rev, t_end)
+    assert r["SSI-role"]["holds"] and r["SSI-role"]["trusting"] == 1
+    assert r["SSI-role"]["late"] == 1 and r["SSI-role"]["late_refusing_first"] == 1
+    assert r["SSI-vehicle"]["holds"]
+    refused = analyse(base + [(55.0, "a", "SSI-role", False)], t_rev, t_end)
+    assert not refused["SSI-role"]["holds"] and refused["SSI-role"]["trusting_refusing_after"] == 1
+    silent = analyse([d for d in base if not (d[1] == "a" and d[2] == "SSI-role" and d[0] > 58)], t_rev, t_end)
+    assert not silent["SSI-role"]["holds"]
+    assert not analyse([d for d in base if d[1] != "a"], t_rev, t_end)["SSI-role"]["holds"]   # no trusting receiver
