@@ -18,3 +18,10 @@ freeze date and is checked against the text of record below.
 
 ## 2. Execution log
 - 2026-12-03 — report opened.
+- **The merge.** Clean, no conflicts: `THESIS_FREEZE.md`, chapter 2's sources of record (four SOURCE NEEDED markers
+  resolved) and the Python-pin port. The merged tree's `docs/thesis/` is identical to the tag
+  `thesis-of-record/text-2026-10-30` apart from the freeze notice itself, so the chapter 6 RSU-to-RSU bullet is in the
+  text of record.
+- **Records follow the freeze.** The stale-figure checker's pending entries for `docs/thesis/` now give "thesis text
+  frozen here since 2026-10-30 (D-R9); the fix is a hub import" as their reason. The master plan carries the freeze
+  at its top, and WM-2 D1 (T-10) is a hub import, done in the hub. This session edits no thesis text from here on.
