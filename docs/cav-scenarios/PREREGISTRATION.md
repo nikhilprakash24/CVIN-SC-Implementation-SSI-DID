@@ -123,3 +123,14 @@ and the second runs are the results of record for those two arms. The first-sess
 session was used to decide this: the decision follows from the break alone. The first-session medians were
 SSI 7.25 and PKI 13.53 (C1), SSI 7.46 and PKI 11.90 (C6). The C2, C3 and C5 main arms are not re-run: no hypothesis
 divides their headroom by another arm's. C4 had not started.
+
+**A2 (2026-12-03), written after the runs; it changes no verdict.** H-6 is reported **FAIL**: on the SSI role layer,
+all receivers of the revoked platoon member still accepted it at the end in 8 of 30 runs (30 of 30 on the vehicle
+layer). The test as written counts every receiver that heard the member after the revocation at 45 s. In 22 runs the
+joining truck joined after 45 s, met the revoked role credential for the first time, and refused it; that is the
+first-contact check working, not a receiver that "already trusts" the identity. The hypothesis text and the test
+therefore disagree, and the fault is in the test's design, fixed before the runs. The verdict is not changed and the
+arm is not re-run. The atlas reports the breakdown (runs with a refusal, runs with a late join) from the committed
+result files and labels it as read after the runs. A per-receiver record of first trust would be needed to test the
+hypothesis as worded; the result files do not hold one. One run (seed 8) has no join: the joining truck never came
+within the request distance of the platoon's tail.

@@ -161,9 +161,20 @@ def evaluate(R):
             rows.append({"layer": layer, "runs_all_receivers_still_accept": good, "runs": len(d["per_run"]),
                          "seconds_accepted_median": st(d, f"exposure.p3|{layer}.seconds_max")["median"],
                          "verdict": verdict(good == len(d["per_run"]))})
+        rev_t = d["per_run"][0].get("summary.revoke_at_s")
+        def _refused(r):
+            return r["exposure.p3|SSI-role.receivers"] - r["exposure.p3|SSI-role.still_accepted_at_end"]
+        def _late(r):
+            j = r.get("summary.join.joined_t")
+            return j is not None and rev_t is not None and j >= rev_t
+        post_hoc = {"runs_with_refusal": sum(1 for r in d["per_run"] if _refused(r) > 0),
+                    "runs_one_refusal_and_late_join": sum(1 for r in d["per_run"] if _refused(r) == 1 and _late(r)),
+                    "runs_no_refusal_and_late_join": sum(1 for r in d["per_run"] if _refused(r) == 0 and _late(r)),
+                    "max_refusing_receivers": max(_refused(r) for r in d["per_run"]),
+                    "revoke_at_s": rev_t}
         pk = st(d, "exposure.p3|PKI.accepted_max")
         H["H-6"] = {"threshold": "no re-check: every receiver that trusts the revoked identity still accepts it at the end, every run",
-                    "rows": rows, "verdict": verdict(all(r["verdict"] == "PASS" for r in rows)),
+                    "rows": rows, "verdict": verdict(all(r["verdict"] == "PASS" for r in rows)), "post_hoc": post_hoc,
                     "pki_descriptive": {"accepted_max_median": pk["median"], "accepted_max_over_runs": pk["max"],
                                         "still_accepted_at_end_runs": sum(1 for r in d["per_run"] if r.get("exposure.p3|PKI.still_accepted_at_end", 0) > 0)}}
 
@@ -266,15 +277,20 @@ def atlas(R, V):
         h7, h8 = H["H-7"], H["H-8"]
         L += [f"- **The identity check has a measurable effect on traffic.** With it, the emergency vehicle crosses the corridor in "
               f"{ci(h7['travel_time_main_s'])} s and an intruder asking for green gets none ({h8['a_grants_to_intruder_main_total']} grants). "
-              f"Without preemption the trip takes {f(h7['no_preemption_median_s'])} s (median saving {ci(h7['saving_s'])} s; H-7 "
+              f"Without preemption the vehicle did not finish inside the run, so its trip is counted as {f(h7['no_preemption_median_s'])} s, a lower bound (median saving at least {ci(h7['saving_s'])} s; H-7 "
               f"**{h7['verdict']}**). With the check removed, the intruder is granted green in {h8['b_runs_with_grant']} of "
               f"{h8['b_runs']} runs (median {f(h8['b_grants_median'], 0)} grants at {f(h8['b_signals_median'], 0)} signals; H-8 **{h8['verdict']}**)."]
     if "H-6" in H and "H-5" in H:
         h6 = H["H-6"]
         k30 = next((r for r in H["H-5"]["rows"] if r["k"] == 30), None)
-        L += [f"- **Without a re-check, revocation does not reach a receiver that already trusts the sender.** A revoked platoon "
-              f"member was still accepted by every member at the end of the run in {h6['rows'][0]['runs_all_receivers_still_accept']} of "
-              f"{h6['rows'][0]['runs']} runs (H-6 **{h6['verdict']}**)."
+        ph = h6.get("post_hoc", {})
+        L += [f"- **Without a re-check, revocation does not reach a receiver that already trusts the sender.** As pre-registered, "
+              f"H-6 counts a run only if every receiver of the revoked platoon member still accepts it at the end; that held in "
+              f"{h6['rows'][0]['runs_all_receivers_still_accept']} of {h6['rows'][0]['runs']} runs for the role layer and "
+              f"{h6['rows'][1]['runs_all_receivers_still_accept']} of {h6['rows'][1]['runs']} for the vehicle layer (H-6 **{h6['verdict']}**). "
+              f"Read after the runs (not a pre-registered test): in all {ph.get('runs_one_refusal_and_late_join', 0)} runs with a refusal, "
+              f"exactly one receiver refused and the joining truck had joined after the revocation, so it met the revoked credential "
+              f"for the first time and refused it. In no run did more than one receiver refuse."
               + (f" With a re-check every 30 messages (1 s) it was accepted for at most {k30['accepted_max_over_runs']:.0f} further messages, "
                  f"{k30['seconds_max_over_runs']:.2f} s (H-5 **{H['H-5']['verdict']}**)." if k30 else "")]
     if "H-9" in H and "H-10" in H:
@@ -367,7 +383,7 @@ def atlas(R, V):
         L += ["## 5. The physical effect of the check (C4)", "",
               "![Preemption arms](figures/c4_preemption_arms.svg)", "",
               "*Figure 2. Emergency-vehicle preemption under three policies, 30 runs each: the vehicle's travel time over the "
-              "corridor, the green grants an intruder obtains, and the mean waiting time on the cross streets.*", "",
+              "corridor, the green grants an intruder obtains, and the mean waiting time on the cross streets. Without preemption the vehicle did not finish inside the run, so its bar is a lower bound (marked ≥).*", "",
               "| Arm | Emergency vehicle travel time, s | Vehicle's waiting time, s | Grants to the intruder, per run | Cross-street mean waiting, s |",
               "|---|---|---|---|---|"]
         for arm, label in (("main", "Verified preemption"), ("no_preemption", "No preemption"), ("accept_all", "No identity check")):
@@ -380,7 +396,7 @@ def atlas(R, V):
                                                         f"({unfinished} of {d['runs']} runs unfinished, counted as {C4_DURATION_S - C4_DEPART_S:g})")
             L.append(f"| {label} | {ttc} | {ci(st(d, 'summary.ev_waiting_s'))} | {f(st(d, 'summary.grants_to_intruder')['median'], 0)} | "
                      f"{ci(st(d, 'summary.cross_street_mean_waiting_s'), 2)} |")
-        L += ["", f"Paired by seed: preemption saves {ci(h7['saving_s'])} s; removing the check adds {ci(h8['c_difference_s'], 2)} s of "
+        L += ["", f"Paired by seed: preemption saves at least {ci(h7['saving_s'])} s (the no-preemption trip is a lower bound); removing the check adds {ci(h8['c_difference_s'], 2)} s of "
                   f"mean waiting on the cross streets (H-8c **{h8['c_verdict']}**).", ""]
 
     # 6 verdicts
@@ -392,7 +408,7 @@ def atlas(R, V):
         "H-4": lambda h: f"{h['rejected_total']:,} of {h['sent_total']:,} refused; {h['passed']} of {h['of']} attack rows as pre-registered",
         "H-5": lambda h: "; ".join(f"k = {r['k']}: at most {r['accepted_max_over_runs']:.0f}" for r in h["rows"]),
         "H-6": lambda h: "; ".join(f"{r['layer']}: {r['runs_all_receivers_still_accept']} of {r['runs']} runs" for r in h["rows"]),
-        "H-7": lambda h: f"saving {ci(h['saving_s'])} s",
+        "H-7": lambda h: f"saving at least {ci(h['saving_s'])} s (no-preemption trips unfinished, counted to the end of the run)",
         "H-8": lambda h: f"(a) {h['a_grants_to_intruder_main_total']} grants; (b) {h['b_runs_with_grant']} of {h['b_runs']} runs; (c) {ci(h['c_difference_s'], 2)} s",
         "H-9": lambda h: f"ratio {ci(h['ratio_SSI'], 3)}",
         "H-10": lambda h: f"PKI {ci(h['ratio']['PKI'], 3)}; SSI {ci(h['ratio']['SSI'], 3)}",
@@ -402,6 +418,15 @@ def atlas(R, V):
             L.append(f"| {hid} | {H[hid]['threshold']} | {obs[hid](H[hid])} | **{H[hid]['verdict']}** |")
     L += ["", "A FAIL is a result. H-2 asks for a factor of ten; where SSI's headroom is below it, the scenario's budget and message "
               "rate leave less room than that for a slower verifier, and section 2 gives the factor that is left.", ""]
+    if "H-6" in H and H["H-6"]["verdict"] == "FAIL":
+        ph = H["H-6"]["post_hoc"]
+        L += [f"H-6 fails on the role layer as its test was written. The test counted every receiver that heard the revoked member "
+              f"after the revocation at {ph['revoke_at_s']:.0f} s, and that includes a truck that joined the platoon later. Read "
+              f"after the runs: {ph['runs_with_refusal']} runs had a refusal; in {ph['runs_one_refusal_and_late_join']} of them exactly "
+              f"one receiver refused and the join came after the revocation; {ph['runs_no_refusal_and_late_join']} runs had a late join "
+              f"and no refusal; the most receivers refusing in any run was {ph['max_refusing_receivers']}. The result files hold counts "
+              f"per run, not per receiver, so this reading is an inference from those counts and a single diagnostic run, not a "
+              f"re-test. The verdict stays FAIL (`PREREGISTRATION.md`, amendment A2).", ""]
 
     # 7 attacks
     L += ["## 7. Attacks injected (H-4)", "", "| Scenario, arm | Attack | Layer | Sent | Refused | Reason given |", "|---|---|---|---|---|---|"]
@@ -441,7 +466,9 @@ def atlas(R, V):
         L += [f"- **C1, a re-check on every message.** Platoon-control headroom falls to {pct(p['SSI']['median'])} of its value under "
               f"SSI (a registry look-up per message) and to {pct(p['PKI']['median'])} under PKI (a full certificate validation per message)."]
         L += [f"- **C1, the platoon itself.** The time gap held is {ci(st(m, 'summary.time_gap_s_median'), 2)} s; the join is granted on a "
-              f"verified request in every run ({sum(1 for r in m['per_run'] if r.get('summary.join.joined_t') is not None)} of {m['runs']}), "
+              f"verified request in {sum(1 for r in m['per_run'] if r.get('summary.join.joined_t') is not None)} of {m['runs']} runs "
+              f"(in the others the joining truck sent no request: {sum(1 for r in m['per_run'] if r.get('summary.join.requests') == 0)} "
+              f"run with 0 requests), "
               f"and {sum(r['summary.unauthorised_joins'] for r in m['per_run'])} unauthorised joins occurred."]
     L += [""]
 
@@ -545,10 +572,11 @@ def figures(R, V):
                 lo, hi = boot(vals)
                 ax.bar(i, m, width=0.42, color=BLUE, zorder=2)
                 ax.plot([i, i], [lo, hi], color=INK, lw=1.5, zorder=3)
-                ax.annotate(f"{m:.{nd}f}", (i, max(hi, m)), xytext=(0, 5), textcoords="offset points", ha="center", fontsize=9, color=INK)
+                unfinished = default is not None and default > 0 and m >= default
+                ax.annotate(("≥ " if unfinished else "") + f"{m:.{nd}f}", (i, max(hi, m)), xytext=(0, 5), textcoords="offset points", ha="center", fontsize=9, color=INK)
             ax.set_xticks(range(3))
             ax.set_xticklabels([lab for _, lab in have], fontsize=9, color=INK)
-            ax.set_title(title, loc="left", fontsize=10, color=INK)
+            ax.set_title(title, loc="left", fontsize=10, color=INK, pad=14)
             ax.grid(axis="y", color=GRID, lw=1)
             ax.set_axisbelow(True)
             ax.set_ylim(0, None)
