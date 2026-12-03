@@ -10,7 +10,7 @@ Phase 2  compare to other ID systems         [■■■■■■■■□□]  ~
 Phase 3  nearest benchmarks, benchmark v0     [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 4  agent identity + agent benchmark     [■■■■■■■■□□]  ~80%   IN PROGRESS
 Phase 5  10-substrate x fn-set measured matrix [■■■■■■■■■■]  100%  COMPLETE (defensible)
-Phase 6  compound IDTx scenarios (viz)        [■■□□□□□□□□]  ~15%   IN PROGRESS
+Phase 6  compound IDTx scenarios (viz)        [■■■■■■□□□□]  ~55%   IN PROGRESS
 ```
 
 ## Phase 1 work packages
@@ -232,12 +232,14 @@ Home: App. G-I + Ch 6 (2 figures). Grounded in the repo contracts (IdtxExecutor,
 
 | WP | Task | Agent | Status |
 |---|---|---|---|
-| 6.1 | Single-IDTx sequence definitions (payToll, addClaim×2, MOBI birth, ZkVinGate, intent/fulfil) — each to its 3-axis cell + threat | CE | 🔵 running |
-| 6.2 | Compound C-V2X scenarios (transfer-then-pay race; RSU access gated on recall+insurance; revoke-during-platoon; ZK-VIN toll) | CE | ⬜ after 6.1 |
-| 6.3 | Compound agentic scenarios (agent pays toll under delegation; reputation-gated task; delegation revoked mid-intent) | CE | ⬜ after 6.1 (reuse p4 AC1-AC4) |
-| 6.4 | For each scenario: 3-axis cell(s), freshness, ordering risk, threat-table row | ED | ⬜ after 6.2/6.3 |
-| 6.5 | Mark scenarios as benchmark workload candidates (feed Phase-3 v0 W3) | ED | ⬜ after 6.4 |
-| 6.6 | Figures (single + compound sequence/flow diagrams) | VA | ⬜ after 6.4 |
+| 6.1 | Single-IDTx sequences (6 atoms) | CE | ✅ done → `p6/SCENARIOS.md` §1 |
+| 6.2 | Compound C-V2X (C1-C4) | CE | ✅ done → `p6/SCENARIOS.md` §2 |
+| 6.3 | Compound agentic (A1-A3) | CE | ✅ done → `p6/SCENARIOS.md` §3 |
+| 6.4 | Per-scenario 3-axis + threat rows | ED | ✅ done (synthesis table in `p6/SCENARIOS.md`) |
+| 6.5 | W3 workload-candidate marking | ED | ✅ done (in `p6/SCENARIOS.md`) |
+| 6.6 | Figures (single + compound sequences) | VA | 🔵 running |
 | 6.7 | Examiner pass | SK | ⬜ last |
 
 - `2026-12-03` ED — Phase 6 (final) launched. 6.1 single-IDTx sequences first (grounds the compounds), then 6.2 C-V2X + 6.3 agentic compounds, synthesis 6.4/6.5, figures 6.6, examiner 6.7. Discipline carried: everything grounded in repo contracts with file:line; IDTx definition verbatim; honest about what's implemented vs scenario-only; grep-the-tree before any fix is called done.
+
+- `2026-12-03` CE — WP 6.1-6.5 ✅: `p6/SCENARIOS.md`, **13 scenarios** (6 single atoms all implemented + 4 C-V2X + 3 agentic compounds). **NO compound runs end-to-end** — all are workload definitions over implemented atoms (stated honestly per scenario). Synthesis table + W3 benchmark-workload marking included (6.4/6.5). **Most interesting NEW race (beyond atomic AR-10): C1 liability-reassignment** — a transfer sequenced before payToll moves the unpaid toll debt to the buyer (debt recorded vs the token, CVIN_NFT_DID_ERC721.sol:52/58-62, but settlement gated on current owner :72), so a seller can front-run its own sale to shed it — an *economic* payoff, not just liveness. Runner-up C3 split-brain platoon (N freshness-caches → non-uniform revocation-visibility). 4 scenarios flagged needing mechanisms the repo CANNOT express: A1 scope-bearing delegated payToll, C2 on-chain L1-recall conjunction (AR-1), C4 binding ZK-admit to owner-gated payment, A2 reputation-as-state. S2/S3 signature schemes not portable (raw digest vs EIP-191) — composition limit. Launched figures (6.6).
