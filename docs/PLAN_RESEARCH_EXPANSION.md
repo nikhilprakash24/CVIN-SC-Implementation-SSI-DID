@@ -67,7 +67,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 | 2.1 | **P5 unlinkable passage** | Circom group-membership + nullifier circuit (Semaphore or a minimal custom one); Groth16 verifier; `CVINTollCorridorZK` | Linkability test: no on-chain field links two trips of one vehicle; double-spend via nullifier blocked; gas and proving time on laptop + ARM-class; H8 verdict |
 | 2.2 | P3 SD-JWT VC | RFC 9901 issuer, holder and verifier with key binding | Size/latency against DI-SD; negative tests |
 | 2.3 | P4 BBS evaluation | Library survey (Python/WASM), then the minimal `bbs-2023` path if a maintained library exists | Proof size against hidden messages; verify ms; or a written "not feasible because…" |
-| 2.4 | X11 parking inversion | City policy VC, car receipts, officer check | Exposure comparison against the plate-photo lane |
+| 2.4 | X11 parking inversion ✅ CLOSED 2026-12-03 (`results/P2.4.md`, 12 tests; draft #75) | City policy VC, car receipts, officer check | Exposure comparison against the plate-photo lane |
 
 ### Phase 3 — Human credentials and accounts (F, or T if chosen) — target: 2–3 sessions
 
