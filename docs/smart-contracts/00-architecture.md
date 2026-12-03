@@ -94,7 +94,7 @@ sequenceDiagram
 | Standard | Status | Implemented by | Fidelity (details in group doc) |
 |---|---|---|---|
 | [ERC-1056](https://eips.ethereum.org/EIPS/eip-1056) Lightweight identity | Stagnant | `EthereumDIDRegistry`; `ERC1056Registry` (subset); `CVINCombinedIdentity` (1056 part) | Port of the uPort registry; the MOBI base drops the `*Signed` variants (01, 02) |
-| [did:ethr](https://github.com/decentralized-identity/ethr-did-resolver/blob/master/doc/did-method-spec.md) | DIF method spec | resolved by `2_w3c-ssi-layer/did-resolution/did_resolver.py` | Hashed attribute names are invisible to a stock resolver (01, 02) |
+| [did:ethr](https://github.com/decentralized-identity/ethr-did-resolver/blob/master/doc/did-method-spec.md) | DIF method spec | resolved by `2_w3c-ssi-layer/did-resolution/did_resolver.py` | Hashed attribute names are invisible to a stock resolver; the repo resolver maps them on request (`decode_cvin_hashed_names`, 01, 02) |
 | [W3C DID Core](https://www.w3.org/TR/did-core/) / [VC Data Model](https://www.w3.org/TR/vc-data-model/) | W3C Rec. | Python layer, using on-chain state | 94.3% on the internal checker |
 | MOBI VID I / II | MOBI standard | `MOBIVIDRegistry`, `MOBIVIDRegistryV2` | Birth, lifecycle and roles (02) |
 | [ERC-721](https://eips.ethereum.org/EIPS/eip-721) | Final | `CVINVehicleNFT`, `CVIN_NFT_DID_ERC721`, `…_Monolithic` | OZ 5 based; the monolithic one is hand-written (03) |

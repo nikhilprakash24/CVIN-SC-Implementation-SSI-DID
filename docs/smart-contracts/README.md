@@ -45,7 +45,7 @@ once the metadata is stripped).
 
 Details and line refs are in each doc. Highlights:
 - Stub/partial implementations: `CVIN_DID_ERC725` (`execute` only emits, `approve` is empty), LSP8 subset (no LSP1 hooks/operators/ERC-165), minimal 4337 EntryPoint.
-- Spec deviations: hashed attribute/delegate names in the ERC-1056 wrappers and MOBI (invisible to a stock did:ethr resolver); 1155 transfers always revert (soulbound).
+- Spec deviations: hashed attribute/delegate names in the ERC-1056 wrappers and MOBI (invisible to a stock did:ethr resolver; the repo resolver reads them with `decode_cvin_hashed_names=True`); 1155 transfers always revert (soulbound).
 - Security caveats, re-checked for exploitability in Phase 3 (see [06 – Security review](06-security-review.md)):
   - **Fixed:**
     - the re-entrancy window in `CVINVehicleNFT.mintVehicle` (a manufacturer-role receiver could mint one VIN twice; there is now a regression test);
