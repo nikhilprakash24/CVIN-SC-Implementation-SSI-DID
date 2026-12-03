@@ -445,6 +445,27 @@ def atlas(R, V):
               f"and {sum(r['summary.unauthorised_joins'] for r in m['per_run'])} unauthorised joins occurred."]
     L += [""]
 
+    # first-session runs (pre-registration amendment A1)
+    S1 = {}
+    for fpath in sorted((RESULTS / "session1").glob("*__*.json")):
+        d1 = json.loads(fpath.read_text())
+        S1[(d1["scenario"], d1["arm"])] = d1
+    if S1:
+        L += ["### The two arms that were run twice (amendment A1)", "",
+              "The session stopped for three days after the first batch, so the C1 and C6 main arms were run again beside "
+              "their comparison arms. The second runs are the results of record; the first are history.", "",
+              "| Arm | Headroom SSI: first session | Headroom SSI: of record | Headroom PKI: first session | Headroom PKI: of record |",
+              "|---|---|---|---|---|"]
+        for (sid, arm), d1 in sorted(S1.items()):
+            d2 = R.get((sid, arm))
+            if not d2:
+                continue
+            cid = next(c for s_, c, _ in SCEN if s_ == sid)
+            L.append(f"| {cid} {arm} | {ci(st(d1, 'scenario.H.SSI'))} | {ci(st(d2, 'scenario.H.SSI'))} | "
+                     f"{ci(st(d1, 'scenario.H.PKI'))} | {ci(st(d2, 'scenario.H.PKI'))} |")
+        L += ["", "The difference between the two sessions is the size of the host effect. It is why headroom is compared only "
+                  "between arms run in one session.", ""]
+
     # 9 limits + provenance
     L += ["## 9. Limits", "",
           "- **Ideal radio.** No loss and no channel access delay. Figures are the identity cost alone.",
