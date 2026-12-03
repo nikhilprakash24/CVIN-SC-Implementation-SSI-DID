@@ -354,6 +354,10 @@ claims:
   row: 67
   sources:
   - cv2x-testbed/cav/results/verdicts.json
+- id: c68-cav-h6b-retest
+  row: 68
+  sources:
+  - cv2x-testbed/cav/results_h6/h6_retest.json
 - id: c23-signed-bsm-like-message
   row: 23
   sources:

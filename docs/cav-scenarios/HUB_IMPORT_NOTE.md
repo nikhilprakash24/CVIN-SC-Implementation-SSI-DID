@@ -9,11 +9,12 @@ edits no thesis text.
 
 | Item | File | Register |
 |---|---|---|
-| Results, verdicts and limits in one document | `docs/cav-scenarios/CAV_SCENARIO_ATLAS.md` | #63 to #67 |
+| Results, verdicts and limits in one document | `docs/cav-scenarios/CAV_SCENARIO_ATLAS.md` | #63 to #68 |
 | Thresholds fixed before the runs, with amendments A1 and A2 | `docs/cav-scenarios/PREREGISTRATION.md` | — |
 | Budgets and their sources | `docs/cav-scenarios/REQUIREMENTS.md` | — |
 | Figures | `docs/cav-scenarios/figures/headroom_by_scenario.svg`, `c4_preemption_arms.svg` | — |
 | Machine-readable verdicts | `cv2x-testbed/cav/results/verdicts.json` | — |
+| H-6b per-receiver re-test | `cv2x-testbed/cav/results_h6/h6_retest.json` | #68 |
 
 The commit to import is the one that adds this note (see `git log -1 -- docs/cav-scenarios/HUB_IMPORT_NOTE.md`).
 

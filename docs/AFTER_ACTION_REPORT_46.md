@@ -5,7 +5,7 @@
 within CAV scenarios".
 **Plan, written first:** `docs/PLAN_CAV_SCENARIOS.md` (`3e2c982`). **Thresholds, fixed before the runs:**
 `docs/cav-scenarios/PREREGISTRATION.md`. **Result:** `docs/cav-scenarios/CAV_SCENARIO_ATLAS.md` (generated); register
-#63 to #67.
+#63 to #68.
 
 ## 1. Relation to other work (guide rule 1.3.6)
 
@@ -71,6 +71,14 @@ edited (`docs/thesis/THESIS_FREEZE.md`).
 - **One run has no platoon join** (seed 8): the joining truck never came within the request distance. Reported in
   the atlas, not excluded.
 
+## 4b. H-6b, added 2026-12-03 at the author's request
+
+The author asked for H-6 to be re-tested as worded. Amendment A3 pre-registered H-6b before the run and discloses
+that the pattern had already been seen. A new script (`cv2x-testbed/cav/h6_retest.py`) reads the unchanged engine's
+delivery trace per receiver, so no existing result is made stale. Result (register #68): **PASS**, 30 of 30 runs on
+both layers; 157 role-layer and 180 vehicle-layer trusting receivers, none refusing after the revocation; 22 late
+receivers, all refusing. H-6 keeps its FAIL.
+
 ## 5. Findings about the baselines (not hypotheses)
 
 - Both vehicle layers check revocation **only at first contact**. Without a re-check, a revoked platoon member is
@@ -95,5 +103,4 @@ run in the existing "All Python suites (no skips)" job; `ci/requirements-ci.txt`
 ## 8. Open for the author
 
 - Whether these results should reach the thesis: `docs/cav-scenarios/HUB_IMPORT_NOTE.md`.
-- Whether to add a per-receiver trust record and re-test H-6 as worded (a new pre-registered run, not a relabel).
 - Whether to repeat the headroom runs on a dedicated host, which would settle the platoon's H-2 reading.

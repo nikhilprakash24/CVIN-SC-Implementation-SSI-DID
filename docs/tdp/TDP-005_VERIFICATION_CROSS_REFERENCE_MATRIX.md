@@ -13,7 +13,7 @@
 | PARTIAL | 1 | some evidence V; at least one row non-V, a threshold unmet, an item missing, or a named trunk item still open |
 | OPEN | 0 | no V evidence |
 
-Register at generation: E 7, S 10, V 50 (67 rows).
+Register at generation: E 7, S 10, V 51 (68 rows).
 
 ## 1. Matrix
 
@@ -106,7 +106,7 @@ Register at generation: E 7, S 10, V 50 (67 rows).
 | #61 | V | L5-06 |
 | #62 | V | L5-07 |
 
-V rows cited by no requirement: #1, #2, #3, #22, #29, #39, #42, #43, #63, #64, #65, #66, #67. A V row no requirement cites is evidence without a stated purpose; TDP-PLAN phase 3 decides whether to add a requirement or leave the row as supporting data.
+V rows cited by no requirement: #1, #2, #3, #22, #29, #39, #42, #43, #63, #64, #65, #66, #67, #68. A V row no requirement cites is evidence without a stated purpose; TDP-PLAN phase 3 decides whether to add a requirement or leave the row as supporting data.
 
 ## 3. Requirement-to-test trace (phase 8)
 

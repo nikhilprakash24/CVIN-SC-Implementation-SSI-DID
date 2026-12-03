@@ -56,7 +56,7 @@
 <rect x="288" y="260" width="215" height="104" stroke="#ffb454" fill="none" stroke-width="1.2" rx="0"/>
 <text x="296" y="275" font-size="10" text-anchor="start" fill="#ffb454" font-weight="bold">6 REGISTER ROW</text>
 <line x1="288" y1="281" x2="503" y2="281" stroke="#ffb454" stroke-width="0.8"/>
-<text x="296" y="295.0" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">#1-#67: V 50 S 10</text>
+<text x="296" y="295.0" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">#1-#68: V 51 S 10</text>
 <text x="296" y="307.5" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">E 7 U 0; tag, source,</text>
 <text x="296" y="320.0" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">commit, status, caveats</text>
 <text x="296" y="332.5" font-size="8.8" text-anchor="start" fill="#e3ecf9" font-weight="normal">(MEASUREMENT_CONDITIONS.md)</text>

@@ -122,6 +122,17 @@ A FAIL is a result. H-2 asks for a factor of ten; where SSI's headroom is below 
 
 H-6 fails on the role layer as its test was written. The test counted every receiver that heard the revoked member after the revocation at 45 s, and that includes a truck that joined the platoon later. Read after the runs: 22 runs had a refusal; in 22 of them exactly one receiver refused and the join came after the revocation; 0 runs had a late join and no refusal; the most receivers refusing in any run was 1. The result files hold counts per run, not per receiver, so this reading is an inference from those counts and a single diagnostic run, not a re-test. The verdict stays FAIL (`PREREGISTRATION.md`, amendment A2).
 
+### H-6b, the re-test of H-6 as worded (amendment A3)
+
+H-6 keeps its FAIL above. H-6b was pre-registered afterwards, with the pattern already seen (amendment A3 says so), and run on the unchanged engine with a per-receiver record. A receiver is *trusting* if it accepted the member before the revocation, *late* if it first heard the member after it.
+
+| Layer | Runs holding | Trusting receivers, all runs | Of those, refusing after revocation | Late receivers, all runs | Of those, refusing the first message |
+|---|---|---|---|---|---|
+| SSI role | 30 of 30 | 157 | 0 | 22 | 22 |
+| SSI vehicle | 30 of 30 | 180 | 0 | 0 | 0 |
+
+H-6b: **PASS**. No receiver that trusted the member before its revocation refused it afterwards, and every receiver that first met it after the revocation refused it. Result: `cv2x-testbed/cav/results_h6/h6_retest.json` (commit `de48aff`, code clean True).
+
 ## 7. Attacks injected (H-4)
 
 | Scenario, arm | Attack | Layer | Sent | Refused | Reason given |

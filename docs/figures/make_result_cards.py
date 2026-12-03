@@ -91,6 +91,7 @@ CARDS = {
     65: ("cav", "Revocation exposure with and without a re-check", "24", "further messages at most with a re-check every 30 (0.80 s); with no re-check a trusting receiver accepts to the end of the run", "H-5 PASS; H-6 FAIL"),
     66: ("cav", "Emergency preemption: the check's effect on traffic", "60.1 s", "corridor travel time with verified preemption; an intruder gets 0 grants with the check and a median of 55 per run without", "H-7 PASS; H-8 PASS"),
     67: ("cav", "Cost of a re-check and of a replay flood", "0.936", "of SSI headroom kept with a re-check every 10 messages; 1.065 (SSI) and 1.055 (PKI) under a replay flood", "H-9 PASS; H-10 PASS"),
+    68: ("cav", "Revocation without a re-check, per receiver", "157", "role-layer receivers that trusted the revoked member before its revocation; 0 refused it afterwards; all 22 late receivers refused it", "H-6b PASS"),
     38: ("mobi", "M5 pseudonym pool, per epoch", "1,096,368", "gas for 20 addDelegate per 5-min epoch, 0.76× the pre-registered ≈1.44 M; one query links 60/60 pseudonyms", "gas FAIL; linkability PASS (fully linkable)"),
 }
 

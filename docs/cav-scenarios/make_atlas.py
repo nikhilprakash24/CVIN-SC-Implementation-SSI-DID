@@ -428,6 +428,22 @@ def atlas(R, V):
               f"per run, not per receiver, so this reading is an inference from those counts and a single diagnostic run, not a "
               f"re-test. The verdict stays FAIL (`PREREGISTRATION.md`, amendment A2).", ""]
 
+    h6b_path = ROOT / "cv2x-testbed/cav/results_h6/h6_retest.json"
+    if h6b_path.exists():
+        hb = json.loads(h6b_path.read_text())
+        ro, ve = hb["summary"]["SSI-role"], hb["summary"]["SSI-vehicle"]
+        L += ["### H-6b, the re-test of H-6 as worded (amendment A3)", "",
+              "H-6 keeps its FAIL above. H-6b was pre-registered afterwards, with the pattern already seen (amendment A3 says so), "
+              "and run on the unchanged engine with a per-receiver record. A receiver is *trusting* if it accepted the member "
+              "before the revocation, *late* if it first heard the member after it.", "",
+              "| Layer | Runs holding | Trusting receivers, all runs | Of those, refusing after revocation | Late receivers, all runs | Of those, refusing the first message |",
+              "|---|---|---|---|---|---|",
+              f"| SSI role | {ro['runs_holding']} of {ro['runs']} | {ro['trusting_receivers_total']} | {ro['trusting_refusing_after_total']} | {ro['late_receivers_total']} | {ro['late_refusing_first_total']} |",
+              f"| SSI vehicle | {ve['runs_holding']} of {ve['runs']} | {ve['trusting_receivers_total']} | {ve['trusting_refusing_after_total']} | {ve['late_receivers_total']} | {ve['late_refusing_first_total']} |",
+              "", f"H-6b: **{hb['verdict']}**. No receiver that trusted the member before its revocation refused it afterwards, and every "
+              f"receiver that first met it after the revocation refused it. Result: `cv2x-testbed/cav/results_h6/h6_retest.json` "
+              f"(commit `{hb['environment'].get('commit', '')[:7]}`, code clean {hb['environment'].get('code_clean')}).", ""]
+
     # 7 attacks
     L += ["## 7. Attacks injected (H-4)", "", "| Scenario, arm | Attack | Layer | Sent | Refused | Reason given |", "|---|---|---|---|---|---|"]
     for r in H["H-4"]["rows"]:
