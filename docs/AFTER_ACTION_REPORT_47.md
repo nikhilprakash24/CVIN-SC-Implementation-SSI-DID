@@ -25,3 +25,10 @@ freeze date and is checked against the text of record below.
 - **Records follow the freeze.** The stale-figure checker's pending entries for `docs/thesis/` now give "thesis text
   frozen here since 2026-10-30 (D-R9); the fix is a hub import" as their reason. The master plan carries the freeze
   at its top, and WM-2 D1 (T-10) is a hub import, done in the hub. This session edits no thesis text from here on.
+
+## 3. Closing
+The trunk holds the thesis freeze and chapter 2's sources of record. The thesis text here equals the text of record;
+chapter work, including the audit's fixes and the pending stale figures, is a hub import. The CAV-suite session's
+report 46 and rows #63 to #67 are on the layer-5 branch and reach the trunk through its usual sync.
+
+**CI green on `807e575`** (all four workflows). Report 47 is closed.
