@@ -37,6 +37,7 @@ GROUPS = [
     ("w3c", "Standards conformance", "W3C DID and VC conformance."),
     ("mobi", "MOBI lifecycle and privacy", "The pre-registered MOBI experiments."),
     ("zk", "Zero-knowledge identity and the agent wrapper", "Layer 5: the ZK-VIN circuit, its costs, and the narrowing attack."),
+    ("cav", "The identity path inside connected-vehicle applications", "Six scenarios on real SUMO traffic, judged against each application's own budget; thresholds fixed first."),
 ]
 
 # row: (group, title, headline, caption, verdict or None)
@@ -85,6 +86,11 @@ CARDS = {
     60: ("zk", "Unsalted VIN hash reversed", "3.58 s", "10⁶ candidates at 279,587 hashes/s on one core; extrapolations are estimates", "Z-E7 PASS"),
     61: ("zk", "Twenty-questions attack against the Steward", "≤ 3.0 bits", "adversary leakage on all runs; honest service below 90 % on 25/60 (minimum 70.0 %); undefended: exact within 5 queries", "Z-E5 PASS; Z-E6 FAIL"),
     62: ("zk", "Manual burden of ZK identity", "92,623", "field multiplications to verify one 6-bit threshold proof by hand; counts exact, hand times estimated", None),
+    63: ("cav", "Hardware headroom in six CAV scenarios", "8.5", "lowest SSI headroom (C6 congested grid), highest 46.7 (C2); PKI from 13.2 to 76.4; identity takes at most 7.3 % of a budget", "H-1 PASS; H-2 FAIL; H-3 PASS"),
+    64: ("cav", "Scenario attacks refused", "5,438,171", "of 5,438,171 forged, replayed or unauthorised messages across 27 attack rows", "H-4 PASS"),
+    65: ("cav", "Revocation exposure with and without a re-check", "24", "further messages at most with a re-check every 30 (0.80 s); with no re-check a trusting receiver accepts to the end of the run", "H-5 PASS; H-6 FAIL"),
+    66: ("cav", "Emergency preemption: the check's effect on traffic", "60.1 s", "corridor travel time with verified preemption; an intruder gets 0 grants with the check and a median of 55 per run without", "H-7 PASS; H-8 PASS"),
+    67: ("cav", "Cost of a re-check and of a replay flood", "0.936", "of SSI headroom kept with a re-check every 10 messages; 1.065 (SSI) and 1.055 (PKI) under a replay flood", "H-9 PASS; H-10 PASS"),
     38: ("mobi", "M5 pseudonym pool, per epoch", "1,096,368", "gas for 20 addDelegate per 5-min epoch, 0.76× the pre-registered ≈1.44 M; one query links 60/60 pseudonyms", "gas FAIL; linkability PASS (fully linkable)"),
 }
 
