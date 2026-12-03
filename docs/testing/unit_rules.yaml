@@ -50,6 +50,8 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [cv2x-testbed/tests/test_sumo_replay_cache, v2v-path]
   - [cv2x-testbed/tests/test_t12_comparison_framework, pipeline]
   - [cv2x-testbed/tests/test_experiment_harness, pipeline]
+  - [cv2x-testbed/tests/test_cav_queue, pipeline]          # CAV scenario suite: the verification-queue replay
+  - [cv2x-testbed/tests/test_cav_scenarios, v2v-path]      # CAV scenario suite: scenarios on real SUMO
   - [cv2x-testbed/tests/, cv2x-erc1056]                    # erc1056 provider: key resolution, freshness, D51
   - [L3-ssi/test_external_did_conformance, did-resolver]
   - [L3-ssi/test_internal_compliance_checker, vc-layer]
@@ -69,6 +71,7 @@ class_by_path:              # whole-file class, checked before the title rules
   - [test_did_resolver_metadata_shape, W]
   - [test_lifecycle_use_cases, I]
   - [test_lifecycle_parity, I]
+  - [test_cav_scenarios, I]
   - [test_experiment_records_are_well_formed, D]
   - [test_experiment_harness, D]
   - [test_t12_comparison_framework, D]
@@ -137,6 +140,8 @@ op_rules:                   # [regex (case-insensitive), op or ops separated by 
 
 file_op_defaults:           # applied when no op rule fires
   - [test_figures_check, pipeline-stats]
+  - [test_cav_queue, pipeline-stats]
+  - [test_cav_scenarios, M3]
   - [test_steward, misc]
   - [5_zkp-agent-identity, K11]
   - [test_sumo_replay_cache, M3]

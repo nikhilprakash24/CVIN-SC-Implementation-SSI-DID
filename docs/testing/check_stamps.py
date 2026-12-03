@@ -26,7 +26,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 GLOBS = ["4_comparison-framework/results/*.json", "4_comparison-framework/security-analysis/results/*.json",
          "cv2x-testbed/results/*.json", "cv2x-testbed/sumo/results/*.json",
          "1_blockchain-identity/results/metrics/latest/meta.json", "1_blockchain-identity/results/metrics-rpc/latest/meta.json",
-         "5_zkp-agent-identity/results/*.json"]
+         "5_zkp-agent-identity/results/*.json", "cv2x-testbed/cav/results/*__*.json",
+         "cv2x-testbed/cav/results_h6/*.json"]
 KEYS = {
     "date": ["date", "date_utc", "generated_at", "generatedAt", "timestamp", "generated", "at"],
     "commit": ["commit", "git_commit", "gitCommit", "baseline_commit"],
@@ -118,9 +119,13 @@ KNOWN_STALE = {
     "4_comparison-framework/results/infrastructure_gas_run1.json":
         "the first I4 run (2026-10-09); the result of record is the range study over seeds 1-30 (#47)",
     "4_comparison-framework/results/scaling_verify.json":
-        "#26 C/D density sweep of 2026-10-04, latency descriptive only (latency charter); read 'yes' before report 38, "
-        "reason for not re-running at A3b to be confirmed (task T-17)",
-    "4_comparison-framework/results/scaling_verify_repeats/*.json": "the five repeats of the same #26 C/D sweep; as above",
+        "confirmed (report 42, T-17): the file holds two sections. Exp. C (credential richness, the file's only stamp, "
+        "2026-10-04 at d78e344) is at its stamped code: its scope differs only by the stamp-only commit 188efec. "
+        "Exp. D's section (v2v_density) was rewritten by the A3b re-run at 0b39570 and matches #26 and "
+        "scaling_verify_density.csv (P* 641.2); the 'yes' comes from Exp. D's scope, because its driver writes no "
+        "stamp of its own into this file (task T-21: add one at its next run)",
+    "4_comparison-framework/results/scaling_verify_repeats/*.json": "five Exp. D repeats of 2026-10-04 on the pre-fix driver; #26's current claim (A3b) does not use them, so "
+        "they are history (report 42)",
     "cv2x-testbed/results/freshness_k_c3/c3_*.json":
         "WM-2 C3 ran #32's and #37's configurations at their own code by design (#52)",
     "cv2x-testbed/results/freshness_k_samehost/r*_full.json": "same-host replicates at their own code (#55)",
@@ -294,6 +299,8 @@ COVERED = [
     ("1_blockchain-identity/results/metrics-rpc/latest/*.json", "covered by meta.json", "HTTP-RPC run; its meta.json carries the stamp"),
     ("4_comparison-framework/results/infrastructure_gas_runs/summary.json", "derived", "summary of the 30 stamped runs"),
     ("cv2x-testbed/sumo/results/figures/*.json", "derived", "down-sampled trace for the dashboard"),
+    ("cv2x-testbed/cav/results/verdicts.json", "derived", "hypothesis statistics computed from the stamped CAV runs by docs/cav-scenarios/make_atlas.py"),
+    ("cv2x-testbed/cav/results/session1/*.json", "history", "first-session runs of two CAV main arms, re-run beside their comparison arms (pre-registration amendment A1)"),
     ("cv2x-testbed/results/archive-2026-10-03/*.json", "history", "archived pre-merge results"),
     ("cv2x-testbed/results/freshness_k_c3/manifest.json", "derived", "order, commits and sha256 of the six C3 runs (report 19)"),
     ("cv2x-testbed/results/freshness_k_samehost/*.load.json", "derived", "host-load log beside each stamped same-host replicate (#55)"),
