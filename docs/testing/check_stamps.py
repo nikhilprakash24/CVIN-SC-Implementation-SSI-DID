@@ -26,7 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 GLOBS = ["4_comparison-framework/results/*.json", "4_comparison-framework/security-analysis/results/*.json",
          "cv2x-testbed/results/*.json", "cv2x-testbed/sumo/results/*.json",
          "1_blockchain-identity/results/metrics/latest/meta.json", "1_blockchain-identity/results/metrics-rpc/latest/meta.json",
-         "5_zkp-agent-identity/results/*.json"]
+         "5_zkp-agent-identity/results/*.json", "cv2x-testbed/cav/results/*__*.json"]
 KEYS = {
     "date": ["date", "date_utc", "generated_at", "generatedAt", "timestamp", "generated", "at"],
     "commit": ["commit", "git_commit", "gitCommit", "baseline_commit"],
@@ -298,6 +298,8 @@ COVERED = [
     ("1_blockchain-identity/results/metrics-rpc/latest/*.json", "covered by meta.json", "HTTP-RPC run; its meta.json carries the stamp"),
     ("4_comparison-framework/results/infrastructure_gas_runs/summary.json", "derived", "summary of the 30 stamped runs"),
     ("cv2x-testbed/sumo/results/figures/*.json", "derived", "down-sampled trace for the dashboard"),
+    ("cv2x-testbed/cav/results/verdicts.json", "derived", "hypothesis statistics computed from the stamped CAV runs by docs/cav-scenarios/make_atlas.py"),
+    ("cv2x-testbed/cav/results/session1/*.json", "history", "first-session runs of two CAV main arms, re-run beside their comparison arms (pre-registration amendment A1)"),
     ("cv2x-testbed/results/archive-2026-10-03/*.json", "history", "archived pre-merge results"),
     ("cv2x-testbed/results/freshness_k_c3/manifest.json", "derived", "order, commits and sha256 of the six C3 runs (report 19)"),
     ("cv2x-testbed/results/freshness_k_samehost/*.load.json", "derived", "host-load log beside each stamped same-host replicate (#55)"),

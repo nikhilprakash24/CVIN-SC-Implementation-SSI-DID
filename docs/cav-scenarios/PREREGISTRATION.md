@@ -111,4 +111,15 @@ of the receivers of the hard-braking warning (C2); the cost of a re-check on eve
 
 ## Amendments
 
-None at the time of writing. Any change after the first run of record is added here with its date and reason.
+Any change after the first run of record is added here with its date and reason.
+
+**A1 (2026-12-03), written before the runs it concerns.** The runs of record began on 2026-11-30 with the main arms
+of C2, C3, C1, C5 and C6. The session then stopped for three days, and the container's kernel build changed in
+between, so the later runs may be on a different physical machine of the same CPU model. Hypotheses H-9 and H-10, and
+the C1 re-check comparison, divide one arm's headroom by another's, and the latency charter allows such a comparison
+only within one host. Therefore the **C1 and C6 main arms are run again, immediately before their comparison arms**,
+and the second runs are the results of record for those two arms. The first-session files are kept unchanged in
+`cv2x-testbed/cav/results/session1/` and the atlas reports them beside the second runs. No value from the first
+session was used to decide this: the decision follows from the break alone. The first-session medians were
+SSI 7.25 and PKI 13.53 (C1), SSI 7.46 and PKI 11.90 (C6). The C2, C3 and C5 main arms are not re-run: no hypothesis
+divides their headroom by another arm's. C4 had not started.
