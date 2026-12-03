@@ -63,6 +63,12 @@ ROWS = {
          "both refresh modes on one host in alternating blocks; the summary file records no CPU, each of the 12 replicate files does"),
     57: ("L-descriptive", ["5_zkp-agent-identity/results/zkvin_bench.json"], "prove N = 10; verify N = 30",
          "the proving time has N = 10; the verify time alone (N = 30) would be L-absolute"),
+    63: ("L-within", ["cv2x-testbed/cav/results/c6_grid__main.json", "cv2x-testbed/cav/results/c1_platoon__main.json"],
+         "30 seeded runs per arm",
+         "PKI and SSI verify the same messages in the same runs; headroom is a ratio against the host and is not compared across sessions"),
+    67: ("L-within", ["cv2x-testbed/cav/results/c6_grid__refresh_k10.json", "cv2x-testbed/cav/results/c6_grid__flood.json"],
+         "30 seeded runs per arm, paired by seed",
+         "each comparison arm ran in the same session as its main arm (pre-registration amendment A1)"),
 }
 
 

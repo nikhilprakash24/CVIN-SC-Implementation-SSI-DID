@@ -30,8 +30,10 @@ A latency figure is compared only within one run or one host, carries N ≥ 30 p
 | #52 | L-within | n = 250 per k, 2 replicates each | `cv2x-testbed/results/freshness_k_c3/c3_r1_k32_full.json` | the two codes compared on one host, back to back, under a rule committed first |
 | #55 | L-within | 12 replicates | `cv2x-testbed/results/freshness_k_samehost/r10_full.json` | both refresh modes on one host in alternating blocks; the summary file records no CPU, each of the 12 replicate files does |
 | #57 | L-descriptive | prove N = 10; verify N = 30 | `5_zkp-agent-identity/results/zkvin_bench.json` | the proving time has N = 10; the verify time alone (N = 30) would be L-absolute |
+| #63 | L-within | 30 seeded runs per arm | `cv2x-testbed/cav/results/c6_grid__main.json`, `cv2x-testbed/cav/results/c1_platoon__main.json` | PKI and SSI verify the same messages in the same runs; headroom is a ratio against the host and is not compared across sessions |
+| #67 | L-within | 30 seeded runs per arm, paired by seed | `cv2x-testbed/cav/results/c6_grid__refresh_k10.json`, `cv2x-testbed/cav/results/c6_grid__flood.json` | each comparison arm ran in the same session as its main arm (pre-registration amendment A1) |
 
-14 rows classified: L-within 8, L-absolute 1, L-descriptive 4, L-derived 1. Every V row whose claim reports a latency (14) has a class; every L-within and L-absolute row's result file records its CPU (checked).
+16 rows classified: L-within 10, L-absolute 1, L-descriptive 4, L-derived 1. Every V row whose claim reports a latency (16) has a class; every L-within and L-absolute row's result file records its CPU (checked).
 
 ## 3. What follows
 - **The harness records no host.** The metrics harness's `meta.json` names Node and the compiler but not the CPU, so its latency figures (#31, #39) are descriptive only. Its gas figures are unaffected (gas does not depend on the host). Recording the CPU in `meta.json` at the next harness run of record would move both rows to L-within (deferred item N-26).

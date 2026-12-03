@@ -1,0 +1,44 @@
+<routes>
+    <!-- C6: 40 origin-destination flows of 240 veh/h each, drawn with seed 20261130 by make_grid.py. -->
+    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="8.0" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="13.89"/>
+    <flow id="f00" type="car" from="w1_g01" to="g44_n4" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f01" type="car" from="e0_g40" to="g24_n2" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f02" type="car" from="n2_g24" to="g42_e2" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f03" type="car" from="s0_g00" to="g10_s1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f04" type="car" from="e2_g42" to="g00_w0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f05" type="car" from="s1_g10" to="g04_n0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f06" type="car" from="n1_g14" to="g24_n2" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f07" type="car" from="w3_g03" to="g02_w2" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f08" type="car" from="s0_g00" to="g44_n4" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f09" type="car" from="w4_g04" to="g44_n4" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f10" type="car" from="n4_g44" to="g00_w0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f11" type="car" from="s0_g00" to="g14_n1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f12" type="car" from="w3_g03" to="g20_s2" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f13" type="car" from="s1_g10" to="g41_e1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f14" type="car" from="s0_g00" to="g14_n1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f15" type="car" from="s1_g10" to="g03_w3" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f16" type="car" from="s0_g00" to="g42_e2" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f17" type="car" from="s4_g40" to="g42_e2" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f18" type="car" from="w2_g02" to="g44_n4" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f19" type="car" from="w1_g01" to="g00_s0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f20" type="car" from="n4_g44" to="g02_w2" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f21" type="car" from="s3_g30" to="g40_s4" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f22" type="car" from="s2_g20" to="g01_w1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f23" type="car" from="e2_g42" to="g40_e0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f24" type="car" from="n2_g24" to="g40_e0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f25" type="car" from="e4_g44" to="g30_s3" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f26" type="car" from="e4_g44" to="g10_s1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f27" type="car" from="e3_g43" to="g41_e1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f28" type="car" from="w4_g04" to="g01_w1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f29" type="car" from="n0_g04" to="g30_s3" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f30" type="car" from="n1_g14" to="g00_s0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f31" type="car" from="w0_g00" to="g04_n0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f32" type="car" from="w3_g03" to="g04_w4" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f33" type="car" from="n4_g44" to="g01_w1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f34" type="car" from="w2_g02" to="g10_s1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f35" type="car" from="n4_g44" to="g30_s3" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f36" type="car" from="s2_g20" to="g10_s1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f37" type="car" from="s0_g00" to="g44_e4" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f38" type="car" from="e2_g42" to="g10_s1" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+    <flow id="f39" type="car" from="e1_g41" to="g40_e0" begin="0" end="90" vehsPerHour="240" departSpeed="max"/>
+</routes>

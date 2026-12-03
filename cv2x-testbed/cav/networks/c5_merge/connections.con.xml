@@ -1,0 +1,7 @@
+<connections>
+    <connection from="hw1" to="hw2" fromLane="0" toLane="1"/>
+    <connection from="hw1" to="hw2" fromLane="1" toLane="2"/>
+    <connection from="ramp" to="hw2" fromLane="0" toLane="0"/>
+    <connection from="hw2" to="hw3" fromLane="1" toLane="0"/>
+    <connection from="hw2" to="hw3" fromLane="2" toLane="1"/>
+</connections>

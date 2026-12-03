@@ -59,8 +59,8 @@ OUT_JSON = (REPO_ROOT / "4_comparison-framework" / "results"
             / "scaling_verify.json")
 
 # Import the REAL SSI identity layer without running the main simulation.
-# Imported from its own directory, not as `sumo.…`: the eclipse-sumo wheel
-# installs a top-level `sumo` package that would shadow this folder.
+# Imported by file name from this folder, not as `sumo.sumo_identity_integration`: the pinned
+# eclipse-sumo wheel installs a top-level package named `sumo`, which would shadow this folder.
 sys.path.insert(0, str(CV2X_ROOT))
 sys.path.insert(0, str(SUMO_DIR))
 from sumo_identity_integration import SSIIdentityLayer  # noqa: E402
