@@ -1,0 +1,9 @@
+<routes>
+    <!-- C2: a three-lane highway at about 1,500 veh/h; "lead" is the vehicle that brakes hard. -->
+    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="8.0" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="33.33"/>
+    <vType id="truck" accel="1.2" decel="3.5" emergencyDecel="6.0" sigma="0.5" length="12.0" minGap="3.0" maxSpeed="25.0"/>
+    <route id="r" edges="hw"/>
+    <flow id="cars" type="car" route="r" begin="0" end="60" vehsPerHour="1300" departLane="random" departSpeed="max"/>
+    <flow id="trucks" type="truck" route="r" begin="0" end="60" vehsPerHour="200" departLane="0" departSpeed="max"/>
+    <vehicle id="lead" type="car" route="r" depart="12" departLane="1" departSpeed="max"/>
+</routes>

@@ -4,9 +4,9 @@
     "source": {
       "path": "docs/MEASUREMENT_CONDITIONS.md"
     },
-    "rows": 62,
+    "rows": 68,
     "by_status": {
-      "V": 45,
+      "V": 51,
       "S": 10,
       "E": 7
     }
@@ -1967,6 +1967,42 @@
       "status": "V",
       "claim": "(Layer 5 (ZKP and agent-wrapped identity; Plan 1, Plan 3), was proposed row Z7) Manual-burden inventory of operating the ZK identity by hand: operation and value counts measured exactly from the code (e.g. 7,268 field mu…",
       "tag": "M0 (counts) / — (times)"
+    },
+    "63": {
+      "row": 63,
+      "status": "V",
+      "claim": "(CAV scenario suite) The identity path placed in six connected-vehicle applications on real SUMO traffic, both stacks on the same messages. Identity (sign + verify, p99) takes at most 7.3 % of an application's latency bu…",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`"
+    },
+    "64": {
+      "row": 64,
+      "status": "V",
+      "claim": "(CAV scenario suite) Scenario attacks: 5,438,171 of 5,438,171 forged, replayed or unauthorised messages refused across 27 attack rows (ghost platoon member, tampered and replayed warnings, four forged-SPaT variants with …",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`"
+    },
+    "65": {
+      "row": 65,
+      "status": "V",
+      "claim": "(CAV scenario suite) Revocation exposure in a platoon and at a signal. With a re-check every k messages the SSI role layer accepts a revoked identity for at most 24 further messages (k = 30, 0.80 s), 4 (k = 5) and 0 (k =…",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`"
+    },
+    "66": {
+      "row": 66,
+      "status": "V",
+      "claim": "(CAV scenario suite) The physical effect of the identity check, emergency-vehicle signal preemption (C4), 30 paired runs per arm. With verified preemption the vehicle crosses the corridor in 60.1 s [60.1, 60.2]; without …",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`; mobility and signal logic are SUMO's"
+    },
+    "67": {
+      "row": 67,
+      "status": "V",
+      "claim": "(CAV scenario suite) Cost of freshness and of a flood in the densest scenario (C6, median 40 neighbours in range), headroom against the latency budget, paired by seed within one session: a revocation re-check every 10 me…",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`"
+    },
+    "68": {
+      "row": 68,
+      "status": "V",
+      "claim": "(CAV scenario suite) H-6b, the re-test of #65's H-6 as worded, with a per-receiver record on the unchanged engine (C1 platoon, no re-check, 30 seeds): of 157 role-layer and 180 vehicle-layer receivers that accepted the m…",
+      "tag": "M0, real SUMO 1.28.0, real identity crypto, ideal radio; counts only"
     }
   }
 }

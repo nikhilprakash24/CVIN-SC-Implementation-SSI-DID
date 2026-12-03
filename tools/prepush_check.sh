@@ -51,6 +51,7 @@ CHECKS=(
   "docs/tdp/make_fmeca.py --check"
   "docs/tdp/make_blueprints.py --check"
   "docs/blueprints/make_blueprints.py --check"
+  "docs/cav-scenarios/make_atlas.py --check"
 )
 for c in "${CHECKS[@]}"; do
   echo "== $c"
