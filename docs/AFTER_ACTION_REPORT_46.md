@@ -62,6 +62,12 @@ edited (`docs/thesis/THESIS_FREEZE.md`).
   warning was suppressed (SUMO warnings are now recorded in every result); `netconvert` moved the network's origin so
   a roadside unit found no receivers; attack counters were keyed by tag alone; role re-checks were not charged in the
   extra-cost sweep. Each is fixed and covered by a test.
+- **The first push failed CI, and the fault was mine.** Pinning the `eclipse-sumo` wheel installs a top-level Python
+  package named `sumo`, which shadowed the testbed folder `cv2x-testbed/sumo/` in `run_verify_scaling.py`
+  (`from sumo.sumo_identity_integration import ...`), so `test_verify_scaling_driver.py` failed. I had run the CAV
+  tests and the pre-push guard locally but not the whole Python suite with the wheel installed. Fix: the driver now
+  imports the layer by file name from its own folder. This edits the producer of register #26 by an import line
+  only; its measurement code is unchanged and #26 was not re-run.
 - **One run has no platoon join** (seed 8): the joining truck never came within the request distance. Reported in
   the atlas, not excluded.
 
