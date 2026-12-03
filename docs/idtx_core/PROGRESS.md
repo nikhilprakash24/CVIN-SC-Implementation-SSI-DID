@@ -237,8 +237,8 @@ Home: App. G-I + Ch 6 (2 figures). Grounded in the repo contracts (IdtxExecutor,
 | 6.3 | Compound agentic (A1-A3) | CE | ✅ done → `p6/SCENARIOS.md` §3 |
 | 6.4 | Per-scenario 3-axis + threat rows | ED | ✅ done (synthesis table in `p6/SCENARIOS.md`) |
 | 6.5 | W3 workload-candidate marking | ED | ✅ done (in `p6/SCENARIOS.md`) |
-| 6.6 | Figures (single + compound sequences) | VA | 🔵 running |
-| 6.7 | Examiner pass | SK | ⬜ last |
+| 6.6 | Figures (atoms, C1 race, compound map) | VA | ✅ done → `figures/p6_*.svg` |
+| 6.7 | Examiner pass (FINAL) | SK | 🔵 running |
 
 - `2026-12-03` ED — Phase 6 (final) launched. 6.1 single-IDTx sequences first (grounds the compounds), then 6.2 C-V2X + 6.3 agentic compounds, synthesis 6.4/6.5, figures 6.6, examiner 6.7. Discipline carried: everything grounded in repo contracts with file:line; IDTx definition verbatim; honest about what's implemented vs scenario-only; grep-the-tree before any fix is called done.
 
