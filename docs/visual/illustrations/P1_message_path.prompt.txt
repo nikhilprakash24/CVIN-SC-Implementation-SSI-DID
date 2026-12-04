@@ -1,0 +1,12 @@
+**P1 — Chapter 4 opener, "the message path".**
+"Flat vector illustration, off-white paper background (#fcfcfb), thin black ink
+lines, two accent colours only: blue (#2a78d6) and ochre (#c99228). A three-lane
+highway seen from above, schematic, no perspective. Five simple car rectangles.
+From one blue car, straight thin lines reach three neighbours; one line is thick
+black (labelled 'first contact: full credential verification'), two are thin grey
+(labelled 'cached peer: signature check'). A small stencil-style title in a
+monospace typeface at the top-left: 'VERIFY ONCE, CHECK EVERY MESSAGE'. No
+textures, no gradients, no shadows, generous white space, academic diagram
+style."
+
+Realised as a hand-built SVG by make_diagrams.py (labels drawn exactly; no image model).

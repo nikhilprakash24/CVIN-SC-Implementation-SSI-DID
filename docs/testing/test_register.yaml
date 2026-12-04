@@ -11808,7 +11808,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: cv2x-testbed/tests/test_sumo_replay_cache.py:81
+  location: cv2x-testbed/tests/test_sumo_replay_cache.py:87
   title: simulation attack tests include replay
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_sumo_replay_cache
   source: docs/testing/unit_rules.yaml
@@ -11819,7 +11819,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: cv2x-testbed/tests/test_sumo_replay_cache.py:73
+  location: cv2x-testbed/tests/test_sumo_replay_cache.py:79
   title: replay cache sizing
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:BSM|packet|stale|future|timestamp|ages out|replay
     cache|message
@@ -11866,7 +11866,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: cv2x-testbed/tests/test_sumo_replay_cache.py:68
+  location: cv2x-testbed/tests/test_sumo_replay_cache.py:74
   title: layer policy matches providers
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_sumo_replay_cache
   source: docs/testing/unit_rules.yaml
