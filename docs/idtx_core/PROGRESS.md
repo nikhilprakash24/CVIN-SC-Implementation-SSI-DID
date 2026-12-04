@@ -265,3 +265,5 @@ Every phase passed an adversarial examiner; every examiner found a real defect; 
 - P5 measured matrix — no FATAL, number integrity clean; admission ≠ cost
 - P6 compound scenarios — excised fabricated C1 debt; C3 split-brain platoon the one composition-novel exposure (scenario-only)
 Cross-cutting discipline that held: IDTx definition verbatim throughout; [src]/[sec]/[recalled] tags; grep-the-whole-tree before any fix called done; honest maturity caveats (prototype/insecure-ZK/no-live-LLM/scenario-only) never softened.
+
+- `2026-12-04` ED — Reviewer index `docs/idtx_core/README.md` added: reading order, honest standing claims, deliverables-by-phase table, examiner verdicts, open author items, reproduce-the-checks. Materials staged for committee/advisor review. Links green.
