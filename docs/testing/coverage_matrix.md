@@ -23,7 +23,7 @@ T = exercised by a passing demo · T* = passing demo that flags steps (DEFECT or
 Totals: G 13, N 78, T 51, T* 40.
 The two baselines (centralized registry, IEEE 1609.2-style PKI) are Python providers with no feature demos by design; their G cells are exercised by the Python suites and the experiments, not by demos.
 
-Test register: 1231 TC entries in `docs/testing/test_register.yaml`.
+Test register: 1450 TC entries in `docs/testing/test_register.yaml`.
 
 **Manifest / demo mismatches** (shown as N above):
 - erc-1056-vehicle / Claims / credentials: manifest says not applicable, but a passing demo exists
@@ -38,6 +38,7 @@ Count of registered tests (per-option contract tests, harness and stats tests, t
 | baseline-pki | 5 | 7 | 5 | · | · | · | · | · | · | 17 |
 | cv2x-erc1056 | 39 | 7 | 2 | · | · | · | · | · | · | 48 |
 | cvin-combined | 18 | 13 | 2 | · | 1 | · | · | · | · | 34 |
+| eip712-p1 | · | · | 16 | · | · | · | · | · | · | 16 |
 | erc-1056-uport | 12 | 4 | · | · | 11 | · | · | · | · | 27 |
 | erc-1056-vehicle | 15 | 12 | · | · | · | · | · | · | · | 27 |
 | erc-1155 | 4 | 27 | · | · | 7 | · | · | · | · | 38 |
@@ -51,8 +52,15 @@ Count of registered tests (per-option contract tests, harness and stats tests, t
 | phase2-backends | 6 | 2 | 1 | · | · | · | · | · | · | 9 |
 | phase2-idtx | 8 | 4 | · | · | · | · | · | · | · | 12 |
 | pipeline | 8 | 3 | · | · | · | 2 | 1 | 20 | · | 34 |
+| scenario-trust-registry | 7 | 4 | 3 | 1 | 1 | · | · | · | · | 16 |
+| scenario-used-car-sale | 28 | 4 | 4 | · | 2 | · | · | · | · | 38 |
+| scenario-vin-oracle | 4 | 4 | 13 | · | · | · | · | · | · | 21 |
+| scenario-x1 | 9 | · | 14 | · | 1 | · | · | · | · | 24 |
+| scenario-x1-zk | 4 | 5 | 1 | · | 1 | · | · | · | · | 11 |
+| scenario-x11 | 6 | 3 | 3 | · | · | · | · | · | · | 12 |
+| scenario-x4 | 6 | 1 | 1 | · | · | · | · | 1 | · | 9 |
 | v2v-path | 8 | 14 | 15 | · | · | · | · | · | 11 | 48 |
 | vc-layer | · | · | 4 | · | · | · | · | · | · | 4 |
 | zkp-agent | 8 | 5 | 2 | · | · | · | · | · | · | 15 |
 | zkp-vin | 16 | 5 | 10 | · | · | · | · | · | · | 31 |
-| **all** | 206 | 194 | 59 | 15 | 34 | 2 | 1 | 20 | 17 | 548 |
+| **all** | 270 | 215 | 114 | 16 | 39 | 2 | 1 | 21 | 17 | 695 |

@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-03T12:44:15+00:00",
+  "python_version": "3.13.18",
+  "commit": "128d0efedadcf0f07aae21d98e369d7ffca195f9",
+  "code_dirty": false,
+  "tree_dirty": false,
+  "scope": "cv2x-testbed/scenarios/toll_corridor.py",
+  "scope_files": 12,
+  "scope_sha": "e5a706f96d10",
+  "scenario": "X1 endorsed passage, paid write",
+  "corridor": "BC-HWY-99-NB",
+  "condition": "M1 Hardhat node over HTTP; read_ms includes VP verify + eth_call; host-dependent",
+  "ssi_lane": {
+    "vehicles": 6,
+    "admitted": 4,
+    "denied": {
+      "suspended-5": "vp_invalid",
+      "revoked-6": "onchain_code_7"
+    },
+    "read_ms_median": 19.575,
+    "revenue_cusd": 12.75,
+    "identifiers_exposed": {
+      "ev-1": [
+        "did_address(linkable, on-chain)",
+        "pseudonym_address",
+        "vehicleClass",
+        "jurisdiction"
+      ],
+      "car-2": [
+        "did_address(linkable, on-chain)",
+        "pseudonym_address",
+        "vehicleClass",
+        "jurisdiction"
+      ],
+      "truck-3": [
+        "did_address(linkable, on-chain)",
+        "pseudonym_address",
+        "vehicleClass",
+        "jurisdiction"
+      ],
+      "ambulance-4": [
+        "did_address(linkable, on-chain)",
+        "pseudonym_address",
+        "vehicleClass",
+        "jurisdiction"
+      ]
+    }
+  },
+  "legacy_lane": {
+    "vehicles": 2,
+    "admitted": 2,
+    "denied": {},
+    "read_ms_median": null,
+    "revenue_cusd": 11.5,
+    "identifiers_exposed": {
+      "legacy-7": [
+        "plate",
+        "image",
+        "vehicleClass(camera)",
+        "timestamp+location"
+      ],
+      "legacy-8": [
+        "plate",
+        "image",
+        "vehicleClass(camera)",
+        "timestamp+location"
+      ]
+    }
+  },
+  "reconciled_revenue_cusd": 24.25,
+  "gas": {
+    "settleBatch": 296791,
+    "settle_per_ticket": 74198,
+    "sponsor_addDelegateSigned_total": 596688,
+    "escrow_deposit_total": 402738
+  }
+}

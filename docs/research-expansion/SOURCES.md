@@ -144,7 +144,7 @@ The rule from `COMPOSITION.md` still holds: never fabricate a citation. These en
 |---|---|---|
 | SCMS pseudonym certificates per week | 20 (baseline), 60 (NYC pilot) | S34 |
 | Receiver verification load | ≈400–4,000 ECDSA verifications/s; RSU ≈3,500/s at rush hour | secondary, via the literature sweep; confirm before citing |
-| BBS on BLS12-381 | signature 112 B; proof 368 + 32 × (hidden messages) B | MATTR library README (non-normative); confirm against S2 |
+| BBS on BLS12-381 (draft-irtf-cfrg-bbs-signatures-12) | signature **80 B**; proof **272 + 32 × (hidden messages) B** | Measured against S2's own test vectors in `results/P2.3.md`. The earlier sweep figure (112 B; 368 + 32·U) is the legacy BBS+ scheme from the MATTR README and is **superseded** |
 | ML-DSA-44/65/87 signatures | ≈2,420 / 3,309 / 4,627 B | secondary; confirm against S74 |
 | 3GPP eV2X tightest latency | 3 ms; remote driving 5 ms at 99.999% | S30 (secondary) |
 | EU battery passport | mandatory from 2027-02-18 | S52 (secondary) |

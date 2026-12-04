@@ -175,8 +175,9 @@
    ]
   },
   "4_comparison-framework/performance-metrics/run_verify_richness.py": {
-   "imports": 6,
+   "imports": 7,
    "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
@@ -189,7 +190,7 @@
    ]
   },
   "4_comparison-framework/security-analysis/attack_scenarios.py": {
-   "imports": 6,
+   "imports": 7,
    "paths": [
     "1_blockchain-identity/contracts",
     "1_blockchain-identity/hardhat.config.js",
@@ -199,6 +200,7 @@
     "1_blockchain-identity/scripts/security_scenarios.js",
     "1_blockchain-identity/test/L2-identity-system/security",
     "1_blockchain-identity/test/L2-identity-system/security/attackHarness.js",
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
@@ -212,8 +214,9 @@
    ]
   },
   "cv2x-testbed/cav/h6_retest.py": {
-   "imports": 26,
+   "imports": 27,
    "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
@@ -247,8 +250,9 @@
    ]
   },
   "cv2x-testbed/cav/run_cav_stats.py": {
-   "imports": 26,
+   "imports": 27,
    "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
@@ -280,6 +284,26 @@
    ],
    "results": [
     "cv2x-testbed/cav/results/"
+   ]
+  },
+  "cv2x-testbed/scenarios/toll_corridor.py": {
+   "imports": 7,
+   "paths": [
+    "1_blockchain-identity/contracts",
+    "1_blockchain-identity/hardhat.config.js",
+    "1_blockchain-identity/package-lock.json",
+    "1_blockchain-identity/package.json",
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_verifier.py",
+    "cv2x-testbed/contracts",
+    "cv2x-testbed/scenarios/toll_corridor.py",
+    "tools/run_identity/stamp.py"
+   ],
+   "results": [
+    "cv2x-testbed/results/x1_toll_corridor"
    ]
   },
   "cv2x-testbed/scripts/experiment_freshness_k.py": {
@@ -348,9 +372,10 @@
    ]
   },
   "cv2x-testbed/scripts/w3c_compliance_checker.py": {
-   "imports": 7,
+   "imports": 8,
    "paths": [
     "2_w3c-ssi-layer/did-resolution/did_resolver.py",
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
@@ -371,9 +396,38 @@
     "cv2x-testbed/sumo/results/figures/"
    ]
   },
-  "cv2x-testbed/sumo/run_infra_stats.py": {
-   "imports": 14,
+  "cv2x-testbed/sumo/run_dual_stack_sweep.py": {
+   "imports": 15,
    "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
+    "2_w3c-ssi-layer/verifiable-credentials/vc_verifier.py",
+    "cv2x-testbed/artifacts/contracts",
+    "cv2x-testbed/contracts",
+    "cv2x-testbed/hardhat.config.js",
+    "cv2x-testbed/identity/base.py",
+    "cv2x-testbed/identity/centralized_provider.py",
+    "cv2x-testbed/identity/centralized_vehicle_registry.py",
+    "cv2x-testbed/identity/freshness.py",
+    "cv2x-testbed/identity/w3c_verifiable_credentials.py",
+    "cv2x-testbed/package-lock.json",
+    "cv2x-testbed/package.json",
+    "cv2x-testbed/sumo/dual_stack.py",
+    "cv2x-testbed/sumo/infrastructure_layer.py",
+    "cv2x-testbed/sumo/run_dual_stack_sweep.py",
+    "cv2x-testbed/sumo/sumo_identity_integration.py",
+    "tools/run_identity/stamp.py"
+   ],
+   "results": [
+    "cv2x-testbed/sumo/results/dual_stack/"
+   ]
+  },
+  "cv2x-testbed/sumo/run_infra_stats.py": {
+   "imports": 15,
+   "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
@@ -401,6 +455,7 @@
   "cv2x-testbed/sumo/run_v2v_stats.py": {
    "imports": 2,
    "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
@@ -425,8 +480,9 @@
    ]
   },
   "cv2x-testbed/sumo/run_verify_scaling.py": {
-   "imports": 13,
+   "imports": 14,
    "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",
@@ -446,8 +502,9 @@
    ]
   },
   "cv2x-testbed/sumo/sumo_identity_integration.py": {
-   "imports": 12,
+   "imports": 13,
    "paths": [
+    "2_w3c-ssi-layer/verifiable-credentials/bitstring_status_list.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_holder.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py",
     "2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py",

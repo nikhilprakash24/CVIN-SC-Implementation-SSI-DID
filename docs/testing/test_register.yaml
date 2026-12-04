@@ -5,21 +5,22 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 21
-  L2u:F:asserted: 115
-  L2u:G:asserted: 36
+  L2u:A:asserted: 68
+  L2u:F:asserted: 142
+  L2u:G:asserted: 40
   L2u:L:asserted: 2
-  L2u:N:asserted: 151
-  L2u:W:asserted: 15
+  L2u:N:asserted: 162
+  L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
-  SSI:F:pass: 279
+  SSI:F:pass: 351
   demo:F:pass: 92
-  py:A:asserted: 38
-  py:D:asserted: 20
-  py:F:asserted: 91
+  py:A:asserted: 46
+  py:D:asserted: 21
+  py:F:asserted: 128
+  py:G:asserted: 1
   py:I:asserted: 17
-  py:N:asserted: 43
+  py:N:asserted: 53
   py:S:asserted: 1
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
@@ -868,7 +869,7 @@ tests:
   class: G
   evidence: E3
   verdict: measured
-  value: 70883
+  value: 70873
   location: 1_blockchain-identity/test/L1-identity-mechanisms
   source: sandbox/grand/report/L1-asymmetry.json
 - id: TC-cvin-combined-D1-N-e059e53e
@@ -1362,7 +1363,7 @@ tests:
   class: G
   evidence: E3
   verdict: measured
-  value: 316465
+  value: 316451
   location: 1_blockchain-identity/test/L1-identity-mechanisms
   source: sandbox/grand/report/L1-asymmetry.json
 - id: TC-cvin-combined-attributes-F
@@ -1525,6 +1526,184 @@ tests:
   steps: 10
   location: sandbox/options/cvin-combined/demos/vin-linkage.js
   source: sandbox/grand/report/demos.json
+- id: TC-eip712-p1-K5-A-943d0e79
+  layer: L2u
+  sut: eip712-p1
+  op: K5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:495
+  title: positive controls and gas
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-0aba6c4c
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:282
+  title: 'positive controls and gas: raw addClaim vs addClaimTyped'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-30a4ca5c
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:543
+  title: 'attack matrix: typed paths DEFENDED; old paths reported as measured'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-3924bdcc
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:525
+  title: 'crossChainReplay: attestation from chain 31337 submitted to the twin registry on chain 4242'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-402cecfa
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:510
+  title: 'crossContractReplay: attestation for registry A submitted at registry B (same event id)'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-4c259f5c
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:446
+  title: 'crossChainReplay: signature from chain 31337 submitted to the twin holder on chain 4242'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:addClaim|add claim|issueCredential|issue
+    credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-5768b32a
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:566
+  title: gas delta table (execution gas, old vs typed) matches the pins
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-63b21d59
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:408
+  title: 'positive controls and gas: EIP-191 addClaim vs addClaimTyped'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-7e74db94
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:386
+  title: 'negative: a raw-digest signature is rejected by addClaimTyped and a typed one by addClaim'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-b9daef83
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:336
+  title: 'crossChainReplay: signature from chain 31337 submitted to the twin at the same address on chain 4242'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-bdfe42ca
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:478
+  title: 'negative: unauthorized issuer and wrong-VIN attestation still rejected on the typed path'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-d0ad3930
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:431
+  title: 'crossContractReplay: signature for holder A submitted at holder B (same owner, same VIN)'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:addClaim|add claim|issueCredential|issue
+    credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-d3072519
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:356
+  title: 'malleability: a high-s copy of an accepted signature'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V3-A-f30376d5
+  layer: L2u
+  sut: eip712-p1
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:318
+  title: 'crossContractReplay: signature for registry A submitted at registry B'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/Eip712Replay
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V5-A-767b89c6
+  layer: L2u
+  sut: eip712-p1
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:465
+  title: sticky revocation is shared across the two paths
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-eip712-p1-V5-A-bc52fba9
+  layer: L2u
+  sut: eip712-p1
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Eip712Replay.test.js:371
+  title: 'sticky revocation is shared: content revoked by the issuer cannot be re-anchored on either path'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
 - id: TC-erc-1056-uport-C1-F
   layer: L1
   sut: erc-1056-uport
@@ -8229,6 +8408,204 @@ tests:
   verdict: pass
   location: 2_w3c-ssi-layer/mobi-vid/tests/test_aggregator_checks.py::test_rollback_is_flagged
   source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-both-entry-types
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_both_entry_types
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_both_entry_types
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-encoding-bit-order-and-gzip
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_encoding_bit_order_and_gzip
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_encoding_bit_order_and_gzip
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-entry-structure
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_entry_structure
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_entry_structure
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-existing-registry-path-unchanged
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_existing_registry_path_unchanged
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_existing_registry_path_unchanged
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-list-credential-structure
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_list_credential_structure
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_list_credential_structure
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-list-from-another-issuer-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_list_from_another_issuer_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_list_from_another_issuer_fails
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-list-signed-by-other-key-claiming-issuer-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_list_signed_by_other_key_claiming_issuer_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_list_signed_by_other_key_claiming_issuer_fails
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-malformed-encoded-list-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_malformed_encoded_list_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_malformed_encoded_list_fails
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-minimum-size-enforced
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_minimum_size_enforced
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_minimum_size_enforced
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-missing-list-fails-closed
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_missing_list_fails_closed
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_missing_list_fails_closed
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-other-bits-do-not-affect
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_other_bits_do_not_affect
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_other_bits_do_not_affect
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-out-of-range-index-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_out_of_range_index_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_out_of_range_index_fails
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-random-indices-are-distinct
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_random_indices_are_distinct
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_random_indices_are_distinct
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-revocation-is-permanent
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_revocation_is_permanent
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_revocation_is_permanent
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-revoke-then-verify-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_revoke_then_verify_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_revoke_then_verify_fails
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-suspend-then-unsuspend
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_suspend_then_unsuspend
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_suspend_then_unsuspend
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-tampered-list-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_tampered_list_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_tampered_list_fails
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-tampered-list-hides-revocation
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_tampered_list_hides_revocation
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_tampered_list_hides_revocation
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-undersized-signed-list-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_undersized_signed_list_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_undersized_signed_list_fails
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-unrevoked-passes
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_unrevoked_passes
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_unrevoked_passes
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-unsupported-purpose-entry-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_unsupported_purpose_entry_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_unsupported_purpose_entry_fails
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-bitstring-status-list-wrong-purpose-fails
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_wrong_purpose_fails
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py::test_wrong_purpose_fails
+  source: sandbox/grand/report/py_layers.json
 - id: TC-py-did-resolver-chain-a-resolver-with-a-provider-does-not-serve-a-stale-cached-docu
   layer: SSI
   sut: 2_w3c-ssi-layer
@@ -8309,6 +8686,222 @@ tests:
   evidence: E3
   verdict: pass
   location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_chain.py::test_without_a_provider_the_document_is_unchanged
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-bridge-vc-with-mismatched-subject-policy-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_bridge_vc_with_mismatched_subject_policy_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_bridge_vc_with_mismatched_subject_policy_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-cert-from-foreign-ca-cannot-be-bridged
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_cert_from_foreign_ca_cannot_be_bridged
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_cert_from_foreign_ca_cannot_be_bridged
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-did-web-document-id-mismatch-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_did_web_document_id_mismatch_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_did_web_document_id_mismatch_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-did-web-malformed-is-invalidDid
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_did_web_malformed_is_invalidDid
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_did_web_malformed_is_invalidDid
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-did-web-not-found-returns-notFound
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_did_web_not_found_returns_notFound
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_did_web_not_found_returns_notFound
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-did-web-resolution-from-in-memory-map
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_did_web_resolution_from_in_memory_map
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_did_web_resolution_from_in_memory_map
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-did-web-url-transform
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_did_web_url_transform
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_did_web_url_transform
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-expected-vehicle-did-mismatch-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_expected_vehicle_did_mismatch_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_expected_vehicle_did_mismatch_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-expired-vehicle-cert-bridge-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_expired_vehicle_cert_bridge_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_expired_vehicle_cert_bridge_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-issuing-for-expired-cert-is-refused
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_issuing_for_expired_cert_is_refused
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_issuing_for_expired_cert_is_refused
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-issuing-for-revoked-cert-is-refused
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_issuing_for_revoked_cert_is_refused
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_issuing_for_revoked_cert_is_refused
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-leaf-san-predicate-match-and-mismatch
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_leaf_san_predicate_match_and_mismatch
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_leaf_san_predicate_match_and_mismatch
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-leaf-subject-predicate-mismatch
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_leaf_subject_predicate_mismatch
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_leaf_subject_predicate_mismatch
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-presented-cert-not-the-bridged-one-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_presented_cert_not_the_bridged_one_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_presented_cert_not_the_bridged_one_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-revoked-bridge-signer-crl-invalidates-bridge
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_revoked_bridge_signer_crl_invalidates_bridge
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_revoked_bridge_signer_crl_invalidates_bridge
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-revoked-vehicle-cert-crl-invalidates-bridge
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_revoked_vehicle_cert_crl_invalidates_bridge
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_revoked_vehicle_cert_crl_invalidates_bridge
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-rogue-ca-chain-with-swapped-issuer-did-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_rogue_ca_chain_with_swapped_issuer_did_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_rogue_ca_chain_with_swapped_issuer_did_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-tampered-bridge-vc-serial-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_tampered_bridge_vc_serial_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_tampered_bridge_vc_serial_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-tampered-bridge-vc-subject-did-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_tampered_bridge_vc_subject_did_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_tampered_bridge_vc_subject_did_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-valid-bridge-verifies-through-did-x509-chain
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_valid_bridge_verifies_through_did_x509_chain
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_valid_bridge_verifies_through_did_x509_chain
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-wrapper-delegates-other-methods-to-base-resolver
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_wrapper_delegates_other_methods_to_base_resolver
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_wrapper_delegates_other_methods_to_base_resolver
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-wrapper-resolves-did-x509-and-reports-revoked-as-notF
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_wrapper_resolves_did_x509_and_reports_revoked_as_notFound
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_wrapper_resolves_did_x509_and_reports_revoked_as_notFound
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-wrong-ca-fingerprint-in-did-fails-resolution
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_wrong_ca_fingerprint_in_did_fails_resolution
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_wrong_ca_fingerprint_in_did_fails_resolution
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-legacy-bridge-wrong-ca-fingerprint-untrusted
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_wrong_ca_fingerprint_untrusted
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py::test_wrong_ca_fingerprint_untrusted
   source: sandbox/grand/report/py_layers.json
 - id: TC-py-did-resolver-metadata-shape-dataclass-attributes-still-readable-did-ethr-0x1-0x1
   layer: SSI
@@ -11154,6 +11747,240 @@ tests:
   verdict: pass
   location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_s3_key_binding.py::test_verifier_for_chain_x_rejects_issuer_on_other_chain
   source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-array-element-disclosure
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_array_element_disclosure
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_array_element_disclosure
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-comparison-same-disclosures-both-paths
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_comparison_same_disclosures_both_paths
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_comparison_same_disclosures_both_paths
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-decoy-digests-ignored
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_decoy_digests_ignored
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_decoy_digests_ignored
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-disclosed-name-colliding-with-plain-claim-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_disclosed_name_colliding_with_plain_claim_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_disclosed_name_colliding_with_plain_claim_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-disclosure-for-undeclared-claim-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_disclosure_for_undeclared_claim_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_disclosure_for_undeclared_claim_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-duplicate-digest-in-signed-payload-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_duplicate_digest_in_signed_payload_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_duplicate_digest_in_signed_payload_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-duplicate-disclosure-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_duplicate_disclosure_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_duplicate_disclosure_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-expired-and-not-yet-valid-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_expired_and_not_yet_valid_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_expired_and_not_yet_valid_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-happy-path-corridor-endorsement
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_happy_path_corridor_endorsement
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_happy_path_corridor_endorsement
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-header-jwk-issuer-resolution
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_header_jwk_issuer_resolution
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_header_jwk_issuer_resolution
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-high-s-twin-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_high_s_twin_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_high_s_twin_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-kb-sd-hash-mismatch-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_kb_sd_hash_mismatch_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_kb_sd_hash_mismatch_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-missing-kb-rejected-when-required
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_missing_kb_rejected_when_required
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_missing_kb_rejected_when_required
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-reserved-claim-name-in-disclosure-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_reserved_claim_name_in_disclosure_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_reserved_claim_name_in_disclosure_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-rfc-disclosure-digest-vector
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_rfc_disclosure_digest_vector
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_rfc_disclosure_digest_vector
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-rfc-presentation-verifies-end-to-end-es256
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_rfc_presentation_verifies_end_to_end_es256
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_rfc_presentation_verifies_end_to_end_es256
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-rfc-sd-hash-vector
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_rfc_sd_hash_vector
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_rfc_sd_hash_vector
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-signature-by-wrong-key-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_signature_by_wrong_key_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_signature_by_wrong_key_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-signature-is-raw-64-byte-low-s
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_signature_is_raw_64_byte_low_s
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_signature_is_raw_64_byte_low_s
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-stale-and-future-kb-iat-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_stale_and_future_kb_iat_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_stale_and_future_kb_iat_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-tampered-disclosure-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_tampered_disclosure_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_tampered_disclosure_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-untrusted-issuer-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_untrusted_issuer_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_untrusted_issuer_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-wrong-audience-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_wrong_audience_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_wrong_audience_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-wrong-nonce-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_wrong_nonce_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_wrong_nonce_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-wrong-typ-alg-none-and-sd-alg-rejected
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_wrong_typ_alg_none_and_sd_alg_rejected
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_wrong_typ_alg_none_and_sd_alg_rejected
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-sd-jwt-x1-gate-admits-and-learns-only-disclosed
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_x1_gate_admits_and_learns_only_disclosed
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py::test_x1_gate_admits_and_learns_only_disclosed
+  source: sandbox/grand/report/py_layers.json
 - id: TC-py-t3-testbed-trusted-issuers-consortium-enrolled-vehicle-still-verifies
   layer: SSI
   sut: 2_w3c-ssi-layer
@@ -11577,6 +12404,1471 @@ tests:
   verdict: pass
   location: 2_w3c-ssi-layer/mobi-vid/tests/test_vin_cipher.py::test_wrong_secret_fails
   source: sandbox/grand/report/py_layers.json
+- id: TC-scenario-trust-registry-K1-N-12d4aa3c
+  layer: L2u
+  sut: scenario-trust-registry
+  op: K1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:253
+  title: rejects an issuer authorised for another corridor, or only via an unrecognised registry
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-R3-F-aa37ef57
+  layer: L2u
+  sut: scenario-trust-registry
+  op: R3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:137
+  title: WA recognises BC for TITLE_HISTORY but NOT REGISTRATION
+  mapped_by: class default; op title:resolve|DID document|resolution|getKeys|history|query|queries|enumerat|aggregat
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-A-170ecb7e
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:95
+  title: a non-governor cannot grant, revoke, recognise or appoint governors
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-F-c2b6c16d
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:149
+  title: a revocation in the recognised registry propagates on the next query
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-F-dc1653c9
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:174
+  title: recognition revoked -> federated grant no longer counts
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-F-fc2c895c
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:73
+  title: revoke -> not authorized; emits Revoked
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-V5-N-c16a728c
+  layer: L2u
+  sut: scenario-trust-registry
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:244
+  title: rejects after the registry revokes the grant, with X1's reason code (5)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-A-e86aace9
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:122
+  title: a removed governor loses write access; GovernorSet is emitted
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-A-edbfc6be
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:111
+  title: the governor of framework A cannot write framework B
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-F-24ee2b53
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:62
+  title: grant -> authorized for that exact (action, resource, framework) only; emits Granted
+  mapped_by: class default; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-F-26922b23
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:236
+  title: admits a ministry-authorised issuer and settles the toll
+  mapped_by: class default; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-F-fe29c21f
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:155
+  title: no transitive recognition beyond depth 1 (WA -> BC -> AB does not reach AB)
+  mapped_by: class default; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-G-7ab0a660
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:263
+  title: 'gas profile: isAuthorized (local hit, federated hit, miss) and payToll TR vs X1'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-N-231dd2cb
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:81
+  title: 'expiry: authorized at validUntil, not one second after; a past expiry is rejected'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-N-54369140
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:163
+  title: mutual recognition cannot loop; self-recognition and duplicates are rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-misc-W-96845635
+  layer: L2u
+  sut: scenario-trust-registry
+  op: misc
+  class: W
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:184
+  title: a non-conforming recognised registry is treated as 'no', and the list is capped
+  mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op file:L2\-identity\-system/scenarios/
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-C2-F-9dd0688a
+  layer: py
+  sut: scenario-used-car-sale
+  op: C2
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:49
+  title: engine decode mismatch birth certificate vs vpic
+  mapped_by: class default; op title:with all attributes|with attributes|birth|setVehicleAttributes|setDataBatch
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-D3-F-370dff17
+  layer: py
+  sut: scenario-used-car-sale
+  op: D3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:71
+  title: 'engine washed title chain decommission vs clean title — A DECOMMISSION on chain with a CLEAN title: the title was washed out of the oracle''s sources.'
+  mapped_by: class default; op title:deactivat|burn|end-of-life|end of life|decommission|revokeVehicle|renounce
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-K12-F-ec4e40d6
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: K12
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:202
+  title: 'stale oracle report: observed before the buyer''s freshness bound'
+  mapped_by: class default; op title:freshness|refresh|probe|staleness|chain.?time|clock
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-K4-F-8b6a732e
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: K4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:240
+  title: 'seller not identity owner: an impostor signs as seller of someone else''s DID'
+  mapped_by: class default; op title:impostor|unknown vehicle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-A-65bc6592
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:215
+  title: fraud replayed sale
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-A-7c1f30f7
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:188
+  title: 'cloned VIN: active theft record gives THEFT, refused even if the buyer accepts every brand'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-A-9583d1f4
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:79
+  title: engine open theft report vs clean title and recovery closes it
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-A-c3e770e8
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:231
+  title: 'replayed sale: the same signed sale cannot settle twice, even after the car returns to the seller'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-013f372c
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:196
+  title: fraud buyer underpays
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-02375c1b
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:93
+  title: engine accepted brand is a warning not a silent pass
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-0632305b
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:159
+  title: fraud odometer rollback
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-06ee8dc0
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:141
+  title: settles with the buyer's EIP-2612 permit in the same transaction (no prior approve)
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-0cb4cae8
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:170
+  title: fraud washed title
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-22d1e2a9
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:119
+  title: happy modern clean car settles atomically
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-25d54dfa
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:178
+  title: 'odometer rollback: declared reading below the highest on record'
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-367296ed
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:41
+  title: engine clean inputs pass every check
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-3f5a938a
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:55
+  title: engine decode oracle mismatch
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-4eb270df
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:217
+  title: 'buyer underpays (signs a lower price than the seller): seller signature does not cover the terms'
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-51798920
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:183
+  title: 'washed title: oracle reports SALVAGE, buyer accepts CLEAN only'
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-58f188df
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:193
+  title: 'oracle quorum-1: a single node''s report is not accepted, so the sale has no report'
+  mapped_by: class default; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-6027e772
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:156
+  title: a buyer who knowingly accepts a SALVAGE brand can buy the washed-title car
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-6c45a7e8
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:224
+  title: fraud seller not identity owner
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-72862061
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:126
+  title: 'settles a clean car atomically: pays seller, moves the DID, emits the DMV credential digest'
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-82369606
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:209
+  title: fraud deadline passed
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-8545f8ca
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:179
+  title: fraud cloned vin
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-8c685910
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:224
+  title: deadline passed
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-a1c779c1
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:248
+  title: registration grant not signed by the DMV
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-c5e92764
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:129
+  title: happy legacy car via bridge credential
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-cd95bb23
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:102
+  title: engine legacy without bridge is blocked
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-d08a3164
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:187
+  title: fraud oracle quorum minus one
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-F-f759264f
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:86
+  title: engine rollback detector is reused across sources
+  mapped_by: class default; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-G-64dc64f9
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:258
+  title: gas atomic vs separate steps
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-N-172e2799
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: U4
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:208
+  title: 'buyer underpays (allowance below price): the stablecoin pull reverts the whole sale'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-U4-N-a7d5b6f0
+  layer: py
+  sut: scenario-used-car-sale
+  op: U4
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:61
+  title: engine missing sources are unavailable never pass
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-V3-G-61ec0fc6
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: V3
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:269
+  title: measures settle() against transfer + changeOwner + anchorRegistration
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-V5-F-05e13d2e
+  layer: py
+  sut: scenario-used-car-sale
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:144
+  title: fraud legacy car with revoked bridge cert
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-misc-N-a78b744c
+  layer: py
+  sut: scenario-used-car-sale
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x3_used_car_sale.py:236
+  title: 'fraud partial failure is atomic — Payment succeeds inside the tx, then the DID transfer fails: nothing may persist.'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-used-car-sale-misc-N-ea6f523a
+  layer: L2u
+  sut: scenario-used-car-sale
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/SaleSettlement.test.js:253
+  title: 'partial-failure atomicity: the last step (DID transfer) fails after payment; balances AND owner unchanged'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-28bcc9db
+  layer: py
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:74
+  title: 'attack unsalted vin hash is brute forced salted commitment is not — D64 cell, bounded to 10^5 serials: the attacker knows positions 1-11 (WMI, model, year,'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-3afdba73
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:79
+  title: signatures over a different report (lying minority edits a field) do not count
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-45928cf4
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:59
+  title: 'quorum-1: 2 of 5 signatures is rejected (InsufficientQuorum 2/3)'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-910fa9ac
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:73
+  title: 'non-oracle signer adds nothing: 2 oracle + 2 outsider signatures are rejected'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-9c772999
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:122
+  title: 'threshold change: governor-only, bounded by 1..n, and enforced on the next report'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-a8279d00
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:66
+  title: 'duplicate signer counted once: one node''s signature three times does not make a quorum'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-b2fd8767
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:103
+  title: out-of-range title brand is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-da5caf0d
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:108
+  title: 'governor-only signer changes: outsider cannot add or remove; governor can, and a removed node no longer counts'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-dd7985df
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:50
+  title: 'quorum met: 3 of 5 signatures -> report stored and readable by commitment'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-e20862d8
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:93
+  title: replayed report is rejected; an older report cannot overwrite a newer one
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-K3-A-e363eea3
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:135
+  title: 'salted commitment: the same VIN under two salts gives unrelated keys; the unsalted hash is neither'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-M3-A-ac2d4aef
+  layer: L2u
+  sut: scenario-vin-oracle
+  op: M3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/VINOracle.test.js:86
+  title: stale report (observedAt older than maxAge) is rejected; a future one too
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:BSM|packet|stale|future|timestamp|ages out|replay
+    cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-M3-A-e3b82f2f
+  layer: py
+  sut: scenario-vin-oracle
+  op: M3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:126
+  title: onchain stale and replayed reports rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:BSM|packet|stale|future|timestamp|ages out|replay
+    cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-F-2aa088ce
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:105
+  title: onchain quorum report is stored
+  mapped_by: class default; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-F-463d5e2e
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:37
+  title: honest reports encode each fraud pattern
+  mapped_by: class default; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-F-5e149e22
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:25
+  title: fixtures are labelled synthetic and shaped like vpic
+  mapped_by: class default; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-F-d32e4658
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:56
+  title: python signatures recover to the node addresses
+  mapped_by: class default; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-N-13b8d15f
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:51
+  title: node refuses a vin the fixture does not describe
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-N-37498bdc
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:66
+  title: minority liars cannot steer the offchain report
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-N-a3f8a0e8
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:136
+  title: onchain collusion k minus one fails k passes
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-vin-oracle-V3-N-c2e7b027
+  layer: py
+  sut: scenario-vin-oracle
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_vin_oracle.py:115
+  title: onchain quorum minus one duplicate and outsider rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_vin_oracle
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-K1-A-d0e0ae45
+  layer: L2u
+  sut: scenario-x1
+  op: K1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:181
+  title: 'class downgrade: edited vehicleClass breaks the issuer signature binding'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-K5-A-95b93dc7
+  layer: L2u
+  sut: scenario-x1
+  op: K5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:195
+  title: thief signs for a DID it does not control
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:holder binding|holder control|identity theft|thief
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-M7-A-dcaf7154
+  layer: L2u
+  sut: scenario-x1
+  op: M7
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:234
+  title: pseudonym after its epoch ends, and the old owner after a DID ownership change
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:pseudonym
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-M7-F-9bb0e154
+  layer: L2u
+  sut: scenario-x1
+  op: M7
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:106
+  title: 'pseudonym path: a live ERC-1056 veriKey delegate pays for the DID (register #38 tie-in)'
+  mapped_by: class default; op title:pseudonym
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-U5-F-a40c8504
+  layer: L2u
+  sut: scenario-x1
+  op: U5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:122
+  title: 'gasless top-up: a relayer submits the vehicle''s EIP-2612 permit'
+  mapped_by: class default; op title:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V1-A-cba5059a
+  layer: L2u
+  sut: scenario-x1
+  op: V1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:175
+  title: self-endorsement by an untrusted issuer (e.g. to claim the emergency class)
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e
+    (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V3-F-50fc8c47
+  layer: py
+  sut: scenario-x1
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:49
+  title: endorsement bound to vc content — A VC edited after the ministry signed its EIP-712 twin no longer matches the anchored digest.
+  mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V5-A-6263e414
+  layer: L2u
+  sut: scenario-x1
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:201
+  title: revoked endorsement (issuer self-revokes; one-bit status list)
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V5-A-8ae69bc2
+  layer: L2u
+  sut: scenario-x1
+  op: V5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:208
+  title: a non-issuer cannot revoke someone's endorsement
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-V5-F-5dd6ea87
+  layer: py
+  sut: scenario-x1
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:23
+  title: mixed fleet admits valid and denies revoked
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-3ac7609c
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:225
+  title: price above the vehicle's cap, and an empty escrow
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-440afd25
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:260
+  title: a batch with one bad ticket settles nothing
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-580efd74
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:168
+  title: ticket bound to gantry A submitted by gantry B, and by a non-gantry
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-780d4394
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:248
+  title: only the DID's current owner can withdraw the escrow
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-9658e276
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:253
+  title: endorsement digest swapped inside a ticket
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-a48401f0
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:214
+  title: expired endorsement and expired ticket
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-c8f4df63
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:161
+  title: replay of a settled ticket
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-A-ce7110d8
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:189
+  title: 'stolen endorsement: another vehicle presents vehicle 1''s endorsement'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-1a8aee53
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:92
+  title: 'owner-signed ticket: read says OK, write debits the class fee and emits no PII'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-2513c5cf
+  layer: py
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:43
+  title: batch settles once and treasury matches
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-34298029
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:144
+  title: batch settlement across vehicles from one gantry
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-b9ee2421
+  layer: py
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:34
+  title: privacy exposure differs by lane
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-d32cf626
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:114
+  title: emergency class is endorsed at fee 0 and passes without escrow
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-G-3cddd357
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:271
+  title: single payToll and per-ticket cost in batches of 1, 10, 25
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-C1-N-d0dd9f71
+  layer: L2u
+  sut: scenario-x1-zk
+  op: C1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:170
+  title: 'gate checks: unregistered gantry, disabled corridor, wrong epoch, unknown class'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:create|mint|register|deploy|constructor|new identity
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K1-F-c4323155
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:97
+  title: 'a valid proof settles: read says OK, nullifiers are recorded, one prepaid unit moves to the treasury'
+  mapped_by: class default; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K1-N-79dce0b9
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:131
+  title: a proof for class EV cannot pay as class CAR (with EV roots, or with CAR roots substituted)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K4-A-031ca2b1
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:155
+  title: a tampered public signal or ticket field fails verification
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:verify_credential|verify credential|verify|verification|verified
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K8-F-1c896532
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K8
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:75
+  title: 'fixture is bound to this network: Hardhat gantry accounts and chain id'
+  mapped_by: class default; op title:chain id|two chains|matching chain|malformed chain|chain configured
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-M3-N-a7294cb9
+  layer: L2u
+  sut: scenario-x1-zk
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:143
+  title: a stale or unknown Merkle root fails; the previous root keeps a one-update grace
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-F-2868d058
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:110
+  title: 'nullifier reuse is blocked: a second passage in the same corridor and epoch, even with a fresh note'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-F-b2920bc9
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:183
+  title: 'unlinkability: no on-chain field is equal across two trips of the same vehicle in different epochs'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-G-28ec96da
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:215
+  title: 'gas profile (N = 10 settlements): verifier, payTollZK and proof size; H8-gas computed'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-N-ec209336
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:121
+  title: 'credit exhaustion: k = 2 units pay two corridors; a third passage reusing a spent note fails'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-N-f9673e65
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:86
+  title: buyCredit charges k x fee, locks the epoch price and rejects empty or past-epoch deposits
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-K1-F-fac34a41
+  layer: py
+  sut: scenario-x11
+  op: K1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:81
+  title: policy from non city issuer
+  mapped_by: class default; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-K5-N-8ccd686b
+  layer: py
+  sut: scenario-x11
+  op: K5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:121
+  title: stale receipt with fresh vp — A yesterday receipt re-signed with a fresh VP still fails on time.
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-A-23afbc60
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:129
+  title: tampered arrive time
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-A-b4cd45e7
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:111
+  title: replayed receipt next day
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-A-d27f7874
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:98
+  title: forged zone
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-3d37c358
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:49
+  title: exposure never plate address vin
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-3e8da986
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:41
+  title: compliant ev and resident exemption
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-8f69cb3e
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:87
+  title: receipt for another car
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-bf0421b3
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:136
+  title: bytes and retention
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-c6a46907
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:69
+  title: overstayed window
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-N-531bdc4a
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:63
+  title: non ev rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-N-f1724956
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:75
+  title: expired policy
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-A-8b611994
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:74
+  title: tampered ssi signature is flagged and not acted on after cutover
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-D-0e1dea13
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: D
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:119
+  title: outcomes are deterministic by seed
+  mapped_by: class title:determinis|byte-identical|\bseed|artifact|provenance|snapshot|\bstamp; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-00c13e3f
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:126
+  title: h7 verdict rule is computed
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-668dbabe
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:109
+  title: cutover makes pki only fleet advisory
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-86a40567
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:42
+  title: shadow logs disagreement only when paths differ and costs both
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-8af75816
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:61
+  title: dual envelope carries both signatures and verifies
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-M3-F-c110ee1d
+  layer: py
+  sut: scenario-x4
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:38
+  title: policy decisions
+  mapped_by: class default; op file:test_x4_dual_stack
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-V5-F-be6d0bf6
+  layer: py
+  sut: scenario-x4
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:96
+  title: shadow detects every injected revocation disagreement
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x4-V5-N-20f1239e
+  layer: py
+  sut: scenario-x4
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x4_dual_stack.py:86
+  title: revoked path fails before first contact
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
 - id: TC-v2v-path-K12-A-11427cbb
   layer: py
   sut: v2v-path
