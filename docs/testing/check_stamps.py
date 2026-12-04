@@ -156,6 +156,38 @@ KNOWN_STALE = {
         "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
     "4_comparison-framework/security-analysis/results/security_matrix.json":
         "research-expansion Phase 0 (2026-11-30) added contracts (Scenarios/, *Typed.sol) this producer never deploys; bytecode_equiv.py: every artifact shared with the run's tree is identical without metadata (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c1_platoon__main.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c1_platoon__refresh_k1.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c1_platoon__refresh_k30.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c2_eebl__main.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c3_intersection__main.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c4_preemption__accept_all.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c4_preemption__main.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c4_preemption__no_preemption.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c4_preemption__revocation_k5.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c4_preemption__revocation_kinf.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c5_merge__main.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c5_merge__no_cooperation.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c6_grid__flood.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c6_grid__main.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results/c6_grid__refresh_k10.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
+    "cv2x-testbed/cav/results_h6/h6_retest.json":
+        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
     "4_comparison-framework/results/w3c_compliance.json":
         "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
     "cv2x-testbed/sumo/results/infrastructure_revocation.json":

@@ -57,3 +57,12 @@ The reasons are kept per group so that a future reader can tell them apart.
 **Author decision.**
 - Keep these exemptions, or re-run the producers of record on a clean tree that includes Phase 0.
 - Separately, decide whether to narrow `@hardhat` to the contracts each producer deploys. With the current inputs, every future contract added under `contracts/` triggers this gate again.
+
+## Addendum, 2026-12-04: CAV scenario results (PRs #29–#31)
+After the default branch was merged here again, `check_stamps.py --check-coverage` also flagged the trunk's new CAV suite results. There were 16 files:
+- `cv2x-testbed/cav/results/c1`…`c6` (15 files)
+- `cv2x-testbed/cav/results_h6/h6_retest.json`
+
+For each producer's scope (`check_stamps.code_paths`), the diff from its stamped commit (`fdfbd207`, `de48aff7`) to HEAD lists exactly three files: `bitstring_status_list.py`, `vc_issuer.py` and `vc_verifier.py`. That is the WP 0.5 additive change described above, so the 16 paths join the second reason group, by name rather than by glob.
+
+The same commit also fixes the CI failure on PR #30: `check_test_counts.py` failed because the grand report recorded 563 Hardhat passes while the suite ran 653. Earlier passes restored `sandbox/grand/report` after each run instead of regenerating it. `python3 sandbox/grand/run.py all` was re-run (GRAND: ALL OK; 653 passing). The dashboard, presentation and test register were then regenerated from it.

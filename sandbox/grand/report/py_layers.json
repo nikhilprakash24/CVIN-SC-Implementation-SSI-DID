@@ -47,6 +47,126 @@
    "outcome": "passed"
   },
   {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_bridge_vc_with_mismatched_subject_policy_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_cert_from_foreign_ca_cannot_be_bridged",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_did_web_document_id_mismatch_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_did_web_malformed_is_invalidDid",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_did_web_not_found_returns_notFound",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_did_web_resolution_from_in_memory_map",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_did_web_url_transform",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_expected_vehicle_did_mismatch_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_expired_vehicle_cert_bridge_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_issuing_for_expired_cert_is_refused",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_issuing_for_revoked_cert_is_refused",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_leaf_san_predicate_match_and_mismatch",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_leaf_subject_predicate_mismatch",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_presented_cert_not_the_bridged_one_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_revoked_bridge_signer_crl_invalidates_bridge",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_revoked_vehicle_cert_crl_invalidates_bridge",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_rogue_ca_chain_with_swapped_issuer_did_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_tampered_bridge_vc_serial_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_tampered_bridge_vc_subject_did_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_valid_bridge_verifies_through_did_x509_chain",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_wrapper_delegates_other_methods_to_base_resolver",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_wrapper_resolves_did_x509_and_reports_revoked_as_notFound",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_wrong_ca_fingerprint_in_did_fails_resolution",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
+   "name": "test_wrong_ca_fingerprint_untrusted",
+   "outcome": "passed"
+  },
+  {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_metadata_shape.py",
    "name": "test_dataclass_attributes_still_readable[did:ethr:0x1:0x1234567890abcdef1234567890abcdef12345678]",
    "outcome": "passed"
@@ -807,6 +927,116 @@
    "outcome": "passed"
   },
   {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_both_entry_types",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_encoding_bit_order_and_gzip",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_entry_structure",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_existing_registry_path_unchanged",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_list_credential_structure",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_list_from_another_issuer_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_list_signed_by_other_key_claiming_issuer_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_malformed_encoded_list_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_minimum_size_enforced",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_missing_list_fails_closed",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_other_bits_do_not_affect",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_out_of_range_index_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_random_indices_are_distinct",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_revocation_is_permanent",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_revoke_then_verify_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_suspend_then_unsuspend",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_tampered_list_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_tampered_list_hides_revocation",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_undersized_signed_list_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_unrevoked_passes",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_unsupported_purpose_entry_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_bitstring_status_list.py",
+   "name": "test_wrong_purpose_fails",
+   "outcome": "passed"
+  },
+  {
    "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_proof_options_signed.py",
    "name": "test_baseline_credential_verifies",
    "outcome": "passed"
@@ -1209,6 +1439,136 @@
   {
    "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_s3_key_binding.py",
    "name": "test_verifier_for_chain_x_rejects_issuer_on_other_chain",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_array_element_disclosure",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_comparison_same_disclosures_both_paths",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_decoy_digests_ignored",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_disclosed_name_colliding_with_plain_claim_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_disclosure_for_undeclared_claim_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_duplicate_digest_in_signed_payload_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_duplicate_disclosure_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_expired_and_not_yet_valid_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_happy_path_corridor_endorsement",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_header_jwk_issuer_resolution",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_high_s_twin_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_kb_sd_hash_mismatch_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_missing_kb_rejected_when_required",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_reserved_claim_name_in_disclosure_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_rfc_disclosure_digest_vector",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_rfc_presentation_verifies_end_to_end_es256",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_rfc_sd_hash_vector",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_signature_by_wrong_key_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_signature_is_raw_64_byte_low_s",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_stale_and_future_kb_iat_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_tampered_disclosure_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_untrusted_issuer_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_wrong_audience_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_wrong_nonce_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_wrong_typ_alg_none_and_sd_alg_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/verifiable-credentials/tests/test_sd_jwt.py",
+   "name": "test_x1_gate_admits_and_learns_only_disclosed",
    "outcome": "passed"
   },
   {
