@@ -24,6 +24,10 @@ for c in ERC1056Registry MOBIVIDRegistry MOBIVIDRegistryV2; do
 done
 
 echo "== feature-asymmetry matrix up to date"
+# The matrix is generated from the compiled ABIs; without them the generator writes a degraded file that then
+# compares equal to itself once staged (report 45). Refuse instead of regenerating from nothing.
+ls 1_blockchain-identity/artifacts/contracts/*/ >/dev/null 2>&1 || fail "no compiled contracts: run npm ci and npx hardhat compile in 1_blockchain-identity first"
+git diff --quiet HEAD -- docs/FEATURE_ASYMMETRY_MATRIX.md || git diff --cached --quiet -- docs/FEATURE_ASYMMETRY_MATRIX.md || echo "note: docs/FEATURE_ASYMMETRY_MATRIX.md is staged with changes; it must come from a compiled tree"
 python3 4_comparison-framework/feature-matrix/make_feature_matrix.py > /dev/null || fail "feature matrix generator"
 git diff --quiet -- docs/FEATURE_ASYMMETRY_MATRIX.md || fail "docs/FEATURE_ASYMMETRY_MATRIX.md is stale: commit the regenerated file"
 
@@ -46,6 +50,8 @@ CHECKS=(
   "docs/tdp/make_vcrm.py --check"
   "docs/tdp/make_fmeca.py --check"
   "docs/tdp/make_blueprints.py --check"
+  "docs/blueprints/make_blueprints.py --check"
+  "docs/cav-scenarios/make_atlas.py --check"
 )
 for c in "${CHECKS[@]}"; do
   echo "== $c"

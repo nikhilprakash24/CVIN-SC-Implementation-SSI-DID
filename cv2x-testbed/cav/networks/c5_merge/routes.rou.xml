@@ -1,0 +1,8 @@
+<routes>
+    <!-- C5: mainline 2,600 veh/h on two lanes, on-ramp 700 veh/h; the acceleration lane (hw2 lane 0) ends after 300 m. -->
+    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="8.0" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="30.0"/>
+    <route id="main" edges="hw1 hw2 hw3"/>
+    <route id="onramp" edges="ramp hw2 hw3"/>
+    <flow id="main" type="car" route="main" begin="0" end="120" vehsPerHour="2600" departLane="random" departSpeed="max"/>
+    <flow id="ramp" type="car" route="onramp" begin="0" end="120" vehsPerHour="700" departSpeed="max"/>
+</routes>
