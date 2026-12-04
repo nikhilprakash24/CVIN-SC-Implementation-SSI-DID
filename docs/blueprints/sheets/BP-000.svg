@@ -157,11 +157,15 @@
 <text x="142" y="677" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Latency budget — J2945/1, P*(f), freshness-k curve</text>
 <text x="702" y="677" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">instrument panel</text>
 <rect x="56" y="683" width="780" height="21" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="698" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-601</text>
-<text x="142" y="698" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Deployment and test harness — the shipyard</text>
-<text x="702" y="698" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-1 / wiring</text>
-<line x1="136" y1="200" x2="136" y2="704" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<line x1="696" y1="200" x2="696" y2="704" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="698" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-503</text>
+<text x="142" y="698" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">CAV scenario instruments — headroom and verdicts</text>
+<text x="702" y="698" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">instrument panel</text>
+<rect x="56" y="704" width="780" height="21" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="719" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-601</text>
+<text x="142" y="719" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Deployment and test harness — the shipyard</text>
+<text x="702" y="719" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-1 / wiring</text>
+<line x1="136" y1="200" x2="136" y2="725" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<line x1="696" y1="200" x2="696" y2="725" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="870" y="190" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">LEGEND — LINE AND SYMBOL CONVENTIONS</text>
 <line x1="870" y1="195" x2="1176.0" y2="195" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
 <line x1="870" y1="220" x2="960" y2="220" stroke="#f2f6ff" stroke-width="2.4" opacity="1.0"/>
@@ -260,7 +264,7 @@
 <text x="1342" y="861" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">BP-000</text>
 <text x="1042" y="878" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">TITLE</text>
 <text x="1042" y="894" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">DRAWING INDEX, LEGEND AND HOW TO READ A SHEET</text>
-<text x="1042" y="908" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">Set: CVIN-SSI identity system, 23 sheets</text>
+<text x="1042" y="908" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">Set: CVIN-SSI identity system, 24 sheets</text>
 <text x="1040" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DRAWN</text>
 <text x="1040" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">N. PRAKASH</text>
 <line x1="1144" y1="914" x2="1144" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
@@ -277,6 +281,6 @@
 <text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
 <line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
-<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1 OF 23</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1 OF 24</text>
 <line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 </svg>

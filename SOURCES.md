@@ -144,3 +144,17 @@ Chapter 2 cites these as `[Key, S8]`.
 PubMed) and web search including research-category indexes; queries on multi-standard Ethereum identity gas
 comparisons, SSI/DID versus IEEE 1609.2 latency in SUMO/Veins/OMNeT++ simulation, MOBI VID implementations, and
 SSI agent performance on IoT devices. Not searched directly: IEEE Xplore, ACM DL, Google Scholar.
+
+**Search coverage, added 2026-12-04** (same two absence claims). Web search restricted to `ieeexplore.ieee.org` and
+to `dl.acm.org`, eight queries: four on multi-standard Ethereum identity gas comparisons (ERC-725, ERC-734/735,
+ERC-1056, ERC-721, ERC-5192, ERC-4337) and four on SSI, DID or verifiable credentials against IEEE 1609.2 or SCMS
+certificates in a simulated V2V path (SUMO, Veins, OMNeT++). This is a search engine's index of those two sites, not
+a query in IEEE Xplore's or ACM DL's own search, and Google Scholar was not searched. Result: no counterexample to
+either claim among the titles and snippets returned. Borges25 was returned again. One new paper was opened and its
+abstract read: Meng, R., Tan, W., Zhang, M., Liu, Z., Miao, Y., Yang, B. (2026), "DIDCMF: A Permissioned Decentralized
+Identity-Based Credential Management Framework for the Internet of Vehicles", IEEE Internet of Things Journal, early
+access, https://doi.org/10.1109/JIOT.2026.3746893. Its abstract describes DID and VC credential management on a
+permissioned dual-layer blockchain, evaluated for computational and communication overhead, latency and
+smart-contract cost; it names no comparison with IEEE 1609.2 and no traffic simulation. Its full text was not read,
+so it is not cited in chapter 2 and is listed here only as a paper the author should read. **Still owed by the
+author:** the same queries in IEEE Xplore's and ACM DL's own search and in Google Scholar.

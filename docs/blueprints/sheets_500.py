@@ -137,4 +137,61 @@ def bp601():
     return s
 
 
-SHEETS = [bp501, bp502, bp601]
+CAV_SCENARIOS = [("C1", "Truck platoon (CACC) with a join"), ("C2", "Hard-braking warning"), ("C3", "Signalised intersection"),
+                 ("C4", "Emergency-vehicle preemption"), ("C5", "Cooperative on-ramp merge"), ("C6", "Congested urban grid")]
+
+
+def bp503():
+    s = Sheet("BP-503", "CAV scenario instruments — headroom and verdicts", "Six CAV applications on real SUMO traffic, #63 to #68",
+              notes=["Headroom = the factor by which every verification could slow down before the p99 time from arrival to verified exceeds the application's budget (single-server FIFO replay of the measured trace). It is a ratio against the test host and is compared only between arms run in one session.",
+                     "Thresholds were fixed before the runs (PREREGISTRATION.md). H-2 and H-6 FAIL and are drawn as failed. H-6b re-tests H-6 as worded; it was pre-registered after the H-6 data (amendment A3).",
+                     "Ideal radio: no loss, no channel access delay. Role-class results (attacks, revocation) are SSI role-layer results; the PKI baseline has no permission model. The preemption saving is a lower bound: without preemption the vehicle did not finish inside the run."],
+              refs=["docs/cav-scenarios/CAV_SCENARIO_ATLAS.md · PREREGISTRATION.md · REQUIREMENTS.md (#63 to #68)", "cv2x-testbed/cav/results/verdicts.json · results_h6/h6_retest.json"],
+              rev="D", revisions=[("D", "CAV SUITE SHEET ADDED", "2026-12-04")],
+              notes_width=1060)
+    x, y = 120, 215
+    s.section_label(x, y, "HARDWARE HEADROOM BY SCENARIO (median of 30 runs; log scale)")
+    lo, hi = math.log10(5), math.log10(100)
+    bx, bw = x + 330, 640
+    fx = lambda v: bx + bw * (math.log10(v) - lo) / (hi - lo)
+    top = y + 24
+    for i, (sc, name) in enumerate(CAV_SCENARIOS):
+        yy = top + i * 40
+        s.text(x, yy + 20, sc, size=12, mono=True, weight="bold")
+        s.text(x + 34, yy + 20, name, size=11)
+        s.line(bx, yy + 16, bx + bw, yy + 16, sw=0.6, stroke=LINE_FAINT)
+        for st, dy_, col in (("PKI", 8, LINE), ("SSI", 26, ACCENT)):
+            v = raw(f"cav.H.{sc}.{st}")
+            bad = v < 10
+            s.circle(fx(v), yy + dy_, 5, sw=1.8, stroke=WARN if bad else col, fill=GROUND_DK)
+            s.text(fx(v) - 10 if bad else fx(v) + 10, yy + dy_ + 4, st + " " + D(f"cav.H.{sc}.{st}"), size=10, mono=True,
+                   color=WARN if bad else col, anchor="end" if bad else "start")
+        s.text(bx + bw + 150, yy + 20, "PKI÷SSI " + D(f"cav.ratio.{sc}"), size=10, mono=True, color=LINE_SOFT)
+    bot = top + 6 * 40
+    s.line(fx(10), top - 6, fx(10), bot, sw=1.4, stroke=WARN, dash="6,5")
+    s.text(fx(10) + 6, top - 10, "H-2 threshold: 10", size=9, mono=True, color=WARN)
+    for t in (5, 10, 20, 50, 100):
+        s.line(fx(t), bot, fx(t), bot + 6, sw=0.9, stroke=LINE_SOFT)
+        s.text(fx(t), bot + 19, str(t), size=9, anchor="middle", mono=True, color=LINE_SOFT)
+    s.line(bx, bot, bx + bw, bot, sw=0.9, stroke=LINE_SOFT)
+    s.text(bx + bw / 2, bot + 36, "times slower than the test host an on-board unit could be", size=9, anchor="middle", mono=True, color=LINE_SOFT)
+    ty = bot + 56
+    s.section_label(x, ty, "PRE-REGISTERED VERDICTS, AS OBSERVED")
+    v = lambda h: D(f"cav.verdict.{h}")
+    rows = [("H-1", "identity share of budget ≤ 10 %", "largest " + D("cav.share.max"), v("H-1")),
+            ("H-2", "headroom ≥ 10, every scenario and stack", D("cav.h2.passed") + "; SSI " + D("cav.H.C6.SSI") + " in C6", v("H-2")),
+            ("H-3", "PKI ÷ SSI headroom ≤ 2", D("cav.ratio.C4") + " to " + D("cav.ratio.C1"), v("H-3")),
+            ("H-4", "every injected attack refused", D("cav.attacks.refused") + " refused, " + D("cav.attacks.rows") + " attack rows", v("H-4")),
+            ("H-5", "revocation exposure under re-check < k", "at most " + D("cav.exposure.k30") + " messages at k = 30", v("H-5")),
+            ("H-6", "no re-check: all receivers still accept", "role layer " + D("cav.h6.role.runs") + " of 30 runs (test counted a late joiner)", v("H-6")),
+            ("H-6b", "the same, per receiver, as worded", D("cav.h6b.trusting.role") + " trusting, 0 refusing; " + D("cav.h6b.late") + " late, all refusing", v("H-6b")),
+            ("H-7", "preemption shortens the trip", D("cav.ev.main_s") + " s; saving ≥ " + D("cav.ev.saving_s") + " s", v("H-7")),
+            ("H-8", "the check is what stops the intruder", "0 grants with it; median " + D("cav.intruder.grants") + " without (+" + D("cav.cross.wait_s") + " s cross wait)", v("H-8")),
+            ("H-9", "re-check every 10 messages keeps ≥ 0.80", D("cav.h9.ratio") + " of SSI headroom (C6)", v("H-9")),
+            ("H-10", "replay flood keeps ≥ 0.80", "SSI " + D("cav.h10.ssi") + ", PKI " + D("cav.h10.pki") + " (C6)", v("H-10"))]
+    s.table(x, ty + 14, [("ID", 56), ("THRESHOLD, FIXED BEFORE THE RUNS", 330), ("OBSERVED", 424), ("VERDICT", 84)], rows, size=10, lh=20,
+            cell_colors=lambda ri, ci, val: (OK if val == "PASS" else WARN if val == "FAIL" else None) if ci == 3 else (ACCENT if ci == 2 else None))
+    return s
+
+
+SHEETS = [bp501, bp502, bp503, bp601]

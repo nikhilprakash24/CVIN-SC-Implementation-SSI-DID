@@ -12,7 +12,7 @@ The set should go in three places: the thesis chapters, the repository's documen
 | Ch. 3 Methodology | BP-401, BP-104, BP-106 | The threat model as a drawing; the basic-set admission gate and the catalogue that extends it; the nine substrates side by side before any number is shown. |
 | Ch. 3 Methodology | BP-102 | Why gas is exact and what it measures. Supports the "exact where the EVM is exact" rule. |
 | Ch. 4 Implementation | BP-101, BP-103, BP-105, BP-201 … BP-205, BP-601 | The primitives, the two engine sections, the SSI assemblies and the shipyard. This chapter is the natural home for most of the set. |
-| Ch. 5 Results | BP-501, BP-502, BP-403 | The instrument panels and the attack matrix, each pointing at its register rows. |
+| Ch. 5 Results | BP-501, BP-502, BP-503, BP-403 | The instrument panels and the attack matrix, each pointing at its register rows. |
 | Ch. 6 Discussion | BP-402, BP-302, BP-304 | Security inheritance and its limits; the freshness trade-off; lifetime cost over the state machine. |
 | Appendix | the full set, BP-000 first | The drawing index and every sheet at full size. |
 
