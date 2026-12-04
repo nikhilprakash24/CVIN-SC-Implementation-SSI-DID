@@ -378,8 +378,8 @@
   "row": "#25"
  },
  "gas.ERC-721.deployRegistry": {
-  "value": 2787276,
-  "shown": "2,787,276",
+  "value": 2787288,
+  "shown": "2,787,288",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
@@ -570,8 +570,8 @@
   "row": "#6"
  },
  "http.r3.erc1056.h50": {
-  "value": 163.506,
-  "shown": "164",
+  "value": 152.726,
+  "shown": "153",
   "source": "1_blockchain-identity/results/metrics-rpc/latest/scale.json",
   "row": "#39"
  },
@@ -879,20 +879,20 @@
   "row": "#32"
  },
  "tests.hardhat": {
-  "value": 563,
-  "shown": "563",
+  "value": 564,
+  "shown": "564",
   "source": "sandbox/grand/report/GRAND_REPORT.md",
   "row": "grand run"
  },
  "tests.python": {
-  "value": 376,
-  "shown": "376",
+  "value": 380,
+  "shown": "380",
   "source": "sandbox/grand/report/GRAND_REPORT.md",
   "row": "grand run"
  },
  "tests.total": {
-  "value": 939,
-  "shown": "939",
+  "value": 944,
+  "shown": "944",
   "source": "sandbox/grand/report/GRAND_REPORT.md",
   "row": "grand run (Hardhat + Python)"
  },
