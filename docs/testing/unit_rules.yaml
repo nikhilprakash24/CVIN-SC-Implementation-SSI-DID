@@ -30,6 +30,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [scenarios/VINOracle, scenario-vin-oracle]          # WP 1.3 (P9) quorum VIN oracle (docs/research-expansion)
   - [scenarios/SaleSettlement, scenario-used-car-sale]  # WP 1.4 (X3) atomic used-car sale (docs/research-expansion)
   - [scenarios/TollCorridorZK, scenario-x1-zk]         # WP 2.1 (P5) unlinkable toll passage (docs/research-expansion)
+  - [scenarios/AccountHardened, erc-4337-hardened]    # WP 3.1 (P8) hardened 4337 account (docs/research-expansion)
   - [L2-identity-system/scenarios/, scenario-x1]       # composed scenarios (docs/research-expansion)
   - [per-option/CVINCombined/, cvin-combined]
   - [per-option/ERC1056/CVINVehicleDIDRegistry, erc-1056-vehicle]
@@ -158,6 +159,7 @@ file_op_defaults:           # applied when no op rule fires
   - [scenarios/SaleSettlement, V3]
   - [test_x3_used_car_sale, V3]
   - [scenarios/TollCorridorZK, V3]
+  - [scenarios/AccountHardened, U1]
   - [L2-identity-system/scenarios/, misc]
   - [test_x1_toll_corridor, misc]
   - [test_cav_queue, pipeline-stats]

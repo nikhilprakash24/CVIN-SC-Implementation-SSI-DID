@@ -5,11 +5,11 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 68
-  L2u:F:asserted: 142
-  L2u:G:asserted: 40
+  L2u:A:asserted: 70
+  L2u:F:asserted: 146
+  L2u:G:asserted: 43
   L2u:L:asserted: 2
-  L2u:N:asserted: 162
+  L2u:N:asserted: 167
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
@@ -3950,6 +3950,166 @@ tests:
   steps: 14
   location: sandbox/options/erc-4337/demos/creation.js
   source: sandbox/grand/report/demos.json
+- id: TC-erc-4337-hardened-U3-F-a1c237f7
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:117
+  title: owner veto during the timelock cancels the recovery
+  mapped_by: class default; op title:service endpoint|serviceEndpoint|service record|setAttribute|attribute|setData|data key|tokenURI|uri
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U5-A-78ec0c45
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:197
+  title: a forged session signature is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U5-G-716df951
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U5
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:267
+  title: 'happy path: a sponsored UserOp executes and is charged to the budget'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U5-N-0af97b6b
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:204
+  title: over the daily cap fails; the next UTC day passes
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U5-N-3f8237fe
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:181
+  title: session key outside the target or selector policy fails
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U6-A-d85aa34f
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U6
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:152
+  title: 'replayed approvals fail: same guardian twice, and old approvals after a veto'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:recover(y)? (the )?(owner|controller|account|identity)|guardian|social
+    recovery|recoverOwner
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U6-F-6d4b7419
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U6
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:95
+  title: m-of-n recovery succeeds only after the timelock
+  mapped_by: class default; op describe:recover(y)? (the )?(owner|controller|account|identity)|guardian|social recovery|recoverOwner
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U6-F-8d09f2e1
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U6
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:130
+  title: other owner actions (key rotation, guardian change) also void pending proposals
+  mapped_by: class default; op title:recover(y)? (the )?(owner|controller|account|identity)|guardian|social recovery|recoverOwner
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U6-N-bf044cf6
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U6
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:82
+  title: 'guardian-minority takeover fails: one guardian of 2-of-3 cannot arm or execute'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:recover(y)? (the )?(owner|controller|account|identity)|guardian|social recovery|recoverOwner
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-V1-G-452194d0
+  layer: L2u
+  sut: erc-4337-hardened
+  op: V1
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:287
+  title: 'paymaster drain attempts fail: non-allow-listed account, over budget, direct calls'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-V5-N-49fd072d
+  layer: L2u
+  sut: erc-4337-hardened
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:238
+  title: expired and revoked session keys fail
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-misc-F-2d563169
+  layer: L2u
+  sut: erc-4337-hardened
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:221
+  title: token-denominated cap counts approve amounts (toll top-up shape)
+  mapped_by: class default; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-misc-G-008f77e9
+  layer: L2u
+  sut: erc-4337-hardened
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:249
+  title: 'measures execute gas: legacy vs hardened owner vs hardened session key'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:toll|royalt|interface|name and symbol|changed block|execute|payment
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-misc-N-332e2b39
+  layer: L2u
+  sut: erc-4337-hardened
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:137
+  title: an expired proposal cannot be approved or executed
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:toll|royalt|interface|name and symbol|changed block|execute|payment
+  source: docs/testing/unit_rules.yaml
 - id: TC-erc-4337-identityHijack-A
   layer: L2
   sut: erc-4337
