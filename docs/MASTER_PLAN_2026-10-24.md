@@ -23,6 +23,10 @@ This file is a map and adds no new result.
 
 ---
 
+> **Thesis text frozen in this repository since 2026-10-30** (ruling D-R9, M-10; `docs/thesis/THESIS_FREEZE.md`): prose
+> edits happen in the hub `nikhilprakash24/cvin-sc`; engineering and testbed work continue here, and a result reaches
+> the thesis as a hub import (report 47).
+
 ## 1. The project on one page
 
 **The thesis.** Which blockchain identity standard suits connected vehicles, measured rather than argued. Nine
@@ -183,7 +187,7 @@ That is item Q-B7 in §6 and task T-12 in §7.
 | 4 | U10: stale-figure checker, **done 10-24**: the old V2V figures found in 24 files and corrected outside the thesis; 28 thesis hits pending on D1 | checker entries | nothing |
 | 5 | U11, U12, **done 10-24**: progress report draft 2; index and handback hygiene | the report, index rows | N-23 and the reader, for the final form |
 | 6 | Branch review (T-12), **done 10-24**: nothing merged; 21 stale figures block the two docs-only branches | `docs/planning/BRANCH_REVIEW_2026-10-24.md` | **your B-1 to B-4** |
-| 7 | WM-2 D1: edit chapters 1, 4, 6, 7 to the register | chapter edits | **D-1** |
+| 7 | WM-2 D1: edit chapters 1, 4, 6, 7 to the register. **Moved to the hub** `nikhilprakash24/cvin-sc` by the thesis freeze (D-R9, 2026-10-30): the chapter audit and the 29 pending stale figures go there as a hub import | hub import | **D-1**; done in the hub |
 | 8 | WM-2 E1: the cross-model check | `FINDINGS.md` | **you open the session** |
 | 9 | WM-2 F1: presentation draft 2 | the report | E1 findings, so they go in once |
 | 10 | WM-2 E2: the close audit | WM-2 closed | all of the above |
@@ -229,7 +233,7 @@ Each task names what it blocks. "You" means the author. The order is the order o
 | T-7 | Sepolia secrets or "limitation" (Q-B6) | you | nothing | D-10 |
 | T-8 | U6, U7, U5, U10, **done 10-24** | this session | nothing | D1 is faster; the TDP is checked |
 | T-9 | U11, U12, then the final progress report | this session | T-1, T-4 for the final form | the hand-over |
-| T-10 | WM-2 D1 | this session | T-3 | E2 |
+| T-10 | WM-2 D1, now a hub import (thesis frozen here, D-R9) | the hub session | T-3 | E2 |
 | T-11 | WM-2 F1, then E2 | this session | T-2 | WM-2 closed |
 | T-12 | Review the five open branches, **done 10-24** | this session | nothing | Q-B7 |
 | T-15 | Correct the TDP's stale figures and add layer 5, **done 10-24 (report 38)** | this session | nothing | the TDP current |
