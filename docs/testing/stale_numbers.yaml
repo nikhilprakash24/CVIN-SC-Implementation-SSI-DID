@@ -323,5 +323,5 @@ entries:
 - pattern: '301163'
   current: 301,660 ZkVinGate.admit with on-chain Groth16 verification (PR #24, front-running fix)
   row: 58
-  pending: ['docs/thesis/*/*.md']
-  pending_reason: chapter edits are WM-2 D1, which waits on decision D-1
+  pending: ['docs/thesis/*/*.md', 'docs/thesis/README.md']
+  pending_reason: thesis text is frozen here (docs/thesis/THESIS_FREEZE.md, ruling D-R9); the new value reaches it as a hub import
