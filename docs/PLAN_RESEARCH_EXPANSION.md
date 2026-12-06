@@ -73,7 +73,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 
 | WP | Item | Deliverables | DoD |
 |---|---|---|---|
-| 3.1 | P8 4337 hardening | Guardian threshold + timelock recovery; session keys with policy; sponsoring paymaster | Recovery attack cells; a closed caveat at `scripts/security_scenarios.js:619`; paymaster gas overhead |
+| 3.1 | P8 4337 hardening ✅ CLOSED 2026-12-06 (`results/P3.1.md`, 14 tests; draft #82) | Guardian threshold + timelock recovery; session keys with policy; sponsoring paymaster | Recovery attack cells; a closed caveat at `scripts/security_scenarios.js:619`; paymaster gas overhead |
 | 3.2 | **X2 rental handoff** | Licence credential (ISO 18013-5 elements as claims, `age_over_25`); session-key unlock; status-list suspension mid-rental; MOBI damage event; 2-of-3 escrow | Time from flip to refusal; disclosed bytes vs full licence; all negative paths |
 | 3.3 | P11 mdoc | CBOR/COSE MSO issue and verify; roadside licence check | mdoc vs VC latency; interop caveats |
 | 3.4 | P10 OpenID4VC | OID4VCI issuance + OID4VP presentation over a local HTTP server | Protocol round-trip latency; HAIP gaps listed |
