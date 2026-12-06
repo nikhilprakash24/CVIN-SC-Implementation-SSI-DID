@@ -158,6 +158,7 @@ That is item Q-B7 in §6 and task T-12 in §7.
 | The cross-model check session | `docs/milestones/check_passes_16-22/` | the brief is written; the check has not run (no `FINDINGS.md`) |
 | The sister "Build CV2X code" session | its own Master Plan and Atlas (§10.3) | its Phase B section is the model for §6 here. This session could not read it, because the documents connector did not connect. |
 | Research and writing feeds | pages in §10.3 | parallel chats for the literature, writing and directions |
+| The CAV scenario suite (added 2026-12-04) | `cv2x-testbed/cav/`, `docs/cav-scenarios/`, AAR 46 and 48 | merged into the default branch (PR #31) and the trunk (PR #32); register #63 to #68; blueprint sheet BP-503; its tests run in CI on real SUMO 1.28.0. The integration plan and the state of every open pull request are in `docs/PLAN_CAV_INTEGRATION.md` and the branch review's 2026-12-04 addendum. Its import into the hub is the hub's PR #1, open for the author's ruling |
 | **Rule for every session (added 2026-10-24, report 38)** | this file | before a re-run of record, push the opened after-action report naming the producers, so a session that fetches sees the claim; one run per producer, the first one counts. A change to any contract source, comments included, moves deployment gas: CI's stamp gate now fails until the gas producers are re-run or the commit is proved comment-only |
 
 ---
@@ -165,7 +166,7 @@ That is item Q-B7 in §6 and task T-12 in §7.
 ## 4. Where things stand today
 | Measure | Value | Source |
 |---|---|---|
-| Claim register | 62 rows, 45 verified | `docs/MEASUREMENT_CONDITIONS.md` |
+| Claim register | 68 rows, 51 verified (2026-12-04; 62 and 45 on 2026-10-24) | `docs/MEASUREMENT_CONDITIONS.md` |
 | Hardhat tests | 563 | grand run at `cea9cf0`, AAR 36 |
 | Python layer tests | 376 | the same run |
 | Demos | 92, with 1,758 logged steps | the same run |
