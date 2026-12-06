@@ -869,7 +869,7 @@ tests:
   class: G
   evidence: E3
   verdict: measured
-  value: 70873
+  value: 70883
   location: 1_blockchain-identity/test/L1-identity-mechanisms
   source: sandbox/grand/report/L1-asymmetry.json
 - id: TC-cvin-combined-D1-N-e059e53e
@@ -1363,7 +1363,7 @@ tests:
   class: G
   evidence: E3
   verdict: measured
-  value: 316451
+  value: 316465
   location: 1_blockchain-identity/test/L1-identity-mechanisms
   source: sandbox/grand/report/L1-asymmetry.json
 - id: TC-cvin-combined-attributes-F
