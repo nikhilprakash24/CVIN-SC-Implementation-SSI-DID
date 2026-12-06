@@ -10,7 +10,6 @@ reading surface and hold nothing the Markdown does not.
 """
 import html
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -85,7 +84,9 @@ def convert(md_text: str, out: Path) -> str:
         alt, src = m.group(1), m.group(2)
         p = (HERE / src).resolve()
         (out / "fig").mkdir(exist_ok=True)
-        shutil.copy(p, out / "fig" / p.name)
+        # the publishing tool refuses an SVG that carries a DOCTYPE declaration; matplotlib writes one
+        (out / "fig" / p.name).write_text(
+            re.sub(r"<!DOCTYPE[^>]*>\s*", "", p.read_text(encoding="utf-8"), count=1), encoding="utf-8")
         return (f'<figure><img src="fig/{p.name}" alt="{html.escape(alt)}">'
                 f'<figcaption>{html.escape(alt)}</figcaption></figure>')
     md_text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", fix_img, md_text)
