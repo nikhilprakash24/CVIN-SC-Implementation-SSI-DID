@@ -76,7 +76,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 | 3.1 | P8 4337 hardening ✅ CLOSED 2026-12-06 (`results/P3.1.md`, 14 tests; draft #82) | Guardian threshold + timelock recovery; session keys with policy; sponsoring paymaster | Recovery attack cells; a closed caveat at `scripts/security_scenarios.js:619`; paymaster gas overhead |
 | 3.2 | **X2 rental handoff** | Licence credential (ISO 18013-5 elements as claims, `age_over_25`); session-key unlock; status-list suspension mid-rental; MOBI damage event; 2-of-3 escrow | Time from flip to refusal; disclosed bytes vs full licence; all negative paths |
 | 3.3 | P11 mdoc ✅ CLOSED 2026-12-06 (`results/P3.3.md`, 14 tests incl. ISO 18013-5 Annex D vector; draft #84) | CBOR/COSE MSO issue and verify; roadside licence check | mdoc vs VC latency; interop caveats |
-| 3.4 | P10 OpenID4VC | OID4VCI issuance + OID4VP presentation over a local HTTP server | Protocol round-trip latency; HAIP gaps listed |
+| 3.4 | P10 OpenID4VC ✅ CLOSED 2026-12-06 (`results/P3.4.md`, 44 tests; HAIP 21 met / 15 unmet, "exercised" only; draft #85) | OID4VCI issuance + OID4VP presentation over a local HTTP server | Protocol round-trip latency; HAIP gaps listed |
 
 ### Phase 4 — Economics (T for P14; S for the rest) — target: 2 sessions
 
