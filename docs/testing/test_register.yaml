@@ -6,10 +6,10 @@ counts:
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
   L2u:A:asserted: 70
-  L2u:F:asserted: 146
-  L2u:G:asserted: 43
+  L2u:F:asserted: 147
+  L2u:G:asserted: 45
   L2u:L:asserted: 2
-  L2u:N:asserted: 167
+  L2u:N:asserted: 178
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
@@ -17,11 +17,13 @@ counts:
   demo:F:pass: 92
   py:A:asserted: 46
   py:D:asserted: 21
-  py:F:asserted: 129
+  py:F:asserted: 135
   py:G:asserted: 1
   py:I:asserted: 17
-  py:N:asserted: 53
+  py:L:asserted: 1
+  py:N:asserted: 63
   py:S:asserted: 1
+  py:W:asserted: 1
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
@@ -13939,6 +13941,379 @@ tests:
   title: expired policy
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-K1-F-d15b18a8
+  layer: py
+  sut: scenario-x2
+  op: K1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:127
+  title: session key proof of possession must match
+  mapped_by: class default; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-K3-F-e4a966bf
+  layer: py
+  sut: scenario-x2
+  op: K3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:50
+  title: selective disclosure sends fewer bytes than the full licence
+  mapped_by: class default; op title:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-K7-W-2772e346
+  layer: py
+  sut: scenario-x2
+  op: K7
+  class: W
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:40
+  title: licence claims follow the scenario schema and age predicates
+  mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op title:schema
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-L02-F-7814defe
+  layer: py
+  sut: scenario-x2
+  op: L02
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:94
+  title: suspension lifecycle event is on chain
+  mapped_by: class default; op title:lifecycle|event
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-L02-N-72aed367
+  layer: L2u
+  sut: scenario-x2
+  op: L02
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:202
+  title: refuses an event that is not the inspector's INSPECTION
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:lifecycle|event
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-U5-G-f0473879
+  layer: L2u
+  sut: scenario-x2
+  op: U5
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:106
+  title: sponsored session-key UserOp unlocks, starts and locks the car (gas recorded)
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V3-F-04e9e996
+  layer: L2u
+  sut: scenario-x2
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:161
+  title: releases to the owner on a co-attested damage inspection
+  mapped_by: class default; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V3-F-bec33af4
+  layer: py
+  sut: scenario-x2
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:203
+  title: escrow needs renter coattestation and a party
+  mapped_by: class default; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V3-F-fc42e534
+  layer: py
+  sut: scenario-x2
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:81
+  title: damage attested releases deposit to owner
+  mapped_by: class default; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V3-G-0e616ce0
+  layer: L2u
+  sut: scenario-x2
+  op: V3
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:151
+  title: releases to the renter on a co-attested no-damage inspection (gas recorded)
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V3-N-58b0464a
+  layer: L2u
+  sut: scenario-x2
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:194
+  title: refuses an inspection the renter did not co-attest, and a non-party approver
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V3-N-cd3e9446
+  layer: L2u
+  sut: scenario-x2
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:186
+  title: refuses a renter release-to-self after damage was attested
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V3-N-faf977d7
+  layer: py
+  sut: scenario-x2
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:193
+  title: renter cannot release to self after damage attested
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V5-N-ca449291
+  layer: L2u
+  sut: scenario-x2
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:131
+  title: rejects the session key once revoked at a refused ignition
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-V5-N-dad7aac4
+  layer: py
+  sut: scenario-x2
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:86
+  title: suspension mid rental refused at next ignition and key revoked
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-F-d88df595
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:72
+  title: happy rental toll and deposit to renter without damage
+  mapped_by: class default; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-L-9046ea06
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: L
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:60
+  title: refusal latency model ignition vs periodic checks
+  mapped_by: class title:latenc|throughput|p95|percentile|bootstrap|mann|timing; op file:test_x2_rental_handoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-00ee0e21
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:175
+  title: escrow release with only one signature is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x2_rental_handoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-0612e6c5
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:112
+  title: wrong category licence is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x2_rental_handoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-112b2267
+  layer: L2u
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:145
+  title: rejects a non-allowed target
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/RentalHandoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-1297cfa5
+  layer: L2u
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:126
+  title: rejects the session key after the return time (expired)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/RentalHandoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-15de3202
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:118
+  title: suspended licence is refused at unlock
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x2_rental_handoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-1737a632
+  layer: L2u
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:176
+  title: refuses a double release and a duplicate approval
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/RentalHandoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-25e50769
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:145
+  title: session key spend over daily cap is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x2_rental_handoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-53a45926
+  layer: L2u
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:122
+  title: refuses ignition while locked
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/RentalHandoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-7042b195
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:158
+  title: session key calling a non allowed target is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x2_rental_handoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-b7545689
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:183
+  title: escrow double release is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x2_rental_handoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-bceaf2a0
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:105
+  title: under 25 licence is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x2_rental_handoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-d926e2af
+  layer: L2u
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:117
+  title: rejects a direct call from anyone but the car's account
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/RentalHandoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-e53a9604
+  layer: L2u
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:170
+  title: refuses a release with only one approval
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/RentalHandoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-e9ae1df3
+  layer: L2u
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/RentalHandoff.test.js:136
+  title: rejects spend over the 20 cUSD daily cap
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/RentalHandoff
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x2-misc-N-fb2f5538
+  layer: py
+  sut: scenario-x2
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x2_rental_handoff.py:138
+  title: session key used after return time is expired
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x2_rental_handoff
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x4-M3-A-8b611994
   layer: py
