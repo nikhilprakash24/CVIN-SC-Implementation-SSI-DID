@@ -197,8 +197,8 @@ def officer_check(bundle: dict, verifier: CredentialVerifier, city_did: str, dmv
     # 4. Times against the policy, on the officer's clock.
     if not (r["arrive"] <= r["leave"] and abs(now - r["leave"]) <= FRESH_S):
         return False, "stale_receipt", exposed
-    if r["arrive"] // DAY_S != now // DAY_S:
-        return False, "stale_receipt", exposed
+    # No calendar-day rule: a stay may cross midnight (UTC or local). An old receipt is caught by the
+    # freshness bound on `leave` above; a long stay by the policy's maximum below.
     p = pol["credentialSubject"]
     if p["evOnly"] and disclosed.get("vehicleClass") != "ev":
         return False, "not_ev", exposed

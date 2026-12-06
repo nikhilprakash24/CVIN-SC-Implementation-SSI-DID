@@ -17,7 +17,7 @@ counts:
   demo:F:pass: 92
   py:A:asserted: 46
   py:D:asserted: 21
-  py:F:asserted: 128
+  py:F:asserted: 129
   py:G:asserted: 1
   py:I:asserted: 17
   py:N:asserted: 53
@@ -13812,7 +13812,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: cv2x-testbed/tests/test_x11_parking_inversion.py:121
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:137
   title: stale receipt with fresh vp — A yesterday receipt re-signed with a fresh VP still fails on time.
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:(?<!re)presentation|\bVP\b|challenge|domain
@@ -13824,7 +13824,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: cv2x-testbed/tests/test_x11_parking_inversion.py:129
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:145
   title: tampered arrive time
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x11_parking_inversion
   source: docs/testing/unit_rules.yaml
@@ -13872,6 +13872,17 @@ tests:
   title: compliant ev and resident exemption
   mapped_by: class default; op file:test_x11_parking_inversion
   source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-misc-F-59660917
+  layer: py
+  sut: scenario-x11
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:121
+  title: 'overnight stay across utc midnight — Regression (PR #30 CI, 2026-12-06 03:52 UTC): a stay that began before UTC midnight is judged by'
+  mapped_by: class default; op file:test_x11_parking_inversion
+  source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x11-misc-F-8f69cb3e
   layer: py
   sut: scenario-x11
@@ -13890,7 +13901,7 @@ tests:
   class: F
   evidence: E3
   verdict: asserted
-  location: cv2x-testbed/tests/test_x11_parking_inversion.py:136
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:152
   title: bytes and retention
   mapped_by: class default; op file:test_x11_parking_inversion
   source: docs/testing/unit_rules.yaml

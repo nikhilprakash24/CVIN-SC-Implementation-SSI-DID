@@ -118,6 +118,22 @@ def test_replayed_receipt_next_day(env):
     assert _check(city, ver, b, ch2, now + DAY_S)[:2] == (False, "vp_invalid")
 
 
+def test_overnight_stay_across_utc_midnight(env):
+    """Regression (PR #30 CI, 2026-12-06 03:52 UTC): a stay that began before UTC midnight is judged by
+    the policy, not rejected as stale. The officer's clock is fixed 30 min after a UTC midnight."""
+    city, pol, cars, ver, _ = env
+    now = (int(time.time()) // DAY_S) * DAY_S + 1800
+    ch = city.nonces.issue()
+    b = make_receipt(cars["ev-resident"], pol, now - 5 * 3600, now, ch)
+    assert _check(city, ver, b, ch, now)[:2] == (True, "resident")
+    ch = city.nonces.issue()
+    b = make_receipt(cars["ev-visitor"], pol, now - 3600, now, ch)
+    assert _check(city, ver, b, ch, now)[:2] == (True, "within_limit")
+    ch = city.nonces.issue()
+    b = make_receipt(cars["ev-visitor"], pol, now - 3 * 3600, now, ch)
+    assert _check(city, ver, b, ch, now)[:2] == (False, "overstay")
+
+
 def test_stale_receipt_with_fresh_vp(env):
     """A yesterday receipt re-signed with a fresh VP still fails on time."""
     city, pol, cars, ver, now = env
