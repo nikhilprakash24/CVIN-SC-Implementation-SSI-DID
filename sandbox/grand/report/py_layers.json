@@ -712,6 +712,76 @@
    "outcome": "passed"
   },
   {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_annex_d_device_response_verifies",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_bench_comparison_small_n",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_device_auth_replayed_to_another_reader_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_device_signature_by_other_key_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_element_not_in_mso_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_expired_and_not_yet_valid_mso_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_missing_device_signature_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_mso_structure",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_selective_disclosure_reveals_only_requested",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_tampered_element_value_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_unrequested_element_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_untrusted_iaca_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_valid_presentation_signature_and_mac",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/mdoc/tests/test_mdoc.py",
+   "name": "test_wrong_doctype_rejected",
+   "outcome": "passed"
+  },
+  {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_aggregator_checks.py",
    "name": "test_equal_reading_is_not_a_rollback",
    "outcome": "passed"
@@ -924,6 +994,226 @@
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_vin_cipher.py",
    "name": "test_wrong_secret_fails",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_access_token_checks",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_bench_runs_and_counts_round_trips",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_expired_pre_authorized_code_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_metadata_documents",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_nonce_response_is_no_store",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_proof_alg_none_and_kid_plus_jwk_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_proof_signed_by_other_key_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_proof_stale_iat_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_proof_unknown_nonce_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_proof_with_iss_under_anonymous_access_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_proof_without_nonce_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_proof_wrong_aud_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_proof_wrong_typ_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_replayed_c_nonce_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_reused_pre_authorized_code_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_signed_request_object_checked_by_wallet",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_tx_code_guessing_burns_the_code",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_tx_code_mismatch_missing_and_unexpected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_unknown_pre_authorized_code_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_unsigned_request_client_id_must_match_response_uri",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vci_happy_path_by_reference_with_tx_code",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vci_happy_path_by_value_no_tx_code",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_aud_without_client_id_prefix_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_expired_request_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_gate_happy_path[direct_post-False]",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_gate_happy_path[direct_post-True]",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_gate_happy_path[direct_post.jwt-False]",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_gate_happy_path[direct_post.jwt-True]",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_jwe_state_swap_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_jwe_to_wrong_key_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_missing_credential_query_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_over_disclosure_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_plaintext_when_encryption_required_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_presented_to_another_verifier_replayed_here",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_state_single_use",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_stolen_credential_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_two_credentials_endorsement_and_licence",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_under_disclosure_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_unknown_state_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_without_key_binding_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_wrong_aud_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_wrong_credential_type_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_vp_wrong_nonce_rejected",
+   "outcome": "passed"
+  },
+  {
+   "file": "2_w3c-ssi-layer/oid4vc/tests/test_oid4vc.py",
+   "name": "test_wrong_grant_type_rejected",
    "outcome": "passed"
   },
   {
