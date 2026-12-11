@@ -67,6 +67,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [cv2x-testbed/tests/test_cav_queue, pipeline]          # CAV scenario suite: the verification-queue replay
   - [cv2x-testbed/tests/test_cav_scenarios, v2v-path]      # CAV scenario suite: scenarios on real SUMO
   - [cv2x-testbed/tests/test_x2_rental_handoff, scenario-x2]  # WP 3.2 (X2) rental handoff
+  - [cv2x-testbed/tests/test_cost_model, cost-model]      # WP 4.1 (P14) fiat cost model
   - [cv2x-testbed/tests/, cv2x-erc1056]                    # erc1056 provider: key resolution, freshness, D51
   - [L3-ssi/test_external_did_conformance, did-resolver]
   - [L3-ssi/test_internal_compliance_checker, vc-layer]
@@ -166,6 +167,7 @@ file_op_defaults:           # applied when no op rule fires
   - [L2-identity-system/scenarios/, misc]
   - [test_x1_toll_corridor, misc]
   - [test_x2_rental_handoff, misc]
+  - [test_cost_model, pipeline-stats]
   - [test_cav_queue, pipeline-stats]
   - [test_cav_scenarios, M3]
   - [test_steward, misc]
