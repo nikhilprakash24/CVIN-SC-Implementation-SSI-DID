@@ -84,7 +84,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 |---|---|---|---|
 | 4.1 | **P14 fiat cost model** | Gas → USD on L1 + 3 L2s from recorded fee snapshots (dated); per-vehicle-per-year totals for H1 lifecycles and X1 tolls | Sensitivity table; snapshot provenance; chapter 6 §6.6.3 closed |
 | 4.2 | P15 anchoring ✅ CLOSED 2026-12-11 (`results/P4.2.md`, 24 tests; draft #87) | `AnchorLog.sol` per-minute Merkle roots; inclusion proofs | Gas per anchored item vs N |
-| 4.3 | X6 Plug & Charge | Battery passport VC; mutual auth; payment channel with EIP-712 vouchers | Break-even curve (events per session) against X1 settlement |
+| 4.3 | X6 Plug & Charge ✅ CLOSED 2026-12-11 (`results/P4.3.md`, 34 tests; channel beats per-event settlement from 0.3–0.6 kWh; draft #88) | Battery passport VC; mutual auth; payment channel with EIP-712 vouchers | Break-even curve (events per session) against X1 settlement |
 | 4.4 | X8 black box | Per-minute telemetry anchoring; consent VP over time ranges; staged-crash detection | Fraud matrix; proof size per revealed second |
 
 ### Phase 5 — Safety and regulation (F) — target: 2 sessions
