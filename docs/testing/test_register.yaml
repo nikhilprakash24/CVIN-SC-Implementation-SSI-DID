@@ -16,11 +16,11 @@ counts:
   SSI:F:pass: 409
   demo:F:pass: 92
   py:A:asserted: 51
-  py:D:asserted: 21
-  py:F:asserted: 142
-  py:G:asserted: 2
+  py:D:asserted: 22
+  py:F:asserted: 152
+  py:G:asserted: 4
   py:I:asserted: 17
-  py:L:asserted: 1
+  py:L:asserted: 2
   py:N:asserted: 76
   py:S:asserted: 1
   py:W:asserted: 1
@@ -285,6 +285,160 @@ tests:
   title: standard rejects revoked cert
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-D-af9b9a2d
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: D
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:154
+  title: every snapshot value carries source time and status
+  mapped_by: class title:determinis|byte-identical|\bseed|artifact|provenance|snapshot|\bstamp; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-023d25b8
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:61
+  title: l1 cost hand computed
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-40cad93d
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:132
+  title: vehicle year sums its parts by hand
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-55d75aef
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:97
+  title: batch row data fee is shared by the batch
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-5c15ef81
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:84
+  title: l2 cost hand computed blob and calldata
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-68b46f4e
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:181
+  title: committed results reproduce from inputs
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-6b82615f
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:70
+  title: fjord size and floor
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-71efb6e8
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:124
+  title: l2s cheaper than l1 for every row
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-c3fd2154
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:76
+  title: blob price per byte is eip7918 reserve over fill
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-e33ae91f
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:119
+  title: vehicle year ordering batch lt single lt zk
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-F-f261c656
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:42
+  title: unit conversions gwei wei eth usd
+  mapped_by: class default; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-G-225206dc
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:107
+  title: cost monotone in gas price eth price and stress
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-G-b21f3caf
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:167
+  title: gas rows v and drafted are disjoint and match their documents
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op file:test_cost_model
+  source: docs/testing/unit_rules.yaml
+- id: TC-cost-model-pipeline-stats-L-a228127a
+  layer: py
+  sut: cost-model
+  op: pipeline-stats
+  class: L
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cost_model.py:50
+  title: percentile matches linear interpolation
+  mapped_by: class title:latenc|throughput|p95|percentile|bootstrap|mann|timing; op title:rpc snapshot|benchmark uses|untimed|normalCdf|mann|percentile|bootstrap
   source: docs/testing/unit_rules.yaml
 - id: TC-cv2x-erc1056-K12-A-5b67d687
   layer: py

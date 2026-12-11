@@ -157,6 +157,18 @@
     "4_comparison-framework/security-analysis/results/attack_results"
    ]
   },
+  "4_comparison-framework/cost-model/cost_model.py": {
+   "imports": 2,
+   "paths": [
+    "4_comparison-framework/cost-model/cost_model.py",
+    "4_comparison-framework/cost-model/fee_snapshots.json",
+    "4_comparison-framework/cost-model/gas_rows.json",
+    "tools/run_identity/stamp.py"
+   ],
+   "results": [
+    "4_comparison-framework/cost-model/results/"
+   ]
+  },
   "4_comparison-framework/performance-metrics/run_gas_stats.py": {
    "imports": 2,
    "paths": [

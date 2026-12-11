@@ -25,6 +25,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 GLOBS = ["4_comparison-framework/results/*.json", "4_comparison-framework/security-analysis/results/*.json",
          "cv2x-testbed/results/*.json", "cv2x-testbed/sumo/results/*.json", "cv2x-testbed/sumo/results/dual_stack/*.json",
+         "4_comparison-framework/cost-model/results/*.json",
          "1_blockchain-identity/results/metrics/latest/meta.json", "1_blockchain-identity/results/metrics-rpc/latest/meta.json",
          "5_zkp-agent-identity/results/*.json", "cv2x-testbed/cav/results/*__*.json",
          "cv2x-testbed/cav/results_h6/*.json"]

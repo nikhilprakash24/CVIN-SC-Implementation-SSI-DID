@@ -41,6 +41,7 @@
     "cv2x-testbed/scripts/experiment_lifecycle_parity.py": {"inputs": ["@testbed-chain"], "results": ["cv2x-testbed/results/lifecycle_parity"]},
     "cv2x-testbed/scripts/w3c_compliance_checker.py": {"inputs": [], "results": ["4_comparison-framework/results/w3c_compliance"]},
     "4_comparison-framework/performance-metrics/run_verify_richness.py": {"inputs": [], "results": ["4_comparison-framework/results/scaling_verify"]},
+    "4_comparison-framework/cost-model/cost_model.py": {"inputs": ["4_comparison-framework/cost-model/gas_rows.json", "4_comparison-framework/cost-model/fee_snapshots.json"], "results": ["4_comparison-framework/cost-model/results/"]},
     "4_comparison-framework/performance-metrics/run_gas_stats.py": {"inputs": ["@hardhat", "1_blockchain-identity/scripts/benchmark_gas.js"], "results": ["4_comparison-framework/results/gas_benchmark_stats"]},
     "4_comparison-framework/security-analysis/attack_scenarios.py": {"inputs": ["@hardhat", "1_blockchain-identity/scripts/security_scenarios.js", "1_blockchain-identity/test/L2-identity-system/security"], "results": ["4_comparison-framework/security-analysis/results/security_matrix"]},
     "cv2x-testbed/scenarios/toll_corridor.py": {"inputs": ["@hardhat"], "results": ["cv2x-testbed/results/x1_toll_corridor"]}
