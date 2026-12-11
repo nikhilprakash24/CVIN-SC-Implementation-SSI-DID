@@ -1143,8 +1143,8 @@
   "row": "#32"
  },
  "tests.hardhat": {
-  "value": 681,
-  "shown": "681",
+  "value": 706,
+  "shown": "706",
   "source": "sandbox/grand/report/GRAND_REPORT.md",
   "row": "grand run"
  },
@@ -1155,8 +1155,8 @@
   "row": "grand run"
  },
  "tests.total": {
-  "value": 1187,
-  "shown": "1187",
+  "value": 1212,
+  "shown": "1212",
   "source": "sandbox/grand/report/GRAND_REPORT.md",
   "row": "grand run (Hardhat + Python)"
  },
