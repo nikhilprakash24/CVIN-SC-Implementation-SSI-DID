@@ -5,23 +5,23 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 70
-  L2u:F:asserted: 147
-  L2u:G:asserted: 45
+  L2u:A:asserted: 71
+  L2u:F:asserted: 149
+  L2u:G:asserted: 46
   L2u:L:asserted: 2
-  L2u:N:asserted: 178
+  L2u:N:asserted: 183
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
   SSI:F:pass: 409
   demo:F:pass: 92
-  py:A:asserted: 46
+  py:A:asserted: 48
   py:D:asserted: 21
-  py:F:asserted: 135
+  py:F:asserted: 138
   py:G:asserted: 1
   py:I:asserted: 17
   py:L:asserted: 1
-  py:N:asserted: 63
+  py:N:asserted: 64
   py:S:asserted: 1
   py:W:asserted: 1
 tests:
@@ -13088,6 +13088,178 @@ tests:
   verdict: pass
   location: 2_w3c-ssi-layer/mobi-vid/tests/test_vin_cipher.py::test_wrong_secret_fails
   source: sandbox/grand/report/py_layers.json
+- id: TC-scenario-anchor-log-K1-A-56fbca87
+  layer: py
+  sut: scenario-anchor-log
+  op: K1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_anchor_log.py:47
+  title: tampered proof and inner node record fail offline
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-K1-A-6e0c4f4f
+  layer: py
+  sut: scenario-anchor-log
+  op: K1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_anchor_log.py:93
+  title: tampered proof wrong minute and inner node fail onchain
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-K1-F-a851fd30
+  layer: py
+  sut: scenario-anchor-log
+  op: K1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_anchor_log.py:38
+  title: every proof verifies offline and is at most ceil log2
+  mapped_by: class default; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-K4-N-fec1c50f
+  layer: L2u
+  sut: scenario-anchor-log
+  op: K4
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:63
+  title: a wrong leaf with a valid proof does not verify
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:verify_credential|verify credential|verify|verification|verified
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-M3-N-1755016d
+  layer: py
+  sut: scenario-anchor-log
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_anchor_log.py:106
+  title: onchain rejects outsider duplicate and future minute
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-M3-N-6d46510e
+  layer: L2u
+  sut: scenario-anchor-log
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:101
+  title: rejects a future minute, a zero root and a zero count
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-A-dd8eb356
+  layer: L2u
+  sut: scenario-anchor-log
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:110
+  title: 'second-preimage attack: an inner node offered as a record fails (double-hashed leaves)'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:addClaim|add claim|issueCredential|issue
+    credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-F-660595a7
+  layer: py
+  sut: scenario-anchor-log
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_anchor_log.py:80
+  title: python trees match the contract for random sets including odd sizes
+  mapped_by: class default; op describe:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-F-6a3c9ff5
+  layer: py
+  sut: scenario-anchor-log
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_anchor_log.py:30
+  title: leaf is double hashed and pairs are sorted
+  mapped_by: class default; op describe:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-F-c733fb96
+  layer: L2u
+  sut: scenario-anchor-log
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:51
+  title: anchors a root and verifies a valid inclusion proof for every record
+  mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-G-0f8157c6
+  layer: L2u
+  sut: scenario-anchor-log
+  op: V3
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:137
+  title: gas per anchored item for N = 1, 10, 100, 1000; proof size and verifyInclusion gas vs log2 N
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-N-1fac6829
+  layer: L2u
+  sut: scenario-anchor-log
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:84
+  title: rejects a non-authorised anchorer, and the governor alone manages anchorers
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-N-c8c48852
+  layer: L2u
+  sut: scenario-anchor-log
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:92
+  title: rejects a duplicate root for the same (anchorer, minute), but two RSUs may share a minute
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-N-d16d51e6
+  layer: L2u
+  sut: scenario-anchor-log
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:72
+  title: a proof against another minute's root does not verify (wrong minute, wrong anchorer, empty minute)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V5-F-3285b357
+  layer: L2u
+  sut: scenario-anchor-log
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:123
+  title: anchorer authority can come from the P7 trust registry, and a revoked grant stops anchoring
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
 - id: TC-scenario-trust-registry-K1-N-12d4aa3c
   layer: L2u
   sut: scenario-trust-registry

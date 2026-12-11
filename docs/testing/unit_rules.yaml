@@ -32,6 +32,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [scenarios/TollCorridorZK, scenario-x1-zk]         # WP 2.1 (P5) unlinkable toll passage (docs/research-expansion)
   - [scenarios/AccountHardened, erc-4337-hardened]    # WP 3.1 (P8) hardened 4337 account (docs/research-expansion)
   - [scenarios/RentalHandoff, scenario-x2]           # WP 3.2 (X2) rental handoff (docs/research-expansion)
+  - [scenarios/AnchorLog, scenario-anchor-log]        # WP 4.2 (P15) Merkle batch anchoring (docs/research-expansion)
   - [L2-identity-system/scenarios/, scenario-x1]       # composed scenarios (docs/research-expansion)
   - [per-option/CVINCombined/, cvin-combined]
   - [per-option/ERC1056/CVINVehicleDIDRegistry, erc-1056-vehicle]
@@ -67,6 +68,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [cv2x-testbed/tests/test_cav_queue, pipeline]          # CAV scenario suite: the verification-queue replay
   - [cv2x-testbed/tests/test_cav_scenarios, v2v-path]      # CAV scenario suite: scenarios on real SUMO
   - [cv2x-testbed/tests/test_x2_rental_handoff, scenario-x2]  # WP 3.2 (X2) rental handoff
+  - [cv2x-testbed/tests/test_anchor_log, scenario-anchor-log]  # WP 4.2 (P15) Merkle batch anchoring
   - [cv2x-testbed/tests/, cv2x-erc1056]                    # erc1056 provider: key resolution, freshness, D51
   - [L3-ssi/test_external_did_conformance, did-resolver]
   - [L3-ssi/test_internal_compliance_checker, vc-layer]
@@ -163,6 +165,8 @@ file_op_defaults:           # applied when no op rule fires
   - [scenarios/TollCorridorZK, V3]
   - [scenarios/AccountHardened, U1]
   - [scenarios/RentalHandoff, misc]
+  - [scenarios/AnchorLog, V3]
+  - [test_anchor_log, V3]
   - [L2-identity-system/scenarios/, misc]
   - [test_x1_toll_corridor, misc]
   - [test_x2_rental_handoff, misc]
