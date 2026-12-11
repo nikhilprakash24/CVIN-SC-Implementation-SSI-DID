@@ -29,6 +29,270 @@
   "source": "docs/BASIC_ID_SET_EXTENSION.md",
   "row": "canon S1"
  },
+ "cav.H.C1.PKI": {
+  "value": 18.970386178560638,
+  "shown": "19.0",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C1.SSI": {
+  "value": 10.233454711853781,
+  "shown": "10.2",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C2.PKI": {
+  "value": 76.36188874583867,
+  "shown": "76.4",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C2.SSI": {
+  "value": 46.74542546059058,
+  "shown": "46.7",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C3.PKI": {
+  "value": 19.854162060207067,
+  "shown": "19.9",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C3.SSI": {
+  "value": 12.704323852690486,
+  "shown": "12.7",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C4.PKI": {
+  "value": 24.89886477807005,
+  "shown": "24.9",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C4.SSI": {
+  "value": 16.01281821775005,
+  "shown": "16.0",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C5.PKI": {
+  "value": 33.054394102794866,
+  "shown": "33.1",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C5.SSI": {
+  "value": 20.3634049094904,
+  "shown": "20.4",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C6.PKI": {
+  "value": 13.228911853710247,
+  "shown": "13.2",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C6.SSI": {
+  "value": 8.529198132033386,
+  "shown": "8.5",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.attacks.refused": {
+  "value": 5438171,
+  "shown": "5,438,171",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#64"
+ },
+ "cav.attacks.rows": {
+  "value": 27,
+  "shown": "27",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#64"
+ },
+ "cav.cross.wait_s": {
+  "value": 1.7049999999999996,
+  "shown": "1.70",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#66"
+ },
+ "cav.ev.main_s": {
+  "value": 60.1,
+  "shown": "60.1",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#66"
+ },
+ "cav.ev.saving_s": {
+  "value": 34.9,
+  "shown": "34.9",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#66"
+ },
+ "cav.exposure.k30": {
+  "value": 24,
+  "shown": "24",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#65"
+ },
+ "cav.h10.pki": {
+  "value": 1.054563361547745,
+  "shown": "1.055",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#67"
+ },
+ "cav.h10.ssi": {
+  "value": 1.0652884292640017,
+  "shown": "1.065",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#67"
+ },
+ "cav.h2.passed": {
+  "value": "11 of 12",
+  "shown": "11 of 12",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.h6.role.runs": {
+  "value": 8,
+  "shown": "8",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#65"
+ },
+ "cav.h6b.late": {
+  "value": 22,
+  "shown": "22",
+  "source": "cv2x-testbed/cav/results_h6/h6_retest.json",
+  "row": "#68"
+ },
+ "cav.h6b.trusting.role": {
+  "value": 157,
+  "shown": "157",
+  "source": "cv2x-testbed/cav/results_h6/h6_retest.json",
+  "row": "#68"
+ },
+ "cav.h9.ratio": {
+  "value": 0.9363472438548437,
+  "shown": "0.936",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#67"
+ },
+ "cav.intruder.grants": {
+  "value": 55.0,
+  "shown": "55",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#66"
+ },
+ "cav.ratio.C1": {
+  "value": 1.8421295601682681,
+  "shown": "1.84",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C2": {
+  "value": 1.6273732155942198,
+  "shown": "1.63",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C3": {
+  "value": 1.5947701614476553,
+  "shown": "1.59",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C4": {
+  "value": 1.55296657859702,
+  "shown": "1.55",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C5": {
+  "value": 1.6397704743087271,
+  "shown": "1.64",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C6": {
+  "value": 1.5647970107716218,
+  "shown": "1.56",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.share.max": {
+  "value": 7.289553399726853,
+  "shown": "7.3%",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.verdict.H-1": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-10": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-2": {
+  "value": "FAIL",
+  "shown": "FAIL",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-3": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-4": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-5": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-6": {
+  "value": "FAIL",
+  "shown": "FAIL",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-6b": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results_h6/h6_retest.json",
+  "row": "#68"
+ },
+ "cav.verdict.H-7": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-8": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-9": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
  "fk.1.P0.25": {
   "value": 1,
   "shown": "1",
