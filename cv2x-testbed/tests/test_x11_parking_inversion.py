@@ -156,3 +156,11 @@ def test_bytes_and_retention(env):
     m = retention_model(1000, 2, 0.05, by["receipt_plus_vp"])
     assert m["plate_lane"]["records_per_day"] == 2000 and m["plate_lane"]["distinct_plates"] == 1000
     assert m["receipt_lane"]["records_per_day"] == 50 and m["receipt_lane"]["images"] == 0
+
+
+def test_policy_schema_rejects_bad_claims():
+    """Regression: the schema was built with misplaced positional arguments and validated nothing."""
+    from parking_inversion import POLICY_SCHEMA, POLICY_TYPE
+    assert POLICY_SCHEMA.credential_type == POLICY_TYPE
+    assert len(POLICY_SCHEMA.properties) > 0
+    assert not POLICY_SCHEMA.validate({})[0]

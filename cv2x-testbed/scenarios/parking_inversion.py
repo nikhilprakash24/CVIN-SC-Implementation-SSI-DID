@@ -60,9 +60,9 @@ FRESH_S = 120  # receipt.leave must be within this of the officer's clock
 
 # Scenario-local schema; not added to the core schema registry.
 POLICY_SCHEMA = CredentialSchema(
-    POLICY_TYPE,
-    "City curb policy: maximum stay, EV-only, resident-zone exemption.",
-    [
+    schema_id="cvin:x11:CurbPolicyCredential", credential_type=POLICY_TYPE,
+    description="City curb policy: maximum stay, EV-only, resident-zone exemption.",
+    properties=[
         PropertySpec("curbId", (str,), True),
         PropertySpec("zone", (str,), True),
         PropertySpec("maxStaySeconds", (int,), True, lambda v: v > 0),

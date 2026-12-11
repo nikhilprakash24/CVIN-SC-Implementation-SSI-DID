@@ -21,7 +21,7 @@ counts:
   py:G:asserted: 2
   py:I:asserted: 17
   py:L:asserted: 1
-  py:N:asserted: 74
+  py:N:asserted: 76
   py:S:asserted: 1
   py:W:asserted: 1
 tests:
@@ -14121,6 +14121,18 @@ tests:
   title: thief signs for a DID it does not control
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:holder binding|holder control|identity theft|thief
   source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-K7-N-aa79de1c
+  layer: py
+  sut: scenario-x1
+  op: K7
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x1_toll_corridor.py:69
+  title: 'endorsement schema rejects bad claims — Regression: the schema was built with misplaced positional arguments and validated nothing.'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:schema
+  source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x1-M7-A-dcaf7154
   layer: L2u
   sut: scenario-x1
@@ -14512,6 +14524,18 @@ tests:
   title: stale receipt with fresh vp — A yesterday receipt re-signed with a fresh VP still fails on time.
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x11-K7-N-b7f713fc
+  layer: py
+  sut: scenario-x11
+  op: K7
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x11_parking_inversion.py:161
+  title: 'policy schema rejects bad claims — Regression: the schema was built with misplaced positional arguments and validated nothing.'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:schema
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x11-misc-A-23afbc60
   layer: py

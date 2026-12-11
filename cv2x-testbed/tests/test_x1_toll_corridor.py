@@ -64,3 +64,12 @@ def test_endorsement_bound_to_vc_content(rpc_url):
     rep = LaneReport()
     assert sc.gate_read(v, ver, ns, rep, ticket_nonce=1) is None
     assert rep.denied["x"] == "vc_endorsement_mismatch"
+
+
+def test_endorsement_schema_rejects_bad_claims():
+    """Regression: the schema was built with misplaced positional arguments and validated nothing."""
+    from toll_corridor import ENDORSEMENT_SCHEMA, ENDORSEMENT_TYPE
+    assert ENDORSEMENT_SCHEMA.credential_type == ENDORSEMENT_TYPE
+    assert ENDORSEMENT_SCHEMA.validate({"vehicleClass": "car", "corridorId": "X", "sponsorDid": "did:ethr:0x1"})[0]
+    assert not ENDORSEMENT_SCHEMA.validate({"vehicleClass": "spaceship", "corridorId": "X", "sponsorDid": "d"})[0]
+    assert not ENDORSEMENT_SCHEMA.validate({"vehicleClass": "car"})[0]

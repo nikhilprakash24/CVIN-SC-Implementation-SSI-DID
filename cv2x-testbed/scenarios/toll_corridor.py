@@ -77,9 +77,9 @@ ENDORSEMENT_TYPE = "CorridorAccessEndorsement"
 
 # Scenario-local schema; not added to the core 10-schema registry.
 ENDORSEMENT_SCHEMA = CredentialSchema(
-    ENDORSEMENT_TYPE,
-    "Ministry endorsement admitting a vehicle DID to a tolled corridor at a class.",
-    [
+    schema_id="cvin:x1:CorridorAccessEndorsement", credential_type=ENDORSEMENT_TYPE,
+    description="Ministry endorsement admitting a vehicle DID to a tolled corridor at a class.",
+    properties=[
         PropertySpec("vehicleClass", (str,), True, lambda v: v in CLASS),
         PropertySpec("corridorId", (str,), True),
         PropertySpec("sponsorDid", (str,), True),
