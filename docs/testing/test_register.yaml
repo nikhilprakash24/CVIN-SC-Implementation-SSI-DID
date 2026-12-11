@@ -5,23 +5,23 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 70
-  L2u:F:asserted: 147
-  L2u:G:asserted: 45
+  L2u:A:asserted: 71
+  L2u:F:asserted: 153
+  L2u:G:asserted: 47
   L2u:L:asserted: 2
-  L2u:N:asserted: 178
+  L2u:N:asserted: 185
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
   SSI:F:pass: 409
   demo:F:pass: 92
-  py:A:asserted: 46
+  py:A:asserted: 49
   py:D:asserted: 21
-  py:F:asserted: 135
-  py:G:asserted: 1
+  py:F:asserted: 139
+  py:G:asserted: 2
   py:I:asserted: 17
   py:L:asserted: 1
-  py:N:asserted: 63
+  py:N:asserted: 73
   py:S:asserted: 1
   py:W:asserted: 1
 tests:
@@ -14936,6 +14936,397 @@ tests:
   title: revoked path fails before first contact
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-K12-N-22c75b45
+  layer: py
+  sut: scenario-x6
+  op: K12
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:112
+  title: expired passport is refused by chain time
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:freshness|refresh|probe|staleness|chain.?time|clock
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-K3-A-d171e585
+  layer: py
+  sut: scenario-x6
+  op: K3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:119
+  title: tampered passport disclosure fails vp verification
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-K3-F-f679d7d7
+  layer: py
+  sut: scenario-x6
+  op: K3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:60
+  title: passport discloses only what the charger needs
+  mapped_by: class default; op title:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-K4-F-a156692a
+  layer: L2u
+  sut: scenario-x6
+  op: K4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:150
+  title: voucher for another channel does not verify
+  mapped_by: class default; op title:verify_credential|verify credential|verify|verification|verified
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-K5-F-dd0f46ff
+  layer: L2u
+  sut: scenario-x6
+  op: K5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:117
+  title: 'payee never closes: payer reclaims the full deposit after the challenge period'
+  mapped_by: class default; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-K5-N-37c4d1f8
+  layer: L2u
+  sut: scenario-x6
+  op: K5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:200
+  title: open rejects a too-short challenge period, a zero deposit and a reused channel id
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-K7-N-68de1cdf
+  layer: py
+  sut: scenario-x6
+  op: K7
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:68
+  title: passport schema rejects bad fields
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:schema
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-L02-G-d8b33133
+  layer: L2u
+  sut: scenario-x6
+  op: L02
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:226
+  title: records open / openWithPermit / close gas and the break-even against X1 per-event settlement
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:lifecycle|event
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-U2-G-9cab5394
+  layer: L2u
+  sut: scenario-x6
+  op: U2
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:97
+  title: an ERC-1056 veriKey delegate can be the voucher signer (pinned at open)
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:addDelegate|add delegate|delegate
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-U2-N-2a31a025
+  layer: L2u
+  sut: scenario-x6
+  op: U2
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:195
+  title: open rejects a signer that is neither the DID owner nor a live veriKey delegate
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addDelegate|add delegate|delegate
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-U5-F-ba366267
+  layer: L2u
+  sut: scenario-x6
+  op: U5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:81
+  title: 'gasless open: the charger relays the payer''s OpenChannel request and EIP-2612 permit'
+  mapped_by: class default; op title:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-U5-N-33a59a3c
+  layer: L2u
+  sut: scenario-x6
+  op: U5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:209
+  title: a relayer cannot redirect a permit-funded open to another payee
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-V1-N-c626a320
+  layer: py
+  sut: scenario-x6
+  op: V1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:104
+  title: passport from untrusted issuer is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-V3-N-3eefc831
+  layer: py
+  sut: scenario-x6
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:174
+  title: timeout reclaim before expiry reverts
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-V3-N-55c6246d
+  layer: L2u
+  sut: scenario-x6
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:176
+  title: timeout reclaim before expiry, without a timeout, or by a stranger reverts
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-V5-N-d9fe6e49
+  layer: py
+  sut: scenario-x6
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:94
+  title: charger revoked by its operator is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-A-17b80c09
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:201
+  title: v2g receipt forged amount is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-A-8f3ddb15
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:159
+  title: forged payer signature is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-A-9f661ed2
+  layer: L2u
+  sut: scenario-x6
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:159
+  title: forged payer signature (a key that is not the pinned signer) is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-F-181d6ce7
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:168
+  title: non monotone voucher is not accepted by charger
+  mapped_by: class default; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-F-62c78ed7
+  layer: L2u
+  sut: scenario-x6
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:128
+  title: 'old voucher: payee may close with a lower voucher, loses the difference; payer never overpays'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-F-63176223
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:51
+  title: full session pays charger and refunds ev
+  mapped_by: class default; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-F-86a386da
+  layer: L2u
+  sut: scenario-x6
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:68
+  title: 'open, 0.1 kWh vouchers, close with the latest: payee paid, remainder refunded'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-F-c19fd83e
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:130
+  title: old voucher close underpays charger never overcharges ev
+  mapped_by: class default; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-F-e5761441
+  layer: L2u
+  sut: scenario-x6
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:106
+  title: 'timeout griefing: payer starts the timeout, payee still closes inside the window'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-G-0eb7612a
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:76
+  title: break even crossover is computed from gas
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-N-1bbfc96e
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:191
+  title: double close reverts
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-N-5698de6c
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:140
+  title: voucher over deposit is rejected off and on chain
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-N-5e9661c1
+  layer: L2u
+  sut: scenario-x6
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:169
+  title: only the payee closes; another charger with a valid voucher cannot
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-N-8dbbb907
+  layer: L2u
+  sut: scenario-x6
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:141
+  title: voucher over the deposit reverts (the payer cannot be charged above what it locked)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-N-b1e1e3e8
+  layer: L2u
+  sut: scenario-x6
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/PaymentChannel.test.js:187
+  title: double close reverts
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-N-c0f81ab7
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:211
+  title: v2g receipt signed by another key is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-N-e0faeb46
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:87
+  title: charger not listed by any operator is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x6-misc-N-edfd8ffc
+  layer: py
+  sut: scenario-x6
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x6_plug_and_charge.py:149
+  title: voucher for another channel is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x6_plug_and_charge
   source: docs/testing/unit_rules.yaml
 - id: TC-v2v-path-K12-A-11427cbb
   layer: py
