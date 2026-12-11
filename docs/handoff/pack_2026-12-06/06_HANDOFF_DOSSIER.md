@@ -54,7 +54,7 @@ the checksum manifest must verify.
   (have it write its own stamp) is still yours and is unaffected.
 - `ci/requirements-ci.txt` now pins SUMO. Any script that says `from sumo.<module> import` will break in CI, because
   the wheel installs a top-level package named `sumo`. Import by file name from the folder instead.
-- The register is at 68 rows. Take the next row number after a fetch, and edit shared registers last.
+- The register is at 69 rows (68 when this pack was written; #69 added 2026-12-11). Take the next row number after a fetch, and edit shared registers last.
 - The decision sheet has three new open rows (CAV-1 to CAV-3) and one new answer (I-CAV).
 
 ## 6.4 To the simulation-visuals thrust (pull request #23)
@@ -132,7 +132,7 @@ the checksum manifest must verify.
 |---|---|---|
 | Does the platoon's SSI headroom clear 10 on a quiet machine? | a re-run on a dedicated host | CAV-2 |
 | What does a real status read cost in the path? | step E-2 | atlas §3 |
-| What k should each message class use? | step E-7, from #65 and #67 | not yet opened |
+| What k should each message class use? | step E-7; curves measured 2026-12-11 (#69). Platoon: k = 10 bounds exposure at 0.80 s for 0.876 of headroom, k = 30 keeps 0.904 with 2.43 s | open: CAV-4 |
 | How much of each budget is left once a radio model is added? | step E-1 | atlas limits |
 | Are CAV results admissible as thesis evidence? | you | CAV-1 |
 

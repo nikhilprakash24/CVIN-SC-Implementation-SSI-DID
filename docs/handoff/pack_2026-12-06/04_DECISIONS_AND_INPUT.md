@@ -15,6 +15,7 @@ Ordered by what an answer unblocks.
 | **N-23** | The AI-use statement in the README and the thesis front matter | none added | **Decide first**, in the wording the university's policy requires | showing any page or report outside the project, this pack included |
 | **CAV-2** | Repeat the headroom runs on a dedicated host | SSI's platoon headroom is quoted as "at the threshold" | **Yes if a machine is available** | whether the platoon passes H-2 clear of the threshold |
 | **CAV-3** | A trace export in the CAV engine so the visuals can draw the scenarios | no export | **Only together with B-2**: it costs a re-run of all 15 arms | figures of the six scenarios |
+| **CAV-4** (added 2026-12-11) | Which re-check interval does the platoon use: k = 10 (exposure at most 0.80 s, 0.876 of headroom kept) or k = 30 (0.904 kept, up to 2.43 s of exposure)? | k = 10, as in the suite's main arm | **k = 10**: a second of exposure to a revoked member is the safety-side quantity, and its headroom interval [0.828, 0.914] includes 0.90 | the policy line step E-7 was to produce (register #69) |
 | Hub PR #1 | Merge, as source material, before or without CAV-1 | open | **Merge as source material now**; it claims nothing and changes no thesis text | the suite's files in the hub |
 
 ## 4.2 Open pull requests

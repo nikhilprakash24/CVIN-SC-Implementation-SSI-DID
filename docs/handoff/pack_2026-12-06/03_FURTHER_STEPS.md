@@ -27,7 +27,7 @@ None of these is started. Each would be opened with its own plan and pre-registr
 | E-4 | X5: delegation chain, nullifiers and the two-of-three audit opening on C4 | C4 has the preemption and the intruder but no delegation | D-13 |
 | E-5 | Layer 5 in the path: a zero-knowledge VIN proof as a message class | layer 5 has its own results (#55 to #61) but no place in traffic | D-13 |
 | E-6 | A permission model for the PKI baseline | the baseline cannot refuse on role today, so C4's role attack is tested on SSI only | nothing; a scope choice |
-| E-7 | A re-check policy study: choose k per message class from the exposure and cost curves | #65 and #67 give the two curves; no policy is derived yet | nothing |
+| E-7 | A re-check policy study: choose k per message class from the exposure and cost curves | **measured 2026-12-11** (register #69, `docs/cav-scenarios/RECHECK_SWEEP.md`): the two curves exist for C1 and C6. No swept k met both design thresholds in the platoon (K-3 FAIL), and #67's C6 point was not reproduced (K-4 FAIL), so the choice of k is still open | a choice between the two thresholds (CAV-4); a dedicated host for the C6 figure (CAV-2) |
 
 ## 3.3 Programme steps this work sits beside
 

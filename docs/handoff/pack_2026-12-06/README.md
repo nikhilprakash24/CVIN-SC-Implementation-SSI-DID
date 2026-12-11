@@ -34,7 +34,7 @@ to 2026-12-06: the CAV scenario suite, chapter 2's sources, the hub import, and 
 | Default branch | holds everything in this pack (merge `a9f1f8e`, PR #33) |
 | cv2x workspace branch | the same work (merge `86b1577`, PR #34) |
 | Hub `nikhilprakash24/cvin-sc` | PR #1 open, checks green, **not merged**: it waits for your ruling |
-| Claim register | 68 rows, 51 verified |
+| Claim register | 69 rows, 52 verified (68 and 51 when this pack was written; #69 added 2026-12-11) |
 | Open pull requests here | #13, #22, #23, #24, #29, #30: each has a recommendation in document 4 |
 
 ## Sharing
