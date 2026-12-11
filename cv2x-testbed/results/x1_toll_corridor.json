@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T03:58:56+00:00",
+  "generated_at": "2026-12-11T10:45:22+00:00",
   "python_version": "3.13.18",
-  "commit": "4cfee9eb223cfcb4a143a6e73421e30997484459",
+  "commit": "6afb1c6373dd0dad6a8ba0bc32fdec9744f635aa",
   "code_dirty": false,
   "tree_dirty": false,
   "scope": "cv2x-testbed/scenarios/toll_corridor.py",
@@ -17,7 +17,7 @@
       "suspended-5": "vp_invalid",
       "revoked-6": "onchain_code_7"
     },
-    "read_ms_median": 15.496,
+    "read_ms_median": 33.142,
     "revenue_cusd": 12.75,
     "identifiers_exposed": {
       "ev-1": [
@@ -69,9 +69,9 @@
   },
   "reconciled_revenue_cusd": 24.25,
   "gas": {
-    "settleBatch": 296839,
-    "settle_per_ticket": 74210,
-    "sponsor_addDelegateSigned_total": 596700,
-    "escrow_deposit_total": 402726
+    "settleBatch": 296815,
+    "settle_per_ticket": 74204,
+    "sponsor_addDelegateSigned_total": 596688,
+    "escrow_deposit_total": 402738
   }
 }
