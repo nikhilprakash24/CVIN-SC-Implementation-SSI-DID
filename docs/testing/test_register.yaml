@@ -15,13 +15,13 @@ counts:
   L4:F:pass: 19
   SSI:F:pass: 409
   demo:F:pass: 92
-  py:A:asserted: 51
+  py:A:asserted: 52
   py:D:asserted: 22
-  py:F:asserted: 152
+  py:F:asserted: 157
   py:G:asserted: 4
   py:I:asserted: 17
   py:L:asserted: 2
-  py:N:asserted: 76
+  py:N:asserted: 85
   py:S:asserted: 1
   py:W:asserted: 1
 tests:
@@ -15677,6 +15677,180 @@ tests:
   title: voucher for another channel is rejected
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-K1-N-20fe63a1
+  layer: py
+  sut: scenario-x8
+  op: K1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:108
+  title: b proofs from a rebuilt tree fail
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-K1-N-5861aec7
+  layer: py
+  sut: scenario-x8
+  op: K1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:97
+  title: b altered sample fails proof
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-K4-F-01334155
+  layer: py
+  sut: scenario-x8
+  op: K4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:181
+  title: cross check flags disagreeing impact and unverified timeline
+  mapped_by: class default; op title:verify_credential|verify credential|verify|verification|verified
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-K5-A-d0f916a3
+  layer: py
+  sut: scenario-x8
+  op: K5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:139
+  title: d vp for insurer a replayed to insurer b is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-K5-N-40aa00dd
+  layer: py
+  sut: scenario-x8
+  op: K5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:155
+  title: d same vp presented twice is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-F-16e8ffcd
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:122
+  title: c withheld seconds are detected
+  mapped_by: class default; op file:test_x8_black_box
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-F-baf3557e
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:53
+  title: every minute anchored once with 60 leaves
+  mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-F-bceef263
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:195
+  title: insurance claim vc and mobi event attested by both insurers
+  mapped_by: class default; op title:attest
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-F-feade85f
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:40
+  title: honest claims verify and timelines agree
+  mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-N-0c010426
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:173
+  title: e consent wider than requested window is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x8_black_box
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-N-2bfff00d
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:147
+  title: d consent naming another verifier is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x8_black_box
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-N-562c648b
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:85
+  title: a unanchored minute is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-N-6d9f4518
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:66
+  title: a fabricated telemetry anchored after incident is rejected on block time
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-N-95d790ff
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:166
+  title: e sample outside window is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x8_black_box
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x8-V3-N-d0a4e497
+  layer: py
+  sut: scenario-x8
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x8_black_box.py:130
+  title: c duplicated second is detected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x8_black_box
   source: docs/testing/unit_rules.yaml
 - id: TC-v2v-path-K12-A-11427cbb
   layer: py
