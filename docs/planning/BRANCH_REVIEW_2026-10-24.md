@@ -36,5 +36,20 @@ two docs-only branches were trial-merged in a throwaway branch, with the pre-pus
 |---|---|---|---|
 | B-1 | Merge `exploration-plan` and `system-blueprint-diagrams` after the fixes in §1 (**done**: exploration 2026-10-24, report 38; blueprints 2026-10-31 at Rev C, report 40) | yes / no | **yes**: one pass, no result changes |
 | B-2 | The simulation visuals: thesis figures or not (**decided 2026-11-22: kept apart**, report 44) | merge and re-run #27 / keep apart | **keep apart until WM-2 D1** decides which figures chapter 5 uses |
-| B-3 | The TSR patch series (**decided 2026-11-22: review after WM-2 closes**; most of it reached the trunk through PR #19 and report 43; two wiring commits remain, `f570d10` and `badbe52`) | review and take parts / close | **review**, after WM-2 closes |
+| B-3 | The TSR patch series (**decided 2026-11-22: review after WM-2 closes**; most of it reached the trunk through PR #19 and report 43; two wiring commits remained, `f570d10` and `badbe52`; **both on the trunk since 2026-11-29** through the author's PR #26 and the merge `842cb56`, report 45) | review and take parts / close | **review**, after WM-2 closes |
 | B-4 | Scenario X1 (**decided 2026-11-22: documents only, taken**, report 44) | merge its documents only / all / keep apart | **documents only**; the build waits for D-13 |
+
+## 4. Addendum, 2026-12-04: every open pull request (after-action report 48)
+
+Read against the default branch at `3dcedb6`. Nothing in this table was merged by this pass except PR #25.
+
+| PR | Branch | Against the default branch | What it would change | Standing decision | Recommendation |
+|---|---|---|---|---|---|
+| #25 | the trunk (`cv2x-testbed-setup`) | **merged 2026-12-04** (`3dcedb6`); it carried after-action report 47 and the merge of PR #32 | documents | — | done; the trunk and the default branch now differ only by later work |
+| #23 | `simulation-visual-plan-gp4exp` | 24 ahead, 0 behind, no conflict | 124 files; edits `run_v2v_stats.py`, `sumo_identity_integration.py` and the SUMO network, the producers of #27 | B-2: kept apart | **keep apart.** B-2 waited on WM-2 D1, which is now a hub matter (report 47), so the question "which figures does chapter 5 use" is answered there. If the figures are wanted, merge and re-run #27 in one pass. Its replay could also draw the CAV scenarios (decision CAV-3) |
+| #24 | `upbeat-hawking-9v0s2i` | 19 ahead, 0 behind, no conflict | 245 files; the `mintVehicle` re-entrancy fix, NatSpec, and re-measured gas results | the author's to merge | **the author's.** A contract change moves deployment gas and the results of record with it; the grand report of record (`291a801`) was taken from this branch |
+| #30 | `cvin-research-improvements-559o01` | 47 ahead, 45 behind, **conflict** | X1 contracts, tests, scenario and result | B-4: documents taken; code waits for D-13 | **leave open** until D-13. It needs the default branch merged into it before it can be judged again |
+| #29 | `system-blueprint-diagrams-fd8apg` | 3 ahead, 411 behind, **conflict** | the blueprint set as it was before Rev C | B-1: taken at Rev C (report 40) | **close.** Its content is on the default branch in a later revision (now 24 sheets) |
+| #13 | `determined-meitner-q2at9c` | 50 ahead, 145 behind, no conflict | the IDTx phase 1 specification and a figure pipeline | none recorded | **author decision.** D-7 keeps IDTx to definition and taxonomy before the defence; this branch has not been reviewed against that |
+| #22 | `website-planning-artifacts` | 2 ahead, 79 behind, no conflict | four website-planning documents | none recorded | **merge or close at the author's choice**; documents only, no result touched |
+
