@@ -34,6 +34,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [scenarios/RentalHandoff, scenario-x2]           # WP 3.2 (X2) rental handoff (docs/research-expansion)
   - [scenarios/AnchorLog, scenario-anchor-log]        # WP 4.2 (P15) Merkle batch anchoring (docs/research-expansion)
   - [scenarios/PaymentChannel, scenario-x6]          # WP 4.3 (X6) sovereign Plug & Charge payment channel
+  - [scenarios/Invariants, assurance-p12]            # WP 5.3 (P12) seeded invariant driver; Foundry campaigns in 1_blockchain-identity/foundry/
   - [L2-identity-system/scenarios/, scenario-x1]       # composed scenarios (docs/research-expansion)
   - [per-option/CVINCombined/, cvin-combined]
   - [per-option/ERC1056/CVINVehicleDIDRegistry, erc-1056-vehicle]
@@ -173,6 +174,7 @@ file_op_defaults:           # applied when no op rule fires
   - [test_anchor_log, V3]
   - [scenarios/PaymentChannel, misc]
   - [test_x8_black_box, V3]
+  - [scenarios/Invariants, V3]
   - [L2-identity-system/scenarios/, misc]
   - [test_x1_toll_corridor, misc]
   - [test_x2_rental_handoff, misc]
@@ -222,6 +224,7 @@ results_derived:
 # Test files deliberately not registered, each with its reason. --check-complete fails on any tracked test file
 # that is in none of: sources, results_derived, excluded.
 excluded:
+  - [1_blockchain-identity/foundry/, "WP 5.3 Foundry invariant campaigns (.t.sol, opt-in, not mocha/pytest); results in docs/research-expansion/results/P5.3.md; the Hardhat twin scenarios/Invariants.test.js is registered"]
   - [1_blockchain-identity/_research-copies/, "archived copies of the pre-sandbox ERC-721 tests; not run by any suite or CI job"]
   - [cv2x-testbed/scripts/test_use_cases.py, "script-style; its 12 use cases run as tests in sandbox/py-suites/L4-exemplar-interactions/test_lifecycle_use_cases.py, which is registered"]
   - [cv2x-testbed/scripts/test_vin_encryption.py, "pytest file outside every CI collection path (inventory II.8 #8); the same cipher is tested by 2_w3c-ssi-layer/mobi-vid/tests/test_vin_cipher.py, which is registered"]
