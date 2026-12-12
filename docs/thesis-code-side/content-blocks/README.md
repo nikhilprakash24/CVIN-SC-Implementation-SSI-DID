@@ -1,0 +1,57 @@
+# Content blocks
+
+A content block is a self-contained unit of thesis-grade text or table that can be placed in a chapter, an appendix, a
+paper or a talk without rewriting. Each block is one markdown file with the header below. Blocks never duplicate a
+number: they cite the register row or result file, as the chapters do.
+
+## 1. Header (every block starts with this)
+
+```
+---
+id: CB-<area>-<n>-<slug>        # e.g. CB-05-cav-per-scenario
+kind: continued | appendix | method-note | paper-cut | author-input
+extends: <chapter §> | —         # the section this continues, if any
+sources: [<files, register rows>]
+status: stub | drafted | author-reviewed | final
+opened_by: sessions/<session doc>
+author_slots: <n>                # count of ⟦AUTHOR⟧ slots in the body
+---
+```
+
+An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their words, their paper, a ruling). A
+`⟦PROMPT: …⟧` slot is a prompt the author can paste into a Code session to produce the block's draft.
+
+## 2. Index
+
+| Id | Kind | Extends | Status | File |
+|---|---|---|---|---|
+| CB-04-1-contracts-walkthrough | continued | Ch. 4 §4.2 | stub | `CB-04-1-contracts-walkthrough.md` |
+| CB-05-1-cav-per-scenario | continued | Ch. 5 §5.4.4 | stub | `CB-05-1-cav-per-scenario.md` |
+| CB-06-1-asymmetry-tables | continued | Ch. 6 §6.3 | stub | `CB-06-1-asymmetry-tables.md` |
+| CB-APP-C-gas-tables | appendix | App. A | drafted (generated; `tools/thesis_code_side/make_gas_appendix.py --check` in prepush) | `CB-APP-C-gas-tables.md` |
+| CB-APP-D-security-and-v2v | appendix | Ch. 5 §5.4, §5.6 | drafted (generated; `make_security_v2v_appendix.py --check` in prepush) | `CB-APP-D-security-and-v2v.md` |
+| CB-APP-F-preregistrations | appendix | Ch. 3 §3.9 | drafted (generated; `make_prereg_appendix.py --check` in prepush) | `CB-APP-F-preregistrations.md` |
+| CB-MN-1-twelve-gas | method-note | Ch. 3 §3.11, Ch. 6 §6.9 | drafted | `CB-MN-1-twelve-gas.md` |
+| CB-PAPER-1-nine-standards | paper-cut | Ch. 5, 6 | stub | `CB-PAPER-1-nine-standards.md` |
+| CB-PAPER-2-cav-headroom | paper-cut | Ch. 5 §5.4.4 | stub | `CB-PAPER-2-cav-headroom.md` |
+| CB-AUTH-1-contributions-in-own-words | author-input | Ch. 1 §1.4 | open | `CB-AUTH-1-contributions-in-own-words.md` |
+| CB-AUTH-2-cvin-2020-lineage | author-input | Ch. 1, Ch. 2 | open | `CB-AUTH-2-cvin-2020-lineage.md` |
+| CB-AUTH-3-attribution-statement | author-input | front matter | open | `CB-AUTH-3-attribution-statement.md` |
+
+## 3. Author slots, gathered
+
+| Slot | Block | What is needed from the author |
+|---|---|---|
+| Contributions and RQs in the author's words | CB-AUTH-1 | Rewrite §1.3–§1.4 of `01_introduction.md`; confirm which contributions are principal |
+| The 2020 CVIN paper | CB-AUTH-2 | The paragraph on what the 2020 architecture assumed about identity, with the paper's own wording and figure reference; AURORA testbed status |
+| Attribution and AI-use | CB-AUTH-3 | The statement in the author's words, consistent with the supervisors' agreed disclosure |
+| Rulings W-1 to W-4 | `WORK_PATHS.md` §4 | A line each |
+| I1 verdict wording | `B_number_register.md` §B.2 | "At the edge, not falsified" (register) or "PASS" (hub) |
+| Paper venues | CB-PAPER-1, CB-PAPER-2 | Target venue and page limit, so the cut can be sized |
+
+## 4. How a block is produced
+
+1. Open the session; name the block id in the session document under "Where to continue".
+2. Draft from the sources in the header only; no new numbers without a register row.
+3. Mark every author-only sentence as an `⟦AUTHOR⟧` slot rather than inventing it.
+4. Set `status: drafted`, update this index, close the session document.

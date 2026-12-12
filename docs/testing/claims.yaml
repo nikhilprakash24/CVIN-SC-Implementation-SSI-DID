@@ -334,6 +334,34 @@ claims:
   row: 62
   sources:
   - 5_zkp-agent-identity/results/manual_burden.json
+- id: c63-cav-share-and-headroom
+  row: 63
+  sources:
+  - cv2x-testbed/cav/results/verdicts.json
+- id: c64-cav-attacks-refused
+  row: 64
+  sources:
+  - cv2x-testbed/cav/results/verdicts.json
+- id: c65-cav-revocation-exposure
+  row: 65
+  sources:
+  - cv2x-testbed/cav/results/verdicts.json
+- id: c66-cav-preemption-effect
+  row: 66
+  sources:
+  - cv2x-testbed/cav/results/verdicts.json
+- id: c67-cav-freshness-and-flood
+  row: 67
+  sources:
+  - cv2x-testbed/cav/results/verdicts.json
+- id: c68-cav-h6b-retest
+  row: 68
+  sources:
+  - cv2x-testbed/cav/results_h6/h6_retest.json
+- id: c69-cav-recheck-sweep
+  row: 69
+  sources:
+  - cv2x-testbed/cav/results_k/recheck_sweep.json
 - id: c23-signed-bsm-like-message
   row: 23
   sources:

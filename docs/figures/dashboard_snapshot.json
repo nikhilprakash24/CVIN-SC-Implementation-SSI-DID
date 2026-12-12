@@ -4,9 +4,9 @@
     "source": {
       "path": "docs/MEASUREMENT_CONDITIONS.md"
     },
-    "rows": 62,
+    "rows": 69,
     "by_status": {
-      "V": 45,
+      "V": 52,
       "S": 10,
       "E": 7
     }
@@ -48,7 +48,7 @@
     "source": {
       "path": "4_comparison-framework/results/gas_benchmark.json"
     },
-    "measured": "2026-10-22T23:16:49.669Z",
+    "measured": "2026-10-31T03:26:55.992Z",
     "condition": "M1",
     "operations": [
       "deployRegistry",
@@ -98,7 +98,7 @@
       },
       "ERC-735": {
         "deployRegistry": null,
-        "createIdentity": 1757881,
+        "createIdentity": 1757893,
         "updateAttribute": 83341,
         "updateAttributeVia4337": null,
         "addDelegateOrClaim": 298358,
@@ -133,7 +133,7 @@
         "transferOwnership": 80568
       },
       "MOBI-VID-V2": {
-        "deployRegistry": 4370878,
+        "deployRegistry": 4370866,
         "createIdentity": 299165,
         "updateAttribute": 307254,
         "updateAttributeVia4337": null,
@@ -157,7 +157,7 @@
     },
     "create_max": {
       "standard": "ERC-735",
-      "gas": 1757881
+      "gas": 1757893
     },
     "create_spread": 33.67,
     "determinism": {
@@ -207,9 +207,9 @@
       },
       {
         "standard": "ERC-735",
-        "total": 11692092,
-        "low": 6724987,
-        "high": 16659198
+        "total": 11692104,
+        "low": 6724999,
+        "high": 16659210
       }
     ],
     "register": [
@@ -292,7 +292,7 @@
           "native": true
         },
         "thirdPartyAttestation": {
-          "gas": 222058,
+          "gas": 222082,
           "native": true
         },
         "fidelity": "5/5"
@@ -604,8 +604,8 @@
     "source": {
       "path": "1_blockchain-identity/results/metrics/latest/analysis.json"
     },
-    "runId": "2026-10-23T00-49-12Z_1f4ace0",
-    "dirty": false,
+    "runId": "2026-10-31T03-29-43Z_291a801",
+    "dirty": true,
     "criteria": [
       "Lifetime gas",
       "Zero→nonzero SSTOREs",
@@ -766,8 +766,8 @@
     "source": {
       "path": "sandbox/grand/report/GRAND_REPORT.md"
     },
-    "generated": "2026-10-22T22:57:48Z",
-    "commit": "319fdaa",
+    "generated": "2026-12-03T12:32:37Z",
+    "commit": "997cddd",
     "stages": {
       "smoke": {
         "ok": true,
@@ -779,11 +779,11 @@
       },
       "L1+L2": {
         "ok": true,
-        "result": "{'passing': 562, 'failing': 0}"
+        "result": "{'passing': 564, 'failing': 0}"
       },
       "L3+L4": {
         "ok": true,
-        "result": "{'passed': 376}"
+        "result": "{'passed': 380}"
       },
       "demos": {
         "ok": true,
@@ -1255,7 +1255,7 @@
         {
           "row": 34,
           "status": "V",
-          "claim": "Harness L1 per-op gas, all nine standards (ten columns; ERC-1056 in pure and wrapper mode). C1 create: 76,830 / 145,684 / 402,567 / 656,480 / 1,757,881 (ERC-735) / 107,729 (ERC-1155) / 1,730,753 (ERC-725xy) / 135,544 (LS…"
+          "claim": "Harness L1 per-op gas, all nine standards (ten columns; ERC-1056 in pure and wrapper mode). C1 create: 76,830 / 145,684 / 402,567 / 656,480 / 1,757,893 (ERC-735) / 107,729 (ERC-1155) / 1,730,753 (ERC-725xy) / 135,544 (LS…"
         },
         {
           "row": 35,
@@ -1355,7 +1355,7 @@
         "Mobility is the mock model (no SUMO run); no radio channel; the I2I back-haul and the revocation registry are in-process (no propagation delay, no lookup cost).",
         "A fresh message relayed within the 1 s window to a receiver that never heard it is not detected (as for V2V).",
         "I3 bounds a message count, not a time; the verifier cache does not expire.",
-        "RSU-to-RSU messaging is not modelled; I2I covers controller-to-RSU and TMC-to-controller only.",
+        "RSU-to-RSU messaging is out of scope (author decision D2, 2026-10-24; docs/design/RSU_TO_RSU_NOTE.md); I2I covers controller-to-RSU and TMC-to-controller only.",
         "The k the thesis defends is the open C4 decision; it applies to RSUs as to vehicles."
       ],
       "examiner": "Your title says connected vehicles; where is the infrastructure?",
@@ -1779,7 +1779,7 @@
     "31": {
       "row": 31,
       "status": "V",
-      "claim": "Harness L3/L6: per-op gas flat in population N ≤ 1 000 (≤ 12 gas from tokenId width); ERC-1056 resolution grows linearly in history: 14 → 32 → 112 RPC calls / 87 KB at h = 50, median 91.113 ms (p95 100.55) in-process (ru…",
+      "claim": "Harness L3/L6: per-op gas flat in population N ≤ 1 000 (≤ 12 gas from tokenId width); ERC-1056 resolution grows linearly in history: 14 → 32 → 112 RPC calls / 87 KB at h = 50, median 113.287 ms (p95 139.429; 10 samples, …",
       "tag": "M1-H"
     },
     "32": {
@@ -1797,7 +1797,7 @@
     "34": {
       "row": 34,
       "status": "V",
-      "claim": "Harness L1 per-op gas, all nine standards (ten columns; ERC-1056 in pure and wrapper mode). C1 create: 76,830 / 145,684 / 402,567 / 656,480 / 1,757,881 (ERC-735) / 107,729 (ERC-1155) / 1,730,753 (ERC-725xy) / 135,544 (LS…",
+      "claim": "Harness L1 per-op gas, all nine standards (ten columns; ERC-1056 in pure and wrapper mode). C1 create: 76,830 / 145,684 / 402,567 / 656,480 / 1,757,893 (ERC-735) / 107,729 (ERC-1155) / 1,730,753 (ERC-725xy) / 135,544 (LS…",
       "tag": "M1-H"
     },
     "35": {
@@ -1941,7 +1941,7 @@
     "58": {
       "row": 58,
       "status": "V",
-      "claim": "(Layer 5 (ZKP and agent-wrapped identity; Plan 1, Plan 3), was proposed row Z3) ZK-VIN on chain: `ZkVinGate.admit` with on-chain Groth16 verification 301,163 gas; anchor commitment 51,558; `verifyProof` view estimate 256…",
+      "claim": "(Layer 5 (ZKP and agent-wrapped identity; Plan 1, Plan 3), was proposed row Z3) ZK-VIN on chain: `ZkVinGate.admit` with on-chain Groth16 verification 301,660 gas; anchor commitment 51,558; `verifyProof` view estimate 256…",
       "tag": "M1 (Hardhat 2.28.6, solc 0.8.24, optimizer 200 + viaIR, cancun)"
     },
     "59": {
@@ -1967,6 +1967,48 @@
       "status": "V",
       "claim": "(Layer 5 (ZKP and agent-wrapped identity; Plan 1, Plan 3), was proposed row Z7) Manual-burden inventory of operating the ZK identity by hand: operation and value counts measured exactly from the code (e.g. 7,268 field mu…",
       "tag": "M0 (counts) / — (times)"
+    },
+    "63": {
+      "row": 63,
+      "status": "V",
+      "claim": "(CAV scenario suite) The identity path placed in six connected-vehicle applications on real SUMO traffic, both stacks on the same messages. Identity (sign + verify, p99) takes at most 7.3 % of an application's latency bu…",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`"
+    },
+    "64": {
+      "row": 64,
+      "status": "V",
+      "claim": "(CAV scenario suite) Scenario attacks: 5,438,171 of 5,438,171 forged, replayed or unauthorised messages refused across 27 attack rows (ghost platoon member, tampered and replayed warnings, four forged-SPaT variants with …",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`"
+    },
+    "65": {
+      "row": 65,
+      "status": "V",
+      "claim": "(CAV scenario suite) Revocation exposure in a platoon and at a signal. With a re-check every k messages the SSI role layer accepts a revoked identity for at most 24 further messages (k = 30, 0.80 s), 4 (k = 5) and 0 (k =…",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`"
+    },
+    "66": {
+      "row": 66,
+      "status": "V",
+      "claim": "(CAV scenario suite) The physical effect of the identity check, emergency-vehicle signal preemption (C4), 30 paired runs per arm. With verified preemption the vehicle crosses the corridor in 60.1 s [60.1, 60.2]; without …",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`; mobility and signal logic are SUMO's"
+    },
+    "67": {
+      "row": 67,
+      "status": "V",
+      "claim": "(CAV scenario suite) Cost of freshness and of a flood in the densest scenario (C6, median 40 neighbours in range), headroom against the latency budget, paired by seed within one session: a revocation re-check every 10 me…",
+      "tag": "M0, **real SUMO 1.28.0** (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md`"
+    },
+    "68": {
+      "row": 68,
+      "status": "V",
+      "claim": "(CAV scenario suite) H-6b, the re-test of #65's H-6 as worded, with a per-receiver record on the unchanged engine (C1 platoon, no re-check, 30 seeds): of 157 role-layer and 180 vehicle-layer receivers that accepted the m…",
+      "tag": "M0, real SUMO 1.28.0, real identity crypto, ideal radio; counts only"
+    },
+    "69": {
+      "row": 69,
+      "status": "V",
+      "claim": "(CAV scenario suite, re-check sweep) Revocation re-check every k messages, k = 1, 3, 10, 30 and never, platoon (C1) and congested grid (C6), 20 seeds, ratios paired by seed to the run with no re-check. Exposure (C1, wors…",
+      "tag": "M0, real SUMO 1.28.0 (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; one run at a time; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md` amendment A4"
     }
   }
 }

@@ -24,12 +24,18 @@ for c in ERC1056Registry MOBIVIDRegistry MOBIVIDRegistryV2; do
 done
 
 echo "== feature-asymmetry matrix up to date"
+# The matrix is generated from the compiled ABIs; without them the generator writes a degraded file that then
+# compares equal to itself once staged (report 45). Refuse instead of regenerating from nothing.
+ls 1_blockchain-identity/artifacts/contracts/*/ >/dev/null 2>&1 || fail "no compiled contracts: run npm ci and npx hardhat compile in 1_blockchain-identity first"
+git diff --quiet HEAD -- docs/FEATURE_ASYMMETRY_MATRIX.md || git diff --cached --quiet -- docs/FEATURE_ASYMMETRY_MATRIX.md || echo "note: docs/FEATURE_ASYMMETRY_MATRIX.md is staged with changes; it must come from a compiled tree"
 python3 4_comparison-framework/feature-matrix/make_feature_matrix.py > /dev/null || fail "feature matrix generator"
 git diff --quiet -- docs/FEATURE_ASYMMETRY_MATRIX.md || fail "docs/FEATURE_ASYMMETRY_MATRIX.md is stale: commit the regenerated file"
 
 CHECKS=(
   "docs/figures/make_dashboard_data.py --check"
   "docs/testing/build_register.py --check"
+  "docs/testing/build_register.py --check-complete"
+  "docs/testing/check_charters.py"
   "docs/testing/check_docs_numbers.py"
   "docs/testing/check_claims.py --check"
   "docs/presentation/make_presentation.py --check"
@@ -38,10 +44,20 @@ CHECKS=(
   "docs/phase2/focus/make_focus_figures.py --check"
   "docs/phase2/focus/F3_interaction_modes/classify_modes.py --check"
   "docs/testing/gas_charter.py --check"
+  "docs/testing/latency_charter.py --check"
+  "docs/phase2/briefs/i05_model.py --check"
   "docs/figures/make_result_cards.py --check"
   "docs/tdp/make_vcrm.py --check"
   "docs/tdp/make_fmeca.py --check"
   "docs/tdp/make_blueprints.py --check"
+  "docs/blueprints/make_blueprints.py --check"
+  "docs/cav-scenarios/make_atlas.py --check"
+  "tools/thesis_code_side/make_gas_appendix.py --check"
+  "docs/cav-scenarios/make_recheck_sweep.py --check"
+  "tools/thesis_code_side/make_security_v2v_appendix.py --check"
+  "tools/thesis_code_side/make_prereg_appendix.py --check"
+  "tools/thesis_code_side/make_sessions_index.py --check"
+  "tools/thesis_code_side/make_reading_copy.py --check"
 )
 for c in "${CHECKS[@]}"; do
   echo "== $c"

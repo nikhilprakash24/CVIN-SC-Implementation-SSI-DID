@@ -54,6 +54,12 @@ Convention. "Shall" marks a requirement. The threshold values are the ones the t
 - Verification: Inspection; register #25, #27, #34
 - Limit: No M2 (public testnet) measurement exists on the trunk (N-11).
 
+**SYS-04 Basic digital-ID set coverage.** The operation catalogue shall be mapped onto the basic digital-ID function set (Set A identity and keys, Set B credentials) and each substrate's coverage reported per function, with admission counted strictly (every mapped function present) and natively (every mapped function a native primitive) as two separate counts.
+
+- Derived from: RQ1 and RQ3 (the catalogue as the extension of the basic set); docs/BASIC_ID_SET_EXTENSION.md
+- Verification: Analysis; register #53, #54
+- Limit: The F-numbering inside the sets is pending the canon archive ([B1]); strict native admission (ERC-4337 only) is a stricter question than the canon's pattern-realised admission (#54).
+
 ### 3.2 Cost and storage (RQ1) (PRF)
 
 **PRF-01 Nine-standard gas table, deterministic.** The gas benchmark shall report exact receipt gas for deploy, create, update, delegate-or-claim, revoke and transfer on every substrate, and thirty consecutive runs of one commit shall be byte-identical.
@@ -72,7 +78,7 @@ Convention. "Shall" marks a requirement. The threshold values are the ones the t
 
 - Derived from: RQ1; H1 (lifetime half); H4
 - Verification: Test; register #30, #35
-- Limit: Run of record 2026-10-23T00-49-12Z_1f4ace0 (A3b re-run on the one trunk); the harness flag that marks measured-code dirtiness is live since WM-2 A6 (2026-10-23; D33, N-19).
+- Limit: Run of record 2026-10-31T03-29-43Z_291a801 (re-run for the mintVehicle fix, PR
 
 **PRF-04 Lifetime cost model with sensitivity band.** A fifteen-year lifetime cost model shall rank substrates with a declared sensitivity band on recurring event frequency.
 
@@ -185,7 +191,7 @@ Convention. "Shall" marks a requirement. The threshold values are the ones the t
 **RTV-03 Freshness-k curve with both refresh modes.** The amortised verification cost shall be measured as a function of the re-check cadence k for a full-resolution refresh and a one-call probe refresh, and the host of each run shall be stated with its local cost.
 
 - Derived from: H3; crux C4; docs/LATENCY_BUDGET.md section 4
-- Verification: Test; register #32, #37, #52
+- Verification: Test; register #32, #37, #52, #55
 - Limit: The knee is the most host-sensitive figure; no finite k reached P*(0.5)=100 on
 
 **RTV-04 Signed message size.** The size of a signed safety message shall be reported for the certificate-carrying PKI design and the credential-referencing SSI design.
@@ -264,6 +270,112 @@ Convention. "Shall" marks a requirement. The threshold values are the ones the t
 - Verification: Test
 - Limit: Three MOBI demo steps hash block.timestamp and are declared timestamp-dependent (B1).
 
+### 3.8 Layer 5, zero-knowledge vehicle identity and the agent wrapper (RQ5, H6) (L5)
+
+**L5-01 ZK-VIN circuit size.** The ZK-VIN circuit's constraint, wire and signal counts shall be recorded from the compiler and pinned by the SHA-256 of its committed artefacts.
+
+- Derived from: H6; Plan 1 (docs/zkp/PLAN_1_ZKP_AND_AGENT_IDENTITY.md); register
+- Verification: Inspection; register #56
+- Limit: A property of the committed circuit, not a timing; the Groth16 keys come from an insecure single-party setup (research code).
+
+**L5-02 ZK-VIN proving and verification time (Z-E1, Z-E2, Z-E4).** ZK-VIN proof verification off chain shall take under 100 ms (median of 30), proving under 10 s (median of 10), and a proof shall be under 1,024 bytes as calldata, with each verdict computed by the producing script.
+
+- Derived from: pre-registered Z-E1, Z-E2, Z-E4 (Plan 1 section 1.1); H6
+- Verification: Test; register #57
+- Limit: Host-dependent; the proving time has N = 10 and is descriptive only under the latency charter; the sizes are unaffected.
+
+**L5-03 On-chain Groth16 verification in the gate (Z-E3).** Admission through the ZK-VIN gate with on-chain Groth16 verification shall cost under 350,000 gas, exact receipt gas, with the anchor and verifier deployments reported beside it.
+
+- Derived from: pre-registered Z-E3; H6; the IDTx with a knowledge-of-opening dependency (I-24 brief)
+- Verification: Test; register #58
+- Limit: M1 only; view figures are gas estimates, not receipts.
+
+**L5-04 Sigma-protocol primitive counts.** The reference sigma-protocol primitives shall report exact group-operation counts per operation, with timings recorded as host-dependent and descriptive.
+
+- Derived from: H6 (P2, manual burden); register
+- Verification: Test; register #59
+- Limit: Pure-Python reference code, not constant time and not an optimised library; counts exact, timings not comparable across hosts.
+
+**L5-05 Unsalted VIN hash reversal (Z-E7).** An unsalted SHA-256 of a VIN with only the serial unknown shall be shown reversible by enumeration in under one hour on one core, the full space enumerated and the rate recorded.
+
+- Derived from: pre-registered Z-E7; goal G7; defect D64
+- Verification: Test; register #60
+- Limit: The extrapolations beyond the measured space (VDS unknown; GPU rate) are estimates (E), cited not measured.
+
+**L5-06 Predicate-narrowing attack and the bounded custodian (Z-E5, Z-E6).** The undefended narrowing attack shall recover the model year exactly within the information-theoretic bound on every seed, and the Steward shall hold adversary leakage under its budget while serving at least 90 percent of honest requests on every seed of both variants, each verdict computed by the simulator and reported as it fell.
+
+- Derived from: pre-registered Z-E5, Z-E6 with amendments A1 (prior) and A2 (post hoc, insider variant); H6 (P5)
+- Verification: Test; register #61
+- Limit: A simulation (Sim) with scripted agents, not people or deployed adversaries; Z-E6 FAIL on service (25 of 60 runs below 90 percent, minimum 70.0); a global budget alone bounds leakage as well as the Steward does; the insider variant is post hoc.
+
+**L5-07 Manual-burden inventory.** The operation and value counts of operating the ZK identity by hand shall be measured from the code, and the derived times and error probabilities shall be labelled estimates from cited rates.
+
+- Derived from: H6 (P2); register
+- Verification: Analysis; register #62
+- Limit: Counts V; times and error probabilities E (cited human rates, not measured on people).
+
+### 3.9 Connected-vehicle application scenarios on real SUMO traffic (pre-registered H-1 to H-10, H-6b) (CAV)
+
+**CAV-01 Identity share of each application's latency budget (H-1).** The identity path (sign plus verify, p99) shall take at most a tenth of every high-rate application's latency budget in each of the six scenarios on both stacks.
+
+- Derived from: pre-registered H-1 (docs/cav-scenarios/PREREGISTRATION.md section 3); RQ4
+- Verification: Test; register #63
+- Limit: latency share only; the budgets are the thesis's own design values, not taken from a standard. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-02 Hardware headroom against every budget (H-2).** An on-board unit ten times slower than the test host shall still meet every application budget on both stacks, measured as the median slowdown factor at which the p99 arrival-to-verified time still meets the budget.
+
+- Derived from: pre-registered H-2; RQ4
+- Verification: Test; register #63
+- Limit: FAIL as it fell: 11 of 12, SSI in the congested grid (C6) at 8.5; every other cell at or above 10. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-03 SSI against PKI under load (H-3).** SSI headroom shall be no worse than half of PKI headroom in every scenario.
+
+- Derived from: pre-registered H-3; RQ4
+- Verification: Test; register #63
+- Limit: PKI ÷ SSI headroom between 1.55 and 1.84; a ratio under load, not an absolute latency. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-04 Scenario attacks refused (H-4).** Every forged, replayed or unauthorised message injected in every arm shall be refused, with the role-layer refusal reason as pre-registered.
+
+- Derived from: pre-registered H-4; goals G1 to G4
+- Verification: Test; register #64
+- Limit: 5,438,171 of 5,438,171 refused across 27 attack rows; attacks are at the message layer, with the registered reasons. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-05 Revocation bounded by the re-check cadence in a platoon and at a signal (H-5).** With a re-check every k messages, the SSI role layer shall accept a revoked identity for fewer than k further messages at any receiver.
+
+- Derived from: pre-registered H-5; SEC-03 extended to real traffic
+- Verification: Test; register #65
+- Limit: at most 24 (k = 30), 4 (k = 5), 0 (k = 1); a message count. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-06 Revocation unbounded without a re-check (H-6, H-6b).** With no re-check, every receiver that already trusts a revoked identity shall still accept it at the end of the run, and a receiver that first hears it after revocation shall refuse it.
+
+- Derived from: pre-registered H-6 (FAIL as its test was written) and amendment A3's re-test H-6b with a per-receiver record
+- Verification: Test; register #65, #68
+- Limit: H-6 FAIL as worded (the test counted receivers that joined after the revocation); H-6b PASS on the unchanged engine with a per-receiver record: 0 of 157 role-layer and 0 of 180 vehicle-layer trusting receivers refused, all 22 late joiners refused; A3 was pre-registered before its run but after a diagnostic look at two seeds, so it confirms, it does not discover. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-07 Authenticated signal preemption shortens the emergency vehicle's trip (H-7).** With verified preemption the emergency vehicle's corridor travel time shall be shorter than without preemption, paired by seed, with the interval excluding zero.
+
+- Derived from: pre-registered H-7; RQ4 (physical effect of the identity check)
+- Verification: Test; register #66
+- Limit: the no-preemption vehicle does not finish inside the run in 30 of 30 runs (censored at 95.0 s), so the 34.9 s saving is a lower bound; mobility and signal logic are SUMO's. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-08 The identity check is what stops the intruder (H-8).** An intruder without the emergency role shall receive no green grant when the check is on and at least one in every run when it is removed, and the cross-street waiting time shall be higher without the check.
+
+- Derived from: pre-registered H-8 (three parts); goal G4
+- Verification: Test; register #66
+- Limit: 0 grants with the check, median 55 per run without; cross-street waiting 1.70 s higher; a counterfactual arm with the check removed, not an attack rate. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-09 A re-check every ten messages is affordable in the densest scenario (H-9).** A revocation re-check every ten messages shall keep at least 0.80 of SSI headroom in the densest scenario, paired by seed.
+
+- Derived from: pre-registered H-9; RTV-03 under real traffic
+- Verification: Test; register #67
+- Limit: 0.936 [0.885, 0.958]; the platoon's every-message re-check leaves about half the headroom (reported, no hypothesis). Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-10 A replay flood does not starve the verifier (H-10).** A replay flood of 300 messages a second per receiver shall leave at least 0.80 of headroom on each stack, paired by seed.
+
+- Derived from: pre-registered H-10; SEC-02 under load
+- Verification: Test; register #67
+- Limit: 1.065 (SSI) and 1.055 (PKI); the flood is replays the cache refuses, not a channel-level denial of service. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
 ## 4. Verification
 
 4.1 **Methods.** T test (the measurement runs and its output is compared with a declared threshold or recorded as a verdict); A analysis (a derivation from measured data, with its inputs named); I inspection (the artefact exists in the tracked tree and, where stated, a CI step exercises it); D demonstration (a run shows the behaviour; counts, not thresholds).
@@ -282,4 +394,4 @@ The deliverable is the repository at a named commit: contracts, scripts, tests, 
 
 6.2 **Acronyms.** BSM basic safety message; SPaT signal phase and timing; RSU roadside unit; TMC traffic management centre; DID decentralised identifier; VC verifiable credential; VIN vehicle identification number; PKI public-key infrastructure; EVM Ethereum virtual machine; RPC remote procedure call; CI continuous integration.
 
-6.3 **Count.** 36 requirements in 7 groups.
+6.3 **Count.** 54 requirements in 9 groups.

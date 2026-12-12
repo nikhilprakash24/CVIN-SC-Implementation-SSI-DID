@@ -134,7 +134,7 @@
       "notes": "No shared registry in ERC-735: each vehicle identity is its own claim-holder contract. Deployment cost is counted under createIdentity."
     },
     "createIdentity": {
-      "gasUsed": 1757881,
+      "gasUsed": 1757893,
       "txCount": 1,
       "notes": "Per-vehicle claim-holder contract deployment (constructor stores VIN + vinHash, deployer becomes owner). Paid once per identity."
     },
@@ -262,7 +262,7 @@
   },
   "MOBI-VID-V2": {
     "deployRegistry": {
-      "gasUsed": 4370878,
+      "gasUsed": 4370866,
       "txCount": 1,
       "notes": "Single shared registry (V2 = ERC-1056 base + MOBI VID I birth certificates + VID II lifecycle events); deployer becomes registry authority + authorized manufacturer."
     },
@@ -326,10 +326,10 @@
   },
   "metadata": {
     "solcVersion": "0.8.24",
-    "commit": "ddb9b05",
-    "commitFull": "ddb9b0505c97239eb75f6f4ce128dbedfa49ebf3",
+    "commit": "291a801",
+    "commitFull": "291a801dad98a05144f37d9267143c0bb34df296",
     "dirty": false,
-    "dirtyAnyFile": true,
+    "dirtyAnyFile": false,
     "scope": "1_blockchain-identity/scripts/benchmark_gas.js",
     "scopeFiles": 7,
     "scopeSha": "80feb0d10db2",
@@ -343,7 +343,7 @@
       "viaIR": true
     },
     "ozVersion": "5.0.2",
-    "date": "2026-10-22T23:16:49.669Z",
+    "date": "2026-10-31T03:26:55.992Z",
     "network": "hardhat-local",
     "chainId": 31337,
     "operations": [

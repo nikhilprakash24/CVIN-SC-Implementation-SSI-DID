@@ -26,7 +26,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 GLOBS = ["4_comparison-framework/results/*.json", "4_comparison-framework/security-analysis/results/*.json",
          "cv2x-testbed/results/*.json", "cv2x-testbed/sumo/results/*.json",
          "1_blockchain-identity/results/metrics/latest/meta.json", "1_blockchain-identity/results/metrics-rpc/latest/meta.json",
-         "5_zkp-agent-identity/results/*.json"]
+         "5_zkp-agent-identity/results/*.json", "cv2x-testbed/cav/results/*__*.json",
+         "cv2x-testbed/cav/results_h6/*.json", "cv2x-testbed/cav/results_k/*.json"]
 KEYS = {
     "date": ["date", "date_utc", "generated_at", "generatedAt", "timestamp", "generated", "at"],
     "commit": ["commit", "git_commit", "gitCommit", "baseline_commit"],
@@ -98,6 +99,39 @@ STAMP_LINE = (r"runStamp|run_stamp|_stamp\b|\bst\[|st = _stamp|\bstamp\b|scope|c
               r"PRODUCING_PATHSPECS|_code_dirty|run_identity|_sys\b|^\s*(#|//)|^\s*$|producer|environment_header\(|"
               r"H\.environment\(|def environment\(|git_dirty|\bcode_status\b|^\s*\"\"\"|`producer`|"
               r":\(top\)|return None if status is None else bool\(status\)|CPU, Python, libraries, date, commit")
+# Commits that changed producing code only in comments (report 38: the NatSpec pass). Solidity puts a hash of the
+# source in the bytecode's metadata, so such a commit changes deployment bytecode, and with it deployment gas, but not
+# behaviour. The exemption therefore applies only to the result prefixes listed, whose claims do not include deployment
+# gas; every other family re-runs. --check-coverage verifies each listed commit: in .sol files every changed line is a
+# comment or blank; in compiled artifacts and bytecode files the bytecode differs only in the trailing metadata; in
+# .dbg.json files only the build-info pointer changes. The compiled-bytecode proof over all three projects is in
+# report 38 (tools/run_identity/bytecode_equiv.py).
+COMMENT_ONLY_COMMITS = {
+    "781353f": {"why": "NatSpec pass (PR #15): comments in 19 contract sources and their recompiled testbed copies",
+                "applies_to": ["cv2x-testbed/"]},
+}
+# Results of record that may read "code changed since: yes" without failing CI, each with its reason (report 38).
+# Every other stamped result, and every run directory, must read "no" or an exempt "no (...)": a change to producing
+# code that moves results then fails CI until the producer is re-run, or the commit is listed above as stamp-only or
+# comment-only, or the result is listed here. Added after the NatSpec pass reached the default branch with CI green
+# while it had moved three register gas values.
+KNOWN_STALE = {
+    "4_comparison-framework/results/infrastructure_gas_run1.json":
+        "the first I4 run (2026-10-09); the result of record is the range study over seeds 1-30 (#47)",
+    "4_comparison-framework/results/scaling_verify.json":
+        "confirmed (report 42, T-17): the file holds two sections. Exp. C (credential richness, the file's only stamp, "
+        "2026-10-04 at d78e344) is at its stamped code: its scope differs only by the stamp-only commit 188efec. "
+        "Exp. D's section (v2v_density) was rewritten by the A3b re-run at 0b39570 and matches #26 and "
+        "scaling_verify_density.csv (P* 641.2); the 'yes' comes from Exp. D's scope, because its driver writes no "
+        "stamp of its own into this file (task T-21: add one at its next run)",
+    "4_comparison-framework/results/scaling_verify_repeats/*.json": "five Exp. D repeats of 2026-10-04 on the pre-fix driver; #26's current claim (A3b) does not use them, so "
+        "they are history (report 42)",
+    "cv2x-testbed/results/freshness_k_c3/c3_*.json":
+        "WM-2 C3 ran #32's and #37's configurations at their own code by design (#52)",
+    "cv2x-testbed/results/freshness_k_samehost/r*_full.json": "same-host replicates at their own code (#55)",
+    "cv2x-testbed/results/freshness_k_samehost/r*_probe.json": "same-host replicates at their own code (#55)",
+}
+COMMENT_LINE = r"^\s*(//|/\*|\*|\*/)|^\s*$"
 
 
 def code_paths(path):
@@ -129,6 +163,11 @@ def changed_since(commit, path):
         commits = _commits_between(m.group(0), paths)
         if commits and all(any(c.startswith(s) for s in STAMP_ONLY_COMMITS) for c in commits):
             return "no (stamp-only)"
+        exempt = {**{s: None for s in STAMP_ONLY_COMMITS},
+                  **{s: e for s, e in COMMENT_ONLY_COMMITS.items() if any(path.startswith(a) for a in e["applies_to"])}}
+        if commits and all(any(c.startswith(s) for s in exempt) for c in commits) and \
+                any(any(c.startswith(s) for s in COMMENT_ONLY_COMMITS) for c in commits):
+            return "no (comment-only)"
     return state
 
 
@@ -149,6 +188,59 @@ def verify_stamp_only():
         for line in diff.splitlines():
             if line[:1] in "+-" and not line.startswith(("+++", "---")) and not pat.search(line[1:]):
                 problems.append(f"{sha}: not a stamp line: {line[:120]}")
+    return problems
+
+
+def _strip_meta(h):
+    h = h.strip()
+    h = h[2:] if h.startswith("0x") else h
+    if len(h) < 4:
+        return h
+    return h[:-(int(h[-4:], 16) * 2 + 4)]
+
+
+def verify_comment_only():
+    """Each COMMENT_ONLY commit changes producing code only in comments; compiled files differ only in metadata."""
+    import re
+    import subprocess
+    scopes = json.loads(SCOPES.read_text())["scopes"]
+    code = sorted({q for sc in scopes.values() for q in sc["paths"]} - HELPERS)
+    pat, problems = re.compile(COMMENT_LINE), []
+    for sha in COMMENT_ONLY_COMMITS:
+        r = subprocess.run(["git", "diff-tree", "--no-commit-id", "-r", "--name-only", sha, "--", *code], cwd=ROOT,
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            problems.append(f"{sha}: not in this clone's history (a shallow checkout? CI needs fetch-depth: 0)")
+            continue
+        for f in r.stdout.split():
+            def show(rev):
+                q = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True, text=True)
+                return q.stdout if q.returncode == 0 else None
+            old, new = show(f"{sha}^"), show(sha)
+            if f.endswith(".sol"):
+                d = subprocess.run(["git", "show", "--format=", "-U0", sha, "--", f], cwd=ROOT, capture_output=True,
+                                   text=True).stdout
+                for line in d.splitlines():
+                    if line[:1] in "+-" and not line.startswith(("+++", "---")) and not pat.search(line[1:]):
+                        problems.append(f"{sha}: not a comment line in {f}: {line[:100]}")
+            elif f.endswith(".dbg.json"):
+                a, b = json.loads(old or "{}"), json.loads(new or "{}")
+                a.pop("buildInfo", None), b.pop("buildInfo", None)
+                if a != b:
+                    problems.append(f"{sha}: {f} changes more than its build-info pointer")
+            elif f.endswith(".json"):
+                a, b = json.loads(old or "{}"), json.loads(new or "{}")
+                for k in ("bytecode", "deployedBytecode"):
+                    if _strip_meta(a.get(k, "")) != _strip_meta(b.get(k, "")):
+                        problems.append(f"{sha}: {f} {k} differs beyond the metadata hash")
+                    a.pop(k, None), b.pop(k, None)
+                if a != b:
+                    problems.append(f"{sha}: {f} changes fields other than its bytecode")
+            elif f.endswith("_bytecode.txt"):
+                if _strip_meta(old or "") != _strip_meta(new or ""):
+                    problems.append(f"{sha}: {f} differs beyond the metadata hash")
+            else:
+                problems.append(f"{sha}: {f} is not a contract, artifact or bytecode file")
     return problems
 
 
@@ -207,6 +299,8 @@ COVERED = [
     ("1_blockchain-identity/results/metrics-rpc/latest/*.json", "covered by meta.json", "HTTP-RPC run; its meta.json carries the stamp"),
     ("4_comparison-framework/results/infrastructure_gas_runs/summary.json", "derived", "summary of the 30 stamped runs"),
     ("cv2x-testbed/sumo/results/figures/*.json", "derived", "down-sampled trace for the dashboard"),
+    ("cv2x-testbed/cav/results/verdicts.json", "derived", "hypothesis statistics computed from the stamped CAV runs by docs/cav-scenarios/make_atlas.py"),
+    ("cv2x-testbed/cav/results/session1/*.json", "history", "first-session runs of two CAV main arms, re-run beside their comparison arms (pre-registration amendment A1)"),
     ("cv2x-testbed/results/archive-2026-10-03/*.json", "history", "archived pre-merge results"),
     ("cv2x-testbed/results/freshness_k_c3/manifest.json", "derived", "order, commits and sha256 of the six C3 runs (report 19)"),
     ("cv2x-testbed/results/freshness_k_samehost/*.load.json", "derived", "host-load log beside each stamped same-host replicate (#55)"),
@@ -297,6 +391,17 @@ def main():
         stamp_only = verify_stamp_only()
         for problem in stamp_only:
             print("STAMP_ONLY_COMMITS:", problem)
+        comment_only = verify_comment_only()
+        for problem in comment_only:
+            print("COMMENT_ONLY_COMMITS:", problem)
+        stamp_only = stamp_only + comment_only
+        stale = [path for path, h in rows if complete(h) and path not in CLASSES and h["changed"] == "yes"
+                 and not any(fnmatch.fnmatch(path, k) for k in KNOWN_STALE)]
+        stale += [pat for pat, _l, _n, _f, _c, _d, _a, changed in aggs if "yes" in changed and pat not in KNOWN_STALE]
+        for path in stale:
+            print("CODE CHANGED SINCE THE RUN OF RECORD:", path,
+                  "(re-run its producer, list a stamp-only or comment-only commit, or add a KNOWN_STALE reason)")
+        stamp_only = stamp_only + stale
         if bad:
             print("result files without a complete stamp, an aggregate or a class: " + ", ".join(bad))
         if bad or stamp_only:

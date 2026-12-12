@@ -1,0 +1,16 @@
+# Python packages for CI (unblocked item U9, after-action report 37). Pinned to the versions the grand run of
+# record passed on (local, 2026-10-23), so a new upstream release cannot change a CI result unannounced.
+coincurve==21.0.0
+cryptography==41.0.7
+eclipse-sumo==1.28.0
+eth-account==0.14.0
+libsumo==1.28.0
+matplotlib==3.11.2
+numpy==2.4.6
+pytest==9.1.1
+PyYAML==6.0.1
+sumolib==1.28.0
+traci==1.28.0
+web3==8.0.0
+# SUMO (real traffic simulation) for the CAV scenario suite, cv2x-testbed/tests/test_cav_scenarios.py
+# (docs/PLAN_CAV_SCENARIOS.md phase 6). The wheels carry the sumo and netconvert binaries.
