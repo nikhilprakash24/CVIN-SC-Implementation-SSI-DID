@@ -1,7 +1,7 @@
 {
  "sources": {
   "zkvin_bench.json": "978988e",
-  "gas_zk.json": "978988e",
+  "gas_zk.json": "6f5f18c",
   "attacks.json": "978988e",
   "sigma_bench.json": "978988e",
   "manual_burden.json": "e780d40",
@@ -24,12 +24,12 @@
  },
  "gas": {
   "deploy_groth16_verifier": 500396,
-  "deploy_zkvin_gate": 529395,
+  "deploy_zkvin_gate": 580616,
   "anchor_commitment": 51558,
-  "set_service": 138474,
-  "verify_proof_view_estimate": 256038,
-  "admit_with_groth16": 301163,
-  "deploy_schnorr_verifier": 211332,
+  "set_service": 138496,
+  "verify_proof_view_estimate": 256026,
+  "admit_with_groth16": 301660,
+  "deploy_schnorr_verifier": 211320,
   "schnorr_prove_tx": 28775,
   "schnorr_verify_view_estimate": 27388
  },

@@ -5,15 +5,15 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 21
-  L2u:F:asserted: 115
+  L2u:A:asserted: 22
+  L2u:F:asserted: 116
   L2u:G:asserted: 36
   L2u:L:asserted: 2
-  L2u:N:asserted: 151
+  L2u:N:asserted: 153
   L2u:W:asserted: 15
   L3:F:pass: 78
   L4:F:pass: 19
-  SSI:F:pass: 279
+  SSI:F:pass: 283
   demo:F:pass: 92
   py:A:asserted: 38
   py:D:asserted: 20
@@ -4140,6 +4140,18 @@ tests:
   location: 1_blockchain-identity/test/L1-identity-mechanisms
   reason: 'no off-chain-authorised execution on ERC-721: no permit, meta-transaction or signed entry point (manifest: Delegated / signed execution not-applicable)'
   source: sandbox/grand/report/L1-asymmetry.json
+- id: TC-erc-721-V1-N-185ea858
+  layer: L2u
+  sut: erc-721
+  op: V1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/per-option/ERC721/mintReentrancy.regression.test.js:13
+  title: a manufacturer-role receiver cannot mint the same VIN twice from onERC721Received
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
+  source: docs/testing/unit_rules.yaml
 - id: TC-erc-721-V7-F
   layer: L1
   sut: erc-721
@@ -8310,6 +8322,42 @@ tests:
   verdict: pass
   location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_chain.py::test_without_a_provider_the_document_is_unchanged
   source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-cvin-hashed-names-ascii-names-resolve-the-same-with-the-flag
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_ascii_names_resolve_the_same_with_the_flag
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_cvin_hashed_names.py::test_ascii_names_resolve_the_same_with_the_flag
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-cvin-hashed-names-default-resolver-drops-hashed-names-like-a-stock-
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_default_resolver_drops_hashed_names_like_a_stock_resolver
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_cvin_hashed_names.py::test_default_resolver_drops_hashed_names_like_a_stock_resolver
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-cvin-hashed-names-mapping-covers-the-contract-names
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_mapping_covers_the_contract_names
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_cvin_hashed_names.py::test_mapping_covers_the_contract_names
+  source: sandbox/grand/report/py_layers.json
+- id: TC-py-did-resolver-cvin-hashed-names-opt-in-resolver-reads-hashed-delegate-key-and-ser
+  layer: SSI
+  sut: 2_w3c-ssi-layer
+  op: test_opt_in_resolver_reads_hashed_delegate_key_and_service
+  class: F
+  evidence: E3
+  verdict: pass
+  location: 2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_cvin_hashed_names.py::test_opt_in_resolver_reads_hashed_delegate_key_and_service
+  source: sandbox/grand/report/py_layers.json
 - id: TC-py-did-resolver-metadata-shape-dataclass-attributes-still-readable-did-ethr-0x1-0x1
   layer: SSI
   sut: 2_w3c-ssi-layer
@@ -12345,7 +12393,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:74
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:112
   title: rejects a tampered proof whose signals all match
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
@@ -12356,8 +12404,19 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:32
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:36
   title: the generated verifier accepts the fixture proof and rejects a tampered one
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-zkp-vin-K1-A-9e13db82
+  layer: L2u
+  sut: zkp-vin
+  op: K1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:100
+  title: 'a proof copied from the mempool cannot be front-run: another submitter or another action is rejected'
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
 - id: TC-zkp-vin-K1-A-f326fe98
@@ -12367,7 +12426,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:88
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:126
   title: Schnorr proof of key knowledge verifies on chain through ecrecover; tampering fails
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
@@ -12400,7 +12459,7 @@ tests:
   class: F
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:41
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:45
   title: admits a valid proof submitted by anyone (here the owner's agent), once per scope
   mapped_by: class default; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
@@ -12445,7 +12504,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:57
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:61
   title: a proof made for one service cannot be used at another (scope bound)
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:issue|issuance|sign_document|proof
@@ -12578,7 +12637,7 @@ tests:
   class: F
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:49
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:53
   title: the same vehicle has a different, unlinkable nullifier in another scope
   mapped_by: class default; op file:5_zkp\-agent\-identity
   source: docs/testing/unit_rules.yaml
@@ -12638,6 +12697,29 @@ tests:
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op file:5_zkp\-agent\-identity
   source: docs/testing/unit_rules.yaml
+- id: TC-zkp-vin-K11-N-a08f6f1f
+  layer: L2u
+  sut: zkp-vin
+  op: K11
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:79
+  title: only the governor configures services; unknown services and a changed region are rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:5_zkp\-agent\-identity
+  source: docs/testing/unit_rules.yaml
+- id: TC-zkp-vin-K5-F-64bb36ef
+  layer: L2u
+  sut: zkp-vin
+  op: K5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:93
+  title: 'binds each proof to one call: the fixture''s challenge is bindingChallenge for its submitter and action'
+  mapped_by: class default; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
 - id: TC-zkp-vin-K5-F-fcb65034
   layer: py
   sut: zkp-vin
@@ -12656,7 +12738,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:63
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:67
   title: rejects a proof against another identity's commitment, a changed root, threshold or challenge
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:(?<!re)presentation|\bVP\b|challenge|domain
@@ -12679,7 +12761,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:80
+  location: 5_zkp-agent-identity/test-contracts/zkvin_gate.test.js:118
   title: only the identity's ERC-1056 owner anchors; after an ownership transfer the old owner cannot
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
