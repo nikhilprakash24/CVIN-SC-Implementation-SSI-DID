@@ -1,0 +1,12 @@
+{
+  "note": "Single-party local Groth16 setup with fixed entropy: reproducible and INSECURE for production. zkey and wasm are git-ignored build output; their hashes are recorded here. Committed size: M=10 minutes (600 samples), depth 4.",
+  "snarkjs": "0.7.6",
+  "circomlib": "2.0.5",
+  "files": {
+    "artifacts/ubi_distance/ubi_distance.wasm": "41c57e9f9ef80f3deb084d2207b3c8876558b3f187f27157a4b05492a52a2dc1",
+    "artifacts/ubi_distance/ubi_distance_final.zkey": "bd1d3b55af5d91f34c046d73f719dbe2b359082cc96c5946ce8eb46640ac1340",
+    "artifacts/ubi_distance/verification_key.json": "81cdabc9c0395992ea9060fa9570e634e5761fc420fa38f4c641d4e866be0ae3",
+    "../1_blockchain-identity/contracts/Scenarios/UBIGroth16Verifier.sol": "77f58c37bbd4d7db1b1cce3e1688053dd417bc21406e61f83562f10054e42136",
+    "circuits/ubi_distance.circom": "7dcbf570221b4fadb10a4504c7e093b87cc048e91dbc5c614c7135c75f615ba0"
+  }
+}

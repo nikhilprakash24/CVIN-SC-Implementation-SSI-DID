@@ -5,11 +5,11 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 73
-  L2u:F:asserted: 156
-  L2u:G:asserted: 48
+  L2u:A:asserted: 74
+  L2u:F:asserted: 157
+  L2u:G:asserted: 49
   L2u:L:asserted: 2
-  L2u:N:asserted: 192
+  L2u:N:asserted: 194
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
@@ -8086,6 +8086,64 @@ tests:
   steps: 10
   location: sandbox/options/mobi-vid/demos/vin-linkage.js
   source: sandbox/grand/report/demos.json
+- id: TC-moonshot-m4-K1-N-e28a8c54
+  layer: L2u
+  sut: moonshot-m4
+  op: K1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/UBI.test.js:84
+  title: records that no proof exists for an over-limit or over-distance trace (witness generation failed)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issue|issuance|sign_document|proof
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m4-K4-G-b5e7ea0d
+  layer: L2u
+  sut: moonshot-m4
+  op: K4
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/UBI.test.js:97
+  title: verification gas for one proof (5 public inputs) is recorded
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:verify_credential|verify credential|verify|verification|verified
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m4-V3-A-ace0fbe6
+  layer: L2u
+  sut: moonshot-m4
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/UBI.test.js:67
+  title: rejects tampered public inputs (period id, distance bound, speed limit, window start)
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:addClaim|add claim|issueCredential|issue
+    credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m4-V3-F-e4b97f52
+  layer: L2u
+  sut: moonshot-m4
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/UBI.test.js:46
+  title: accepts each committed honest proof against the root its ECU anchored
+  mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m4-V3-N-d7d82de7
+  layer: L2u
+  sut: moonshot-m4
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/UBI.test.js:57
+  title: rejects a proof presented against a different root (another vehicle's anchor)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
 - id: TC-phase2-backends-L02-A-c7faf1d6
   layer: py
   sut: phase2-backends

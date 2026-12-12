@@ -34,6 +34,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [scenarios/RentalHandoff, scenario-x2]           # WP 3.2 (X2) rental handoff (docs/research-expansion)
   - [scenarios/AnchorLog, scenario-anchor-log]        # WP 4.2 (P15) Merkle batch anchoring (docs/research-expansion)
   - [scenarios/PaymentChannel, scenario-x6]          # WP 4.3 (X6) sovereign Plug & Charge payment channel
+  - [scenarios/UBI, moonshot-m4]                     # WP 6.2 (M4) zero-knowledge usage-based insurance
   - [L2-identity-system/scenarios/, scenario-x1]       # composed scenarios (docs/research-expansion)
   - [per-option/CVINCombined/, cvin-combined]
   - [per-option/ERC1056/CVINVehicleDIDRegistry, erc-1056-vehicle]
@@ -167,6 +168,7 @@ file_op_defaults:           # applied when no op rule fires
   - [scenarios/SaleSettlement, V3]
   - [test_x3_used_car_sale, V3]
   - [scenarios/TollCorridorZK, V3]
+  - [scenarios/UBI, V3]
   - [scenarios/AccountHardened, U1]
   - [scenarios/RentalHandoff, misc]
   - [scenarios/AnchorLog, V3]

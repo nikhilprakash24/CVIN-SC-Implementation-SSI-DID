@@ -22,7 +22,11 @@
 const fs = require("fs");
 const path = require("path");
 
-const EXEMPT = new Set(["5_zkp-agent-identity/contracts/Groth16Verifier.sol"]);
+// snarkjs-generated verifiers are not hand-edited: snarkjs output pinned by sha256 in its MANIFEST.
+const EXEMPT = new Set([
+  "5_zkp-agent-identity/contracts/Groth16Verifier.sol",
+  "1_blockchain-identity/contracts/Scenarios/UBIGroth16Verifier.sol", // snarkjs output pinned by sha256 in its MANIFEST (artifacts/ubi_distance)
+]);
 
 function docText(node) {
   const d = node.documentation;
