@@ -3,7 +3,7 @@
 This chapter is the code side proper. It walks the repository top to bottom: the five layers, each contract and what it
 does for a vehicle, the W3C layer, the testbed and its simulations, the harness that measures everything, the
 zero-knowledge tier and the Steward, and the test and continuous-integration apparatus that keeps the results honest.
-Line counts are of the committed Solidity at `a9f1f8e`; 7,517 lines in all.
+Line counts are of the committed Solidity at `172a99b`; 7,517 lines in all.
 
 ## 4.1 Five layers
 
@@ -68,9 +68,8 @@ keys (D21).
 
 The NFT contract mints one token per vehicle under a manufacturer role, keeps a VIN-to-token map and a per-token
 history, and carries the features an NFT marketplace expects: royalties, approvals, a toll-payment hook. Transferring
-the token transfers the identity and the VIN with it, which is the identity-theft property of §5.6. The NatSpec pass of 2026-10-24 moved its deployment from 2,787,288 to 2,787,276 through the metadata hash alone; a later
-`mintVehicle` re-entrancy fix (commit `e3a8014`, on the hub's sister branch and not in this repository's history) moved
-it back by 12 and nothing else. LSP8 keys the token by
+the token transfers the identity and the VIN with it, which is the identity-theft property of §5.6. The NatSpec pass of 2026-10-24 moved its deployment from 2,787,288 to 2,787,276 through the metadata hash alone; the
+`mintVehicle` re-entrancy fix (PR #24, re-run of record `e3a8014`, 2026-10-31) moved it to 2,787,288 and nothing else. LSP8 keys the token by
 `keccak256(VIN)` and attaches a data store per token; it omits the LUKSO package's universal receiver and the extra
 interfaces its header lists.
 
@@ -244,11 +243,11 @@ verifier cap, adaptive budget) run over seeds 1 to 30.
 
 ## 4.8 Tests and continuous integration
 
-| Suite | Where | Count at grand report `243c2bb` (2026-10-24) |
+| Suite | Where | Count at the grand report of record (`291a801`, regenerated 2026-12-11 on the default branch) |
 |---|---|---|
 | L1 identity mechanisms (Hardhat) | `test/L1-identity-mechanisms/01–09` | 99 passing |
-| L1 + L2 per-option, regression and security (Hardhat) | `test/L2-identity-system/**` | 563 passing (564 at `291a801`) |
-| L3 + L4 Python (testbed, checker, use cases) | `cv2x-testbed/tests`, `2_w3c-ssi-layer/tests` | 376 passed |
+| L1 + L2 per-option, regression and security (Hardhat) | `test/L2-identity-system/**` | 564 passing |
+| L3 + L4 Python (testbed, checker, use cases) | `cv2x-testbed/tests`, `2_w3c-ssi-layer/tests` | 380 passed |
 | Demos | `sandbox/` | 92 demos, 1,758 steps, 597 tx, 0 failures |
 | Lifecycle use cases | `scripts/test_use_cases.py` | 12 of 12 |
 

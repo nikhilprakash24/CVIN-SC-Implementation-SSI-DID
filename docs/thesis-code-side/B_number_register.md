@@ -1,6 +1,6 @@
 # Appendix B — Every number in this draft, with its source
 
-Status is the register's at `a9f1f8e`. Where the frozen chapters or the hub carry a different value, the last column
+Status is the register's at `172a99b` (default branch, 2026-12-11). Where the frozen chapters or the hub carry a different value, the last column
 says so.
 
 | Number | Where used | Source | Status | Note |
@@ -9,7 +9,7 @@ says so.
 | 33.7× create spread | §5.2.1 | #25 | V | frozen ch.5 "~34×"; 32.2× is S |
 | +46,830 EntryPoint indirection (49,343 → 96,173) | §5.2.1 | #25 | V | 46,862 is S |
 | 3.4× / 3.9× update (ERC-721, ERC-725 vs ERC-1056) | §5.2.1 | `gas_comparison.csv` | V | |
-| Deploy 958,726 / 2,787,276 / 2,871,435 / 1,670,271 / 4,370,866 / 456,294 / 1,531,487 | §5.2.1 | `gas_comparison.csv` at `7a59058` | V | hub quotes 2,787,288 for ERC-721 after the re-entrancy fix `e3a8014`, a commit not in this repository's history |
+| Deploy 958,726 / 2,787,288 / 2,871,435 / 1,670,271 / 4,370,866 / 456,294 / 1,531,487 | §5.2.1 | `gas_comparison.csv` at `e3a8014` | V | 2,787,276 (NatSpec run) is history; agrees with hub B-D-721 |
 | Harness C1/U3 cells; +47,116; +27,622 | §5.2.2 | #34, #50 | V | |
 | SSTORE footprints 1/4/5/13; lifecycle 8/9/92/83/149/21/38/42/37/81 | §5.2.3 | #49, #35 | V | |
 | MOBI sweep gas 51,944 / 34,928 / 61,501 / 295,242 / 295,277; 54,843 delegate | §5.3 | `mobi_vid_backends.json` | file | pre-C2 attestation values |
@@ -30,20 +30,20 @@ says so.
 | Pseudonym pool 1,113,456 / 1,096,368; 0.76×; 60/60 linkable; 1,454,728 / 1,586,908 | §5.6.4 | #38 | V | |
 | Dominance frontier; CVIN-Combined dominated on all six | §5.6.5, §6.1 | #36 | V | |
 | 17,100 cold-slot step | §5.7 | #26; `scaling_marginal.json` | V | |
-| Lifetime 1,450,146 / 1,865,183 / 9,831,477 / 9,858,020 / 11,692,104 | §5.7 | `scaling_lifetime.json` at `7a59058`; #26 | V | 11,692,092 pre-NatSpec is history |
+| Lifetime 1,450,146 / 1,865,183 / 9,831,477 / 9,858,020 / 11,692,104 | §5.7 | `scaling_lifetime.json` at `291a801`; #26 | V | 11,692,092 pre-NatSpec is history |
 | Lifecycle 17 events: 1,050,809 … 5,797,561; 2.58× / 3.00× | §5.7 | #35, #30 | V | |
 | 0.156 ms/neighbour, R² 1.0000, P* ≈ 641 | §5.7 | #26 | V | frozen ch.5 0.164 / 609 are S |
 | Verify 0.186–0.190 ms to 16 claims, 0.301 at 32 | §5.7 | `scaling_verify.json` | file | |
-| 112 RPC / 87 KB / 153.786 ms at h = 50 | §5.7 | #31 | V, descriptive | hub U6 quotes 113.287 ms from an earlier run |
+| 112 RPC / 87 KB / 113.287 ms at h = 50 | §5.7 | #31 (run `291a801`) | V, descriptive | 153.786 ms (run `7a59058`) is history; agrees with hub B-res-h50 |
 | Set A/B coverage; P1 34,206 / 50,992 / 71,764 / 72,369 / 119,996 / 294,628; X1 39,328 / 39,242 | §5.8 | #53, #54 | V | |
-| 3,498 constraints, 3,505 wires; 398.6 ms; 18.42 ms; 301,163; 51,558; 500,396; 529,395; 256 B; 28,775; 3.58 s; 279,587/s | §5.9 | #56–#60 | V | |
+| 3,498 constraints, 3,505 wires; 398.6 ms; 18.42 ms; 301,660; 51,558; 500,396; 580,616; 256 B; 28,775; 3.58 s; 279,587/s | §5.9 | #56–#60 | V | |
 | Narrowing 5 queries 30/30; 2.0 / 5.0 / ≤ 3.0 bits; < 90 % on 25/60, min 70.0 % | §5.9 | #61 | V (Sim) | |
 | 7,268 and 92,623 field multiplications | §5.9 | #62 | counts V, times E | |
-| Test totals 11 / 99 / 563 (564) / 376 / 92 / 1,758 / 597 / 60 / 0 / 12 | §5.10 | `GRAND_REPORT.md` at `243c2bb`; hub at `291a801` | — | 563 vs 564 is a date difference, same lineage |
+| Test totals 11 / 99 / 564 / 380 / 92 / 1,758 / 597 / 60 / 0 / 12 | §5.10 | `GRAND_REPORT.md` on the default branch (2026-12-11) | — | hub B-T-376 quotes 380's predecessor 376 (grand report `291a801`); same lineage, later date |
 | 81 defect entries; 26 / 20 / 6 | §4.9, §6.3 | `DEFECT_LOG.md`; `section-feature-asymmetry.md` | — | 26/20/6 as of 2026-10-04 |
 | 13 × 14 union; 11 × 9 = 99; 88/88; 54 / 52 / 29 / 16 functions | §6.3 | `sandbox/grand/report/` | — | |
 | 0.054 ms P-256 vs 0.401 ms secp256k1 sign | §6.3 | #21 | V | |
-| 7,517 Solidity lines | §4 | `wc -l` at `a9f1f8e` | — | |
+| 7,517 Solidity lines | §4 | `wc -l` at `172a99b` | — | |
 
 ## B.1 Labels used by the hub for the same things
 
@@ -64,9 +64,11 @@ says so.
 
 ## B.2 Where this draft and the hub drafts of 2026-11-21 differ
 
+The full comparison, row by row with proposed rulings, is `HUB_RECONCILIATION_2026-12-12.md`. In short:
+
 - I1: hub U6 §6.3.3 reports 1.197 as "inside the band, so I1 passes"; register #44 words the verdict "at the edge of
   the band, not falsified". This draft follows the register.
-- Read path at h = 50: hub quotes 113.287 ms; register #31's current run gives 153.786 ms (descriptive only).
+- `ZkVinGate.admit`: register #58 now 301,660 (re-run 2026-11-30); hub B-G-ZK 301,163. Python tests 380 (default branch) vs hub 376 (`291a801`).
 - Lifecycle ERC-735 (#35) 5,797,561 is not in the hub tables; the hub's Table 6.6 lifetime row for ERC-735 is the
   modelled 11,692,104, which agrees with this draft.
 - The CAV suite (#63–#68) is not in the hub drafts; it reached the hub only as PR #1's source import.

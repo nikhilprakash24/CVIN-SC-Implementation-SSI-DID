@@ -38,7 +38,7 @@ hardware headroom from 8.5 to 46.7. Designs that read the chain per message cost
 cost of the cache is a revocation exposure of exactly k − 1 messages at a re-check interval of k, measured in messages,
 seconds and traffic outcomes.
 
-**RQ5, zero-knowledge privacy.** Feasible at registration (301,163 gas) and session time (18.42 ms to verify) and not per
+**RQ5, zero-knowledge privacy.** Feasible at registration (301,660 gas) and session time (18.42 ms to verify) and not per
 message; the proof is 256 bytes and the circuit 3,498 constraints. Operating it safely needs a custodian that bounds
 what verifiers learn by asking; the custodian built here holds leakage to 3.0 bits and misses its honest-service level,
 a trade it makes visibly.

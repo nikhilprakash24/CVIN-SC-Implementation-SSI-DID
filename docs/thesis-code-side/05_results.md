@@ -1,6 +1,6 @@
 # Chapter 5 — Results
 
-Every number here is of status V in the claim register at `a9f1f8e` or is read from the named result file. Register
+Every number here is of status V in the claim register at `99bb5e7` (default branch `172a99b` merged) or is read from the named result file. Register
 rows are cited as `#n`. Gas is in gas units and is exact; latencies are medians of per-run medians with 95 % bootstrap
 intervals unless stated. Condition tags are from §3.2.
 
@@ -11,8 +11,8 @@ intervals unless stated. Condition tags are from §3.2.
 | Compiler and EVM | solc 0.8.24, optimizer 200 runs, viaIR, compiled for cancun; Hardhat 2.28.6 executes under its default `osaka` schedule |
 | Network | Hardhat in-process, chainId 31337, automine; HTTP JSON-RPC variant for #39 |
 | Libraries | OpenZeppelin 5.0.2, ethers v6, Node 22 (lockfile) |
-| Point benchmark run of record | `4_comparison-framework/results/gas_comparison.csv`, measured 2026-10-24T12:29Z at `7a9a996`/`243c2bb`, reproduced at `291a801` and `e3a8014` |
-| Harness run of record | `results/metrics/latest` = `2026-10-24T12-29-26Z_7a59058` (whole-tree clean) |
+| Point benchmark run of record | `4_comparison-framework/results/gas_comparison.csv`, re-run of record `e3a8014` (2026-10-31, after the `mintVehicle` re-entrancy fix); every cell but the ERC-721 deployment identical to the 2026-10-24 run |
+| Harness run of record | `results/metrics/latest` = `2026-10-31T03-29-43Z_291a801` |
 | V2V campaign of record | `cv2x-testbed/sumo/run_v2v_stats.py`, 50 vehicles, 10 Hz, 20 s, seeds 1–30 (#27) |
 | CAV suite | SUMO 1.28.0, 15 arms × 30 seeds, Xeon 2.10 GHz, Python 3.13.18, coincurve 21.0.0 (#63–#68) |
 | ZK tier | circom 2.2.2, snarkjs, Groth16, code `978988e` (#56–#62) |
@@ -33,7 +33,7 @@ first key publication on a bare identity, not a creation.
 | LSP8 | 1,670,271 | 152,644 | 55,133 | — | 42,116 | 80,568 |
 | MOBI-VID-V2 (profile) | 4,370,866 | 299,165 | 307,254 | 57,667 | 75,404 | 200,155 |
 | ERC-725 | — (per identity) | 519,384 | 137,096 | 119,996 | 43,388 | 28,390 |
-| ERC-721 | 2,787,276 | 545,101 | 119,737 | 48,302 | 27,677 | 174,670 |
+| ERC-721 | 2,787,288 | 545,101 | 119,737 | 48,302 | 27,677 | 174,670 |
 | ERC-4337 | 456,294 (EntryPoint) | 759,088 | 49,343 (direct); 96,173 via EntryPoint | 47,557 | 25,429 | 28,539 |
 | ERC-725xy | — (per identity) | 1,680,816 | 49,937 | — | — | 28,834 |
 | ERC-735 | — (per identity) | **1,757,893** | 83,341 | 298,358 | 72,195 | 28,812 |
@@ -267,8 +267,8 @@ replayed. The fix recovers the attester from a domain-separated, EIP-191, low-s 
 the WM-2 C2 hardening added the owner-or-delegate check and one attestation per attester per event. Before-and-after
 tests show a valid attestation succeeds and forged, wrong-key and replayed ones revert. Cost: 121,110 gas unverified
 (July build) → 192,718 with recovery → **198,694 execution gas** after C2 (`receipt.gasUsed` 222,058–222,082 with
-calldata zero bytes). The matrix's replay cell for the profile moved from partial to defended. A later `mintVehicle` re-entrancy fix on ERC-721 (commit `e3a8014` on the hub's sister branch, not in this
-repository's history) moved the ERC-721 deployment to 2,787,288 and no other cell.
+calldata zero bytes). The matrix's replay cell for the profile moved from partial to defended. A second found-and-fixed item, `mintVehicle` re-entrancy on ERC-721 (PR #24, re-run of record `e3a8014`), moved the
+ERC-721 deployment from 2,787,276 to 2,787,288 and no other cell.
 
 ### 5.6.4 The pseudonym pool (#38)
 
@@ -297,7 +297,7 @@ aggregated off-chain at read time.
 
 **RQ-S2, lifetime.** **Table 5.8 — Modelled fifteen-year lifetime gas** (1 birth, 35 appends across maintenance,
 inspection and recall, 3 transfers; a model over an assumed profile, ±50 % band on the recurring load). Source:
-`scaling_lifetime.json` at `7a59058`.
+`scaling_lifetime.json` at `291a801`.
 
 | Standard | Lifetime gas | Composition |
 |---|---:|---|
@@ -318,7 +318,7 @@ neighbours at **0.156 ms per neighbour** (R² 1.0000) and does not saturate in t
 places saturation at **P\* ≈ 641** neighbours, an extrapolation that counts cryptographic load only (#26; the frozen
 chapter's 609 is superseded). Verification time is flat in claim count up to 16 claims (0.186 to 0.190 ms) and rises to
 0.301 ms at 32 (`scaling_verify.json`). On the read side, resolving an ERC-1056 identity after fifty history entries
-takes 112 RPC calls and 87 KB in a median 153.786 ms in-process, descriptive only (#31); the read path, not the write
+takes 112 RPC calls and 87 KB in a median 113.287 ms in-process (p95 139.429), descriptive only (#31; the earlier run `7a59058` read 153.786 ms); the read path, not the write
 path, is where history costs time, which is why the verifier caches.
 
 ## 5.8 The basic digital-identity set (#53, #54)
@@ -339,7 +339,7 @@ ERC-4337, and nowhere else. ERC-4337 is the only column every mapped operation o
 | Circuit | 3,498 constraints (1,667 non-linear), 3,505 wires, 6 public and 27 private inputs, 1 output | | |
 | Prove, median (N = 10) | **398.6 ms** (360.2–431.5) | Z-E1 < 2 s | PASS |
 | Verify off-chain, median (N = 30) | **18.42 ms** (15.45–26.59) | Z-E2 < 50 ms | PASS |
-| `ZkVinGate.admit`, on-chain Groth16 | **301,163** gas; anchor 51,558; verifier deploy 500,396, gate 529,395 | Z-E3 | PASS |
+| `ZkVinGate.admit`, on-chain Groth16 | **301,660** gas; anchor 51,558; verifier deploy 500,396, gate 580,616 | Z-E3 | PASS |
 | Proof size | 256 B calldata (725 B JSON), 7 public signals | Z-E4 | PASS |
 | Schnorr proof-of-knowledge tx | 28,775 gas | | |
 | Unsalted VIN hash, serial unknown | reversed in **3.58 s** (10⁶ candidates, 279,587 /s, one core) | Z-E7 | PASS |
@@ -350,13 +350,13 @@ ERC-4337, and nowhere else. ERC-4337 is the only column every mapped operation o
 Six of seven expectations pass and one fails as pre-registered. A static per-verifier cap holds one identity to 2.0
 bits but loses to a Sybil split of the verifier (5.0 bits, exact recovery on 30 of 30); the Steward's adaptive budget
 holds leakage under the bound at the price of refusing too many honest requests. Against the budgets of RQ1 and RQ4
-the tier is feasible at registration (one `admit` at 301,163 gas, about six ERC-1056 key writes) and at session time
+the tier is feasible at registration (one `admit` at 301,660 gas, about six ERC-1056 key writes) and at session time
 (18 ms to verify), and not per message: 18.42 ms against a 0.142 ms warm verify. The manual-burden inventory (#62)
 counts 7,268 field multiplications to verify one Schnorr proof by hand and 92,623 for a 6-bit threshold proof; the
 counts are exact and the hand times are estimates (E).
 
 ## 5.10 Test totals of record
 
-At the grand report of 2026-10-24 (`243c2bb`): smoke 11 adapters; L1 99 passing; L1 + L2 Hardhat 563 passing (564 at
-`291a801`); L3 + L4 Python 376 passed; 92 demos, 1,758 steps, 597 transactions mined, 60 flagged, 0 failures; 12 of 12
+At the grand report of record (`sandbox/grand/report/GRAND_REPORT.md` on the default branch, 2026-12-11): smoke 11
+adapters; L1 99 passing; L1 + L2 Hardhat 564 passing; L3 + L4 Python 380 passed; 92 demos, 1,758 steps, 597 transactions mined, 60 flagged, 0 failures; 12 of 12
 lifecycle use cases. Nothing skipped.

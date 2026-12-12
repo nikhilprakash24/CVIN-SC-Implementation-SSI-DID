@@ -1,7 +1,7 @@
 # The CVIN thesis, written from the code side
 
 **Author of record:** Nikhil Prakash (MASc, Electrical and Computer Engineering, University of British Columbia).
-**Drafted:** 2026-12-11, from the committed artifacts of this repository at `a9f1f8e` and the hub repository
+**Drafted:** 2026-12-11, from the committed artifacts of this repository at `a9f1f8e`, re-based 2026-12-12 on the default branch `172a99b`, and the hub repository
 `nikhilprakash24/cvin-sc` at `28ca8cb`, for the author's review. The prose is a draft for the author to rewrite
 in their own words before any submission; every number is taken from a committed file and cites its claim-register
 row or result file.

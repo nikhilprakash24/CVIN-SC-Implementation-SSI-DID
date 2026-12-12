@@ -29,15 +29,15 @@ or in the hub was edited. No measurement was re-run.
   the draft uses #27, #26, Table 5.1 and reports H1-update and H5-second-half as not supported.
 - Register #44 words I1 (1.197 [1.193, 1.201]) as "at the edge of the band, not falsified"; hub U6 reads the same
   number as PASS. Ruling needed.
-- Hub U6 quotes the h = 50 read path at 113.287 ms; the current run of record (#31) gives 153.786 ms (descriptive).
-- The committed ERC-721 deployment is 2,787,276; the hub's 2,787,288 comes from commit `e3a8014`, which is not in this
-  repository's history. The hub's `numbers_of_record_v1-0.csv` should be checked against `B_number_register.md`.
+- Two apparent divergences from the hub (read path 153.786 vs 113.287 ms; ERC-721 deploy 2,787,276 vs 2,787,288) were
+  this branch being behind: PR #24 landed the re-run of record `e3a8014` on the default branch on 2026-12-11 while the
+  draft was written. Resolved by merging the default branch (`99bb5e7`); the draft now carries the current values.
 - The CAV suite (#63–#68, H-2 and H-6 FAIL, H-6b PASS, 5,438,171 refusals) is not in the hub drafts of 2026-11-21.
 - The repository's rule 1.3.1 forbids AI co-author trailers; commits on this branch carry none.
 
 ## 4. Where to continue
-1. **CB-APP-C-gas-tables**: a generator script with `--check`, wired into `tools/prepush_check.sh`. Start:
-   `cat 4_comparison-framework/results/gas_comparison.csv; ls 1_blockchain-identity/results/metrics/latest/tables`.
+0. Done 2026-12-12: CB-APP-C-gas-tables (generated, checked in prepush) and `HUB_RECONCILIATION_2026-12-12.md` (seven
+   rulings R-1…R-7 for you). The default branch was merged in (`99bb5e7`) and the draft's numbers moved to the re-run of record.
 2. **CB-04-1-contracts-walkthrough**: one page per contract from source and demos.
 3. **CB-05-1-cav-per-scenario**: six pages from the atlas.
 4. **CB-APP-F-preregistrations**: concatenate and verdict-table.
@@ -52,7 +52,7 @@ or in the hub was edited. No measurement was re-run.
 | CVIN 2020 lineage | `CB-AUTH-2-…` → new §1.2 and `02_background.md` §2.3 | paragraph with the paper's section and figure numbers; what changed since | the 2020 paper |
 | Attribution and AI-use statement | `CB-AUTH-3-…` → `00_front_matter.md` last section | the statement | you + supervisors |
 | CVIN-Combined design rationale | `CB-04-1-…` | why events + claims, which subset | you |
-| I1 verdict wording | `B_number_register.md` §B.2 | one word | ruling |
+| Rulings R-1…R-7 (admit gas 301,660 under the freeze; Python 376 vs 380; dirty-run parity row; I1 wording) | `HUB_RECONCILIATION_2026-12-12.md` | a line each | ruling |
 | Rulings W-1…W-4 | `WORK_PATHS.md` §4 | a line each | ruling |
 | Paper venues | `CB-PAPER-1`, `CB-PAPER-2` | venue, page limit, author list | you |
 | Scenario emphasis, C2 assumption | `CB-05-1-…` | which scenarios to foreground | supervision |

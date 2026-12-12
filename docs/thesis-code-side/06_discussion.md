@@ -65,7 +65,7 @@ string (D13, fixed). The baselines add the curve: P-256 signs a BSM in 0.054 ms 
 difference on the hot path that follows from choosing Ethereum's curve, not from blockchain as such.
 
 The asymmetry has a budget. Capability the vehicle never uses on the V2V path is paid for in deployment size (ERC-721
-2,787,276 gas; MOBI VID V2 4,370,866) and in attack surface: of the first 26 latent defects the demos and verification
+2,787,288 gas; MOBI VID V2 4,370,866) and in attack surface: of the first 26 latent defects the demos and verification
 passes found, 20 lived in features outside the measured intersection and six were rated high because they touched a
 thesis claim. Implemented surface is not free even when it is never called. The recommendation of Chapter 7 is stated
 on the three axes for that reason: choose the creation class the deployment can afford, the veracity model the
@@ -97,7 +97,7 @@ Four of the taxonomy's 26 gates are exercised on-chain in this repository, and e
 authentication gate (owner or delegate) is a storage read and costs what the operation behind it costs. An
 authorisation gate (issuer role) adds a mapping read and the 11 × 9 matrix check. A status gate (revocation, the
 `revoked` flag with `previousChange`) adds a flag and the resolver's walk. A knowledge gate, the ZK-VIN `admit`, costs
-301,163 gas and is the only one a contract could not otherwise check: the contract learns that the sender knows the
+301,660 gas and is the only one a contract could not otherwise check: the contract learns that the sender knows the
 opening of a commitment without learning the opening. The found-and-fixed `attestEvent` is the cautionary case: an
 authorisation gate stood where an authentication gate was needed, and the fix (recover the signer, bind the digest,
 once per event) cost 77,584 execution gas over the unverified version. Gates compose, and each one a transaction
@@ -127,7 +127,7 @@ H2 is supported in that narrower sense.
 ## 6.8 The ZK tier and the agent that operates it
 
 Zero-knowledge vehicle identity is feasible where the budgets allow it and infeasible where they do not, and the
-boundary falls where H6 predicted: registration (one 301,163-gas admit, about six ERC-1056 key writes) and session time
+boundary falls where H6 predicted: registration (one 301,660-gas admit, about six ERC-1056 key writes) and session time
 (18 ms to verify) are in budget; per message is not (18.42 ms against 0.142 ms). The proof's one public output, a scoped
 nullifier, is what makes the tier a privacy tier rather than a pseudonym pool: stable within a scope, unlinkable across
 scopes, and uncorrelatable with the salted on-chain hash. The unsalted hash a naive design would store is reversed in

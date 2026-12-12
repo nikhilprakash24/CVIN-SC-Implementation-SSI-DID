@@ -8,7 +8,7 @@ The University of British Columbia, Vancouver
 Blockchain Interdisciplinary Research Cluster
 
 *Draft of 2026-12-11, written from the repository `nikhilprakash24/CVIN-SC-Implementation-SSI-DID` at commit
-`a9f1f8e`. Every number in this document is taken from a committed result file and carries the row of the claim
+`172a99b` (the default branch of 2026-12-11). Every number in this document is taken from a committed result file and carries the row of the claim
 register (`docs/MEASUREMENT_CONDITIONS.md`, cited as `#n`) or the file that holds it. Appendix B lists them all.*
 
 ---
@@ -43,7 +43,7 @@ budget and 5,438,171 forged, replayed or unauthorised messages were refused. The
 thesis's own executable checker and 335 of 336 tests on the external DID test suite, a structural score that shows
 expressibility, not certified conformance. Of 43 applicable attack scenarios, 43 are defended, and one defect the
 analysis found, an unverified attestation signature in the MOBI registry, was fixed at a measured cost. The
-zero-knowledge VIN proof verifies in 18.42 ms and admits on-chain for 301,163 gas; six of seven pre-registered
+zero-knowledge VIN proof verifies in 18.42 ms and admits on-chain for 301,660 gas; six of seven pre-registered
 expectations for it pass and the custodian's service level fails as pre-registered.
 
 The thesis's six pre-stated hypotheses fall as follows: H1 supported for creation and not supported for update;
