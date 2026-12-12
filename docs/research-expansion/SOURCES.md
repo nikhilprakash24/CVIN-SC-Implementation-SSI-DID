@@ -155,3 +155,7 @@ The rule from `COMPOSITION.md` still holds: never fabricate a citation. These en
 - MOBI "Trusted Trip": no source surfaced.
 - An official ETSI TS 103 097 PDF, and the final ESPR text on EUR-Lex.
 - A dedicated zk age/range-proof paper beyond Longfellow.
+
+## 14. Added in WP 6.5 (moonshot notes), accessed 2026-12-12
+- **S95** — Larisch, Choffnes, Levin, Maggs, Mislove & Wilson, *CRLite: A Scalable System for Pushing All TLS Revocations to All Browsers*, IEEE S&P 2017. https://cbw.sh/publications/larisch-oakland17.pdf (IEEE: https://ieeexplore.ieee.org/document/7958597). Primary; abstract opened. Filter cascade; about 10 MB initial download and about 580 KB daily updates for the web PKI.
+- **S96** — Connolly, Komlo, Goldberg & Wood, RFC 9591, *The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures*, IRTF, June 2024. https://www.rfc-editor.org/rfc/rfc9591.html. Primary; opened. Two-round signing; key generation out of scope (trusted dealer in Appendix C); FROST(secp256k1, SHA-256) ciphersuite in §6.5.

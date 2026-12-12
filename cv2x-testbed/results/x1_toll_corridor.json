@@ -1,7 +1,13 @@
 {
+<<<<<<< HEAD
   "generated_at": "2026-12-12T02:43:36+00:00",
   "python_version": "3.13.18",
   "commit": "fe6b63e2a0da4e9112512a9a4174421956c7a62d",
+=======
+  "generated_at": "2026-12-12T02:40:05+00:00",
+  "python_version": "3.13.18",
+  "commit": "b43d98974e2f7e72390c2fa47a1c98abee78bb5e",
+>>>>>>> origin/claude/cvin-research-improvements-559o01
   "code_dirty": false,
   "tree_dirty": false,
   "scope": "cv2x-testbed/scenarios/toll_corridor.py",
@@ -17,7 +23,11 @@
       "suspended-5": "vp_invalid",
       "revoked-6": "onchain_code_7"
     },
+<<<<<<< HEAD
     "read_ms_median": 59.399,
+=======
+    "read_ms_median": 17.994,
+>>>>>>> origin/claude/cvin-research-improvements-559o01
     "revenue_cusd": 12.75,
     "identifiers_exposed": {
       "ev-1": [
@@ -69,9 +79,15 @@
   },
   "reconciled_revenue_cusd": 24.25,
   "gas": {
+<<<<<<< HEAD
     "settleBatch": 296851,
     "settle_per_ticket": 74213,
     "sponsor_addDelegateSigned_total": 596724,
+=======
+    "settleBatch": 296779,
+    "settle_per_ticket": 74195,
+    "sponsor_addDelegateSigned_total": 596700,
+>>>>>>> origin/claude/cvin-research-improvements-559o01
     "escrow_deposit_total": 402738
   }
 }
