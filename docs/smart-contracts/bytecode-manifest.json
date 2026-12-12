@@ -180,8 +180,8 @@
   "abi": "f11065187e1b81a9b252be7294bd05c8c03eb64c1dc50bdf6c60f13a96fd0d41"
  },
  "contracts/Scenarios/CVINTollCorridorZK.sol:CVINTollCorridorZK": {
-  "creation": "8970bbb5f444d0d78fbf1bd2958176d80b66b67d6963a251d55e3612574ed928",
-  "runtime": "d0db384a0545552637b2d9bb325ded6333ab34d398c2268193d9fe64ec9b8f54",
+  "creation": "54f88f7cdf1c036aa57336b4bdb8713c43d32aecacee5c8890b4f0e195320a76",
+  "runtime": "4848f070a3604633fecb83197b5461df64535980882e3a5724a078234c4dc385",
   "abi": "ad5b1a91a66636a30b274546b8a7ba05e2c4d678512a1f4b267366831e08b282"
  },
  "contracts/Scenarios/CVINTrustRegistry.sol:CVINTrustRegistry": {
