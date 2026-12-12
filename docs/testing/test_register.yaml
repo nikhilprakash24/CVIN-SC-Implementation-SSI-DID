@@ -22,7 +22,7 @@ counts:
   py:I:asserted: 17
   py:L:asserted: 2
   py:N:asserted: 85
-  py:S:asserted: 1
+  py:S:asserted: 2
   py:W:asserted: 1
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
@@ -8688,6 +8688,17 @@ tests:
   title: unsorted arrivals are refused
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op file:test_cav_queue
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-S-407dccbf
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: S
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_queue.py:115
+  title: 'recheck sweep verdicts pass on a well behaved sweep and each fires on its violation — Amendment A4: K-1 (exposure below k), K-2 (ratio does not fall as k grows), K-3 (some k keeps'
+  mapped_by: class title:scale|scaling|O\(1\)|grows|history length|slope; op file:test_cav_queue
   source: docs/testing/unit_rules.yaml
 - id: TC-pipeline-pipeline-stats-S-550699f0
   layer: py
