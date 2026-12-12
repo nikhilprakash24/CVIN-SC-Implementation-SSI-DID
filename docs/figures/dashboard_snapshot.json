@@ -4,9 +4,9 @@
     "source": {
       "path": "docs/MEASUREMENT_CONDITIONS.md"
     },
-    "rows": 68,
+    "rows": 69,
     "by_status": {
-      "V": 51,
+      "V": 52,
       "S": 10,
       "E": 7
     }
@@ -2003,6 +2003,12 @@
       "status": "V",
       "claim": "(CAV scenario suite) H-6b, the re-test of #65's H-6 as worded, with a per-receiver record on the unchanged engine (C1 platoon, no re-check, 30 seeds): of 157 role-layer and 180 vehicle-layer receivers that accepted the m…",
       "tag": "M0, real SUMO 1.28.0, real identity crypto, ideal radio; counts only"
+    },
+    "69": {
+      "row": 69,
+      "status": "V",
+      "claim": "(CAV scenario suite, re-check sweep) Revocation re-check every k messages, k = 1, 3, 10, 30 and never, platoon (C1) and congested grid (C6), 20 seeds, ratios paired by seed to the run with no re-check. Exposure (C1, wors…",
+      "tag": "M0, real SUMO 1.28.0 (libsumo), real identity crypto, ideal radio; Intel Xeon 2.10 GHz × 4, shared; one run at a time; thresholds fixed first in `docs/cav-scenarios/PREREGISTRATION.md` amendment A4"
     }
   }
 }

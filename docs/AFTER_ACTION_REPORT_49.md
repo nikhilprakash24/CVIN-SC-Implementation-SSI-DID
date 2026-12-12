@@ -1,44 +1,53 @@
-# After-Action Report 49 — TDP Runbook Phase 1 and 3 for the CAV Scenario Suite (register #63 to #68)
+# After-Action Report 49 — The Presentation and Hand-off Pack of 2026-12-06
 
 **Author:** Nikhil Prakash (MASc, UBC ECE)
-**Opened:** 2026-12-12, on a branch from the default branch (`172a99b`, after PR #24 and #33); report 48 was the last.
-Closed at the end of this pass.
-**Brief (the author, 2026-12-12):** merged, continue.
+**Opened and closed:** 2026-12-06. **Brief (the author):** a full presentation of this line of work across several
+outputs: everything useful that was generated and the parts of the repository to check out; an executive summary
+with a guided tour; a further-steps document; a document of decisions, needs and input wanted; the integration with
+the corpus (code, written work, thesis); and a hand-off dossier to the other work thrusts.
+**Plan, pushed before the work:** `docs/handoff/pack_2026-12-06/PLAN.md` (`e38a367`).
+**Claim:** documents only. No producer of record is re-run, no result of record changes, no register row is added,
+and nothing under `docs/thesis/` is edited.
 
-## 1. What a fresh look shows
-PR #25 merged on 2026-12-04; the trunk and the default branch are one history, and the work since (reports 44 to 48)
-is on the default branch. The package's four guards are green there. The register has 68 rows; six V rows are cited by
-no requirement (#63 to #68, the CAV scenario suite: six connected-vehicle applications on real SUMO traffic, with
-pre-registered H-1 to H-10 and H-6b). That is runbook phase 1's trigger. The suite also changes a fact the package
-states in several places: "no SUMO run of record" is no longer true for the message path (though rows #27, #44 to
-#48 keep their mock mobility), which is phase 3's trigger for risk R-02 and the TRL row of P0.
+## 1. Relation to other work (guide rule 1.3.6)
 
-## 2. Plan
-| Step | Work | Gate |
-|---|---|---|
-| C1 | Phase 1: a group CAV in `requirements.yaml`, one shall-statement per pre-registered hypothesis family (#63 to #68), verdicts read from `cv2x-testbed/cav/results/verdicts.json`, each row's limit carried (ideal radio, shared host, H-2 and H-6 FAIL as they fell) | `make_vcrm.py --check`; no V row uncited except the eight history and snapshot rows |
-| C2 | Phase 3: R-02 re-rated (real SUMO for the CAV suite; the Phase 1 rows keep mock mobility); TDP-001's P0 readiness row; TDP-007's limits; DWG-001's P0 text; every "no SUMO run of record" sentence in the package made exact | stale check; `make_blueprints.py --check`; probe |
-| R | Records; push; pull request to the default branch; CI read and recorded | CI green |
+Since report 48: PR #33 put the integration work on the default branch (`a9f1f8e`, 24 check runs green) and PR #34
+put the same content on the workspace branch (`86b1577`, head unchanged at `4df5120` when merged). This branch was
+level with the default branch when the pack was started. The pack adds one folder and edits no existing document
+except `docs/INDEX.md`.
 
-**Defaults.** C1-a: the CAV rows enter as a group of their own, not folded into RTV or SEC, because their condition
-(real SUMO, ideal radio) differs from every other message-path row. C2-a: the TRL of P0 rises only to the level the
-rows support (a laboratory run of real traffic; still no radio).
+## 2. What was written
 
-## 3. Execution log
-- 2026-12-12 — report opened on branch `claude/tdp-cav-rows-phase1`.
-- **C1.** Group CAV, ten requirements, one per pre-registered hypothesis family (H-1 to H-10; H-6 with its re-test
-  H-6b), each verdict read from `verdicts.json` and reported as it fell: H-2 FAIL (SSI headroom 8.5 in the congested
-  grid) and H-6 FAIL as worded, with H-6b PASS beside it. 54 requirements: 53 VERIFIED, 1 PARTIAL (D64). The uncited
-  V rows are the eight history and snapshot rows only. One slip of mine repeated from day one: unquoted colons in
-  YAML limit values; quoted.
-- **C2.** R-02's trigger fired (a SUMO run of record exists for the CAV suite); re-rated from high to moderate with
-  the reason that every row is still a computational share with no channel. TDP-001's P0 readiness rises from 2 to 3
-  with the ideal radio named as the condition that withholds 4. TDP-007's limit, DWG-001's P0 row and note 2 now say
-  which rows keep mock mobility (#27, #44 to #48) and which run real SUMO (#63 to #68). Drawings at Rev C.
-- **R.** Records in TDP-000 (Rev C), the runbook, TDP-PLAN, the handback, the manifest.
+| Document | Purpose |
+|---|---|
+| `docs/handoff/pack_2026-12-06/README.md` | entry page and state on 2026-12-06 |
+| `01_EXECUTIVE_SUMMARY_AND_TOUR.md` | the summary, the verdict table, five leading points, limits, a 40-minute tour |
+| `02_FULL_PRESENTATION.md` | every output of the line of work, the commands, the pull requests, the wider repository |
+| `03_FURTHER_STEPS.md` | steps that follow, steps that extend the suite, a suggested order, what not to do |
+| `04_DECISIONS_AND_INPUT.md` | decisions owed, open pull requests, needs, input wanted |
+| `05_INTEGRATION_WITH_THE_CORPUS.md` | joins to code, the evidence engine, the written record and the thesis; where there is no join |
+| `06_HANDOFF_DOSSIER.md` | one section for each neighbouring thrust |
+| `build_pages.py` | the seven documents as linked pages for a private published page set |
 
-## 4. Closing
-C1, C2 and R delivered. CI on the pull request: recorded in the "Report 49 closed" commit.
+Every number in the pack is copied from the atlas, the register (#63 to #68) or a dated file named beside it. The
+pack states no figure that those files do not.
 
-**Next:** the author merges the pull request; phase 1 fires again when D64 is fixed; the chapter 3 work (TDP-010) still
-waits on the decision sheet.
+## 3. Facts checked while writing
+
+The suite's test count (10 and 11, so 21); the engine's trace attribute; the location of the run-identity files
+(`tools/run_identity/`); blueprint revision D; the two absence markers that remain in chapter 2 (§2.2 and §2.4.4).
+
+## 4. Not done
+
+No slide deck was made. The hub was not touched: its pull request #1 stays open for the author's ruling. The pack
+was not offered to the hub as an import; that is the author's to ask for. The published pages are private, because
+N-23 is open.
+
+## 5. Checks
+
+`tools/prepush_check.sh` passes. The pages were built and looked at in light and dark at desktop and phone width.
+
+## 6. Open for the author
+
+Document 4 of the pack is the list. In short: CAV-1, D-1, N-23, CAV-2, CAV-3, the hub's pull request #1, and pull
+requests #13, #22, #23, #24, #29 and #30.

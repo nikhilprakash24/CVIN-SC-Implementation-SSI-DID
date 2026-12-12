@@ -1,7 +1,7 @@
 # TDP-000 — Technical Data Package: Index and Conventions
 
 **Author:** Nikhil Prakash (MASc, UBC ECE)
-**Written:** 2026-10-15 (after-action report 20). **Revision:** C (2026-12-12, report 49: the CAV scenario suite in the specification, R-02 re-rated, P0 readiness, drawings Rev C). Previous: B (2026-10-31, report 39).
+**Written:** 2026-10-15 (after-action report 20). **Revision:** C (2026-12-12, report 52: the CAV scenario suite in the specification, R-02 re-rated, P0 readiness, drawings Rev C). Previous: B (2026-10-31, report 39).
 **Binds:** `docs/STYLE_AND_RIGOUR_GUIDE.md` (numbers, claims, process). **Supersedes:** nothing; this is the first issue.
 **Relation to the thesis documents:** a second reading of the same evidence, in the register of an engineering
 technical data package. The thesis documents (`docs/thesis/`, `COMPOSITION.md`) argue; this package specifies,
