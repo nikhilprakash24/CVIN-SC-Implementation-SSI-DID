@@ -1,0 +1,47 @@
+# P12 / WP 5.3: Foundry stateful invariant fuzzing. Separate from Hardhat (opt-in).
+# Contracts under test are compiled from ../contracts with the same settings as
+# hardhat.config.js (solc 0.8.24, optimizer 200, viaIR, cancun). See README.md here.
+[profile.default]
+src = "test"
+test = "test"
+out = "out"
+cache_path = "cache"
+libs = ["lib", "../node_modules"]
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+evm_version = "cancun"
+allow_paths = ["../contracts", "../node_modules"]
+# afterInvariant() appends per-run effectiveness counters (non-vacuity evidence) under stats/.
+fs_permissions = [{ access = "read-write", path = "./stats" }]
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/=../node_modules/@openzeppelin/",
+  "cvin/=../contracts/",
+]
+
+[fuzz]
+runs = 1000
+seed = "0x5eed"
+
+[invariant]
+runs = 256
+depth = 64
+fail_on_revert = false
+seed = "0x5eed"
+
+# Larger campaign used for the P5.3 results note.
+[profile.deep.invariant]
+runs = 2000
+depth = 128
+fail_on_revert = false
+seed = "0x5eed"
+
+
+# Small campaign for the CI job (.github/workflows/test-contracts.yml, foundry-invariants).
+[profile.ci.invariant]
+runs = 64
+depth = 64
+fail_on_revert = false
+seed = "0x5eed"

@@ -6,6 +6,7 @@ counts:
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
   L2u:A:asserted: 74
+  L2u:D:asserted: 2
   L2u:F:asserted: 157
   L2u:G:asserted: 49
   L2u:L:asserted: 2
@@ -26,6 +27,28 @@ counts:
   py:S:asserted: 2
   py:W:asserted: 1
 tests:
+- id: TC-assurance-p12-U5-D-1f9368ba
+  layer: L2u
+  sut: assurance-p12
+  op: U5
+  class: D
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Invariants.test.js:40
+  title: corridor conservation, nonce single-use and authority-only sweep hold over 60 random steps (seed ${seed})
+  mapped_by: class title:determinis|byte-identical|\bseed|artifact|provenance|snapshot|\bstamp; op title:\bnonce\b
+  source: docs/testing/unit_rules.yaml
+- id: TC-assurance-p12-misc-D-64871e3e
+  layer: L2u
+  sut: assurance-p12
+  op: misc
+  class: D
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/Invariants.test.js:127
+  title: hardened recovery never executes before readyAt or below threshold over 40 random steps (seed 0x5eed)
+  mapped_by: class title:determinis|byte-identical|\bseed|artifact|provenance|snapshot|\bstamp; op title:toll|royalt|interface|name and symbol|changed block|execute|payment
+  source: docs/testing/unit_rules.yaml
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
   sut: baseline-centralized
