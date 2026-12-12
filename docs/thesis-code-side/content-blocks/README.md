@@ -37,6 +37,13 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 | CB-AUTH-1-contributions-in-own-words | author-input | Ch. 1 §1.4 | open | `CB-AUTH-1-contributions-in-own-words.md` |
 | CB-AUTH-2-cvin-2020-lineage | author-input | Ch. 1, Ch. 2 | open | `CB-AUTH-2-cvin-2020-lineage.md` |
 | CB-AUTH-3-attribution-statement | author-input | front matter | open | `CB-AUTH-3-attribution-statement.md` |
+| CB-05-2-re-composed-scenarios | continued | Ch. 5 (new section after §5.4) | stub | `CB-05-2-re-composed-scenarios.md` |
+| CB-06-2-re-composition-findings | continued | Ch. 6 (new section) | stub | `CB-06-2-re-composition-findings.md` |
+| CB-APP-G-re-results-index | appendix | App. A | stub | `CB-APP-G-re-results-index.md` |
+| CB-PAPER-3-re-unlinkable-tolling | paper-cut | Ch. 5, 6 | stub | `CB-PAPER-3-re-unlinkable-tolling.md` |
+| CB-PAPER-4-re-zk-ubi | paper-cut | Ch. 7 future work | stub | `CB-PAPER-4-re-zk-ubi.md` |
+| CB-PAPER-5-re-split-brain-revocation | paper-cut | Ch. 6 | stub | `CB-PAPER-5-re-split-brain-revocation.md` |
+| CB-AUTH-4-re-scope-and-hypotheses | author-input | Ch. 1 §1.3, Ch. 3 | open | `CB-AUTH-4-re-scope-and-hypotheses.md` |
 
 ## 3. Author slots, gathered
 
