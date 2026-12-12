@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>BP-404 — One guarantee, many assets</title>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#5c78ad" stroke-width="0.35" opacity="0.55"/></pattern><pattern id="grid2" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M 200 0 L 0 0 0 200" fill="none" stroke="#5c78ad" stroke-width="0.7" opacity="0.6"/></pattern></defs>
+<rect width="1600" height="1000" fill="#0b2a5b"/>
+<rect x="46" y="46" width="1508" height="908" fill="url(#grid)"/>
+<rect x="46" y="46" width="1508" height="908" fill="url(#grid2)"/>
+<rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f2f6ff" stroke-width="2.6"/>
+<rect x="46" y="46" width="1508" height="908" fill="none" stroke="#f2f6ff" stroke-width="1.2"/>
+<text x="140.25" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">8</text>
+<text x="140.25" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">8</text>
+<text x="328.75" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">7</text>
+<text x="328.75" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">7</text>
+<line x1="234.5" y1="28" x2="234.5" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="234.5" y1="954" x2="234.5" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="517.25" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">6</text>
+<text x="517.25" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">6</text>
+<line x1="423.0" y1="28" x2="423.0" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="423.0" y1="954" x2="423.0" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="705.75" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">5</text>
+<text x="705.75" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">5</text>
+<line x1="611.5" y1="28" x2="611.5" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="611.5" y1="954" x2="611.5" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="894.25" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">4</text>
+<text x="894.25" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">4</text>
+<line x1="800.0" y1="28" x2="800.0" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="800.0" y1="954" x2="800.0" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="1082.75" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">3</text>
+<text x="1082.75" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">3</text>
+<line x1="988.5" y1="28" x2="988.5" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="988.5" y1="954" x2="988.5" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="1271.25" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">2</text>
+<text x="1271.25" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">2</text>
+<line x1="1177.0" y1="28" x2="1177.0" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1177.0" y1="954" x2="1177.0" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="1459.75" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">1</text>
+<text x="1459.75" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">1</text>
+<line x1="1365.5" y1="28" x2="1365.5" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1365.5" y1="954" x2="1365.5" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="125.66666666666667" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">A</text>
+<text x="1563" y="125.66666666666667" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">A</text>
+<text x="37" y="277.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">B</text>
+<text x="1563" y="277.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">B</text>
+<line x1="28" y1="197.33333333333334" x2="46" y2="197.33333333333334" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="197.33333333333334" x2="1572" y2="197.33333333333334" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="428.33333333333337" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">C</text>
+<text x="1563" y="428.33333333333337" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">C</text>
+<line x1="28" y1="348.6666666666667" x2="46" y2="348.6666666666667" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="348.6666666666667" x2="1572" y2="348.6666666666667" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="579.6666666666667" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">D</text>
+<text x="1563" y="579.6666666666667" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">D</text>
+<line x1="28" y1="500.0" x2="46" y2="500.0" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="500.0" x2="1572" y2="500.0" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="731.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">E</text>
+<text x="1563" y="731.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">E</text>
+<line x1="28" y1="651.3333333333334" x2="46" y2="651.3333333333334" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="651.3333333333334" x2="1572" y2="651.3333333333334" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="882.3333333333334" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">F</text>
+<text x="1563" y="882.3333333333334" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">F</text>
+<line x1="28" y1="802.6666666666667" x2="46" y2="802.6666666666667" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="802.6666666666667" x2="1572" y2="802.6666666666667" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="800.0" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="middle" letter-spacing="3">UNCLASSIFIED // THESIS RESEARCH — MEASURED</text>
+<text x="800.0" y="990" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="middle" letter-spacing="3">UNCLASSIFIED // THESIS RESEARCH — MEASURED</text>
+<text x="28" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" letter-spacing="2">CVIN-SSI PROGRAMME</text>
+<text x="1572" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="end" letter-spacing="2">BP-404  REV A</text>
+<rect x="390" y="222" width="640" height="388" rx="0" fill="#071d41" stroke="#ffd166" stroke-width="2.6" opacity="1.0"/>
+<text x="710.0" y="214" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#ffd166" text-anchor="middle" font-weight="bold" opacity="1.0" letter-spacing="1">SHARED LEDGER MACHINERY — L1 · L2 · L3 (inherited, T1)</text>
+<line x1="503.3333333333333" y1="230" x2="503.3333333333333" y2="600" stroke="#5c78ad" stroke-width="0.8" opacity="1.0" stroke-dasharray="4,4"/>
+<text x="451.6666666666667" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">sign</text>
+<text x="451.6666666666667" y="637" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">(secp256k1)</text>
+<line x1="606.6666666666666" y1="230" x2="606.6666666666666" y2="600" stroke="#5c78ad" stroke-width="0.8" opacity="1.0" stroke-dasharray="4,4"/>
+<text x="555.0" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">chainId +</text>
+<text x="555.0" y="637" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">nonce</text>
+<line x1="710.0" y1="230" x2="710.0" y2="600" stroke="#5c78ad" stroke-width="0.8" opacity="1.0" stroke-dasharray="4,4"/>
+<text x="658.3333333333333" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">mempool /</text>
+<text x="658.3333333333333" y="637" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">gossip</text>
+<line x1="813.3333333333334" y1="230" x2="813.3333333333334" y2="600" stroke="#5c78ad" stroke-width="0.8" opacity="1.0" stroke-dasharray="4,4"/>
+<text x="761.6666666666666" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">ordered (L2)</text>
+<line x1="916.6666666666666" y1="230" x2="916.6666666666666" y2="600" stroke="#5c78ad" stroke-width="0.8" opacity="1.0" stroke-dasharray="4,4"/>
+<text x="864.9999999999999" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">executed</text>
+<text x="864.9999999999999" y="637" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">(EVM)</text>
+<text x="968.3333333333333" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">finalized</text>
+<rect x="70" y="236" width="300" height="76" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<text x="80" y="260" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">ETH TRANSFER</text>
+<text x="80" y="280" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">value, native</text>
+<line x1="370" y1="274.0" x2="390" y2="274.0" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<polygon points="382.7495377037068,277.3809460939256 390,274.0 382.7495377037068,270.6190539060744" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.4"/>
+<circle cx="451.6666666666667" cy="274.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="555.0" cy="274.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="658.3333333333333" cy="274.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="761.6666666666666" cy="274.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="864.9999999999999" cy="274.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="968.3333333333333" cy="274.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<line x1="451.6666666666667" y1="274.0" x2="968.3333333333334" y2="274.0" stroke="#f2f6ff" stroke-width="1.2" opacity="1.0"/>
+<line x1="1030" y1="274.0" x2="1060" y2="274.0" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<polygon points="1052.749537703707,277.3809460939256 1060,274.0 1052.749537703707,270.6190539060744" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.4"/>
+<rect x="1060" y="236" width="490" height="76" rx="0" fill="none" stroke="#ff7b7b" stroke-width="1.8" opacity="1.0" stroke-dasharray="6,4"/>
+<text x="1070" y="256" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">APPLICATION BARRIERS (not inherited)</text>
+<text x="1070" y="274" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">balance ≥ amount + gas · account nonce</text>
+<text x="1540" y="304" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="end" font-weight="normal" opacity="1.0">owned by: protocol rule, no contract</text>
+<rect x="70" y="328" width="300" height="76" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<text x="80" y="352" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">STABLECOIN (ERC-20)</text>
+<text x="80" y="372" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">value, contract</text>
+<line x1="370" y1="366.0" x2="390" y2="366.0" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<polygon points="382.7495377037068,369.3809460939256 390,366.0 382.7495377037068,362.6190539060744" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.4"/>
+<circle cx="451.6666666666667" cy="366.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="555.0" cy="366.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="658.3333333333333" cy="366.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="761.6666666666666" cy="366.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="864.9999999999999" cy="366.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="968.3333333333333" cy="366.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<line x1="451.6666666666667" y1="366.0" x2="968.3333333333334" y2="366.0" stroke="#f2f6ff" stroke-width="1.2" opacity="1.0"/>
+<line x1="1030" y1="366.0" x2="1060" y2="366.0" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<polygon points="1052.749537703707,369.3809460939256 1060,366.0 1052.749537703707,362.6190539060744" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.4"/>
+<rect x="1060" y="328" width="490" height="76" rx="0" fill="none" stroke="#ff7b7b" stroke-width="1.8" opacity="1.0" stroke-dasharray="6,4"/>
+<text x="1070" y="348" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">APPLICATION BARRIERS (not inherited)</text>
+<text x="1070" y="366" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">token contract: balance / allowance / pause / blocklist</text>
+<text x="1540" y="396" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="end" font-weight="normal" opacity="1.0">owned by: the issuer&#x27;s contract code</text>
+<rect x="70" y="420" width="300" height="76" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<text x="80" y="444" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">GOVERNANCE VOTE</text>
+<text x="80" y="464" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">control, contract</text>
+<line x1="370" y1="458.0" x2="390" y2="458.0" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<polygon points="382.7495377037068,461.3809460939256 390,458.0 382.7495377037068,454.6190539060744" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.4"/>
+<circle cx="451.6666666666667" cy="458.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="555.0" cy="458.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="658.3333333333333" cy="458.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="761.6666666666666" cy="458.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="864.9999999999999" cy="458.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="968.3333333333333" cy="458.0" r="5" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6"/>
+<line x1="451.6666666666667" y1="458.0" x2="968.3333333333334" y2="458.0" stroke="#f2f6ff" stroke-width="1.2" opacity="1.0"/>
+<line x1="1030" y1="458.0" x2="1060" y2="458.0" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<polygon points="1052.749537703707,461.3809460939256 1060,458.0 1052.749537703707,454.6190539060744" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.4"/>
+<rect x="1060" y="420" width="490" height="76" rx="0" fill="none" stroke="#ff7b7b" stroke-width="1.8" opacity="1.0" stroke-dasharray="6,4"/>
+<text x="1070" y="440" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">APPLICATION BARRIERS (not inherited)</text>
+<text x="1070" y="458" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">proposal state · quorum · voting power snapshot · timelock</text>
+<text x="1540" y="488" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="end" font-weight="normal" opacity="1.0">owned by: the DAO&#x27;s contract code</text>
+<rect x="70" y="512" width="300" height="76" rx="0" fill="none" stroke="#9be7a5" stroke-width="2.2" opacity="1.0"/>
+<text x="80" y="536" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#9be7a5" text-anchor="start" font-weight="bold" opacity="1.0">VEHICLE IDENTITY OP</text>
+<text x="80" y="556" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">identity, contract</text>
+<line x1="370" y1="550.0" x2="390" y2="550.0" stroke="#9be7a5" stroke-width="1.6" opacity="1.0"/>
+<polygon points="382.7495377037068,553.3809460939256 390,550.0 382.7495377037068,546.6190539060744" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.4"/>
+<circle cx="451.6666666666667" cy="550.0" r="5" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.6"/>
+<circle cx="555.0" cy="550.0" r="5" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.6"/>
+<circle cx="658.3333333333333" cy="550.0" r="5" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.6"/>
+<circle cx="761.6666666666666" cy="550.0" r="5" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.6"/>
+<circle cx="864.9999999999999" cy="550.0" r="5" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.6"/>
+<circle cx="968.3333333333333" cy="550.0" r="5" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.6"/>
+<line x1="451.6666666666667" y1="550.0" x2="968.3333333333334" y2="550.0" stroke="#9be7a5" stroke-width="1.2" opacity="1.0"/>
+<line x1="1030" y1="550.0" x2="1060" y2="550.0" stroke="#9be7a5" stroke-width="1.6" opacity="1.0"/>
+<polygon points="1052.749537703707,553.3809460939256 1060,550.0 1052.749537703707,546.6190539060744" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.4"/>
+<rect x="1060" y="512" width="490" height="76" rx="0" fill="none" stroke="#9be7a5" stroke-width="1.8" opacity="1.0" stroke-dasharray="6,4"/>
+<text x="1070" y="532" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">APPLICATION BARRIERS (not inherited)</text>
+<text x="1070" y="550" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">onlyOwner / role gate · claim digest · sticky revoke · VP</text>
+<text x="1070" y="563" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">challenge</text>
+<text x="1540" y="580" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="end" font-weight="normal" opacity="1.0">owned by: this thesis (BP-403, BP-405)</text>
+<text x="70" y="654" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">PARAMETERS — WHAT THIS MACHINERY ALREADY CARRIES ON ETHEREUM L1 (dated, not results)</text>
+<line x1="70" y1="659" x2="784.0" y2="659" stroke="#ffd166" stroke-width="0.9" opacity="1.0"/>
+<rect x="70" y="668" width="1010" height="21" rx="0" fill="#071d41" stroke="#b9c9e8" stroke-width="1.0" opacity="1.0"/>
+<text x="76" y="683" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">QUANTITY</text>
+<text x="366" y="683" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">VALUE (param)</text>
+<text x="516" y="683" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">AS OF</text>
+<text x="626" y="683" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">SOURCE</text>
+<rect x="70" y="689" width="1010" height="21" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="76" y="704" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">stablecoins issued on Ethereum</text>
+<text x="366" y="704" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">≈ $129 B</text>
+<text x="516" y="704" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-11</text>
+<text x="626" y="704" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">DefiLlama, Ethereum chain page (defillama.com/chain/ethereum)</text>
+<rect x="70" y="710" width="1010" height="21" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="76" y="725" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">DeFi total value locked on Ethereum</text>
+<text x="366" y="725" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">≈ $31.7 B</text>
+<text x="516" y="725" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-11</text>
+<text x="626" y="725" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">DefiLlama, Ethereum chain page (defillama.com/chain/ethereum)</text>
+<rect x="70" y="731" width="1010" height="21" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="76" y="746" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ETH market capitalisation</text>
+<text x="366" y="746" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">≈ $178 B</text>
+<text x="516" y="746" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-12</text>
+<text x="626" y="746" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">MetaMask ETH price page (metamask.com/price/ethereum)</text>
+<line x1="360" y1="668" x2="360" y2="752" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<line x1="510" y1="668" x2="510" y2="752" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<line x1="620" y1="668" x2="620" y2="752" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="70" y="770" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">Read as: assets valued in the hundreds of billions of dollars already pass through these six stages (the figures overlap:</text>
+<text x="70" y="785" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">TVL includes some stablecoins, so do not add them). A vehicle identity op takes the same six; only the right-hand column differs.</text>
+<rect x="46" y="46" width="1060" height="116" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.4" opacity="0.95"/>
+<text x="54" y="60" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="2">GENERAL NOTES</text>
+<line x1="46" y1="66" x2="1106" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="54" y="80" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1. The middle block is shared, not copied: the same keys, mempool, validators, EVM and finality carry all four rows. The ledger cannot tell an identity</text>
+<text x="54" y="94" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   operation from a payment (BP-402).</text>
+<text x="54" y="108" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2. The right-hand column is NOT shared. Every contract-borne asset adds its own barriers in its own code, and a bug there is executed faithfully by the most</text>
+<text x="54" y="122" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   secure ledger. For identity, that column is what this thesis measures.</text>
+<text x="54" y="136" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">3. Dollar figures are dated PARAMETERS from public aggregators (params.json), shown to size the claim &#x27;the same machinery already secures this much&#x27;. They</text>
+<text x="54" y="150" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   are not results, they move daily, and they do not mean any one record is protected by that sum (SECURITY_GUARANTEE_INHERITANCE §4).</text>
+<rect x="1134" y="46" width="420" height="56" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<text x="1142" y="60" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="2">REVISIONS</text>
+<line x1="1134" y1="66" x2="1554" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1142" y="79" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">REV</text>
+<text x="1184" y="79" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">DESCRIPTION</text>
+<text x="1464" y="79" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">DATE</text>
+<text x="1142" y="97" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">A</text>
+<text x="1184" y="97" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">INITIAL RELEASE (PLAN 2 P7)</text>
+<text x="1464" y="97" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-12</text>
+<line x1="1178" y1="66" x2="1178" y2="102" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<line x1="1458" y1="66" x2="1458" y2="102" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+
+<rect x="1034" y="769" width="520" height="61" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.0" opacity="0.95"/>
+<text x="1042" y="782" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="1">REFERENCE DOCUMENTS / SOURCE OF TRUTH</text>
+<text x="1042" y="797" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">docs/blueprints/SECURITY_GUARANTEE_INHERITANCE.md · BP-402 (inheritance ladder) · BP-701/702 (what T1 rests on)</text>
+<text x="1042" y="810" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">docs/blueprints/params.json — dated parameters and their sources</text>
+<text x="1042" y="823" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">ethereum.org/developers/docs/transactions/ · eips.ethereum.org/EIPS/eip-155 · eip-1559</text>
+<rect x="1034" y="836" width="520" height="118" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="2.0" opacity="1.0"/>
+<line x1="1034" y1="866" x2="1554" y2="866" stroke="#f2f6ff" stroke-width="1.0" opacity="1.0"/>
+<line x1="1034" y1="914" x2="1554" y2="914" stroke="#f2f6ff" stroke-width="1.0" opacity="1.0"/>
+<line x1="1334" y1="836" x2="1334" y2="866" stroke="#f2f6ff" stroke-width="1.0" opacity="1.0"/>
+<text x="1042" y="848" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">PROGRAMME</text>
+<text x="1042" y="861" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">CVIN-SSI PROGRAMME</text>
+<text x="1342" y="848" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DRAWING NO.</text>
+<text x="1342" y="861" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">BP-404</text>
+<text x="1042" y="878" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">TITLE</text>
+<text x="1042" y="894" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">ONE GUARANTEE, MANY ASSETS</text>
+<text x="1042" y="908" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">A value transfer, a stablecoin transfer, a governance vote and a vehicle identity operati…</text>
+<text x="1040" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DRAWN</text>
+<text x="1040" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">N. PRAKASH</text>
+<line x1="1144" y1="914" x2="1144" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1150" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">CHECKED</text>
+<text x="1150" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">MEASUREMENT_CONDITIONS.md</text>
+<line x1="1314" y1="914" x2="1314" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1320" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">APPROVED</text>
+<text x="1320" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">—</text>
+<line x1="1384" y1="914" x2="1384" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1390" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DATE</text>
+<text x="1390" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-12</text>
+<line x1="1464" y1="914" x2="1464" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1470" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SCALE</text>
+<text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
+<line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">39 OF 46</text>
+<line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+</svg>

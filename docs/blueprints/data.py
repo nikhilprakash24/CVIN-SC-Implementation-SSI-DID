@@ -29,6 +29,9 @@ Not data-bound, by design (listed so the exemption is explicit):
     BASIC_ID_SET_EXTENSION.md section 2.2; structural, not measured.
   * Per-suite test counts on BP-202/BP-601 (28, 32 + 6, 12/12) and contract
     counts (16 contracts): descriptive inventory, not results of record.
+  * Dated external parameters on BP-404 (stablecoins, TVL, market cap): read
+    from params.json with their date and source; they are not results and are
+    deliberately outside the lock.
   * Illustrative values: the block numbers in BP-103's linked-list detail and
     the non-total segments of BP-102's transaction anatomy (marked E).
 """

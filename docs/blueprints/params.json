@@ -1,0 +1,6 @@
+{
+ "_comment": "Dated external PARAMETERS for BP-404. Not thesis results, not in data.lock.json, never cited as measurements. Refresh with a new date and source; aggregator figures differ by source and by hour.",
+ "eth_stablecoins_usd_bn": {"value": 128.7, "as_of": "2026-12-11", "source": "DefiLlama, Ethereum chain page (defillama.com/chain/ethereum)"},
+ "eth_defi_tvl_usd_bn": {"value": 31.7, "as_of": "2026-12-11", "source": "DefiLlama, Ethereum chain page (defillama.com/chain/ethereum)"},
+ "eth_market_cap_usd_bn": {"value": 178, "as_of": "2026-12-12", "source": "MetaMask ETH price page (metamask.com/price/ethereum); other feeds that week ranged ~174-181"}
+}
