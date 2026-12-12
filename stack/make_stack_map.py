@@ -29,6 +29,33 @@ TOP_Y = 92
 TITLE_H = 118
 
 
+SECTIONS = ["## 1. What it is", "## 2. Why it is secure", "## 3. Why it is needed", "## 4. Why this choice",
+            "## 5. The standard build and its consequences", "## 6. Our build against the standard", "## 7. Detail",
+            "## 8. Runs and reporting", "## 9. Running it yourself, with other settings", "## 10. Open items"]
+
+
+def check_dossier(c):
+    """A dossier that exists must carry the template's ten sections, in order, and open with its id (plan §4)."""
+    p = ROOT / c["dossier"]["path"]
+    if not p.exists():
+        return []
+    text = p.read_text()
+    bad = []
+    if not text.startswith(f"# {c['id']} "):
+        bad.append((c["id"], "dossier", "first line must be '# <id> — <name>'"))
+    lines = text.splitlines()
+    pos = -1
+    for h in SECTIONS:
+        i = next((n for n, ln in enumerate(lines) if ln.strip() == h), -1)
+        if i < 0:
+            bad.append((c["id"], "dossier", f"missing section '{h}'"))
+        elif i < pos:
+            bad.append((c["id"], "dossier", f"section out of order '{h}'"))
+        else:
+            pos = i
+    return bad
+
+
 def load():
     m = yaml.safe_load(MODEL.read_text())
     missing = []
@@ -37,6 +64,7 @@ def load():
             for p in c.get(k, []):
                 if not (ROOT / p).exists():
                     missing.append((c["id"], k, p))
+        missing += check_dossier(c)
     return m, missing
 
 
