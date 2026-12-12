@@ -17,13 +17,13 @@ counts:
   SSI:F:pass: 355
   SSI:F:skipped: 58
   demo:F:pass: 92
-  py:A:asserted: 62
-  py:D:asserted: 22
-  py:F:asserted: 170
+  py:A:asserted: 66
+  py:D:asserted: 23
+  py:F:asserted: 180
   py:G:asserted: 4
   py:I:asserted: 17
   py:L:asserted: 3
-  py:N:asserted: 112
+  py:N:asserted: 113
   py:S:asserted: 2
   py:W:asserted: 2
 tests:
@@ -8281,6 +8281,183 @@ tests:
   title: rejects a proof presented against a different root (another vehicle's anchor)
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-M3-F-fbe716ec
+  layer: py
+  sut: moonshot-m9
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:51
+  title: mldsa signature is bound to key and message
+  mapped_by: class default; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-R3-A-1600710b
+  layer: py
+  sut: moonshot-m9
+  op: R3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:138
+  title: genuine history still verifies after the attack
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:resolve|DID document|resolution|getKeys|history|query|queries|enumerat|aggregat
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-R3-F-5ffb8aa4
+  layer: py
+  sut: moonshot-m9
+  op: R3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:79
+  title: history shape
+  mapped_by: class default; op title:resolve|DID document|resolution|getKeys|history|query|queries|enumerat|aggregat
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-U1-F-17c6ba64
+  layer: py
+  sut: moonshot-m9
+  op: U1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:185
+  title: rotation binding cross signatures
+  mapped_by: class default; op title:changeOwner|change owner|rotate|rotation|transferOwnership|new owner
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-U4-N-b668ac12
+  layer: py
+  sut: moonshot-m9
+  op: U4
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:144
+  title: pq cosigned post T transfer accepted and wrong key refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:transferFrom|safeTransferFrom|transfer|resale|sale|soulbound|rebind
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-A-5552df0e
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:164
+  title: forged snapshot under substitute key is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_m9_fifteen_year
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-A-9e29dc9c
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:173
+  title: tampered or unanchored snapshot is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-A-e87cbaed
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:127
+  title: post T forgeries are accepted by chain and legacy but refused by policy
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_m9_fifteen_year
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-D-33cdbbc5
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: D
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:102
+  title: mitigation a snapshot restores every genuine pre T item
+  mapped_by: class title:determinis|byte-identical|\bseed|artifact|provenance|snapshot|\bstamp; op file:test_m9_fifteen_year
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-F-04e021c6
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:121
+  title: controller semantics break under every mitigation
+  mapped_by: class default; op file:test_m9_fifteen_year
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-F-2000bfdb
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:29
+  title: policy boundary is strict at T
+  mapped_by: class default; op file:test_m9_fifteen_year
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-F-82f09829
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:110
+  title: mitigation b restores exactly the items anchored before T
+  mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-F-96b21e60
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:44
+  title: policy never rescues a bad signature
+  mapped_by: class default; op file:test_m9_fifteen_year
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-F-98ebe47e
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:93
+  title: no mitigation every secp256k1 item breaks hash and pq survive
+  mapped_by: class default; op file:test_m9_fifteen_year
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-F-9e49bd0c
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:88
+  title: before cutover everything genuine verifies
+  mapped_by: class default; op file:test_m9_fifteen_year
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m9-V3-F-a045e84f
+  layer: py
+  sut: moonshot-m9
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m9_fifteen_year.py:155
+  title: substitute pq key published after T is not trusted
+  mapped_by: class default; op file:test_m9_fifteen_year
   source: docs/testing/unit_rules.yaml
 - id: TC-phase2-backends-L02-A-c7faf1d6
   layer: py
