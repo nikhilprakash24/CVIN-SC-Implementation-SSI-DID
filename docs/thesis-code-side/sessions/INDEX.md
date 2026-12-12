@@ -5,5 +5,5 @@ one row per session, newest first. Write the session document (from `TEMPLATE.md
 
 | Date | Branch | Title | Commits | PR | Outputs | Blocks opened | Open author slots in them |
 |---|---|---|---|---|---|---|---|
-| 2026-12-11 | `blissful-maxwell` | thesis code side | `11f13d2`, `2134894`, `63fe0db`, `99470b7` | #36 to the default branch | 7 | 12 | 16 |
+| 2026-12-11 | `blissful-maxwell` | thesis code side | `11f13d2`, `2134894`, `63fe0db`, `99470b7` | #36 to the default branch | 7 | 12 | 15 |
 
