@@ -81,7 +81,7 @@ reported as a result (1.2.9).
 ## 6. Limits of the test programme
 
 - No test runs on a public or permissioned network (N-11).
-- No test exercises a radio, a channel or real mobility (SC-22); the injected attacks are at the message layer.
+- No test exercises a radio or a channel; real mobility exists only in the CAV scenario suite (real SUMO 1.28.0, #63 to #68, report 48), while the Phase 1 message-path rows keep mock mobility (SC-22); the injected attacks are at the message layer.
 - The external DID suite is run by hand and recorded, not in CI.
 - The demo count has no CI gate yet (plan WM-2 G).
 - A probe proves a guard can trip; it does not enumerate the fault classes it misses (TDP-002 EVD-05 limit).

@@ -30,6 +30,7 @@ groups:
   INF: Infrastructure messaging (pre-registered I1-I5)
   EVD: Evidence and reproducibility (process)
   L5: Layer 5, zero-knowledge vehicle identity and the agent wrapper (RQ5, H6)
+  CAV: Connected-vehicle application scenarios on real SUMO traffic (pre-registered H-1 to H-10, H-6b)
 
 requirements:
   - id: SYS-01
@@ -445,3 +446,94 @@ requirements:
     evidence_rows: [62]
     tests: [5_zkp-agent-identity/bench/manual_burden.py]
     limit: Counts V; times and error probabilities E (cited human rates, not measured on people).
+
+  - id: CAV-01
+    title: Identity share of each application's latency budget (H-1)
+    shall: The identity path (sign plus verify, p99) shall take at most a tenth of every high-rate application's latency budget in each of the six scenarios on both stacks.
+    derived_from: pre-registered H-1 (docs/cav-scenarios/PREREGISTRATION.md section 3); RQ4
+    method: T
+    evidence_rows: [63]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-1.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: latency share only; the budgets are the thesis's own design values, not taken from a standard. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+  - id: CAV-02
+    title: Hardware headroom against every budget (H-2)
+    shall: An on-board unit ten times slower than the test host shall still meet every application budget on both stacks, measured as the median slowdown factor at which the p99 arrival-to-verified time still meets the budget.
+    derived_from: pre-registered H-2; RQ4
+    method: T
+    evidence_rows: [63]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-2.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: "FAIL as it fell: 11 of 12, SSI in the congested grid (C6) at 8.5; every other cell at or above 10. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas)."
+  - id: CAV-03
+    title: SSI against PKI under load (H-3)
+    shall: SSI headroom shall be no worse than half of PKI headroom in every scenario.
+    derived_from: pre-registered H-3; RQ4
+    method: T
+    evidence_rows: [63]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-3.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: PKI ÷ SSI headroom between 1.55 and 1.84; a ratio under load, not an absolute latency. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+  - id: CAV-04
+    title: Scenario attacks refused (H-4)
+    shall: Every forged, replayed or unauthorised message injected in every arm shall be refused, with the role-layer refusal reason as pre-registered.
+    derived_from: pre-registered H-4; goals G1 to G4
+    method: T
+    evidence_rows: [64]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-4.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: 5,438,171 of 5,438,171 refused across 27 attack rows; attacks are at the message layer, with the registered reasons. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+  - id: CAV-05
+    title: Revocation bounded by the re-check cadence in a platoon and at a signal (H-5)
+    shall: With a re-check every k messages, the SSI role layer shall accept a revoked identity for fewer than k further messages at any receiver.
+    derived_from: pre-registered H-5; SEC-03 extended to real traffic
+    method: T
+    evidence_rows: [65]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-5.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: at most 24 (k = 30), 4 (k = 5), 0 (k = 1); a message count. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+  - id: CAV-06
+    title: Revocation unbounded without a re-check (H-6, H-6b)
+    shall: With no re-check, every receiver that already trusts a revoked identity shall still accept it at the end of the run, and a receiver that first hears it after revocation shall refuse it.
+    derived_from: pre-registered H-6 (FAIL as its test was written) and amendment A3's re-test H-6b with a per-receiver record
+    method: T
+    evidence_rows: [65, 68]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-6.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py, cv2x-testbed/cav/h6_retest.py]
+    limit: "H-6 FAIL as worded (the test counted receivers that joined after the revocation); H-6b PASS on the unchanged engine with a per-receiver record: 0 of 157 role-layer and 0 of 180 vehicle-layer trusting receivers refused, all 22 late joiners refused; A3 was pre-registered before its run but after a diagnostic look at two seeds, so it confirms, it does not discover. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas)."
+  - id: CAV-07
+    title: Authenticated signal preemption shortens the emergency vehicle's trip (H-7)
+    shall: With verified preemption the emergency vehicle's corridor travel time shall be shorter than without preemption, paired by seed, with the interval excluding zero.
+    derived_from: pre-registered H-7; RQ4 (physical effect of the identity check)
+    method: T
+    evidence_rows: [66]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-7.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: the no-preemption vehicle does not finish inside the run in 30 of 30 runs (censored at 95.0 s), so the 34.9 s saving is a lower bound; mobility and signal logic are SUMO's. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+  - id: CAV-08
+    title: The identity check is what stops the intruder (H-8)
+    shall: An intruder without the emergency role shall receive no green grant when the check is on and at least one in every run when it is removed, and the cross-street waiting time shall be higher without the check.
+    derived_from: pre-registered H-8 (three parts); goal G4
+    method: T
+    evidence_rows: [66]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-8.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: 0 grants with the check, median 55 per run without; cross-street waiting 1.70 s higher; a counterfactual arm with the check removed, not an attack rate. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+  - id: CAV-09
+    title: A re-check every ten messages is affordable in the densest scenario (H-9)
+    shall: A revocation re-check every ten messages shall keep at least 0.80 of SSI headroom in the densest scenario, paired by seed.
+    derived_from: pre-registered H-9; RTV-03 under real traffic
+    method: T
+    evidence_rows: [67]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-9.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: 0.936 [0.885, 0.958]; the platoon's every-message re-check leaves about half the headroom (reported, no hypothesis). Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+  - id: CAV-10
+    title: A replay flood does not starve the verifier (H-10)
+    shall: A replay flood of 300 messages a second per receiver shall leave at least 0.80 of headroom on each stack, paired by seed.
+    derived_from: pre-registered H-10; SEC-02 under load
+    method: T
+    evidence_rows: [67]
+    verdict_from: "file:cv2x-testbed/cav/results/verdicts.json:hypotheses.H-10.verdict"
+    tests: [cv2x-testbed/cav/run_cav_stats.py, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/make_atlas.py]
+    limit: 1.065 (SSI) and 1.055 (PKI); the flood is replays the cache refuses, not a channel-level denial of service. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
