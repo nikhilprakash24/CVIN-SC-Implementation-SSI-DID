@@ -101,7 +101,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 |---|---|---|
 | 6.1 | M1 PQ hybrid BSM ✅ CLOSED 2026-12-12 (`results/P6.1.md`; hybrid ML-DSA-44 BSM does not fit 1,400 B or 2,481 B; verify 0.33 ms; draft #94) | Bytes and verify ms for ECDSA+ML-DSA-44 on the SUMO path; fits or does not fit the payload budget |
 | 6.2 | M4 ZK usage-based insurance ✅ CLOSED 2026-12-12 (`results/P6.2.md`; 600-sample proof 18.6 s, verify 241k gas; insecure single-party setup; draft #95) | A circuit proving a distance bound over anchored telemetry (X8); proving time; SP-9 outline |
-| 6.3 | M9 fifteen-year identity | A rotation ceremony secp256k1 → hybrid PQ key via ERC-1056 attributes; MOBI history intact; list of what breaks |
+| 6.3 | M9 fifteen-year identity ✅ CLOSED 2026-12-12 (`results/P6.3.md`; history survives the ECDSA cut-over only with a snapshot or pre-T anchoring; controller semantics break; draft #96) | A rotation ceremony secp256k1 → hybrid PQ key via ERC-1056 attributes; MOBI history intact; list of what breaks |
 | 6.4 | X10 robotaxi agent ✅ CLOSED 2026-12-12 (`results/P6.4.md`; ≈1.09M gas per ride; receipt-gated reputation; draft #97) | Agent registry + model-provenance VC + spending policy, composed with X1 and X6 |
 | 6.5 | M2, M3, M5–M8, M10 ✅ CLOSED 2026-12-12 (`moonshots/`, 7 notes + index; sources S95–S96) | One-page future-work notes, each with a sourced obstacle |
 
