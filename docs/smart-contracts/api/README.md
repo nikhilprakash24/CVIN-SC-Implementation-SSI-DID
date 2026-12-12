@@ -6,11 +6,15 @@ Context, standards fidelity, usage and diagrams: [the catalog](../README.md).
 | Source | Contracts / interfaces |
 |---|---|
 | [1_blockchain-identity/contracts/CVINCombined/CVINCombinedIdentity.sol](1_blockchain-identity__contracts__CVINCombined__CVINCombinedIdentity.md) | `CVINCombinedIdentity` |
+| [1_blockchain-identity/contracts/CVINCombined/CVINCombinedIdentityTyped.sol](1_blockchain-identity__contracts__CVINCombined__CVINCombinedIdentityTyped.md) | `CVINCombinedIdentityTyped` |
 | [1_blockchain-identity/contracts/ERC1056/CVINVehicleDIDRegistry.sol](1_blockchain-identity__contracts__ERC1056__CVINVehicleDIDRegistry.md) | `CVINVehicleDIDRegistry` |
 | [1_blockchain-identity/contracts/ERC1056/EthereumDIDRegistry.sol](1_blockchain-identity__contracts__ERC1056__EthereumDIDRegistry.md) | `EthereumDIDRegistry` |
 | [1_blockchain-identity/contracts/ERC1155/CVINVehicleCredential1155.sol](1_blockchain-identity__contracts__ERC1155__CVINVehicleCredential1155.md) | `CVINVehicleCredential1155` |
 | [1_blockchain-identity/contracts/ERC4337/CVINMinimalEntryPoint.sol](1_blockchain-identity__contracts__ERC4337__CVINMinimalEntryPoint.md) | `CVINMinimalEntryPoint` |
+| [1_blockchain-identity/contracts/ERC4337/CVINMinimalEntryPointPM.sol](1_blockchain-identity__contracts__ERC4337__CVINMinimalEntryPointPM.md) | `IPaymaster`, `CVINMinimalEntryPointPM` |
+| [1_blockchain-identity/contracts/ERC4337/CVINSponsorPaymaster.sol](1_blockchain-identity__contracts__ERC4337__CVINSponsorPaymaster.md) | `CVINSponsorPaymaster` |
 | [1_blockchain-identity/contracts/ERC4337/CVINVehicleAccount.sol](1_blockchain-identity__contracts__ERC4337__CVINVehicleAccount.md) | `IAccount`, `CVINVehicleAccount` |
+| [1_blockchain-identity/contracts/ERC4337/CVINVehicleAccountHardened.sol](1_blockchain-identity__contracts__ERC4337__CVINVehicleAccountHardened.md) | `CVINVehicleAccountHardened` |
 | [1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721_Monolithic.sol](1_blockchain-identity__contracts__ERC721__CVIN_NFT_DID_ERC721_Monolithic.md) | `CVIN_NFT_DID_ERC721_Monolithic` |
 | [1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721.sol](1_blockchain-identity__contracts__ERC721__CVIN_NFT_DID_ERC721.md) | `CVIN_NFT_DID_ERC721` |
 | [1_blockchain-identity/contracts/ERC721/CVINVehicleNFT.sol](1_blockchain-identity__contracts__ERC721__CVINVehicleNFT.md) | `CVINVehicleNFT` |
@@ -18,10 +22,24 @@ Context, standards fidelity, usage and diagrams: [the catalog](../README.md).
 | [1_blockchain-identity/contracts/ERC725xy/CVINExecuteTarget.sol](1_blockchain-identity__contracts__ERC725xy__CVINExecuteTarget.md) | `CVINExecuteTarget` |
 | [1_blockchain-identity/contracts/ERC725xy/CVINVehicleERC725XY.sol](1_blockchain-identity__contracts__ERC725xy__CVINVehicleERC725XY.md) | `CVINVehicleERC725XY` |
 | [1_blockchain-identity/contracts/ERC735/CVINVehicleClaimHolder.sol](1_blockchain-identity__contracts__ERC735__CVINVehicleClaimHolder.md) | `IERC735`, `CVINVehicleClaimHolder` |
+| [1_blockchain-identity/contracts/ERC735/CVINVehicleClaimHolderTyped.sol](1_blockchain-identity__contracts__ERC735__CVINVehicleClaimHolderTyped.md) | `CVINVehicleClaimHolderTyped` |
 | [1_blockchain-identity/contracts/LSP8/CVINVehicleLSP8.sol](1_blockchain-identity__contracts__LSP8__CVINVehicleLSP8.md) | `CVINVehicleLSP8` |
 | [1_blockchain-identity/contracts/MOBI/ERC1056Registry.sol](1_blockchain-identity__contracts__MOBI__ERC1056Registry.md) | `ERC1056Registry` |
 | [1_blockchain-identity/contracts/MOBI/MOBIVIDRegistry.sol](1_blockchain-identity__contracts__MOBI__MOBIVIDRegistry.md) | `MOBIVIDRegistry` |
 | [1_blockchain-identity/contracts/MOBI/MOBIVIDRegistryV2.sol](1_blockchain-identity__contracts__MOBI__MOBIVIDRegistryV2.md) | `MOBIVIDRegistryV2` |
+| [1_blockchain-identity/contracts/MOBI/MOBIVIDRegistryV2Typed.sol](1_blockchain-identity__contracts__MOBI__MOBIVIDRegistryV2Typed.md) | `MOBIVIDRegistryV2Typed` |
+| [1_blockchain-identity/contracts/Scenarios/CVINAnchorLog.sol](1_blockchain-identity__contracts__Scenarios__CVINAnchorLog.md) | `CVINAnchorLog` |
+| [1_blockchain-identity/contracts/Scenarios/CVINCarControl.sol](1_blockchain-identity__contracts__Scenarios__CVINCarControl.md) | `CVINCarControl` |
+| [1_blockchain-identity/contracts/Scenarios/CVINPaymentChannel.sol](1_blockchain-identity__contracts__Scenarios__CVINPaymentChannel.md) | `IDIDRegistry1056Channel`, `CVINPaymentChannel` |
+| [1_blockchain-identity/contracts/Scenarios/CVINRentalEscrow.sol](1_blockchain-identity__contracts__Scenarios__CVINRentalEscrow.md) | `IRentalMOBIEvents`, `CVINRentalEscrow` |
+| [1_blockchain-identity/contracts/Scenarios/CVINSaleSettlement.sol](1_blockchain-identity__contracts__Scenarios__CVINSaleSettlement.md) | `ISaleDIDRegistry`, `ISaleVINOracle`, `CVINSaleSettlement` |
+| [1_blockchain-identity/contracts/Scenarios/CVINTestStable.sol](1_blockchain-identity__contracts__Scenarios__CVINTestStable.md) | `CVINTestStable` |
+| [1_blockchain-identity/contracts/Scenarios/CVINTollCorridor.sol](1_blockchain-identity__contracts__Scenarios__CVINTollCorridor.md) | `IDIDRegistry1056`, `CVINTollCorridor` |
+| [1_blockchain-identity/contracts/Scenarios/CVINTollCorridorTR.sol](1_blockchain-identity__contracts__Scenarios__CVINTollCorridorTR.md) | `IDIDRegistry1056TR`, `CVINTollCorridorTR` |
+| [1_blockchain-identity/contracts/Scenarios/CVINTollCorridorZK.sol](1_blockchain-identity__contracts__Scenarios__CVINTollCorridorZK.md) | `ITollPassageVerifier`, `CVINTollCorridorZK` |
+| [1_blockchain-identity/contracts/Scenarios/CVINTrustRegistry.sol](1_blockchain-identity__contracts__Scenarios__CVINTrustRegistry.md) | `ITrustRegistry`, `CVINTrustRegistry` |
+| [1_blockchain-identity/contracts/Scenarios/CVINVINOracle.sol](1_blockchain-identity__contracts__Scenarios__CVINVINOracle.md) | `CVINVINOracle` |
+| [1_blockchain-identity/contracts/Scenarios/TollPassageGroth16Verifier.sol](1_blockchain-identity__contracts__Scenarios__TollPassageGroth16Verifier.md) | `TollPassageGroth16Verifier` |
 | [1_blockchain-identity/contracts/test/ReentrantVinReceiver.sol](1_blockchain-identity__contracts__test__ReentrantVinReceiver.md) | `ICVINVehicleNFTMint`, `ReentrantVinReceiver` |
 | [5_zkp-agent-identity/contracts/Groth16Verifier.sol](5_zkp-agent-identity__contracts__Groth16Verifier.md) | `Groth16Verifier` |
 | [5_zkp-agent-identity/contracts/SchnorrEcrecoverVerifier.sol](5_zkp-agent-identity__contracts__SchnorrEcrecoverVerifier.md) | `SchnorrEcrecoverVerifier` |

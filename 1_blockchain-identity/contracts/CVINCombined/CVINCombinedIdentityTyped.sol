@@ -173,6 +173,7 @@ contract CVINCombinedIdentityTyped is EIP712 {
     // ============ Modifiers ============
 
     /// @dev Restricts to {identityOwner}(`identity`). Reverts "CVINCombined: unauthorized".
+    /// @param identity The identity whose current owner must be msg.sender.
     modifier onlyIdentityOwner(address identity) {
         require(msg.sender == identityOwner(identity), "CVINCombined: unauthorized");
         _;

@@ -12,12 +12,18 @@ import "@openzeppelin/contracts/access/Ownable.sol";
  *         a regulated stablecoin; nothing about it is production-grade.
  */
 contract CVINTestStable is ERC20, ERC20Permit, Ownable {
+    /// @notice Deploys cUSD; the deployer is the owner (sole minter).
     constructor() ERC20("CVIN Test Stable", "cUSD") ERC20Permit("CVIN Test Stable") Ownable(msg.sender) {}
 
+    /// @notice cUSD has 6 decimals.
+    /// @return 6.
     function decimals() public pure override returns (uint8) {
         return 6;
     }
 
+    /// @notice Mint test tokens. Owner only.
+    /// @param to Recipient.
+    /// @param amount Amount in base units (6 decimals).
     function mint(address to, uint256 amount) external onlyOwner {
         _mint(to, amount);
     }

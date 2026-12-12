@@ -42,24 +42,46 @@ contract CVINVINOracle is EIP712 {
         bytes32 sourceId;      // which source set / fixture version was read
     }
 
+    /// @notice EIP-712 type hash of VINReport.
     bytes32 public constant VIN_REPORT_TYPEHASH = keccak256(
         "VINReport(bytes32 vinCommitment,bytes32 decodedHash,uint8 titleBrand,uint32 lastOdometer,uint64 observedAt,bytes32 sourceId)"
     );
+    /// @notice Maximum signer-set size (the quorum bitmap is 256 bits).
     uint256 public constant MAX_SIGNERS = 256;
 
+    /// @notice Manages the signer set, threshold and maxAge.
     address public governor;
+    /// @notice Distinct authorised signatures required to accept a report (1..signer count).
     uint8 public threshold;
+    /// @notice Maximum report age at submission, in seconds.
     uint64 public maxAge;
 
     address[] private _signers;
     mapping(address => uint256) private _signerIndex; // index + 1; 0 = not a signer
+    /// @notice Accepted report digest => consumed (replay guard).
     mapping(bytes32 => bool) public consumed;           // accepted report digests
     mapping(bytes32 => VINReport) private _latest;      // vinCommitment => latest report
 
+    /// @notice Emitted when a signer is added or removed.
+    /// @param signer Signer address.
+    /// @param enabled True if added, false if removed.
     event SignerSet(address indexed signer, bool enabled);
+    /// @notice Emitted when the quorum threshold changes.
+    /// @param threshold New threshold.
     event ThresholdSet(uint8 threshold);
+    /// @notice Emitted when maxAge changes.
+    /// @param maxAge New maximum report age in seconds.
     event MaxAgeSet(uint64 maxAge);
+    /// @notice Emitted when the governor is replaced.
+    /// @param governor New governor.
     event GovernorChanged(address indexed governor);
+    /// @notice Emitted when a quorum-signed report is stored as the latest for its commitment.
+    /// @param vinCommitment Salted VIN commitment.
+    /// @param digest EIP-712 report digest (now consumed).
+    /// @param titleBrand Title brand (TitleBrand).
+    /// @param lastOdometer Highest odometer on record (miles).
+    /// @param observedAt When the nodes read their sources (Unix seconds).
+    /// @param signers Number of distinct valid signers.
     event ReportAccepted(bytes32 indexed vinCommitment, bytes32 indexed digest, uint8 titleBrand, uint32 lastOdometer, uint64 observedAt, uint256 signers);
 
     error NotGovernor();
@@ -74,11 +96,16 @@ contract CVINVINOracle is EIP712 {
     error InsufficientQuorum(uint256 valid, uint256 required);
     error NoReport();
 
+    /// @notice Restricts to the governor. Reverts NotGovernor.
     modifier onlyGovernor() {
         if (msg.sender != governor) revert NotGovernor();
         _;
     }
 
+    /// @notice The deployer becomes the governor. Reverts BadSigner, TooManySigners or BadThreshold.
+    /// @param signers_ Initial signer set (non-zero, distinct, at most MAX_SIGNERS).
+    /// @param threshold_ Quorum (1..signers_.length).
+    /// @param maxAge_ Maximum report age in seconds.
     constructor(address[] memory signers_, uint8 threshold_, uint64 maxAge_) EIP712("CVINVINOracle", "1") {
         governor = msg.sender;
         for (uint256 i = 0; i < signers_.length; i++) _addSigner(signers_[i]);
@@ -88,6 +115,10 @@ contract CVINVINOracle is EIP712 {
 
     // ------------------------------------------------------------ governance
 
+    /// @notice Add or remove a signer. Governor only. Reverts BadSigner (zero, duplicate or unknown),
+    /// TooManySigners, or BadThreshold if removal would leave fewer signers than the threshold.
+    /// @param signer Signer address.
+    /// @param enabled True to add, false to remove.
     function setSigner(address signer, bool enabled) external onlyGovernor {
         if (enabled) {
             _addSigner(signer);
@@ -104,15 +135,21 @@ contract CVINVINOracle is EIP712 {
         }
     }
 
+    /// @notice Set the quorum. Governor only; reverts BadThreshold unless 1 <= threshold_ <= signer count.
+    /// @param threshold_ New threshold.
     function setThreshold(uint8 threshold_) external onlyGovernor {
         _setThreshold(threshold_);
     }
 
+    /// @notice Set the maximum report age. Governor only.
+    /// @param maxAge_ New maximum age in seconds.
     function setMaxAge(uint64 maxAge_) external onlyGovernor {
         maxAge = maxAge_;
         emit MaxAgeSet(maxAge_);
     }
 
+    /// @notice Hand over governance. Governor only; reverts BadSigner for the zero address.
+    /// @param governor_ New governor.
     function setGovernor(address governor_) external onlyGovernor {
         if (governor_ == address(0)) revert BadSigner();
         governor = governor_;
@@ -135,6 +172,9 @@ contract CVINVINOracle is EIP712 {
 
     // ------------------------------------------------------------ reports
 
+    /// @notice EIP-712 digest of a report (what each node signs).
+    /// @param r The report.
+    /// @return The typed-data digest.
     function reportDigest(VINReport calldata r) public view returns (bytes32) {
         return _hashTypedDataV4(keccak256(abi.encode(
             VIN_REPORT_TYPEHASH, r.vinCommitment, r.decodedHash, r.titleBrand, r.lastOdometer, r.observedAt, r.sourceId
@@ -142,10 +182,19 @@ contract CVINVINOracle is EIP712 {
     }
 
     /// @notice Number of distinct authorised signers among `sigs` for report `r` (no state change).
+    /// @param r The report.
+    /// @param sigs Node signatures; invalid or non-signer ones count zero.
+    /// @return Distinct valid signers.
     function countValid(VINReport calldata r, bytes[] calldata sigs) public view returns (uint256) {
         return _count(reportDigest(r), sigs);
     }
 
+    /// @notice Accept a report signed by at least `threshold` distinct signers. Reverts BadBrand,
+    /// FutureReport, StaleReport (older than maxAge), Replayed, InsufficientQuorum or
+    /// OlderThanStored.
+    /// @param r The report.
+    /// @param sigs Node signatures.
+    /// @return digest The consumed report digest.
     function submitReport(VINReport calldata r, bytes[] calldata sigs) external returns (bytes32 digest) {
         if (r.titleBrand > uint8(TitleBrand.THEFT)) revert BadBrand();
         if (r.observedAt > block.timestamp) revert FutureReport();
@@ -177,19 +226,30 @@ contract CVINVINOracle is EIP712 {
 
     // ------------------------------------------------------------ views
 
+    /// @notice The latest accepted report for a commitment. Reverts NoReport if none.
+    /// @param vinCommitment Salted VIN commitment.
+    /// @return r The report.
     function getReport(bytes32 vinCommitment) external view returns (VINReport memory r) {
         r = _latest[vinCommitment];
         if (r.observedAt == 0) revert NoReport();
     }
 
+    /// @notice Whether a report exists for a commitment.
+    /// @param vinCommitment Salted VIN commitment.
+    /// @return True if a report is stored.
     function hasReport(bytes32 vinCommitment) external view returns (bool) {
         return _latest[vinCommitment].observedAt != 0;
     }
 
+    /// @notice The current signer set.
+    /// @return The signers (order changes on removal).
     function signers() external view returns (address[] memory) {
         return _signers;
     }
 
+    /// @notice Whether `a` is in the signer set.
+    /// @param a Address to check.
+    /// @return True if a signer.
     function isSigner(address a) external view returns (bool) {
         return _signerIndex[a] != 0;
     }
