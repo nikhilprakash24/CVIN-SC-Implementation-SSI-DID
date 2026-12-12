@@ -19,6 +19,11 @@
   "runtime": "0b108d98e202d1a7944f005f55e474adcb5e5fc87bdc167cbfec9f0d2259b9ac",
   "abi": "9486e0b825b4802bce679b6866f5e2a0919d8b7841e83e1f1e51ca0cf3469c48"
  },
+ "contracts/CVINCombined/CVINCombinedIdentityTyped.sol:CVINCombinedIdentityTyped": {
+  "creation": "0ffe71e746e662bef22554c39f82d214824341a0a4a76249bf6878a7c013a988",
+  "runtime": "a5172e1378e213a2d8eef086fc9f30bff8a524a0ea57021bd8b9fa87eedb06f8",
+  "abi": "d912cc6556eb8a310d67c7766835bfe973f7737d046862e12acb5b48c07aac58"
+ },
  "contracts/ERC1056/CVINVehicleDIDRegistry.sol:CVINVehicleDIDRegistry": {
   "creation": "6eb8ff46dfb5a13cfe9ce311c7c99749c10cc447d1066f433159f058fad59573",
   "runtime": "2ffc4638ce62db5f7ae6c5b56243b86edd57e123f47e83b0ae138154bc6c83b0",
@@ -39,10 +44,25 @@
   "runtime": "0ba5daab0df1d59267dc6bbdcf772dc5a40a7d436c0348e71b22dba88503864b",
   "abi": "5a0a692e1dc2fbbbaf771401ef60412562c4694114a6272f88f4878ff6eea22d"
  },
+ "contracts/ERC4337/CVINMinimalEntryPointPM.sol:CVINMinimalEntryPointPM": {
+  "creation": "63adda62a32ef7a0757b1689eb650180c2c7b9c7599b0dceb124f27e3cee2c6d",
+  "runtime": "b10789c94ff6bc7c8e1155b1e89732416f65324caf7513a544eef106910b9853",
+  "abi": "8dea9f413fa06752415784b3a326079dfd535e26d7b3a11bc775174b7db3b90f"
+ },
+ "contracts/ERC4337/CVINSponsorPaymaster.sol:CVINSponsorPaymaster": {
+  "creation": "d74a9a8c4771a49a0356a6e1874e5d13a1d7c227fa99875731b622ae6286aebe",
+  "runtime": "091e4b325bfea5f039918e395633e5b9f6931c5f6507eb0e65a4840f3061b86a",
+  "abi": "cc4d03a75f8545d30fe5324bbc88b65e7d0cf5bcf76d6b8fc80c40af7deeded5"
+ },
  "contracts/ERC4337/CVINVehicleAccount.sol:CVINVehicleAccount": {
   "creation": "f404088229981735f41ff877b3efbfa965eeecda42fa7ba301aae097001d2f25",
   "runtime": "e3305377547ef5bc41454b338d4933bb17222fa63f1f3b450947054b5d23361f",
   "abi": "90667747eebd9e3b04a69d526c231fb64383e99b844009400cf57b434369e3bc"
+ },
+ "contracts/ERC4337/CVINVehicleAccountHardened.sol:CVINVehicleAccountHardened": {
+  "creation": "c570a32831920b10e9c2d748b294ebda57b0611d9ce5f585b9a12ff7f2ef4d6e",
+  "runtime": "b47ff5b2d408f10eb8578b20dc92b999c80cc8c6f9f01da625195266a8e8232c",
+  "abi": "db979b98ba4c6fc8b7fd963dc1bdb8fd612ac1799008795cc1287f813ddd0a10"
  },
  "contracts/ERC721/CVIN_NFT_DID_ERC721_Monolithic.sol:CVIN_NFT_DID_ERC721_Monolithic": {
   "creation": "ecbb4fab6e407fbd7a2b3a45e6ec11088390e196cc586004cfeddf6b55f6ac47",
@@ -79,6 +99,11 @@
   "runtime": "0acef054524ce9d72b6850901e5c68122d424f8a880cf21c9e2f51d3505dc2a5",
   "abi": "e04085d4aa1229ed940217960e108eabf6667707491b08b7789ae2d0ba658bec"
  },
+ "contracts/ERC735/CVINVehicleClaimHolderTyped.sol:CVINVehicleClaimHolderTyped": {
+  "creation": "ef2fd2676eb8919501489fec027cfaba85dfaa07dce8cf3c960fd90180b21979",
+  "runtime": "80aca77c6221c8ace61a0ed916c9aa70201b6679993eba1abd624e096608246c",
+  "abi": "35805edde26db26331d2c396dbd05dced686b41af1cb9f12d27450004cc1de1c"
+ },
  "contracts/LSP8/CVINVehicleLSP8.sol:CVINVehicleLSP8": {
   "creation": "466a2ff8516d1473c049c512409c81f34b3e4dfa77c3ec680ff1600c463bfa12",
   "runtime": "6074f9e95ead5d51d1521efb19cc7a804b86add6f9a70ea399095c053a6d8580",
@@ -98,6 +123,71 @@
   "creation": "f4003f3b9eee9cb88a7577a46588c2fa8f5dc37c9f55354a6248faa0f8d351dc",
   "runtime": "340fea6ea39c3c664c81b34c2031a7c91608bbbed3ca8b39455b6202f035b273",
   "abi": "97f8484a50610e0248b1e65dc9cfd4e4ef44ba9b8b08caacdf28a4e226f624a3"
+ },
+ "contracts/MOBI/MOBIVIDRegistryV2Typed.sol:MOBIVIDRegistryV2Typed": {
+  "creation": "caec78630b781a80d47216cf5832cb2a5a0233d9cca5a537d72572bb26b716e4",
+  "runtime": "4f00e18b27c92069e8a967d9fdd232e69e401711579211135caaad9b8aeed441",
+  "abi": "31692ead5ee614c553ce3590eec4df688c18fe086d4ef2cf76275a9bc0d11fc4"
+ },
+ "contracts/Scenarios/CVINAnchorLog.sol:CVINAnchorLog": {
+  "creation": "1e0c13222d4af10587b099d6897e72792cff8f94f7163b646cbd027821b907ab",
+  "runtime": "bf5410d9e0a58f8e8fe645698649018d4d9a13a4865196e53dfc5020e588c349",
+  "abi": "cb1c9b4766ca1f1d8248eca32bfd29370da5ea1756d3c20cd4fb883622359862"
+ },
+ "contracts/Scenarios/CVINCarControl.sol:CVINCarControl": {
+  "creation": "6b876eb786f9aaa61974eaf4196dae9c3c1a89406eb7278ad6b9aa32833bfba4",
+  "runtime": "a75c3e9a02ff8cacad720ebb6469db6358feb184d1776de84a5a7f7b72341b51",
+  "abi": "13197343db5079d71eac896d1b8efdd77d6594387d9799b024052fcd7f7c09ea"
+ },
+ "contracts/Scenarios/CVINPaymentChannel.sol:CVINPaymentChannel": {
+  "creation": "4017ab9bebf170daf5c1b376a5635e38a771a83c2e1e9aefb5c08f6bf835c978",
+  "runtime": "5354535f26f0538eb2744f6ad816ebbd848611b4d0c9efe0c004bca49cafb6b2",
+  "abi": "777acbf9af471163c7f81369c2a1393bd57a8f348fba7f853d76d4424aeda9a2"
+ },
+ "contracts/Scenarios/CVINRentalEscrow.sol:CVINRentalEscrow": {
+  "creation": "c383254b3a666b14975d6d3e159b9418727c73bf072ec3fdb5609edaa3affd7c",
+  "runtime": "9f8456c1e76c564707dcd55b38e178e04abefd6ce2136f34fa0524d5d71fbdb4",
+  "abi": "56b3afc6f986391d6f54471ba65a6c0fe6decc57712d8188dcd4c2f7b8463b52"
+ },
+ "contracts/Scenarios/CVINSaleSettlement.sol:CVINSaleSettlement": {
+  "creation": "2f6699814bf79b2ebf3fbc3aed19770df6f94ab1daa1d312819c4c374112a86a",
+  "runtime": "88520f4ffe805ab3c8d64911a84b0743e96f4886c2b1596b79c38c47cc826a78",
+  "abi": "7255657090e0012dd05708ba3784a9d9e4863d20163e1d89e1b8527c2cf2d8a9"
+ },
+ "contracts/Scenarios/CVINTestStable.sol:CVINTestStable": {
+  "creation": "157ccbbc2033d41104d5bbcf6dd338b459a662433e12b13b26b7911c9d5d30b2",
+  "runtime": "bf11e5847b9dc7eabc0838c76cfeb19078bae783e97689311749a47bc13d5334",
+  "abi": "5a977ae3260754cdb9192fcd44398ba00e4407929de210be5212248b6f793dff"
+ },
+ "contracts/Scenarios/CVINTollCorridor.sol:CVINTollCorridor": {
+  "creation": "a30ef51e18134d1997da80c5c339a8128b3559b0ec55ea0f23e36be9086d893b",
+  "runtime": "1148dc87eb8618fefa73154205eb1e3e1e66e396011873eccb5220fa3198a2e8",
+  "abi": "69111dd1ab5f2b711202f5ca0a8343e7de64bc9d71912efec961946c8022a5fb"
+ },
+ "contracts/Scenarios/CVINTollCorridorTR.sol:CVINTollCorridorTR": {
+  "creation": "7e668aa97451659fd9c026b5c8d9493375379afab9f7de0e083ac6986e341c6b",
+  "runtime": "80e245ce277b9a715d652c36b8a0926fc7691aa7708665846ff80209eb14bba0",
+  "abi": "f11065187e1b81a9b252be7294bd05c8c03eb64c1dc50bdf6c60f13a96fd0d41"
+ },
+ "contracts/Scenarios/CVINTollCorridorZK.sol:CVINTollCorridorZK": {
+  "creation": "8970bbb5f444d0d78fbf1bd2958176d80b66b67d6963a251d55e3612574ed928",
+  "runtime": "d0db384a0545552637b2d9bb325ded6333ab34d398c2268193d9fe64ec9b8f54",
+  "abi": "ad5b1a91a66636a30b274546b8a7ba05e2c4d678512a1f4b267366831e08b282"
+ },
+ "contracts/Scenarios/CVINTrustRegistry.sol:CVINTrustRegistry": {
+  "creation": "f217bf06e2822e17368791d3833d4bc8646dfc673f5e88e81ab275083316a161",
+  "runtime": "4f8a5cc870c584d1f50c2db9df03cc21054ac4790caa64dbdfa257922ee85241",
+  "abi": "5d71ebe8dfc354921397d3166a0c4f7374df60cf1ccba84b6b6b0e912715be08"
+ },
+ "contracts/Scenarios/CVINVINOracle.sol:CVINVINOracle": {
+  "creation": "0121297e3fc7c761970f8c29a3e39e5e6d2fb68cddbd453b8600ca02e3c20c85",
+  "runtime": "b47144761885e36dfdbc589ede9cc21750c166fa20263819216ac2ba816570cf",
+  "abi": "90d8cc0e64e7171673464e411fb03806c1c42e9b2eabd4bfaac52278c2368144"
+ },
+ "contracts/Scenarios/TollPassageGroth16Verifier.sol:TollPassageGroth16Verifier": {
+  "creation": "bb61ef320dcb583532e6a65b487a9ec597099fe2d262680fca786b09bde361fe",
+  "runtime": "3e39896ba61ba6da7c59ff055fdae4faffa147b2205920526fe32e5a257ae748",
+  "abi": "8c171641ec355b144c12e85dfe40d25b7e57df34d59083776f2a4d17e9de05b4"
  },
  "contracts/test/ReentrantVinReceiver.sol:ReentrantVinReceiver": {
   "creation": "ac24ab0a2507f52b570ae6be094b2f49f61bf92dda4efb3b2883bcc7f08263a8",
