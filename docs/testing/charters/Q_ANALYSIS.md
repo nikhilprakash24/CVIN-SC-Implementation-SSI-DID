@@ -23,7 +23,7 @@ Criteria are declared before the analysis is read. Lower-bound inputs (lifetime 
 ## 5. Threats to validity
 | Type | Threat | Control |
 |---|---|---|
-| Construct | **the H5 criteria changed** from the four in the framework's §8 to the six in §6a after the framework was written | to be recorded as a scope change and in a pre-registration amendment (guide 1.2.7); both sets reported |
+| Construct | **the H5 criteria changed** from the four in the framework's §8 to the six in §6a after the framework was written | recorded as amendment A1 (2026-12-12, post hoc) in `docs/CVIN-DATA-COLLECTION-FRAMEWORK.md`: the pre-registered test needs rubric security and privacy scores that do not exist, so #36 is exploratory and H5 as pre-registered is untested |
 | Internal | a run-dependent latency axis inside a dominance criterion (#36 note) | dominance reported per criterion set, cost-only first |
 | Construct | rubric cells author-scored | rubric JSON's `reviewed` flags; a second scorer is an author decision |
 

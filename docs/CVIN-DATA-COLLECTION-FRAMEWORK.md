@@ -393,3 +393,36 @@ results/metrics/latest -> <run-id>   (symlink; the only run chapters may cite)
 - [ ] Rubric scored for all substrates with evidence cells
 - [ ] External W3C DID test-suite run (closes F5)
 - [ ] Sepolia confirmation run (one lifecycle per substrate)
+
+---
+
+## Amendments
+
+Departures from what this document pre-registered are recorded here, dated, and never by editing the original text
+(guide rule 1.2.7). An amendment made after the run it concerns is marked **post hoc**.
+
+### A1 — H5 criteria (dated 2026-12-12, **post hoc**)
+
+**What was pre-registered (§8, row H5, in this file by 2026-10-04 05:32 UTC, commit `77eb5eb`).** Claim: no single
+standard dominates, and the hybrid is Pareto-optimal. Test: the Pareto set over four criteria (lifetime gas, rubric
+security, rubric privacy, resolve p95). Falsifier: a single non-hybrid substrate dominating on all four.
+
+**What was run instead (§6a, A3; added the same day at 22:07 UTC, commit `c3b7cb1`; result register row #36).** The
+analysis layer computes dominance over six different criteria (lifetime gas, zero→nonzero SSTOREs, R3 RPC calls at the
+largest history, R3 median ms after the lifecycle, core operations supported, O(1) on-chain credential check) and
+reports frontiers for three criterion sets. Only lifetime gas is common to both lists; resolve p95 became a median.
+
+**Why.** The two rubric criteria could not be computed. `benchmarks/rubric/did-method-rubric.json` holds 21 scored
+cells, all for ERC-1056, ERC-721 and ERC-725, none of them a security or privacy cell, and none marked reviewed
+(checked 2026-12-12). The six criteria were chosen from what the harness measures. The change was made after the
+lifecycle and resolve results of the same run were available, so it is post hoc.
+
+**What follows for reporting.**
+1. H5 **as pre-registered has not been tested**, and cannot be until the rubric's security and privacy criteria are
+   scored for all ten columns. That is a statement of the record, not a verdict.
+2. Register row #36 is a post hoc, exploratory analysis. Its finding (the hybrid is dominated on the six criteria)
+   is reported as such, never as the pre-registered H5 test, and not as H5 "supported" or "refuted".
+3. Running the pre-registered test needs, in this order: score rubric security and privacy for every substrate with an
+   evidence cell each; have a second scorer review them (the rubric's `reviewed` flag); compute resolve p95 from the
+   run of record; then evaluate the falsifier exactly as §8 states it.
+4. The analysis code is not changed by this amendment.
