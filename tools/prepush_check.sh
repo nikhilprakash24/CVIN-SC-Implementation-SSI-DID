@@ -53,6 +53,8 @@ CHECKS=(
   "docs/blueprints/make_blueprints.py --check"
   "docs/cav-scenarios/make_atlas.py --check"
   "tools/thesis_code_side/make_gas_appendix.py --check"
+  "tools/thesis_code_side/make_security_v2v_appendix.py --check"
+  "tools/thesis_code_side/make_prereg_appendix.py --check"
 )
 for c in "${CHECKS[@]}"; do
   echo "== $c"
