@@ -26,3 +26,19 @@ rows support (a laboratory run of real traffic; still no radio).
 
 ## 3. Execution log
 - 2026-12-12 — report opened on branch `claude/tdp-cav-rows-phase1`.
+- **C1.** Group CAV, ten requirements, one per pre-registered hypothesis family (H-1 to H-10; H-6 with its re-test
+  H-6b), each verdict read from `verdicts.json` and reported as it fell: H-2 FAIL (SSI headroom 8.5 in the congested
+  grid) and H-6 FAIL as worded, with H-6b PASS beside it. 54 requirements: 53 VERIFIED, 1 PARTIAL (D64). The uncited
+  V rows are the eight history and snapshot rows only. One slip of mine repeated from day one: unquoted colons in
+  YAML limit values; quoted.
+- **C2.** R-02's trigger fired (a SUMO run of record exists for the CAV suite); re-rated from high to moderate with
+  the reason that every row is still a computational share with no channel. TDP-001's P0 readiness rises from 2 to 3
+  with the ideal radio named as the condition that withholds 4. TDP-007's limit, DWG-001's P0 row and note 2 now say
+  which rows keep mock mobility (#27, #44 to #48) and which run real SUMO (#63 to #68). Drawings at Rev C.
+- **R.** Records in TDP-000 (Rev C), the runbook, TDP-PLAN, the handback, the manifest.
+
+## 4. Closing
+C1, C2 and R delivered. CI on the pull request: recorded in the "Report 49 closed" commit.
+
+**Next:** the author merges the pull request; phase 1 fires again when D64 is fixed; the chapter 3 work (TDP-010) still
+waits on the decision sheet.

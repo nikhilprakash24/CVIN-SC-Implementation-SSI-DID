@@ -1,7 +1,7 @@
 # TDP-000 — Technical Data Package: Index and Conventions
 
 **Author:** Nikhil Prakash (MASc, UBC ECE)
-**Written:** 2026-10-15 (after-action report 20). **Revision:** B (2026-10-31, report 39: the review and its corrections of passes 37 and 38, layer 5 in the specification, DWG-007).
+**Written:** 2026-10-15 (after-action report 20). **Revision:** C (2026-12-12, report 49: the CAV scenario suite in the specification, R-02 re-rated, P0 readiness, drawings Rev C). Previous: B (2026-10-31, report 39).
 **Binds:** `docs/STYLE_AND_RIGOUR_GUIDE.md` (numbers, claims, process). **Supersedes:** nothing; this is the first issue.
 **Relation to the thesis documents:** a second reading of the same evidence, in the register of an engineering
 technical data package. The thesis documents (`docs/thesis/`, `COMPOSITION.md`) argue; this package specifies,
@@ -23,7 +23,7 @@ code and toolchain behind every figure.
 |---|---|---|---|---|---|
 | TDP-000 | this index and conventions | hand-written | MIL-STD-31000B (TDP elements) | — | `check_docs_numbers.py` |
 | TDP-001 | `TDP-001_PROGRAM_SUMMARY.md` — programme summary: the Heilmeier Catechism answered from the evidence; technology readiness per subsystem; the exams | hand-written | DARPA Heilmeier Catechism; DoD Technology Readiness Assessment Guidebook | register V rows; crux register | `check_docs_numbers.py` |
-| TDP-002 | `TDP-002_SYSTEM_SPECIFICATION.md` — system specification: 44 shall-statements in 8 groups | **generated** by `make_vcrm.py` | MIL-STD-961E (six-section specification) | `requirements.yaml` | `make_vcrm.py --check` (CI) |
+| TDP-002 | `TDP-002_SYSTEM_SPECIFICATION.md` — system specification: 54 shall-statements in 9 groups | **generated** by `make_vcrm.py` | MIL-STD-961E (six-section specification) | `requirements.yaml` | `make_vcrm.py --check` (CI) |
 | TDP-003 | `TDP-003_INTERFACE_CONTROL_DOCUMENT.md` — interface control document: the interfaces between planes, the message and credential formats, the evidence formats | hand-written | MIL-STD-498 IDD/IRS (interface description) | source files named per interface | `check_icd.py --check` (CI): every backticked identifier exists in the section's source; `check_docs_numbers.py` |
 | TDP-004 | `TDP-004_DESIGN_DESCRIPTION_AND_BLUEPRINTS.md` — design description with the six drawings | hand-written text; **generated** drawings `drawings/DWG-00n.svg` by `make_blueprints.py` | MIL-STD-498 SDD; MIL-STD-31000B with ASME Y14.100 drawing conventions | `dashboard_snapshot.json`, result files, source constants, workflows | `make_blueprints.py --check` (CI) |
 | TDP-005 | `TDP-005_VERIFICATION_CROSS_REFERENCE_MATRIX.md` — requirement → method → evidence rows → status; requirement-to-test trace | **generated** by `make_vcrm.py` | MIL-STD-961E section 4 (verification cross-reference) | register, snapshot, tree, workflows | `make_vcrm.py --check` (CI) |

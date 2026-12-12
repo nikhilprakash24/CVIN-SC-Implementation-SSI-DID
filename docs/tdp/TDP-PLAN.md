@@ -68,3 +68,4 @@ rows they quote; the generated ones will regenerate.
 - 2026-10-24, review (phase 11, report 37): 101 claims in TDP-001, 003, 007, 008, 009; 45 OK, 6 mismatch, 2 overstated, 37 stale, 11 missing, most from the A3b re-runs the documents predated.
 - 2026-10-24, Rev B of TDP-001, 003, 007, 008, 009 (phase 12, report 38): the review's rows applied; layer 5 added.
 - 2026-10-31, Rev B completed (report 39): TDP-000, TDP-004, TDP-010 and the drawings; SYS-04 and the L5 group (#53 to #62) in the specification, 44 requirements; DWG-007; verdicts read from committed result files outside the snapshot. The matrix read 43 VERIFIED, 1 PARTIAL (SEC-06, D64 open).
+- 2026-12-12, Rev C (report 49, after PR #25 merged and the CAV scenario suite landed by PR #31): group CAV with ten requirements (#63 to #68), 54 requirements, 53 VERIFIED, 1 PARTIAL (D64); R-02 re-rated after its trigger fired (real SUMO, ideal radio); P0 at TRL 3; sheet 1 Rev C.

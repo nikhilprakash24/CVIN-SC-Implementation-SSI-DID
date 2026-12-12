@@ -321,3 +321,10 @@ README section. Report: `docs/AFTER_ACTION_REPORT_28.md`.
 | `docs/AFTER_ACTION_REPORT_43.md` | relation, plan, log, closing | standing rule |
 | merge commit `261aa12` | the default branch (PR #19, #21, #16, investor room) in the trunk | the author's request |
 | PR #25 | trunk → default branch | convention |
+
+## Pass 49 — TDP phases 1 and 3 for the CAV scenario suite (2026-12-12)
+| Artifact | What it is | Why |
+|---|---|---|
+| `docs/AFTER_ACTION_REPORT_49.md` | plan, log, closing | standing rule |
+| `docs/tdp/requirements.yaml` (CAV-01 to CAV-10), TDP-002, TDP-005 | the suite's hypotheses as requirements with verdicts from the atlas data | phase 1 |
+| `docs/tdp/TDP-009_RISK_REGISTER.md` Rev C, `TDP-001` P0 row, `TDP-007` limit, `make_blueprints.py` Rev C | the no-SUMO statements made exact | phase 3 |
