@@ -92,3 +92,40 @@ def test_h6b_analysis_separates_trusting_from_late_receivers_and_fires_on_a_refu
     silent = analyse([d for d in base if not (d[1] == "a" and d[2] == "SSI-role" and d[0] > 58)], t_rev, t_end)
     assert not silent["SSI-role"]["holds"]
     assert not analyse([d for d in base if d[1] != "a"], t_rev, t_end)["SSI-role"]["holds"]   # no trusting receiver
+
+
+def _sweep_rows(runs=4, ratio=None, exposure=None):
+    """Synthetic rows for the re-check sweep's analysis: headroom 10 at 'never', scaled by `ratio[k]`."""
+    from cav import recheck_sweep as rs
+    ratio = ratio or {"1": 0.5, "3": 0.8, "10": 0.93, "30": 0.97, "never": 1.0}
+    exposure = exposure or {"1": (0, 0.0), "3": (2, 0.1), "10": (8, 0.5), "30": (24, 1.6), "never": (450, 15.0)}
+    rows = {}
+    for sc in rs.SCENARIOS:
+        for kl in ratio:
+            for s in range(1, runs + 1):
+                row = {rs.H_KEY[sc].format(st=st): base * ratio[kl] * (1 + 0.001 * s)
+                       for st, base in (("SSI", 10.0), ("PKI", 18.0))}
+                for layer in rs.EXPOSURE_LAYERS:
+                    row[f"exposure.{rs.REVOKED}|{layer}.accepted_max"] = exposure[kl][0]
+                    row[f"exposure.{rs.REVOKED}|{layer}.seconds_max"] = exposure[kl][1]
+                rows[(sc, kl, s)] = row
+    return rows
+
+
+def test_recheck_sweep_verdicts_pass_on_a_well_behaved_sweep_and_each_fires_on_its_violation():
+    """Amendment A4: K-1 (exposure below k), K-2 (ratio does not fall as k grows), K-3 (some k keeps
+    0.90 of headroom within 1 s of exposure), K-4 (C6 at k = 10 inside register #67's interval)."""
+    from cav import recheck_sweep as rs
+    boot = lambda v: [min(v), max(v)]                                   # noqa: E731
+    table, v = rs.analyse(_sweep_rows(), 4, boot)
+    assert [v[k]["verdict"] for k in ("K-1", "K-2", "K-3", "K-4")] == ["PASS"] * 4
+    assert v["K-3"]["observed"]["k_meeting_both"] == ["10"]             # 30 keeps more but exposes 1.6 s
+    assert abs(table["c6_grid"]["10"]["SSI"]["ratio_to_never"]["median"] - 0.93) < 1e-9
+    bad = {"1": (0, 0.0), "3": (3, 0.1), "10": (8, 0.5), "30": (24, 1.6), "never": (450, 15.0)}
+    assert rs.analyse(_sweep_rows(exposure=bad), 4, boot)[1]["K-1"]["verdict"] == "FAIL"      # 3 is not < 3
+    dip = {"1": 0.5, "3": 0.95, "10": 0.93, "30": 0.97, "never": 1.0}
+    assert rs.analyse(_sweep_rows(ratio=dip), 4, boot)[1]["K-2"]["verdict"] == "FAIL"
+    costly = {"1": 0.5, "3": 0.6, "10": 0.8, "30": 0.97, "never": 1.0}
+    out = rs.analyse(_sweep_rows(ratio=costly), 4, boot)[1]
+    assert out["K-3"]["verdict"] == "FAIL" and out["K-4"]["verdict"] == "FAIL"
+    assert rs.order_for(1) != rs.order_for(2) and sorted(map(str, rs.order_for(1))) == sorted(map(str, rs.order_for(7)))

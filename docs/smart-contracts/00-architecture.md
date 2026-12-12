@@ -94,7 +94,7 @@ sequenceDiagram
 | Standard | Status | Implemented by | Fidelity (details in group doc) |
 |---|---|---|---|
 | [ERC-1056](https://eips.ethereum.org/EIPS/eip-1056) Lightweight identity | Stagnant | `EthereumDIDRegistry`; `ERC1056Registry` (subset); `CVINCombinedIdentity` (1056 part) | Port of the uPort registry; the MOBI base drops the `*Signed` variants (01, 02) |
-| [did:ethr](https://github.com/decentralized-identity/ethr-did-resolver/blob/master/doc/did-method-spec.md) | DIF method spec | resolved by `2_w3c-ssi-layer/did-resolution/did_resolver.py` | Hashed attribute names are invisible to a stock resolver (01, 02) |
+| [did:ethr](https://github.com/decentralized-identity/ethr-did-resolver/blob/master/doc/did-method-spec.md) | DIF method spec | resolved by `2_w3c-ssi-layer/did-resolution/did_resolver.py` | Hashed attribute names are invisible to a stock resolver; the repo resolver maps them on request (`decode_cvin_hashed_names`, 01, 02) |
 | [W3C DID Core](https://www.w3.org/TR/did-core/) / [VC Data Model](https://www.w3.org/TR/vc-data-model/) | W3C Rec. | Python layer, using on-chain state | 94.3% on the internal checker |
 | MOBI VID I / II | MOBI standard | `MOBIVIDRegistry`, `MOBIVIDRegistryV2` | Birth, lifecycle and roles (02) |
 | [ERC-721](https://eips.ethereum.org/EIPS/eip-721) | Final | `CVINVehicleNFT`, `CVIN_NFT_DID_ERC721`, `…_Monolithic` | OZ 5 based; the monolithic one is hand-written (03) |
@@ -146,5 +146,10 @@ it, whose IPFS hash covers the source text. The annotation pass was checked like
 5. The Hardhat suites (main, phase2, zkp), the MOBI copy check and `tools/prepush_check.sh` were
    re-run.
 
-The metadata hash is 32 bytes either way. Deployment gas can move by a few units, because calldata
-costs differ for zero and non-zero bytes, but runtime gas is unaffected.
+The metadata hash is 32 bytes either way. Deployment gas can move in multiples of 12, because calldata
+costs differ for zero (4 gas) and non-zero (16 gas) bytes, but runtime gas is unaffected. After the NatSpec pass
+(PR #15), three deployment cells of the nine-standard benchmark moved by exactly 12 gas each: ERC-721
+deploy, ERC-735 `createIdentity` and MOBI-VID-V2 `deployRegistry`. The results of record were re-run
+for this, and the comment-only proof was made with `tools/run_identity/bytecode_equiv.py`; both are
+recorded in `docs/AFTER_ACTION_REPORT_38.md`. `tools/bytecode_manifest.js` also ignores this metadata
+noise, but pins the stripped bytecode in CI so a real code change cannot pass unnoticed.

@@ -13,7 +13,7 @@
 | PARTIAL | 1 | some evidence V; at least one row non-V, a threshold unmet, an item missing, or a named trunk item still open |
 | OPEN | 0 | no V evidence |
 
-Register at generation: E 7, S 10, V 51 (68 rows).
+Register at generation: E 7, S 10, V 52 (69 rows).
 
 ## 1. Matrix
 
@@ -106,7 +106,7 @@ Register at generation: E 7, S 10, V 51 (68 rows).
 | #61 | V | L5-06 |
 | #62 | V | L5-07 |
 
-V rows cited by no requirement: #1, #2, #3, #22, #29, #39, #42, #43, #63, #64, #65, #66, #67, #68. A V row no requirement cites is evidence without a stated purpose; TDP-PLAN phase 3 decides whether to add a requirement or leave the row as supporting data.
+V rows cited by no requirement: #1, #2, #3, #22, #29, #39, #42, #43, #63, #64, #65, #66, #67, #68, #69. A V row no requirement cites is evidence without a stated purpose; TDP-PLAN phase 3 decides whether to add a requirement or leave the row as supporting data.
 
 ## 3. Requirement-to-test trace (phase 8)
 
@@ -169,7 +169,7 @@ A `TC-` entry is a test-register id (`docs/testing/test_register.yaml`); a path 
 | SYS-04 | The F-numbering inside the sets is pending the canon archive ([B1]); strict native admission (ERC-4337 only) is a stricter question than the canon's pattern-realised admission (#54). |
 | PRF-01 | M1 only (local Hardhat, cancun); operation definitions differ per standard and are declared per row. |
 | PRF-02 | H1's update and lifetime halves are not supported (#35); the split verdict is the one to report. |
-| PRF-03 | Run of record 2026-10-24T12-29-26Z_7a59058 (A3b re-run on the one trunk); the harness flag that marks measured-code dirtiness is live since WM-2 A6 (2026-10-23; D33, N-19). |
+| PRF-03 | Run of record 2026-10-31T03-29-43Z_291a801 (re-run for the mintVehicle fix, PR |
 | PRF-04 | A model over an assumed profile, not a measurement of a fleet. |
 | PRF-05 | SSTORE opcodes counted, not net slots; per-identity contract code not counted (#49). |
 | PRF-07 | Gas only; who pays and who is trusted are not measured; the ERC-1056 signed digest omits the chain id (D52). |
