@@ -1,0 +1,50 @@
+
+================================================================================
+SUMO + VEHICLE IDENTITY INTEGRATION — REAL CRYPTOGRAPHIC V2V VERIFICATION
+================================================================================
+
+Simulated duration: 10s (100 steps of 100ms, BSMs at 10 Hz)
+Mode: SIMULATION (mock mobility)
+Crypto: PKI = ECDSA P-256 (IEEE 1609.2-style pseudonym certs); SSI = secp256k1 EIP-191 + W3C VC
+Radio model: in-process delivery, 300m radius, <= 8 nearest receivers per broadcast
+
+Running in SIMULATION MODE (mock mobility, real crypto)
+t= 10.0s / 10s | sent 2000 | verified 3626 | failures 0 | wall 1s
+
+Attack injection tests:
+  Tampered PKI BSM rejected:        True
+  Tampered SSI BSM rejected:        True
+  Stale PKI BSM rejected:           True
+  Stale SSI BSM rejected:           True
+  Replayed PKI BSM rejected:        True
+  Replayed SSI BSM rejected:        True
+  Uncredentialed sender rejected:   True
+
+================================================================================
+MEASURED RESULTS (real cryptographic operations)
+================================================================================
+
+Vehicles: 20 total — 14 SSI/MOBI_VID, 6 PKI
+Messages: sent 2000, delivered 3626, verified 3626, failures 7
+Safety events: 0 (EEBL warnings verified by 0 receivers)
+Wall clock: 1.2s for 10s of simulated time
+
+Identity-verification latency (measured):
+  PKI  sign            : median    0.091 ms | p95    0.164 ms | n=600
+  PKI  verify (cold)   : median    0.328 ms | p95    0.422 ms | n=15   [cert-chain + CRL + ECDSA verify, first contact]
+  PKI  verify (warm)   : median    0.117 ms | p95    0.163 ms | n=1220   [ECDSA verify, cached cert]
+  SSI  sign            : median    0.273 ms | p95    0.395 ms | n=1400
+  SSI  verify (cold)   : median    0.609 ms | p95    0.925 ms | n=29   [full VC verification + sig recovery, first contact]
+  SSI  verify (warm)   : median    0.197 ms | p95    0.296 ms | n=2362   [sig recovery vs cached peer address]
+
+Requirements check (budget: 100ms V2V, 10ms signature-check target):
+  PKI cold p95 0.422ms vs 100ms budget: PASS
+  PKI warm p95 0.163ms vs 100ms budget: PASS
+  PKI warm p95 0.163ms vs 10ms sig-check target: PASS
+  SSI cold p95 0.925ms vs 100ms budget: PASS
+  SSI warm p95 0.296ms vs 100ms budget: PASS
+  SSI warm p95 0.296ms vs 10ms sig-check target: PASS
+
+Attack tests: all injected bad messages rejected
+
+Results written to /home/user/CVIN-SC-Implementation-SSI-DID/stack/runs/2026-12-12T09-09-10Z_quick/v2v-sim/v2v.json

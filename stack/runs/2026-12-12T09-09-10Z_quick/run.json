@@ -1,0 +1,412 @@
+{
+ "environment": {
+  "date_utc": "2026-12-12T09:09:10Z",
+  "commit": "04a7af8",
+  "branch": "claude/amazing-ride-gamh4u",
+  "tree_clean_before_run": true,
+  "tree_changes_before_run": [],
+  "host": {
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "logical_cpus": 4,
+   "os": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+   "hostname_hash": "0x6aac30d9"
+  },
+  "python": "3.13.18",
+  "node": "v22.23.5",
+  "hardhat": "2.28.6",
+  "libraries": {
+   "coincurve": "21.0.0",
+   "cryptography": "50.0.1",
+   "eth_account": "0.14.0",
+   "web3": "8.0.0",
+   "numpy": "2.5.3"
+  },
+  "sumo": "1.28.0",
+  "profile": "quick",
+  "profile_description": "Every layer exercised once, end to end; small simulation sizes; the determinism of the gas table and the L1 report checked against the committed files.",
+  "settings": {
+   "seed": 1,
+   "vehicles": 20,
+   "duration": 10,
+   "did": "did:ethr:0x1:0x1234567890abcdef1234567890abcdef12345678",
+   "cav_scenario": "c2_eebl",
+   "cav_arm": "main",
+   "cav_duration": 20
+  }
+ },
+ "stages": [
+  {
+   "id": "compile",
+   "title": "Compile the contracts (solc 0.8.24, optimizer, viaIR, cancun)",
+   "components": [
+    "W-27"
+   ],
+   "cmd": [
+    "npx",
+    "hardhat",
+    "compile"
+   ],
+   "cwd": "1_blockchain-identity",
+   "rc": 0,
+   "ok": true,
+   "seconds": 0.8,
+   "summary": {
+    "state": "Nothing to compile"
+   },
+   "touched": [],
+   "log": "logs/compile.log"
+  },
+  {
+   "id": "hardhat-tree",
+   "title": "The whole Hardhat tree \u2014 L1 mechanisms, per-option tests, the 54-cell security harness",
+   "components": [
+    "W-14",
+    "W-15",
+    "W-16",
+    "W-17",
+    "W-18",
+    "W-19",
+    "W-20",
+    "W-21",
+    "W-22",
+    "W-23",
+    "W-28",
+    "W-30",
+    "W-31"
+   ],
+   "cmd": [
+    "npx",
+    "hardhat",
+    "test"
+   ],
+   "cwd": "1_blockchain-identity",
+   "rc": 0,
+   "ok": true,
+   "seconds": 19.6,
+   "summary": {
+    "passing": "564",
+    "pending": "34"
+   },
+   "touched": [
+    {
+     "file": "sandbox/grand/report/L1-asymmetry.json",
+     "cells": 636,
+     "notes_differ": [
+      {
+       "leaf": "records[54].note",
+       "committed": "recordLifecycleEvent(REPAIR) by SERVICE_CENTER issuer; VC hash stored, signature not verified (attestEvent is separate); claimId (0x94d5f2766f7d5f60522733e0ca845b821db8379a8c2\u2026)",
+       "run": "recordLifecycleEvent(REPAIR) by SERVICE_CENTER issuer; VC hash stored, signature not verified (attestEvent is separate); claimId (0xae7702c3d0aa5db817a872b25604ebfbcbd6a9ef0e2\u2026)"
+      }
+     ],
+     "verdict": "identical in every cell (636 cells; generatedAt not compared; 1 note or stamp text(s) differ)"
+    },
+    {
+     "file": "sandbox/grand/report/L1-asymmetry.md",
+     "verdict": "changed (text differs; a generated report with the run's own stamp)"
+    }
+   ],
+   "log": "logs/hardhat-tree.log"
+  },
+  {
+   "id": "gas-benchmark",
+   "title": "Nine-standard gas benchmark (deploy, create, update, delegate-or-claim, revoke, transfer)",
+   "components": [
+    "W-29",
+    "W-14",
+    "W-15",
+    "W-16",
+    "W-17",
+    "W-18",
+    "W-19",
+    "W-20",
+    "W-21",
+    "W-22",
+    "W-23"
+   ],
+   "cmd": [
+    "npx",
+    "hardhat",
+    "run",
+    "scripts/benchmark_gas.js"
+   ],
+   "cwd": "1_blockchain-identity",
+   "rc": 0,
+   "ok": true,
+   "seconds": 1.8,
+   "summary": {
+    "create_row": "52594\t545101\t519384\t1680816\t1757893\t107729\t759088\t152644\t299165\t52216"
+   },
+   "touched": [
+    {
+     "file": "4_comparison-framework/results/gas_benchmark.json",
+     "cells": 122,
+     "notes_differ": [
+      {
+       "leaf": "MOBI-VID-V2.addDelegateOrClaim.notes",
+       "committed": "Inherited ERC-1056 addDelegate (sigAuth, 1 year). V2-native multi-party attestEvent (claim analogue, 65-byte signature stored) measured separately: 222070 gas.",
+       "run": "Inherited ERC-1056 addDelegate (sigAuth, 1 year). V2-native multi-party attestEvent (claim analogue, 65-byte signature stored) measured separately: 222058 gas."
+      }
+     ],
+     "verdict": "identical in every cell (122 cells; metadata not compared; 1 note or stamp text(s) differ)"
+    }
+   ],
+   "log": "logs/gas-benchmark.log"
+  },
+  {
+   "id": "vc-suite",
+   "title": "Verifiable-credential layer tests (issuer, holder, verifier, revocation, key binding)",
+   "components": [
+    "W-10",
+    "W-26"
+   ],
+   "cmd": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "2_w3c-ssi-layer/verifiable-credentials/tests"
+   ],
+   "cwd": ".",
+   "rc": 0,
+   "ok": true,
+   "seconds": 1.6,
+   "summary": {
+    "passed": "118"
+   },
+   "touched": [],
+   "log": "logs/vc-suite.log"
+  },
+  {
+   "id": "did-resolve",
+   "title": "Resolve one did:ethr to a DID document (in process, no chain)",
+   "components": [
+    "W-09"
+   ],
+   "cmd": [
+    "python3",
+    "did_resolver.py",
+    "did:ethr:0x1:0x1234567890abcdef1234567890abcdef12345678"
+   ],
+   "cwd": "2_w3c-ssi-layer/did-resolution",
+   "rc": 0,
+   "ok": true,
+   "seconds": 0.1,
+   "summary": {
+    "did": "did:ethr:0x1:0x1234567890abcdef1234567890abcdef12345678",
+    "resolve_ms": "0.27"
+   },
+   "touched": [],
+   "log": "logs/did-resolve.log"
+  },
+  {
+   "id": "compliance",
+   "title": "W3C compliance checker (44 executable checks)",
+   "components": [
+    "W-12",
+    "W-09",
+    "W-10"
+   ],
+   "cmd": [
+    "python3",
+    "cv2x-testbed/scripts/w3c_compliance_checker.py"
+   ],
+   "cwd": ".",
+   "rc": 0,
+   "ok": true,
+   "seconds": 0.6,
+   "summary": {
+    "score_pct": "94.3",
+    "exit": "0"
+   },
+   "touched": [],
+   "log": "logs/compliance.log"
+  },
+  {
+   "id": "mobi-vid-suite",
+   "title": "MOBI VID I and II tests (starts its own Hardhat node on port 8547)",
+   "components": [
+    "W-11",
+    "W-23"
+   ],
+   "cmd": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests"
+   ],
+   "cwd": "2_w3c-ssi-layer/mobi-vid",
+   "rc": 0,
+   "ok": true,
+   "seconds": 4.7,
+   "summary": {
+    "passed": "43"
+   },
+   "touched": [],
+   "log": "logs/mobi-vid-suite.log"
+  },
+  {
+   "id": "use-cases",
+   "title": "Twelve lifecycle use cases with real verification",
+   "components": [
+    "W-04",
+    "W-10",
+    "W-06"
+   ],
+   "cmd": [
+    "python3",
+    "cv2x-testbed/scripts/test_use_cases.py"
+   ],
+   "cwd": ".",
+   "rc": 0,
+   "ok": true,
+   "seconds": 1.9,
+   "summary": {
+    "passed": "12",
+    "total": "12"
+   },
+   "touched": [],
+   "log": "logs/use-cases.log"
+  },
+  {
+   "id": "v2v-sim",
+   "title": "V2V simulation \u2014 PKI and SSI layers on 10 Hz safety messages, injected attacks (20 vehicles, 10 s, seed 1)",
+   "components": [
+    "W-01",
+    "W-06",
+    "W-08"
+   ],
+   "cmd": [
+    "python3",
+    "cv2x-testbed/sumo/sumo_identity_integration.py",
+    "--simulate",
+    "--duration",
+    "10",
+    "--vehicles",
+    "20",
+    "--seed",
+    "1",
+    "--results",
+    "/home/user/CVIN-SC-Implementation-SSI-DID/stack/runs/2026-12-12T09-09-10Z_quick/v2v-sim/v2v.json"
+   ],
+   "cwd": ".",
+   "rc": 0,
+   "ok": true,
+   "seconds": 2.2,
+   "summary": {
+    "ssi_warm_p95_ms": 0.2958,
+    "ssi_warm_median_ms": 0.1973,
+    "pki_warm_p95_ms": 0.1628,
+    "verified": 3626,
+    "failures": 7,
+    "attacks": {
+     "tampered_pki_rejected": true,
+     "tampered_ssi_rejected": true,
+     "stale_pki_rejected": true,
+     "stale_ssi_rejected": true,
+     "replay_pki_rejected": true,
+     "replay_ssi_rejected": true,
+     "uncredentialed_sender_rejected": true
+    }
+   },
+   "touched": [],
+   "log": "logs/v2v-sim.log"
+  },
+  {
+   "id": "cav-run",
+   "title": "One CAV scenario run on real SUMO traffic (c2_eebl, arm main, seed 1, 20 s)",
+   "components": [
+    "W-03",
+    "W-08"
+   ],
+   "cmd": [
+    "python3",
+    "run_one.py",
+    "c2_eebl",
+    "main",
+    "1",
+    "--out",
+    "/home/user/CVIN-SC-Implementation-SSI-DID/stack/runs/2026-12-12T09-09-10Z_quick/cav-run/cav.json",
+    "--duration",
+    "20"
+   ],
+   "cwd": "cv2x-testbed/cav",
+   "rc": 0,
+   "ok": true,
+   "seconds": 4.0,
+   "summary": {
+    "vehicles_seen": 11,
+    "wall_s": 2.4554434080000647,
+    "neighbours_p99": 8.799999999999955,
+    "bsm_ssi_deliveries": 5354,
+    "bsm_ssi_accepted": 5354
+   },
+   "touched": [],
+   "log": "logs/cav-run.log"
+  },
+  {
+   "id": "zk-prove",
+   "title": "ZK-VIN \u2014 one honest Groth16 proof verified, five false statements rejected",
+   "components": [
+    "W-13"
+   ],
+   "cmd": [
+    "node",
+    "scripts/prove_and_verify.js"
+   ],
+   "cwd": "5_zkp-agent-identity",
+   "rc": 0,
+   "ok": true,
+   "seconds": 1.9,
+   "summary": {
+    "pass_lines_count": 10
+   },
+   "touched": [],
+   "log": "logs/zk-prove.log"
+  },
+  {
+   "id": "zk-tests",
+   "title": "Layer 5 Python tests (zkid primitives, the Steward, attacks)",
+   "components": [
+    "W-07",
+    "W-13",
+    "W-26"
+   ],
+   "cmd": [
+    "python3",
+    "-m",
+    "pytest"
+   ],
+   "cwd": "5_zkp-agent-identity",
+   "rc": 0,
+   "ok": true,
+   "seconds": 4.9,
+   "summary": {
+    "passed": "49"
+   },
+   "touched": [],
+   "log": "logs/zk-tests.log"
+  },
+  {
+   "id": "stack-check",
+   "title": "The walkthrough's own guard \u2014 map and index up to date with the model",
+   "components": [
+    "W-32"
+   ],
+   "cmd": [
+    "python3",
+    "stack/make_stack_map.py",
+    "--check"
+   ],
+   "cwd": ".",
+   "rc": 0,
+   "ok": true,
+   "seconds": 0.1,
+   "summary": {
+    "state": "up to date"
+   },
+   "touched": [],
+   "log": "logs/stack-check.log"
+  }
+ ]
+}

@@ -1,0 +1,853 @@
+
+
+  L1-01 create
+    ✔ cvin-combined: create -> resolvable identity (implicit: gas 0, explicit: gas > 0) (673ms)
+    ✔ erc-1056-uport: create -> resolvable identity (implicit: gas 0, explicit: gas > 0) (39ms)
+    ✔ erc-1056-vehicle: create -> resolvable identity (implicit: gas 0, explicit: gas > 0) (59ms)
+    ✔ erc-1155: create -> resolvable identity (implicit: gas 0, explicit: gas > 0)
+    ✔ erc-4337: create -> resolvable identity (implicit: gas 0, explicit: gas > 0)
+    ✔ erc-721: create -> resolvable identity (implicit: gas 0, explicit: gas > 0)
+    ✔ erc-725: create -> resolvable identity (implicit: gas 0, explicit: gas > 0)
+    ✔ erc-725xy: create -> resolvable identity (implicit: gas 0, explicit: gas > 0)
+    ✔ erc-735: create -> resolvable identity (implicit: gas 0, explicit: gas > 0)
+    ✔ lsp8: create -> resolvable identity (implicit: gas 0, explicit: gas > 0) (55ms)
+    ✔ mobi-vid: create -> resolvable identity (implicit: gas 0, explicit: gas > 0) (41ms)
+
+  L1-02 controller change
+    ✔ cvin-combined: changeController -> new controller appears in the resolved document
+    ✔ erc-1056-uport: changeController -> new controller appears in the resolved document
+    ✔ erc-1056-vehicle: changeController -> new controller appears in the resolved document (45ms)
+    ✔ erc-1155: changeController -> new controller appears in the resolved document (48ms)
+    ✔ erc-4337: changeController -> new controller appears in the resolved document
+    ✔ erc-721: changeController -> new controller appears in the resolved document
+    ✔ erc-725: changeController -> new controller appears in the resolved document
+    ✔ erc-725xy: changeController -> new controller appears in the resolved document
+    ✔ erc-735: changeController -> new controller appears in the resolved document
+    ✔ lsp8: changeController -> new controller appears in the resolved document
+    ✔ mobi-vid: changeController -> new controller appears in the resolved document (38ms)
+
+  L1-03 key or delegate
+    ✔ cvin-combined: addKeyOrDelegate -> key appears in the resolved document
+    ✔ erc-1056-uport: addKeyOrDelegate -> key appears in the resolved document
+    ✔ erc-1056-vehicle: addKeyOrDelegate -> key appears in the resolved document
+    ✔ erc-1155: addKeyOrDelegate -> key appears in the resolved document
+    ✔ erc-4337: addKeyOrDelegate -> key appears in the resolved document
+    ✔ erc-721: addKeyOrDelegate -> key appears in the resolved document
+    ✔ erc-725: addKeyOrDelegate -> key appears in the resolved document
+    ✔ erc-725xy: addKeyOrDelegate -> key appears in the resolved document
+    ✔ erc-735: addKeyOrDelegate -> key appears in the resolved document
+    ✔ lsp8: addKeyOrDelegate -> key appears in the resolved document
+    ✔ mobi-vid: addKeyOrDelegate -> key appears in the resolved document (50ms)
+
+  L1-04 attribute
+    ✔ cvin-combined: setAttribute -> key or value appears in the resolved document
+    ✔ erc-1056-uport: setAttribute -> key or value appears in the resolved document
+    ✔ erc-1056-vehicle: setAttribute -> key or value appears in the resolved document
+    ✔ erc-1155: setAttribute -> key or value appears in the resolved document
+    ✔ erc-4337: setAttribute -> key or value appears in the resolved document
+    ✔ erc-721: setAttribute -> key or value appears in the resolved document
+    ✔ erc-725: setAttribute -> key or value appears in the resolved document
+    ✔ erc-725xy: setAttribute -> key or value appears in the resolved document
+    ✔ erc-735: setAttribute -> key or value appears in the resolved document
+    ✔ lsp8: setAttribute -> key or value appears in the resolved document
+    ✔ mobi-vid: setAttribute -> key or value appears in the resolved document (44ms)
+
+  L1-05 claim
+    ✔ cvin-combined: addClaim -> claim appears in the resolved document (40ms)
+    ✔ erc-1056-uport: addClaim -> claim appears in the resolved document
+    ✔ erc-1056-vehicle: addClaim -> claim appears in the resolved document
+    ✔ erc-1155: addClaim -> claim appears in the resolved document (42ms)
+    ✔ erc-4337: addClaim -> claim appears in the resolved document
+    ✔ erc-721: addClaim -> claim appears in the resolved document
+    ✔ erc-725: addClaim -> claim appears in the resolved document
+    ✔ erc-725xy: addClaim -> claim appears in the resolved document
+    ✔ erc-735: addClaim -> claim appears in the resolved document (42ms)
+    ✔ lsp8: addClaim -> claim appears in the resolved document
+    ✔ mobi-vid: addClaim -> claim appears in the resolved document (60ms)
+
+  L1-06 revoke
+    ✔ cvin-combined: revoke(id) -> document differs or carries a revoked marker (38ms)
+    ✔ erc-1056-uport: revoke(id) -> document differs or carries a revoked marker (46ms)
+    ✔ erc-1056-vehicle: revoke(id) -> document differs or carries a revoked marker (49ms)
+    ✔ erc-1155: revoke(id) -> document differs or carries a revoked marker (44ms)
+    ✔ erc-4337: revoke(id) -> document differs or carries a revoked marker
+    ✔ erc-721: revoke(id) -> document differs or carries a revoked marker (47ms)
+    ✔ erc-725: revoke(id) -> document differs or carries a revoked marker
+    ✔ erc-725xy: revoke(id) -> document differs or carries a revoked marker
+    ✔ erc-735: revoke(id) -> document differs or carries a revoked marker (43ms)
+    ✔ lsp8: revoke(id) -> document differs or carries a revoked marker (42ms)
+    ✔ mobi-vid: revoke(id) -> document differs or carries a revoked marker (62ms)
+
+  L1-07 transfer
+    ✔ cvin-combined: transfer -> recipient appears in the resolved document
+    ✔ erc-1056-uport: transfer -> recipient appears in the resolved document
+    ✔ erc-1056-vehicle: transfer -> recipient appears in the resolved document
+    ✔ erc-1155: transfer -> recipient appears in the resolved document
+    ✔ erc-4337: transfer -> recipient appears in the resolved document
+    ✔ erc-721: transfer -> recipient appears in the resolved document (38ms)
+    ✔ erc-725: transfer -> recipient appears in the resolved document
+    ✔ erc-725xy: transfer -> recipient appears in the resolved document
+    ✔ erc-735: transfer -> recipient appears in the resolved document
+    ✔ lsp8: transfer -> recipient appears in the resolved document
+    ✔ mobi-vid: transfer -> recipient appears in the resolved document
+
+  L1-08 signed op
+    ✔ cvin-combined: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ erc-1056-uport: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ erc-1056-vehicle: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ erc-1155: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ erc-4337: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ erc-721: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ erc-725: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ erc-725xy: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ erc-735: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ lsp8: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+    ✔ mobi-vid: signedOp('changeOwner') -> ok with a receipt (gas > 0)
+
+  L1-09 resolve
+    ✔ cvin-combined: resolve -> DID-document-like object naming the owner
+    ✔ erc-1056-uport: resolve -> DID-document-like object naming the owner
+    ✔ erc-1056-vehicle: resolve -> DID-document-like object naming the owner
+    ✔ erc-1155: resolve -> DID-document-like object naming the owner
+    ✔ erc-4337: resolve -> DID-document-like object naming the owner
+    ✔ erc-721: resolve -> DID-document-like object naming the owner
+    ✔ erc-725: resolve -> DID-document-like object naming the owner
+    ✔ erc-725xy: resolve -> DID-document-like object naming the owner
+    ✔ erc-735: resolve -> DID-document-like object naming the owner
+    ✔ lsp8: resolve -> DID-document-like object naming the owner
+    ✔ mobi-vid: resolve -> DID-document-like object naming the owner (43ms)
+
+  CVINCombinedIdentity — D22 regression (claim ops stay on the previousChange list)
+       Gas addClaim (with DIDClaimChanged, changed[] untouched): 271424
+    ✔ addClaim emits DIDClaimChanged(identity, claimId, topic, removed=false, previousChange) next to ClaimAdded
+       Gas removeClaim (with DIDClaimChanged, changed[] untouched): 70883
+    ✔ removeClaim emits DIDClaimChanged(..., removed=true, previousChange) next to ClaimRemoved
+    ✔ a walk from changed() after addClaim + removeClaim + setAttribute reaches genesis without gaps and never visits a claim block (K-6 / M-A)
+    ✔ a walk over the three classic ERC-1056 events is NOT cut by claim operations (K-6 / M-A): the attribute after the claims links to the attribute before them
+
+  CVINCombinedIdentity (ERC-1056 + ERC-735 hybrid)
+    Deployment & Identity Creation
+      ✔ should deploy and expose the safety-critical claim topic constants
+      ✔ should treat every address as a self-owned identity by default (free identity creation)
+    Ownership (ERC-1056 side)
+      ✔ should change owner and emit DIDOwnerChanged with the previousChange pointer
+      ✔ should let the new owner keep operating after key rotation, and lock out the old key
+      ✔ should reject unauthorized owner changes
+    Attributes (event-based, ERC-1056 side)
+      ✔ should set an attribute purely via event with validity
+      ✔ should revoke an attribute (validTo = 0) and chain previousChange
+      ✔ should reject unauthorized attribute updates
+    Delegates (ERC-1056 side)
+      ✔ should add a delegate with validity and emit DIDDelegateChanged
+      ✔ should expire delegates after their validity window
+      ✔ should revoke a delegate immediately and reject unauthorized delegate ops
+    Claims (on-chain, ERC-735 side)
+      ✔ should add a claim with a real issuer signature (ethers raw-digest signing agrees with ecrecover)
+      ✔ should reject a claim whose signature does not match the declared issuer
+      ✔ should reject a valid signature over different data (tamper detection)
+      ✔ should reject claim additions from non-owners of the identity
+      ✔ should index claims by topic across the safety-critical subset
+      ✔ should remove (revoke) a claim, emitting ClaimRemoved and clearing storage
+      ✔ should reject claim removal from parties that are neither owner nor issuer
+      ✔ K-6: claim add/remove does not break the changed -> previousChange chain
+      ✔ K-11: hasValidClaim is false for an empty slot (issuer = 0, topic = 0)
+      K-2 issuer revocation
+        ✔ owner cannot re-add a claim the issuer revoked, using the old signature
+        ✔ issuer removal records the revoked content in revokedClaims
+        ✔ a malleated (high-s) copy of the revoked signature is also rejected
+        ✔ issuer can re-issue the topic with new signed data after revoking
+        ✔ K-2 bypass: owner pre-removes, issuer revokeClaimContent, owner re-add reverts
+        ✔ revokeClaimContent on an anchored claim records the revocation and removes it
+        ✔ revokeClaimContent by a third party cannot touch another issuer's claim
+        ✔ revokeClaimContent of old content leaves a re-issued (different data) claim anchored
+        ✔ owner self-removal is not a revocation; the owner may re-anchor the claim (issuer has not revoked)
+    Gas Costs (hybrid benchmark)
+       Gas changeOwner (event-based): 68835
+       Gas setAttribute (event-based): 33632
+       Gas addClaim (on-chain + ecrecover): 291993
+      ✔ should measure gas for the hybrid's core operations
+
+  CVINVehicleDIDRegistry — D18 regression (setVehicleAttributes reachable)
+    ✔ exposes a bounded PERMANENT_ATTRIBUTE_VALIDITY of 100 years
+       Gas setVehicleAttributes (8 attributes, fixed validity): 88851
+    ✔ createVehicleDID then setVehicleAttributes succeeds and the eight attributes resolve from events
+    ✔ still rejects an unregistered DID and a DID whose ERC-1056 control was not handed to the wrapper
+
+  CVINVehicleDIDRegistry
+    Manufacturer Authorization
+      ✔ should authorize manufacturer
+      ✔ should deauthorize manufacturer
+      ✔ should not allow non-owner to authorize
+    Vehicle DID Creation
+       Gas used for vehicle DID creation: 78112
+      ✔ should create vehicle DID with all attributes
+      ✔ should map VIN to DID correctly
+      ✔ should set correct owner
+      ✔ should not allow duplicate VIN registration
+      ✔ should reject invalid VIN length
+      ✔ should not allow unauthorized manufacturer to create DID
+    Vehicle attributes (setVehicleAttributes, K-1)
+       Gas setVehicleAttributes (8 attributes): 88863
+      ✔ publishes all eight vehicle attributes in one tx with a finite (100-year) validity
+      ✔ follows the vehicle owner after transferVehicleOwnership
+      ✔ rejects callers other than the vehicle owner
+      ✔ reverts with a clear reason when the registry does not hold ERC-1056 control
+      ✔ rejects a DID with no registered VIN
+    Ownership Transfer
+      ✔ should transfer ownership
+      ✔ should not allow unauthorized transfer
+      ✔ should allow new owner to make changes
+    Service Endpoints
+      ✔ should set service endpoint
+      ✔ should not allow unauthorized endpoint setting
+    Verification Delegates
+      ✔ should add verification delegate
+      ✔ should revoke verification delegate
+      ✔ should support different delegate types
+    Query Functions
+      ✔ should return zero address for non-existent VIN
+      ✔ should return empty string for non-existent DID
+
+  ERC1056Registry (vehicle profile) — D21 regression
+    ✔ DIDRevoked carries previousChange pointing at the previous change block
+    ✔ walking changed() -> previousChange from the latest block visits every change including the revocation
+    ✔ the provider-style key walk still reaches the verification key through the revocation
+    ✔ a second revokeIdentity reverts and revokedAt is not overwritten
+    ✔ changeOwner (and every other mutator) reverts for a revoked identity
+       Gas revokeIdentity (with previousChange + single-shot guard): 75370
+    ✔ revocation is still owner-gated and the unchanged read surface is intact
+
+  EthereumDIDRegistry (ERC-1056)
+    Owner Management
+      ✔ should return identity as default owner
+      ✔ should allow identity to change owner
+      ✔ should not allow unauthorized owner change
+      ✔ should allow new owner to make changes
+      ✔ should increment nonce on signed owner change
+    Delegate Management
+      ✔ should add delegate
+      ✔ should not allow unauthorized delegate addition
+      ✔ should invalidate delegate after expiration
+      ✔ should revoke delegate
+      ✔ should support multiple delegate types
+    Attribute Management
+      ✔ should set attribute
+      ✔ should not allow unauthorized attribute setting
+      ✔ should revoke attribute
+      ✔ should support service endpoint attributes
+    Changed Tracking
+      ✔ should track last changed block
+      ✔ should update changed on delegate operations
+    Gas Costs
+       Gas used for changeOwner: 68854
+      ✔ should measure gas for owner change
+       Gas used for addDelegate: 72219
+      ✔ should measure gas for add delegate
+       Gas used for setAttribute: 51126
+      ✔ should measure gas for set attribute
+
+  M5 pseudonym pool (EthereumDIDRegistry)
+    ✔ pins addDelegate gas: 71,919 for the identity's first change, then 54,807-54,819
+    ✔ pins gas per rotation epoch (20 delegates): 1,113,456 then 1,096,368
+    ✔ rotates: each epoch's 20 delegates are valid during it and expired after evm_increaseTime(300)
+    ✔ links: one identity-topic getLogs returns all 20 pseudonyms of every epoch
+    ✔ links from ONE pseudonym: delegate -> identity -> all siblings (79ms)
+    ✔ per-pseudonym identities (no attributes): 0 gas, and the same query links nothing (454ms)
+    ✔ per-pseudonym identities with a relayed attribute: unlinkable by the query, linked only to the relayer (625ms)
+    ✔ per-pseudonym identities funded by the vehicle: the funding transfers link them (734ms)
+
+  CVINVehicleCredential1155 (ERC-1155 multi-token credentials)
+    Deployment
+        [gas] ERC-1155 deploy: 2871435
+      ✔ deploys with admin holding DEFAULT_ADMIN_ROLE and ISSUER_ROLE (gas sanity)
+      ✔ exposes the credential type constants
+    Identity creation (registerVehicle = mint BIRTH_CERT)
+        [gas] ERC-1155 registerVehicle (create identity): 107717
+      ✔ registers a vehicle: mints one BIRTH_CERT, binds VIN, emits events (gas sanity)
+      ✔ rejects duplicate registration of the same vehicle or VIN
+      ✔ rejects registerVehicle from a caller without ISSUER_ROLE (negative authorization)
+    Credential issuance
+        [gas] ERC-1155 issueCredential: 80119
+      ✔ issues an INSPECTION_CERT to a registered vehicle and emits CredentialIssued (gas sanity)
+      ✔ rejects issuing to an unregistered vehicle and re-minting BIRTH_CERT via issueCredential
+      ✔ rejects issueCredential from a non-issuer (negative authorization)
+    Metadata update (per-token URI)
+        [gas] ERC-1155 setTokenURI (update attribute): 51199
+      ✔ issuer updates a credential type URI; uri() returns override then falls back (gas sanity)
+      ✔ rejects setTokenURI from a non-issuer
+    Revocation (burn)
+        [gas] ERC-1155 revokeCredential (burn): 33040
+      ✔ issuer revokes a credential; balance goes to zero and CredentialRevoked is emitted (gas sanity)
+      ✔ burning the BIRTH_CERT deregisters the vehicle identity (after its other credentials are revoked — D8)
+      ✔ rejects revocation from a non-issuer (negative authorization)
+    Soulbound transfer restrictions
+      ✔ blocks holder-initiated safeTransferFrom (credentials are soulbound)
+        [gas] ERC-1155 issuerTransferIdentity (ownership transfer, BIRTH_CERT + REGISTRATION): 137784
+      ✔ issuer-mediated transfer re-binds the identity to a new vehicle address (gas sanity)
+      ✔ K-13: rejects moving a BIRTH_CERT to an address that already holds one
+      ✔ rejects issuerTransferCredential from a non-issuer
+    Interface support
+      ✔ supports ERC-1155 and AccessControl interfaces
+
+  ERC-1155 CVINVehicleCredential1155 — self-transfer regression
+    ✔ rejects a transfer to the same holder and keeps the VIN mapping intact
+
+  ERC-1155 CVINVehicleCredential1155 — soulbound re-binding regression (D7/D8)
+    D7 — the standard transfer path is closed for everyone
+      ✔ an issuer that is also an approved operator cannot move the BIRTH_CERT through safeTransferFrom
+      ✔ the batch entry point is closed identically, even for an approved issuer
+      ✔ holder and non-issuer operator are still refused
+    D8 — invariants on the issuer paths
+      ✔ a non-BIRTH credential cannot be moved to an unregistered address
+      ✔ the BIRTH_CERT cannot be moved on its own while the vehicle holds other credentials
+      ✔ the BIRTH_CERT cannot be moved onto an address that is already a registered vehicle
+        [gas] ERC-1155 issuerTransferCredential(BIRTH_CERT) after D7/D8: 86298
+      ✔ issuerTransferCredential of the BIRTH_CERT alone still works for a vehicle with nothing else (the benchmark path)
+      ✔ burning the BIRTH_CERT is refused while other credentials are held, and deregisters once they are revoked
+      ✔ credential types are bounded to 1..255 so the held set is enumerable
+      ✔ credentialTypesOf follows issue, partial burn and full burn
+      ✔ setTokenURI emits the standard URI(value, id) event as well as CredentialURIUpdated
+    issuerTransferIdentity — the whole identity moves atomically (D7 fix)
+        [gas] ERC-1155 issuerTransferIdentity (BIRTH_CERT + 2 types): 164830
+      ✔ moves the BIRTH_CERT and every held credential, re-binds the VIN and emits IdentityRebound (gas sanity)
+      ✔ refuses an unregistered source, a self-transfer and a non-issuer caller
+      ✔ after the move the new holder can receive, and the old address cannot, further credentials
+
+  ERC-1155 CVINVehicleCredential1155 — VIN normalisation regression (D13)
+        [gas] ERC-1155 registerVehicle (create identity, post-D13): 107729
+    ✔ registering the lower-cased form of a registered VIN reverts as a duplicate (one identity per vehicle)
+    ✔ rejects VINs containing I, O or Q (upper or lower case) with 'invalid VIN character'
+    ✔ rejects VINs whose length is not 17 with 'invalid VIN length' (an empty VIN keeps its own reason)
+    ✔ a lower-cased lookup finds the upper-cased identity (vinHashOf / vehicleForVIN normalise; the raw index is keyed by keccak256 of the normalised VIN)
+    ✔ stores, indexes and emits the VIN in upper case when it was supplied in lower case
+
+  CVINVehicleAccount (ERC-4337)
+    Identity Creation (account deployment)
+       Gas used for identity creation (account deploy): 759088
+      ✔ should deploy with owner and entryPoint set, emitting VehicleAccountCreated
+       Gas setAttribute direct:         49343
+       Gas setAttribute via EntryPoint: 76237
+       4337 indirection overhead:       26894
+      ✔ should measure the 4337 indirection: setAttribute direct vs via entry point
+    UserOperation handling
+      ✔ should execute a user operation through the entry point and emit UserOperationHandled
+      ✔ should reject a user operation signed by a non-owner key
+      ✔ should reject a user operation with a wrong nonce (replay protection)
+      ✔ should only allow the entry point to call validateUserOp
+    Execution
+      ✔ should allow the owner to execute a value transfer from the account
+      ✔ should reject execute from non-owner, non-entryPoint callers
+    Attribute Store (vehicle metadata)
+      ✔ should set and read attributes, emitting AttributeChanged
+      ✔ should reject attribute updates from unauthorized callers
+    Key Rotation
+      ✔ should rotate the signing key while the identity address stays constant
+      ✔ should not allow rotation to the zero address
+    Social Recovery (guardian)
+      ✔ should let the owner set a guardian, emitting GuardianChanged
+      ✔ should let the guardian recover the identity to a new signing key
+      ✔ should reject recovery attempts from non-guardians
+      ✔ should reject guardian changes from unauthorized callers
+
+  CVIN_NFT_DID_ERC721_Monolithic — balance counts tokens, not token ids (D2 regression)
+    ✔ two mints with ids 5 and 7 give a balance of 2, and a transfer moves exactly 1
+
+  ERC721 Combined Test Suite
+    Regular ERC721
+      ✔ Should return the correct name and symbol
+      ✔ Should mint a token
+      ✔ Should reject mint from a non-owner (onlyOwner)
+    Monolithic ERC721
+      ✔ Should return the correct name and symbol
+      ✔ Should mint a token
+      ✔ Should reject mint from a non-owner (onlyOwner)
+    Royalty (ERC2981)
+      ✔ Should report the default royalty configured at deployment
+
+  ERC721 Identity-Based Transaction Test Suite
+    ✔ Should verify identity and pay toll
+
+  ERC-721 CVINVehicleNFT — mintVehicle re-entrancy regression
+    ✔ a manufacturer-role receiver cannot mint the same VIN twice from onERC721Received
+
+  ERC-721 CVIN_NFT_DID_ERC721 — payToll after renounceOwnership regression (D9)
+    ✔ forwards the toll to the operator while there is one
+    ✔ refuses the toll once ownership is renounced instead of burning it
+
+  ERC721 Regular Test Suite with Extended Scenarios
+    ✔ Should mint a token
+    ✔ Should verify identity and eligibility for warranty
+    ✔ Should record the timestamp of toll entry
+    ✔ Should allow payment of toll in native coin
+
+  ERC-721 CVINVehicleNFT — VIN normalisation regression (D13)
+        [gas] ERC-721 mintVehicle (create identity, post-D13): 500443
+    ✔ minting the lower-cased form of an already-minted VIN reverts as a duplicate (one identity per vehicle)
+    ✔ rejects VINs containing I, O or Q (upper or lower case) with 'invalid VIN character'
+    ✔ rejects VINs whose length is not 17 with 'invalid VIN length'
+    ✔ a lower-cased lookup finds the upper-cased identity (getTokenIdFromVIN normalises; the raw mapping is keyed by the normalised VIN)
+    ✔ stores and emits the VIN in upper case when it was supplied in lower case
+
+  CVINVehicleERC725XY (full ERC-725 X+Y smart account, representative)
+    Deployment
+        [gas] ERC725xy deploy (create identity): 1680816
+      ✔ deploys with the given initial owner and advertises ERC-725X/Y + ERC-165 (gas sanity)
+      ✔ rejects the zero address as initial owner
+    ERC-725Y data store
+        [gas] ERC725xy setData (update attribute): 49937
+      ✔ setData / getData round-trip and emits DataChanged
+      ✔ returns empty bytes for an unset data key
+      ✔ setDataBatch writes multiple keys atomically and getDataBatch reads them back
+      ✔ setDataBatch reverts on keys/values length mismatch
+      ✔ unauthorized setData reverts (non-owner)
+    CVIN vehicle birth attributes
+      ✔ setVehicleBirthAttributes stores VIN/make/model/year; VIN reads back as a string
+      ✔ unauthorized setVehicleBirthAttributes reverts (non-owner)
+    ERC-725X generic executor
+        [gas] ERC725xy execute CALL: 76328
+      ✔ execute CALL mutates the target contract's state (real side effect)
+      ✔ execute bubbles up the target's revert reason
+      ✔ execute reverts on an unknown operation type
+      ✔ unauthorized execute reverts (non-owner)
+    Ownership transfer (key rotation)
+        [gas] ERC725xy transferOwnership: 28834
+      ✔ transferOwnership rotates control: new owner can setData, old owner cannot
+      ✔ transferOwnership rejects the zero address and non-owner callers
+
+  CVINVehicleClaimHolder (ERC-735) — D25 regression
+    D25a — issuer registry
+      ✔ authorizeIssuer records the (issuer, topic) right and emits IssuerAuthorized
+        [gas] ERC-735 addClaim (authorized issuer, topic 1, after D25): 298407
+      ✔ an authorized issuer's claim is accepted (ClaimAdded) — gas after fix
+      ✔ an UNAUTHORIZED issuer's claim on the same topic reverts (the impostor MANUFACTURER_CERT)
+      ✔ authorization is per topic: an OEM authorized for MANUFACTURER_CERT cannot issue an INSPECTION
+      ✔ revokeIssuer makes a later claim revert; the already-anchored claim survives and the issuer may still withdraw it
+      ✔ a self-issued claim (issuer == owner) needs no registry entry
+      ✔ authorizations survive transferOwnership; the new owner can revoke them
+      ✔ registry management is onlyOwner and guards zero / duplicate / missing entries
+    D25b — VIN attestation bound to the holder's VIN
+      ✔ a topic-1 claim whose data is the holder's VIN is accepted (bare VIN and 'VIN:' prefixed)
+      ✔ a topic-1 claim for ANOTHER VIN reverts, even from an authorized issuer
+      ✔ a truncated VIN, a VIN with trailing bytes, or an opaque payload is rejected on topic 1
+      ✔ the binding applies only to topic 1: other topics carry any payload
+      ✔ check order: signature, then issuer authorization, then VIN binding
+    D25c — signature scheme (unchanged by the fix; pinned)
+      ✔ still accepts EIP-191 and still rejects a raw-digest (CVIN-Combined style) signature
+
+  CVINVehicleClaimHolder (ERC-735)
+    Deployment / identity creation
+        [gas] ERC-735 deploy + identity creation: 1757893
+      ✔ deploys and creates the vehicle identity with VIN and owner (gas sanity)
+      ✔ rejects deployment with an empty VIN
+      ✔ exposes the vehicle-specific claim topic constants
+    addClaim
+        [gas] ERC-735 addClaim: 298395
+      ✔ adds a manufacturer-signed VIN attestation claim and emits ClaimAdded (gas sanity)
+      ✔ indexes claims by topic via getClaimIdsByTopic
+      ✔ rejects a claim whose signature does not match the stated issuer
+      ✔ rejects a valid signature that covers different data (tamper detection)
+      ✔ rejects addClaim from a non-owner caller (negative authorization)
+      ✔ rejects an unsupported signature scheme
+    Claim update (ClaimChanged)
+        [gas] ERC-735 update claim (ClaimChanged): 77304
+      ✔ re-adding a claim for the same (issuer, topic) updates it and emits ClaimChanged (gas sanity)
+    removeClaim (revocation)
+        [gas] ERC-735 removeClaim: 72195
+      ✔ owner can remove a claim; emits ClaimRemoved and clears storage (gas sanity)
+      ✔ issuer can revoke their own claim
+      ✔ rejects removeClaim from a caller that is neither owner nor issuer
+      ✔ K-2: issuer revocation sticks - owner cannot re-add the revoked signed claim
+      ✔ K-2: issuer removal records the revoked content in revokedClaims
+      ✔ K-2: issuer can re-issue the topic with new signed data after revoking
+      ✔ K-2 bypass: owner pre-removes, issuer revokeClaimContent, owner re-add reverts
+      ✔ K-2: revokeClaimContent on an anchored claim records the revocation and removes it
+      ✔ K-2: revokeClaimContent only binds the caller's own signatures and leaves re-issued data anchored
+      ✔ K-2: owner self-removal is not a revocation - owner may re-anchor the same claim (issuer has not revoked)
+      ✔ rejects removing a non-existent claim
+    Ownership transfer
+        [gas] ERC-735 transferOwnership: 28812
+      ✔ transfers identity ownership and emits OwnershipTransferred (gas sanity)
+      ✔ rejects ownership transfer from non-owner
+
+  CVINVehicleLSP8 (LSP8 Identifiable Digital Asset, representative)
+    Deployment
+        [gas] LSP8 deploy: 1670271
+      ✔ deploys with name, symbol and issuing authority as owner (gas sanity)
+      ✔ derives bytes32 tokenIds as keccak256(VIN)
+    Identity creation (mintVehicle)
+        [gas] LSP8 mintVehicle (create identity): 152644
+      ✔ mints a vehicle token, stores the VIN in the token data store, emits LSP8 Transfer (gas sanity)
+      ✔ rejects minting the same VIN twice
+      ✔ rejects mint from a caller that is not the issuing authority (negative authorization)
+    Per-token data store (setDataForTokenId / getDataForTokenId)
+        [gas] LSP8 setDataForTokenId (update attribute): 55133
+      ✔ authority sets token data and emits TokenIdDataChanged + DataChanged (gas sanity)
+      ✔ supports batch data writes and reads
+      ✔ rejects setDataForTokenId from a non-authority caller (negative authorization)
+      ✔ rejects setDataForTokenId for a non-existent tokenId
+    Transfer (LSP8 signature: from, to, tokenId, force, data)
+        [gas] LSP8 transfer (vehicle ownership): 80568
+      ✔ token owner transfers the vehicle to a new owner with force=true (gas sanity)
+      ✔ rejects transfer to an EOA when force=false (no LSP1 probing, documented omission)
+      ✔ rejects transfer initiated by a non-token-owner (operators are not implemented)
+      ✔ rejects transfer with a mismatched from address or to the zero address
+    Revocation (revokeVehicle = burn)
+        [gas] LSP8 revokeVehicle (burn): 42116
+      ✔ issuing authority revokes a vehicle token; emits Transfer to zero address (gas sanity)
+      ✔ token owner can also burn their own vehicle token
+      ✔ K-8: re-minting a revoked VIN does not return the old token's data
+      ✔ rejects revocation from a caller that is neither authority nor token owner
+    Issuing-authority ownership transfer
+        [gas] LSP8 transferOwnership: 28721
+      ✔ transfers contract ownership and enforces new authority (gas sanity)
+      ✔ rejects ownership transfer from non-owner
+
+  LSP8 CVINVehicleLSP8 — VIN normalisation regression (D13)
+        [gas] LSP8 mintVehicle (create identity, post-D13): 152644
+    ✔ minting the lower-cased form of a minted VIN reverts as a duplicate tokenId (one identity per vehicle)
+    ✔ rejects VINs containing I, O or Q (upper or lower case) with 'invalid VIN character'
+    ✔ rejects VINs whose length is not 17 with 'invalid VIN length' (an empty VIN keeps its own reason)
+    ✔ a lower-cased lookup finds the upper-cased identity (tokenIdForVIN normalises before hashing)
+    ✔ stores and emits the VIN in upper case when it was supplied in lower case
+
+  MOBIVIDRegistry — D10 / D16 regression
+    D10 — getVehicleDID is a conformant did:ethr identifier
+      ✔ matches ^did:ethr:0x[0-9a-f]+:0x[0-9a-f]{40}$ with the lowercased vehicle address
+      ✔ zero-pads the address to 40 hex characters
+    D16 — revocation is terminal on the MOBI registries
+      ✔ a second revokeIdentity reverts and revokedAt stays at the first decommissioning
+      ✔ changeOwner and transferVehicleOwnership revert for a revoked vehicle; the owner record is frozen
+      ✔ a non-revoked vehicle still changes hands (control case for the gate)
+
+  MOBI VID Registry V1 (birth certificates)
+    registerVehicleBirth — the previously-broken path
+        gas(V1 registerVehicleBirth, with attributes): 284153
+      ✔ succeeds with manufacturer != firstOwner and non-empty attributes (regression for both V1 bugs)
+      ✔ uses a finite attribute validity (no uint256 overflow panic)
+      ✔ rejects unauthorized manufacturers
+      ✔ rejects duplicate vehicle identity and duplicate VIN hash
+    VIN-hash lookup
+      ✔ resolves a registered VIN hash to the vehicle identity
+    ownership transfer
+        gas(V1 transferVehicleOwnership): 199659
+      ✔ transfers ownership, records history and updates ERC-1056 owner
+      ✔ rejects transfers not initiated by the current owner
+    K-3: no ownership bypass, revoked identities are frozen
+      ✔ public changeOwner cannot move a registered vehicle outside transferVehicleOwnership
+      ✔ public changeOwner still works for an identity with no birth certificate (plain ERC-1056)
+      ✔ a revoked vehicle cannot be transferred, re-owned, or have delegates/attributes revoked
+      ✔ a revoked non-vehicle identity cannot be re-assigned through public changeOwner
+    K-15: getVehicleDID emits a well-formed did:ethr
+      ✔ returns did:ethr:0x<chainId hex>:0x<40 lowercase hex address>
+      ✔ zero-pads addresses with leading zero nibbles to 40 hex digits
+    K-4: registerVehicleBirth only accepts a pristine identity
+      ✔ rejects an identity whose ERC-1056 owner was already changed
+      ✔ rejects a revoked identity
+      ✔ rejects an identity that already published DID attributes
+
+  MOBI VID Registry V2 (lifecycle events)
+    ✔ K-3: V2 inherits the changeOwner guard (no transfer outside ownershipHistory)
+    recordLifecycleEvent
+        gas(V2 recordLifecycleEvent MAINTENANCE): 307254
+        gas(V2 recordLifecycleEvent INSPECTION): 292966
+        gas(V2 recordLifecycleEvent ACCIDENT): 292776
+        gas(V2 recordLifecycleEvent RECALL): 292649
+        gas(V2 recordLifecycleEvent REGISTRATION): 292679
+      ✔ records MAINTENANCE, INSPECTION, ACCIDENT, RECALL and REGISTRATION events (39ms)
+      ✔ rejects issuers whose role is not allowed for the event type (role gating)
+      ✔ rejects events for unregistered vehicles
+    K-15: OWNER-role events are limited to the vehicle's current owner
+      ✔ the owner of vehicle A cannot file a THEFT_REPORT on vehicle B (43ms)
+      ✔ rejects every OWNER-gated event type on a vehicle the caller does not own
+      ✔ the owner of vehicle A can file every OWNER-gated event type on A
+      ✔ after a transfer the previous owner cannot file, the new owner can
+      ✔ the role matrix still applies first (OWNER cannot file RECALL even on its own vehicle)
+      ✔ organisational roles keep registry-wide scope (police and service centre on any vehicle)
+    issuer management
+      ✔ only the registry authority can authorize issuers, and revocation disables issuance
+    attestEvent
+        gas(V2 attestEvent, with ecrecover): 222082
+      ✔ lets other authorized parties attest to an event (valid signatures)
+      ✔ verifies the attestation signature on-chain: rejects forged / invalid / replayed signatures (SECURITY before/after)
+      ✔ rejects attestations from unauthorized parties and for unknown events
+    H-A cases under the WM-2 C2 rule: attesters are limited to the vehicle's owner and delegates
+      ✔ the OWNER-role owner of vehicle A cannot attest vehicle B's event (57ms)
+      ✔ the owner of vehicle B can attest B's event (stored with role OWNER)
+      ✔ after a transfer the previous owner cannot attest, the new owner can
+      ✔ a sigAuth delegate of B gains no attestation right (only a veriKey delegation counts, WM-2 C2)
+      ✔ a role-less current owner still cannot attest (authorisation is checked first)
+      ✔ organisational roles need the owner's veriKey delegation (was: registry-wide under H-A)
+    H-A / WM-2 C2: one attestation per (event, attester)
+      ✔ a second identical attestation by the same attester reverts and is not counted (45ms)
+      ✔ distinct attesters are each counted once; the same attester may attest another event
+      ✔ a reverted attempt (bad signature) does not consume the attester's slot
+    history queries
+      ✔ getCompleteHistory returns birth + event count + last event
+      ✔ getOdometerHistory returns readings in event order
+
+  MOBIVIDRegistry — D11b regression: anchorVehicleKey
+        [gas] MOBI anchorVehicleKey (manufacturer, birth session): 69695
+        [gas] MOBI anchorVehicleKey (manufacturer, birth session): 69937
+    ✔ the registering manufacturer anchors the birth key once: attribute event, lifetime validity, list pointer kept (gas sanity) (53ms)
+    ✔ a verifier with no off-chain record resolves the anchored key from the event walk (the D11b property)
+    ✔ the identity owner may anchor at any time (rotation): the newest valid key wins
+    ✔ refuses strangers, a manufacturer after the first sale, bad key lengths, unregistered and revoked identities
+
+  MOBI VID V2 attestEvent: M3 regression (forged-signature path closed, fixed-path gas pinned)
+    ✔ vulnerable path closed: a role-holder cannot record another party's (forged) or a garbage attestation (52ms)
+        attestEvent gasUsed over 6 event ids: 222082, 222082, 222070, 222082, 222082, 222070 (execution 198694 each; spread is calldata zero bytes)
+    ✔ fixed-path gas pinned: execution gas = 198694 ± 0 across event ids; gasUsed = 21,000 + calldata + execution (56ms)
+    ✔ D54: a role-holder that is neither owner nor delegate cannot attest
+    ✔ D54: the same attester cannot attest the same event twice
+    ✔ D54: a revoked or expired delegation no longer lets its holder attest
+    ✔ D54: a delegation stops counting once the vehicle's identity is revoked
+    ✔ D54: the vehicle's current owner, holding a role, can attest without a delegation
+
+  Security / harness self-check (attempt classifier)
+    ✔ a TypeError (attack never sent) is FAILED-TO-RUN, not DEFENDED
+    ✔ an ethers ABI/argument error is FAILED-TO-RUN, not DEFENDED
+    ✔ a revert for a different reason than the named defense is UNEXPECTED-REVERT
+    ✔ a custom error with the wrong args is UNEXPECTED-REVERT; exact args are DEFENDED
+    ✔ decodes Error(string) from raw revert data where Hardhat 'couldn't infer the reason' (solc 0.8.20 viaIR ERC-725)
+    ✔ refuses an attack that names no expected revert
+    ✔ an identical revert bubbled up from another contract is UNEXPECTED-REVERT
+    ✔ the origin is traced through a forwarding contract to the reverting one
+    ✔ refuses an attack that names no target contract
+
+  Security / ERC-1056 (EthereumDIDRegistry)
+    ✔ unauthorizedIssuance: N/A (implicit permissionless DIDs)
+    ✔ unauthorizedAttributeWrite: attacker cannot setAttribute on a victim DID
+    ✔ unauthorizedDelegateOrClaim: attacker cannot addDelegate on a victim DID
+    ✔ unauthorizedRevocation: attacker cannot revokeAttribute on a victim DID
+    ✔ identityHijack: attacker cannot changeOwner of a victim DID
+    ✔ signatureReplay: a consumed setAttributeSigned meta-tx cannot be replayed
+
+  Security / ERC-721 (CVINVehicleNFT)
+    ✔ unauthorizedIssuance: attacker without MANUFACTURER_ROLE cannot mint (51ms)
+    ✔ unauthorizedAttributeWrite: attacker without SERVICE_CENTER_ROLE cannot addServiceRecord
+    ✔ unauthorizedDelegateOrClaim: attacker cannot approve a token it does not own
+    ✔ unauthorizedRevocation: attacker without DEFAULT_ADMIN_ROLE cannot deactivateVehicle
+    ✔ identityHijack: attacker cannot transferFrom a victim's token
+    ✔ signatureReplay: N/A (no signed/relayed operation)
+
+  Security / ERC-725 (CVIN_SCBasedAccOrID_DID_ERC725Basic)
+    ✔ unauthorizedIssuance: N/A (self-sovereign per-identity deployment)
+    ✔ unauthorizedAttributeWrite: attacker cannot addKey to a victim identity
+    ✔ unauthorizedDelegateOrClaim: attacker cannot add a CLAIM-signer key
+    ✔ unauthorizedRevocation: attacker cannot removeKey from a victim identity
+    ✔ identityHijack: attacker cannot transferOwnership of a victim identity
+    ✔ signatureReplay: N/A (no signed/relayed operation)
+
+  Security / ERC-735 (CVINVehicleClaimHolder)
+    ✔ unauthorizedIssuance: N/A (self-sovereign per-vehicle deployment)
+    ✔ unauthorizedAttributeWrite: non-owner cannot addClaim (update a claim)
+    ✔ unauthorizedDelegateOrClaim: owner cannot anchor a claim with a forged issuer signature
+    ✔ unauthorizedRevocation: a stranger cannot removeClaim
+    ✔ identityHijack: non-owner cannot transferOwnership
+    ✔ signatureReplay: a cross-instance issuer signature cannot be replayed onto another vehicle
+
+  Security / ERC-1155 (CVINVehicleCredential1155)
+    ✔ unauthorizedIssuance: attacker without ISSUER_ROLE cannot registerVehicle
+    ✔ unauthorizedAttributeWrite: attacker without ISSUER_ROLE cannot setTokenURI
+    ✔ unauthorizedDelegateOrClaim: attacker without ISSUER_ROLE cannot issueCredential
+    ✔ unauthorizedRevocation: attacker without ISSUER_ROLE cannot revokeCredential
+    ✔ identityHijack: soulbound credential cannot be pulled by an attacker
+    ✔ signatureReplay: N/A (no signed/relayed operation)
+
+  Security / ERC-4337 (CVINVehicleAccount + CVINMinimalEntryPoint)
+    ✔ unauthorizedIssuance: N/A (self-sovereign account deployment)
+    ✔ unauthorizedAttributeWrite: attacker cannot setAttribute directly
+    ✔ unauthorizedDelegateOrClaim: attacker cannot setGuardian
+    ✔ unauthorizedRevocation: attacker cannot clear the guardian
+    ✔ identityHijack: attacker cannot rotate the key nor abuse recovery
+    ✔ signatureReplay: a consumed UserOperation cannot be replayed through the EntryPoint
+
+  Security / LSP8 (CVINVehicleLSP8)
+    ✔ unauthorizedIssuance: attacker (not the issuing authority) cannot mintVehicle
+    ✔ unauthorizedAttributeWrite: attacker cannot setDataForTokenId
+    ✔ unauthorizedDelegateOrClaim: N/A (no operator/claim model)
+    ✔ unauthorizedRevocation: attacker (neither authority nor token owner) cannot revokeVehicle
+    ✔ identityHijack: attacker cannot transfer a token it does not own
+    ✔ signatureReplay: N/A (no signed/relayed operation)
+
+  Security / MOBI-VID-V2 (MOBIVIDRegistryV2)
+    ✔ unauthorizedIssuance: attacker (not an authorized manufacturer) cannot registerVehicleBirth
+    ✔ unauthorizedAttributeWrite: unauthorized issuer cannot recordLifecycleEvent
+    ✔ unauthorizedDelegateOrClaim: unauthorized party cannot attestEvent
+    ✔ unauthorizedRevocation: attacker cannot revokeIdentity of a victim vehicle
+    ✔ identityHijack: attacker cannot transferVehicleOwnership of a victim vehicle
+    ✔ signatureReplay: N/A (no signed/relayed operation in this implementation)
+
+  Security / CVIN-Combined (CVINCombinedIdentity)
+    ✔ unauthorizedIssuance: N/A (implicit permissionless identities)
+    ✔ unauthorizedAttributeWrite: attacker cannot setAttribute on a victim identity
+    ✔ unauthorizedDelegateOrClaim: a claim with a forged issuer signature is rejected
+    ✔ unauthorizedRevocation: a stranger cannot removeClaim
+    ✔ identityHijack: attacker cannot changeOwner of a victim identity
+    ✔ signatureReplay: a claim signature bound to one identity cannot be replayed onto another
+
+  Benchmark adapter conformance
+    erc1056
+      ✔ C1/C2 create identity (99ms)
+      ✔ R2 resolve by VIN (or declared n/a)
+      ✔ U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate
+      ✔ rotateDelegate: new key valid, old key invalid (H-2) (40ms)
+      ✔ U3/R3 attribute appears in resolved document
+      ✔ D2 revoke attribute (or declared n/a): attribute absent from R3
+      ✔ U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer
+      ✔ P1 create presentation (or declared n/a): anchor appears in R3
+      - X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated (40ms)
+    erc1056w
+      ✔ C1/C2 create identity (107ms)
+      ✔ R2 resolve by VIN (or declared n/a)
+      ✔ U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate (53ms)
+      ✔ rotateDelegate: new key valid, old key invalid (H-2) (45ms)
+      ✔ U3/R3 attribute appears in resolved document
+      - D2 revoke attribute (or declared n/a): attribute absent from R3
+      - U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer
+      ✔ P1 create presentation (or declared n/a): anchor appears in R3
+      - X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+    erc721
+      ✔ C1/C2 create identity
+      ✔ R2 resolve by VIN (or declared n/a)
+      ✔ U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate
+      ✔ rotateDelegate: new key valid, old key invalid (H-2)
+      ✔ U3/R3 attribute appears in resolved document
+      - D2 revoke attribute (or declared n/a): attribute absent from R3
+      - U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status (38ms)
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer
+      - P1 create presentation (or declared n/a): anchor appears in R3
+      - X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+    erc725
+      ✔ C1/C2 create identity (91ms)
+      - R2 resolve by VIN (or declared n/a)
+      ✔ U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate (45ms)
+      ✔ rotateDelegate: new key valid, old key invalid (H-2) (44ms)
+      ✔ U3/R3 attribute appears in resolved document
+      ✔ D2 revoke attribute (or declared n/a): attribute absent from R3
+      - U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer (41ms)
+      ✔ P1 create presentation (or declared n/a): anchor appears in R3
+      - X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+    erc735
+      ✔ C1/C2 create identity (85ms)
+      - R2 resolve by VIN (or declared n/a)
+      - U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate
+      - rotateDelegate: new key valid, old key invalid (H-2)
+      ✔ U3/R3 attribute appears in resolved document
+      ✔ D2 revoke attribute (or declared n/a): attribute absent from R3
+      - U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer
+      ✔ P1 create presentation (or declared n/a): anchor appears in R3
+      - X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+    erc1155
+      ✔ C1/C2 create identity
+      ✔ R2 resolve by VIN (or declared n/a)
+      - U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate
+      - rotateDelegate: new key valid, old key invalid (H-2)
+      ✔ U3/R3 attribute appears in resolved document
+      ✔ D2 revoke attribute (or declared n/a): attribute absent from R3
+      - U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer (41ms)
+      - P1 create presentation (or declared n/a): anchor appears in R3
+      - X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+    erc725xy
+      ✔ C1/C2 create identity (89ms)
+      - R2 resolve by VIN (or declared n/a)
+      - U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate
+      - rotateDelegate: new key valid, old key invalid (H-2)
+      ✔ U3/R3 attribute appears in resolved document
+      ✔ D2 revoke attribute (or declared n/a): attribute absent from R3
+      - U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer (63ms)
+      ✔ P1 create presentation (or declared n/a): anchor appears in R3
+      ✔ X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+    lsp8
+      ✔ C1/C2 create identity (39ms)
+      ✔ R2 resolve by VIN (or declared n/a)
+      - U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate
+      - rotateDelegate: new key valid, old key invalid (H-2)
+      ✔ U3/R3 attribute appears in resolved document
+      ✔ D2 revoke attribute (or declared n/a): attribute absent from R3
+      - U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer
+      - P1 create presentation (or declared n/a): anchor appears in R3
+      - X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+    erc4337
+      ✔ C1/C2 create identity (130ms)
+      - R2 resolve by VIN (or declared n/a)
+      ✔ U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate
+      ✔ rotateDelegate: new key valid, old key invalid (H-2)
+      ✔ U3/R3 attribute appears in resolved document
+      ✔ D2 revoke attribute (or declared n/a): attribute absent from R3
+      ✔ U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer (55ms)
+      ✔ P1 create presentation (or declared n/a): anchor appears in R3
+      ✔ X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+    cvin
+      ✔ C1/C2 create identity (59ms)
+      - R2 resolve by VIN (or declared n/a)
+      ✔ U2/R4/D1 delegate lifecycle; R3 drops a revoked delegate
+      ✔ rotateDelegate: new key valid, old key invalid (H-2) (41ms)
+      ✔ U3/R3 attribute appears in resolved document
+      ✔ D2 revoke attribute (or declared n/a): attribute absent from R3
+      - U5 meta-tx (or declared n/a): relayed attribute appears in R3
+      ✔ V1/V3/V6/V5 credential anchor + status
+      ✔ V1/V3/V5 with a separate issuer (prepareIssuer) do not touch the default issuer (42ms)
+      ✔ P1 create presentation (or declared n/a): anchor appears in R3
+      - X1 execute call (or declared n/a): the identity itself is the caller
+      ✔ U1/U4 controller rotation and transfer
+      ✔ D3 deactivate: identity reads as deactivated
+
+  Benchmark stats library
+    ✔ normalCdf matches standard normal reference values
+    ✔ normalCdf is symmetric and monotone
+    ✔ Mann–Whitney U normal approximation gives the textbook p for full separation
+    ✔ percentile interpolates linearly
+
+
+  L1 asymmetry report: ok 72 / na 27 / fail 0 -> sandbox/grand/report/L1-asymmetry.json, sandbox/grand/report/L1-asymmetry.md
+
+=== Security matrix (attack outcomes) ===
+attack	ERC-1056	ERC-721	ERC-725	ERC-735	ERC-1155	ERC-4337	LSP8	MOBI-VID-V2	CVIN-Combined
+unauthorizedIssuance	n/a	DEF	n/a	n/a	DEF	n/a	DEF	DEF	n/a
+unauthorizedAttributeWrite	DEF	DEF	DEF	DEF	DEF	DEF	DEF	DEF	DEF
+unauthorizedDelegateOrClaim	DEF	DEF	DEF	DEF	DEF	DEF	n/a	DEF	DEF
+unauthorizedRevocation	DEF	DEF	DEF	DEF	DEF	DEF	DEF	DEF	DEF
+identityHijack	DEF	DEF	DEF	DEF	DEF	DEF	DEF	DEF	DEF
+signatureReplay	DEF	n/a	n/a	DEF	n/a	DEF	n/a	n/a	DEF
+
+Security matrix written to /home/user/CVIN-SC-Implementation-SSI-DID/runs/security-matrix/2026-12-12T09-09-30-966Z_04a7af8/attack_results.json
+
+  564 passing (18s)
+  34 pending
+

@@ -1,0 +1,171 @@
+================================================================================
+ W3C COMPLIANCE CHECKER — EXECUTABLE VALIDATION
+ (every check below runs real code and records the outcome)
+================================================================================
+
+📋 W3C DID Core v1.0 — executing DIDResolver
+--------------------------------------------------------------------------------
+✅ Resolved did:ethr:0x1:0xab12ab12ab12ab12ab12ab12ab12ab12ab12ab12 in 0.44ms
+✅ Resolved did:nft:0x1:0xab12ab12ab12ab12ab12ab12ab12ab12ab12ab12:42 in 0.12ms
+✅ Resolved did:key:0x1:0xab12ab12ab12ab12ab12ab12ab12ab12ab12ab12 in 0.09ms
+✅ Resolved did:mobi:5YJ3E1EA0PF123456 in 0.13ms
+✅ [DID Core v1.0 3.1] Conformant DIDs (did:method:id) MUST resolve for all 4 implemented methods
+   → resolved 4 conformant DIDs (ethr, nft, key, mobi)
+✅ [DID Core v1.0 3.1] Malformed DID (no 'did:' scheme) MUST produce a resolution error, not a document
+   → 'not-a-did' rejected with error='invalidDid', didDocument=null
+✅ [DID Core v1.0 7.1.2] Unsupported DID method MUST yield a resolution error ('methodNotSupported')
+   → error='methodNotSupported' as specified
+✅ [DID Core v1.0 3.1] Method-specific identifier violating the method's ABNF (did:nft w/o tokenId) MUST error
+   → did:nft without tokenId rejected with error='invalidDid'
+✅ [DID Core v1.0 5.1.1] DID document MUST contain 'id' equal to the DID that was resolved
+   → all 4 documents carry id equal to the resolved DID
+✅ [DID Core v1.0 6.3] JSON-LD DID document MUST include the DID Core @context
+   → all 4 documents include 'https://www.w3.org/ns/did/v1'
+✅ [DID Core v1.0 5.1.2] 'controller', when present, MUST be a valid DID
+   → did:ethr controller = did:ethr:0x1:0xab12ab12ab12ab12ab12ab12ab12ab12ab12ab12
+✅ [DID Core v1.0 5.2] Verification methods MUST have 'id', 'type' and 'controller'
+   → id/type/controller present on every verification method (4 methods)
+⚠️  [DID Core v1.0 5.2] Verification methods MUST carry public key material
+   → key material present for all methods, but ['mobi'] carry the placeholder '0x...' instead of a real key (registry lookup not implemented)
+✅ [DID Core v1.0 5.3.1] 'authentication' references MUST resolve to verification methods in the document
+   → authentication references resolve to in-document methods (4 methods)
+✅ [DID Core v1.0 5.3.2] 'assertionMethod', when present, MUST reference in-document verification methods
+   → valid assertionMethod on ['ethr', 'key'] (property is optional for the others)
+✅ [DID Core v1.0 5.4] Services MUST have 'id', 'type' and 'serviceEndpoint'
+   → did:nft and did:mobi services all carry id/type/serviceEndpoint
+✅ [DID Core v1.0 7.1.2] Resolution MUST return DID resolution metadata (contentType, retrieved)
+   → contentType on resolveRepresentation() only, matching the stream; parseable 'retrieved' on all resolutions
+✅ [DID Core v1.0 7.1.3] Resolution SHOULD return DID document metadata ('created')
+   → documentMetadata.created present and ISO-8601 parseable
+✅ [DID Core v1.0 7.2] DID URL fragment MUST dereference to a resource inside the DID document
+   → 'did:ethr:0x1:0xab12ab12ab12ab12ab12ab12ab12ab12ab12ab12#controller' dereferences to a verification method
+
+📋 W3C VC Data Model v2.0 — executing issue → verify pipeline
+--------------------------------------------------------------------------------
+✅ [VC Data Model v2.0 Contexts] @context MUST be present with the base v2 context first
+   → @context[0] == 'https://www.w3.org/ns/credentials/v2' on a freshly issued VC
+✅ [VC Data Model v2.0 Identifiers] Credential 'id', when present, MUST be a URL/URI
+   → credential id is a URI: urn:uuid:b195f687-dabf-49bf-b7e8-2982ae63add5
+✅ [VC Data Model v2.0 Types] 'type' MUST include 'VerifiableCredential' plus a specific type
+   → type = ['VerifiableCredential', 'VehicleBirthCertificate']
+✅ [VC Data Model v2.0 Issuer] 'issuer' MUST be present and be a URI (DID) identifying the issuer
+   → issuer = did:ethr:0x1:0x7cc4B02FD64882043B140c0A389D4E2330276c31
+✅ [VC Data Model v2.0 Credential Subject] 'credentialSubject' MUST be present with claims about the subject
+   → subject id = holder DID, 6 claims carried
+✅ [VC Data Model v2.0 Validity Period] 'validFrom'/'validUntil' MUST be valid XML-Schema dateTime values (v2 renames issuanceDate)
+   → validFrom=2026-12-12T09:09:35Z, validUntil=2027-12-12T09:09:35Z, both XML-Schema dateTime
+✅ [VC Data Model v2.0 Data Schemas] 'credentialSchema', when present, MUST have 'id' and 'type'
+   → credentialSchema: type=JsonSchema, id=https://cvin.ubc.ca/credentials/automotive/v1/schemas/VehicleBirthCertificate
+✅ [VC Data Model v2.0 Status] 'credentialStatus', when present, MUST have 'id' and 'type'
+   → credentialStatus: type=CvinRevocationRegistry2024
+✅ [VC Data Model v2.0 Securing Mechanisms] Credential MUST carry a DataIntegrityProof with all required proof properties
+   → DataIntegrityProof with cryptosuite/created/verificationMethod/proofPurpose=assertionMethod/proofValue
+✅ [VC Data Model v2.0 Securing Mechanisms] Proof MUST be cryptographically bound to the issuer's key (recoverable signature)
+   → secp256k1 recovery yields the issuer address 0x7cc4B02FD64882043B140c0A389D4E2330276c31 (offline, no chain round-trip)
+✅ [VC Data Model v2.0 Verification] A well-formed, freshly issued credential MUST verify end-to-end
+   → verify_credential => valid, sub-checks ['disclosure', 'proof', 'revocation', 'schema', 'signature', 'structure', 'temporal'] all true (0.34 ms)
+✅ [VC Data Model v2.0 Verification] NEGATIVE: credential missing a required property MUST be rejected
+   → credential stripped of 'issuer' rejected by structure check
+✅ [VC Data Model v2.0 Securing Mechanisms] NEGATIVE: tampering with a signed claim MUST invalidate the proof
+   → claim edit ('make': Tesla→Lada) breaks signature recovery
+✅ [VC Data Model v2.0 Securing Mechanisms] NEGATIVE: credential forged under another issuer's DID MUST be rejected
+   → recovered signer != address embedded in the claimed issuer DID → rejected
+✅ [VC Data Model v2.0 Validity Period] NEGATIVE: credential past 'validUntil' MUST be rejected
+   → validUntil in the past → temporal check rejects
+✅ [VC Data Model v2.0 Status] NEGATIVE: revoked credential MUST fail status checking
+   → valid before revocation, rejected after RevocationRegistry.revoke()
+✅ [VC Data Model v2.0 Data Schemas] NEGATIVE: claims violating the declared schema MUST be refused at issuance
+   → issuance refused: claims failed schema validation for VehicleBirthCertificate: missing required property 'model'; missing required property 'year'; missing required property 'manufacturingDate'; missing required property 'manufacturerDid'; property 'vin' failed validation: 'BAD'
+
+📋 W3C VC Data Model v2.0 — executing Verifiable Presentations
+--------------------------------------------------------------------------------
+✅ [VC Data Model v2.0 Verifiable Presentations] VP MUST have '@context', 'type' incl. VerifiablePresentation, 'holder' and credentials
+   → @context/type/holder/verifiableCredential all present
+✅ [VC Data Model v2.0 Verifiable Presentations] VP proof MUST bind challenge + domain with proofPurpose 'authentication'
+   → holder-signed proof with proofPurpose=authentication, challenge and domain bound
+✅ [VC Data Model v2.0 Verifiable Presentations] A holder-signed VP MUST verify, including every embedded credential
+   → VP and embedded credential verify against the expected challenge/domain
+✅ [VC Data Model v2.0 Verifiable Presentations] NEGATIVE: replayed VP (stale challenge) MUST be rejected
+   → same VP replayed under a new challenge → rejected
+✅ [VC Data Model v2.0 Verifiable Presentations] NEGATIVE: VP bound to another domain/audience MUST be rejected
+   → VP presented to a different domain → rejected
+✅ [VC Data Model v2.0 Verifiable Presentations] NEGATIVE: presentation by a non-holder (stolen credential) MUST be rejected
+   → VP signed with a non-holder key over a stolen credential → rejected
+✅ [VC Data Model v2.0 Verifiable Presentations] NEGATIVE: wallet MUST refuse presentation creation without a challenge
+   → wallet refuses to create a VP without a challenge
+
+📋 W3C VC Data Model v2.0 — executing selective disclosure
+--------------------------------------------------------------------------------
+✅ [VC Data Model v2.0 Selective Disclosure] SD credential MUST carry salted claim digests, not raw claim values
+   → signed VC carries 7 salted digests; raw values stay with the holder
+✅ [VC Data Model v2.0 Selective Disclosure] Partial disclosure MUST verify while hidden claims remain hidden
+   → disclosed {vin, odometerKm} verified against signed digests; cost/technicianId values never leave the wallet
+✅ [VC Data Model v2.0 Selective Disclosure] NEGATIVE: tampering with a disclosed value MUST break the digest check
+   → odometer 42150→9000 after signing → digest mismatch → rejected
+
+📋 Securing mechanisms — documented deviations (executed, counted as FAIL)
+--------------------------------------------------------------------------------
+❌ [VC Data Model v2.0 Securing Mechanisms] Data Integrity proofs SHOULD use a standard canonicalization (RDFC-1.0)
+   → DOCUMENTED DEVIATION: proofs are computed over deterministic (sorted-key) JSON, not URDNA2015/RDFC-1.0 RDF dataset canonicalization required by registered Data Integrity cryptosuites
+❌ [VC Data Model v2.0 Securing Mechanisms] Proof cryptosuite SHOULD be a W3C-registered Data Integrity cryptosuite
+   → DOCUMENTED DEVIATION: cryptosuite 'eip191-secp256k1-recovery-2024' is thesis-defined (EIP-191 + secp256k1 recovery), not in the W3C Data Integrity cryptosuite registry ['bbs-2023', 'ecdsa-jcs-2019', 'ecdsa-rdfc-2019', 'ecdsa-sd-2023', 'eddsa-jcs-2022', 'eddsa-rdfc-2022']
+
+📋 SSI Principles — assessed qualitatively (NOT counted in the executable score)
+--------------------------------------------------------------------------------
+📝 [SSI Principles 1] User Control: holder controls keys and credentials
+   → assessed qualitatively — holder wallet holds its own secp256k1 key; presentations are holder-signed
+📝 [SSI Principles 2] Consent: data sharing requires an explicit holder action
+   → assessed qualitatively — credentials leave the wallet only via create_presentation()
+📝 [SSI Principles 3] Portability: identity is expressed in standard formats
+   → assessed qualitatively — W3C DIDs and VC DM 2.0 JSON documents
+📝 [SSI Principles 4] Interoperability: follows open W3C specifications
+   → assessed qualitatively — subject to the deviations counted as FAIL above
+📝 [SSI Principles 5] Privacy by design: minimal data exposure
+   → assessed qualitatively — selective disclosure via salted digests, demonstrated above
+📝 [SSI Principles 6] Decentralization: no mandatory central verifier
+   → assessed qualitatively — offline verification via signature recovery; no chain round-trip
+📝 [SSI Principles 7] Transparency: open standards and auditable design
+   → assessed qualitatively — spec-referenced checks in this file exercise the public API
+📝 [SSI Principles 8] Minimal disclosure: share only what is required
+   → assessed qualitatively — hidden claims travel as digests only, demonstrated above
+📝 [SSI Principles 9] Security: cryptographic protection
+   → assessed qualitatively — secp256k1 signatures; forgery/tamper/replay rejections demonstrated above
+📝 [SSI Principles 10] Persistence: identifiers are long-lived
+   → assessed qualitatively — DIDs derived from keys / VIN / on-chain identity
+
+================================================================================
+ COMPLIANCE SUMMARY (executed checks only)
+================================================================================
+
+Executed checks:  44
+✅ PASS:          41 (93.2%)
+❌ FAIL:          2 (4.5%)
+⚠️  PARTIAL:       1 (2.3%)
+📝 QUALITATIVE:   10 (SSI principles — excluded from score)
+
+📊 EXECUTABLE COMPLIANCE SCORE: 94.3%
+   (PASS + 0.5×PARTIAL over 44 executed checks; qualitative items not counted)
+
+Breakdown by specification (executed checks):
+  DID Core v1.0             96.7%  (14/15 pass)
+  VC Data Model v2.0        93.1%  (27/29 pass)
+  SSI Principles           assessed qualitatively (10 items, not scored)
+
+❌ FAILED CHECKS (2):
+  - [VC Data Model v2.0 | Securing Mechanisms] Data Integrity proofs SHOULD use a standard canonicalization (RDFC-1.0)
+      DOCUMENTED DEVIATION: proofs are computed over deterministic (sorted-key) JSON, not URDNA2015/RDFC-1.0 RDF dataset canonicalization required by registered Data Integrity cryptosuites
+  - [VC Data Model v2.0 | Securing Mechanisms] Proof cryptosuite SHOULD be a W3C-registered Data Integrity cryptosuite
+      DOCUMENTED DEVIATION: cryptosuite 'eip191-secp256k1-recovery-2024' is thesis-defined (EIP-191 + secp256k1 recovery), not in the W3C Data Integrity cryptosuite registry ['bbs-2023', 'ecdsa-jcs-2019', 'ecdsa-rdfc-2019', 'ecdsa-sd-2023', 'eddsa-jcs-2022', 'eddsa-rdfc-2022']
+
+⚠️  PARTIAL CHECKS (1):
+  - [DID Core v1.0 | 5.2] Verification methods MUST carry public key material
+      key material present for all methods, but ['mobi'] carry the placeholder '0x...' instead of a real key (registry lookup not implemented)
+
+📌 DOCUMENTED DEVIATIONS (counted as FAIL, by design):
+  - DOCUMENTED DEVIATION: proofs are computed over deterministic (sorted-key) JSON, not URDNA2015/RDFC-1.0 RDF dataset canonicalization required by registered Data Integrity cryptosuites
+  - DOCUMENTED DEVIATION: cryptosuite 'eip191-secp256k1-recovery-2024' is thesis-defined (EIP-191 + secp256k1 recovery), not in the W3C Data Integrity cryptosuite registry ['bbs-2023', 'ecdsa-jcs-2019', 'ecdsa-rdfc-2019', 'ecdsa-sd-2023', 'eddsa-jcs-2022', 'eddsa-rdfc-2022']
+
+================================================================================
+📄 Compliance report exported to: w3c_compliance_report.json
+
+Result: 94.3% ≥ 90% — exit 0

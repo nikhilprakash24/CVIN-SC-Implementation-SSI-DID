@@ -1,0 +1,20 @@
+PASS  honest proof verifies
+PASS  nullifier is Poseidon(salt, scope)
+PASS  public signals are [nullifier, commitment, mfrRoot, minModelYear, region, scope, challenge]
+PASS  a changed public signal fails verification
+PASS  another scope gives another nullifier
+PASS  false statement rejected: unauthorised_manufacturer
+PASS  false statement rejected: model_year_below_minimum
+PASS  false statement rejected: wrong_region_claimed
+PASS  false statement rejected: wrong_salt
+PASS  false statement rejected: different_vin_than_committed
+ERROR:  4 Error in template ZkVin_150 line: 100
+
+ERROR:  4 Error in template ZkVin_150 line: 110
+
+ERROR:  4 Error in template ZkVin_150 line: 89
+
+ERROR:  4 Error in template ZkVin_150 line: 89
+
+ERROR:  4 Error in template ZkVin_150 line: 89
+

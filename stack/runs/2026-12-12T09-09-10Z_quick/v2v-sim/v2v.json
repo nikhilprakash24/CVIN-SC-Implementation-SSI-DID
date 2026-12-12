@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-12T09:09:43.796753+00:00",
+  "mode": "simulate",
+  "sim_duration_s": 10,
+  "wall_clock_s": 1.2,
+  "step_length_ms": 100,
+  "bsm_rate_hz": 10,
+  "neighbor_radius_m": 300.0,
+  "max_receivers_per_broadcast": 8,
+  "vehicles": {
+    "total": 20,
+    "ssi_mobi_vid": 14,
+    "pki": 6
+  },
+  "pki": {
+    "sign_ms": {
+      "n": 600,
+      "mean_ms": 0.0982,
+      "median_ms": 0.0913,
+      "p95_ms": 0.1643,
+      "min_ms": 0.0487,
+      "max_ms": 0.4056
+    },
+    "cold_ms": {
+      "n": 15,
+      "mean_ms": 0.3265,
+      "median_ms": 0.3284,
+      "p95_ms": 0.4216,
+      "min_ms": 0.2683,
+      "max_ms": 0.4216
+    },
+    "warm_ms": {
+      "n": 1220,
+      "mean_ms": 0.1218,
+      "median_ms": 0.1166,
+      "p95_ms": 0.1628,
+      "min_ms": 0.0927,
+      "max_ms": 1.3067
+    },
+    "messages_sent": 600,
+    "messages_verified": 1235,
+    "verification_failures": 3
+  },
+  "ssi": {
+    "sign_ms": {
+      "n": 1400,
+      "mean_ms": 0.2824,
+      "median_ms": 0.2728,
+      "p95_ms": 0.395,
+      "min_ms": 0.196,
+      "max_ms": 3.1156
+    },
+    "cold_ms": {
+      "n": 29,
+      "mean_ms": 0.6349,
+      "median_ms": 0.6089,
+      "p95_ms": 0.9249,
+      "min_ms": 0.4308,
+      "max_ms": 1.0199
+    },
+    "warm_ms": {
+      "n": 2362,
+      "mean_ms": 0.2084,
+      "median_ms": 0.1973,
+      "p95_ms": 0.2958,
+      "min_ms": 0.1418,
+      "max_ms": 1.459
+    },
+    "messages_sent": 1400,
+    "messages_verified": 2391,
+    "verification_failures": 4
+  },
+  "messages_sent": 2000,
+  "messages_delivered": 3626,
+  "messages_verified": 3626,
+  "verification_failures": 7,
+  "safety_events_detected": 0,
+  "eebl_warnings_delivered": 0,
+  "attack_tests": {
+    "tampered_pki_rejected": true,
+    "tampered_ssi_rejected": true,
+    "stale_pki_rejected": true,
+    "stale_ssi_rejected": true,
+    "replay_pki_rejected": true,
+    "replay_ssi_rejected": true,
+    "uncredentialed_sender_rejected": true
+  },
+  "freshness": {
+    "enabled": true,
+    "max_age_s": 1.0,
+    "max_future_s": 0.1,
+    "replay_cache": true,
+    "replay_cache_size": 65536,
+    "replay_key": "(receiver, sender) + sha256(signed payload)",
+    "pki_rejected_replay": 1,
+    "ssi_rejected_replay": 1,
+    "pki_evicted_live": 0,
+    "ssi_evicted_live": 0
+  },
+  "budgets": {
+    "v2v_budget_ms": 100.0,
+    "signature_check_target_ms": 10.0,
+    "pki": {
+      "cold_p95_within_100ms_budget": true,
+      "warm_p95_within_100ms_budget": true,
+      "warm_p95_within_10ms_sig_target": true
+    },
+    "ssi": {
+      "cold_p95_within_100ms_budget": true,
+      "warm_p95_within_100ms_budget": true,
+      "warm_p95_within_10ms_sig_target": true
+    }
+  },
+  "notes": {
+    "real": "ECDSA P-256 sign/verify, X.509 chain validation, secp256k1 EIP-191 sign/recover, W3C VC verification (all latencies measured with time.perf_counter)",
+    "mock": "vehicle mobility (in --simulate mode) and radio channel (in-process delivery; no network stack, no channel loss, no MAC-layer latency)"
+  }
+}
