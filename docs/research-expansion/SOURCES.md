@@ -145,7 +145,8 @@ The rule from `COMPOSITION.md` still holds: never fabricate a citation. These en
 | SCMS pseudonym certificates per week | 20 (baseline), 60 (NYC pilot) | S34 |
 | Receiver verification load | ≈400–4,000 ECDSA verifications/s; RSU ≈3,500/s at rush hour | secondary, via the literature sweep; confirm before citing |
 | BBS on BLS12-381 (draft-irtf-cfrg-bbs-signatures-12) | signature **80 B**; proof **272 + 32 × (hidden messages) B** | Measured against S2's own test vectors in `results/P2.3.md`. The earlier sweep figure (112 B; 368 + 32·U) is the legacy BBS+ scheme from the MATTR README and is **superseded** |
-| ML-DSA-44/65/87 signatures | ≈2,420 / 3,309 / 4,627 B | secondary; confirm against S74 |
+| ML-DSA-44/65/87 signatures | 2,420 / 3,309 / 4,627 B (public keys 1,312 / 1,952 / 2,592 B) | S74 Table 2, confirmed in `results/P6.1.md` |
+| V2X payload budgets | WAVE Short Message default 1,400 B (S75 §1, citing IEEE 1609.3-2020); SAE J3161 C-V2X transport block ceiling 2,481 B at MCS 11, 10 subchannels (S76) | S75, S76 as read in `results/P6.1.md`; the standards themselves not opened |
 | 3GPP eV2X tightest latency | 3 ms; remote driving 5 ms at 99.999% | S30 (secondary) |
 | EU battery passport | mandatory from 2027-02-18 | S52 (secondary) |
 
