@@ -103,7 +103,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 | 6.2 | M4 ZK usage-based insurance | A circuit proving a distance bound over anchored telemetry (X8); proving time; SP-9 outline |
 | 6.3 | M9 fifteen-year identity | A rotation ceremony secp256k1 → hybrid PQ key via ERC-1056 attributes; MOBI history intact; list of what breaks |
 | 6.4 | X10 robotaxi agent | Agent registry + model-provenance VC + spending policy, composed with X1 and X6 |
-| 6.5 | M2, M3, M5–M8, M10 | One-page future-work notes, each with a sourced obstacle |
+| 6.5 | M2, M3, M5–M8, M10 ✅ CLOSED 2026-12-12 (`moonshots/`, 7 notes + index; sources S95–S96) | One-page future-work notes, each with a sourced obstacle |
 
 ### Phase 7 — Thesis integration (T) — continuous
 
