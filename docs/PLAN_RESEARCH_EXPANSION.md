@@ -93,7 +93,7 @@ Each work package (WP) lists its inputs, deliverables and acceptance criteria. "
 |---|---|---|
 | 5.1 | X7 recall → OTA | Uptane-shaped metadata verify; firmware anchor; R156 evidence VP; evidence-pack size against fleet size |
 | 5.2 | X5 ambulance green wave | Delegation chain verify; nullifier per (incident, intersection); 2-of-3 audit opening; latency against the budget |
-| 5.3 | P12 formal and fuzz | Invariants for corridor escrow conservation (`sum(escrow) + treasury == token balance`), nonce uniqueness and 4337 recovery; fuzz campaign report |
+| 5.3 | P12 formal and fuzz ✅ CLOSED 2026-12-12 (`results/P5.3.md`; 13 invariants held over 256k calls each; draft #93) | Invariants for corridor escrow conservation (`sum(escrow) + treasury == token balance`), nonce uniqueness and 4337 recovery; fuzz campaign report |
 
 ### Phase 6 — Moonshots (F / S) — target: timeboxed, 1 session each
 
