@@ -13,6 +13,8 @@ Engineering-drawing views of the vehicle-identity system, from the primitives up
 | `INTEGRATION.md` | Where each sheet goes in the thesis, the docs and the defence |
 | `AUDIT_REV_B.md` | P1 number audit: 17 corrections, Rev A → Rev B |
 | `AUDIT_REV_C.md` | P2 data binding: every value read from the results of record, CI drift check |
+| `REPORT_P5_USE_CASES.md` | P5: the ten use-case sequences and six findings from the code (BP-305…314) |
+| `sheets_atlas.py` → `BP-100` | P3: the primitive and function atlas, 2400 × 1500, the anchor figure |
 | `data.py`, `data.lock.json` | The data layer and the accepted value of each of its 169 keys |
 
 The complementary exploratory set, which Claude initiated and the author did not direct, is kept apart in `docs/figures/x_series/`.
