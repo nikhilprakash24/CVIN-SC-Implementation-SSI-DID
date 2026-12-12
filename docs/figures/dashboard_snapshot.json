@@ -766,8 +766,8 @@
     "source": {
       "path": "sandbox/grand/report/GRAND_REPORT.md"
     },
-    "generated": "2026-12-12T08:50:38Z",
-    "commit": "6bcfc1d",
+    "generated": "2026-12-12T09:17:25Z",
+    "commit": "a947d3c",
     "stages": {
       "smoke": {
         "ok": true,
@@ -779,11 +779,11 @@
       },
       "L1+L2": {
         "ok": true,
-        "result": "{'passing': 707, 'failing': 0}"
+        "result": "{'passing': 727, 'failing': 0}"
       },
       "L3+L4": {
         "ok": true,
-        "result": "{'passed': 452}"
+        "result": "{'passed': 510}"
       },
       "demos": {
         "ok": true,

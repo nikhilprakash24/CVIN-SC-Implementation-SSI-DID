@@ -1143,20 +1143,20 @@
   "row": "#32"
  },
  "tests.hardhat": {
-  "value": 707,
-  "shown": "707",
+  "value": 727,
+  "shown": "727",
   "source": "sandbox/grand/report/GRAND_REPORT.md",
   "row": "grand run"
  },
  "tests.python": {
-  "value": 452,
-  "shown": "452",
+  "value": 510,
+  "shown": "510",
   "source": "sandbox/grand/report/GRAND_REPORT.md",
   "row": "grand run"
  },
  "tests.total": {
-  "value": 1159,
-  "shown": "1159",
+  "value": 1237,
+  "shown": "1237",
   "source": "sandbox/grand/report/GRAND_REPORT.md",
   "row": "grand run (Hardhat + Python)"
  },

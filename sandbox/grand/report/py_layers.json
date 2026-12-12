@@ -49,12 +49,12 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_cvin_hashed_names.py",
    "name": "test_ascii_names_resolve_the_same_with_the_flag",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_cvin_hashed_names.py",
    "name": "test_default_resolver_drops_hashed_names_like_a_stock_resolver",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_cvin_hashed_names.py",
@@ -64,7 +64,7 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_cvin_hashed_names.py",
    "name": "test_opt_in_resolver_reads_hashed_delegate_key_and_service",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_legacy_bridge.py",
@@ -424,22 +424,22 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_change_owner_moves_controller",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_change_owner_to_zero_deactivates",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_configured_chain_id_must_match_node",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_delegate_ids_stable_when_another_is_revoked",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
@@ -449,7 +449,7 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_expired_delegate_disappears",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
@@ -459,7 +459,7 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_invalid_did_still_invalid_on_chain",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
@@ -469,7 +469,7 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_no_contract_at_registry_address_is_an_error",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
@@ -489,52 +489,52 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_public_key_did_has_controller_key",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_registry_change_is_not_hidden_by_cache",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_rpc_down_is_an_error_not_a_document",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_sigauth_attribute_and_revoke_attribute",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_sigauth_delegate_appears_then_revoke_removes_it",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_untouched_identity_controls_itself",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_verikey_attribute_and_service",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_verikey_delegate_is_assertion_only",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_ethr.py",
    "name": "test_wrong_chain_is_an_error",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_birth_resolves_to_first_owner",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
@@ -544,17 +544,17 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_delegate_add_and_revoke",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_ethr_only_resolver_does_not_synthesise_mobi",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_no_contract_at_mobi_address_is_an_error",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
@@ -564,32 +564,32 @@
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_ownership_transfer_moves_controller",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_raw_vin_is_rejected_without_echo",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_revoked_identity_is_deactivated",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_rpc_down_is_an_error",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_same_state_as_did_ethr_on_the_mobi_registry",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_onchain_mobi.py",
    "name": "test_unknown_vin_hash_is_not_found",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/did-resolution/tests/test_did_resolver_review02.py",
@@ -824,42 +824,42 @@
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_aggregated_history_verifies_all_vcs",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_allowed_roles_match_contract_matrix",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_attestation_recorded_and_signature_recoverable",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_birth_succeeds_with_distinct_manufacturer_and_owner",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_birth_with_foreign_registry_fails_closed",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_birth_without_status_registry_fails_closed",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_encrypted_vin_round_trip",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_encrypted_vin_tamper_and_wrong_key_fail",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
@@ -869,107 +869,107 @@
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_event_log_queries",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_event_records_match_inputs",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_events_by_type_and_odometer_history",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_forged_attestation_signature_rejected_on_chain",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_full_verification_report",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_invalid_vin_rejected_before_chain",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_no_odometer_rollback_detected",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_onchain_vehicle_did_resolves_and_matches_python_did",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_onchain_vehicle_did_resolves_from_the_chain_to_its_first_owner",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_revoked_birth_certificate_rejected",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_revoked_event_credential_rejected_in_history",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_revoked_identity_resolves_as_deactivated",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_salted_vin_hash_lookup",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_tampered_birth_vc_fails_verification",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_tampered_vc_fails_verification",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_three_events_recorded_on_chain",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_unauthorized_attester_rejected_on_chain",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_unauthorized_issuer_rejected_on_chain",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_vc_is_schema_valid_and_anchored",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_wrong_role_rejected_locally",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_mobi_vid_layer.py",
    "name": "test_wrong_role_rejected_on_chain",
-   "outcome": "skipped"
+   "outcome": "passed"
   },
   {
    "file": "2_w3c-ssi-layer/mobi-vid/tests/test_vin_cipher.py",
