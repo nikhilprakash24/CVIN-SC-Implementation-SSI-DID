@@ -129,6 +129,11 @@
   "runtime": "4f00e18b27c92069e8a967d9fdd232e69e401711579211135caaad9b8aeed441",
   "abi": "31692ead5ee614c553ce3590eec4df688c18fe086d4ef2cf76275a9bc0d11fc4"
  },
+ "contracts/Scenarios/CVINAgentRegistry.sol:CVINAgentRegistry": {
+  "creation": "afade8a7037c8bcb20476b7e6c0b117f736c004fe886498e476bdb2a8efa19e7",
+  "runtime": "a88060be89bbcaceaac8990114be5ce3b900aff25e1e91b713b157125fff2b12",
+  "abi": "e7b66c2106a306846caefbd059fa276e16383e05c05e7c0ac44050eeec9ac5e0"
+ },
  "contracts/Scenarios/CVINAnchorLog.sol:CVINAnchorLog": {
   "creation": "1e0c13222d4af10587b099d6897e72792cff8f94f7163b646cbd027821b907ab",
   "runtime": "bf5410d9e0a58f8e8fe645698649018d4d9a13a4865196e53dfc5020e588c349",
@@ -138,6 +143,11 @@
   "creation": "6b876eb786f9aaa61974eaf4196dae9c3c1a89406eb7278ad6b9aa32833bfba4",
   "runtime": "a75c3e9a02ff8cacad720ebb6469db6358feb184d1776de84a5a7f7b72341b51",
   "abi": "13197343db5079d71eac896d1b8efdd77d6594387d9799b024052fcd7f7c09ea"
+ },
+ "contracts/Scenarios/CVINFirmwareAnchor.sol:CVINFirmwareAnchor": {
+  "creation": "b58d22e253ca436d8ffda73cc0386a50b7ffe91c41b17c50b9547d2315d5a480",
+  "runtime": "eff8df82d34bd98fda722a28d2d69a017a6872ec57bd71e8afef180a37dd4be3",
+  "abi": "1937d634a793ee596512769172e50c88298516525b8046f9ef33da6b2abc802d"
  },
  "contracts/Scenarios/CVINPaymentChannel.sol:CVINPaymentChannel": {
   "creation": "4017ab9bebf170daf5c1b376a5635e38a771a83c2e1e9aefb5c08f6bf835c978",
@@ -188,6 +198,11 @@
   "creation": "bb61ef320dcb583532e6a65b487a9ec597099fe2d262680fca786b09bde361fe",
   "runtime": "3e39896ba61ba6da7c59ff055fdae4faffa147b2205920526fe32e5a257ae748",
   "abi": "8c171641ec355b144c12e85dfe40d25b7e57df34d59083776f2a4d17e9de05b4"
+ },
+ "contracts/Scenarios/UBIGroth16Verifier.sol:UBIGroth16Verifier": {
+  "creation": "1099f2db96f87b8dba9320864cea7efe82a5ab2f13d9f914ac669ba5e242758c",
+  "runtime": "24d5221595265876594e4777e0ca49c7ef93548b300f153d184e4d8bfa00d853",
+  "abi": "d12125e3e472f2de436b1485f409b8ac6bdbd0fd923b01e22944d0fdd26ae702"
  },
  "contracts/test/ReentrantVinReceiver.sol:ReentrantVinReceiver": {
   "creation": "ac24ab0a2507f52b570ae6be094b2f49f61bf92dda4efb3b2883bcc7f08263a8",
