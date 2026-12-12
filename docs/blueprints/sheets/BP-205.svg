@@ -77,7 +77,7 @@
 <text x="1050" y="222" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">signer  = ecrecover(EIP191(digest), v, r, s)</text>
 <text x="1050" y="236" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">require(signer == attester &amp;&amp; isAuthorized(attester))  ⑥</text>
 <text x="1050" y="250" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">forged → revert · replayed on another vehicle/chain/registry → revert</text>
-<text x="1510" y="280" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="end" font-weight="normal" opacity="1.0">192,718 July · 192,671 now #28</text>
+<text x="1510" y="280" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="end" font-weight="normal" opacity="1.0">192,718 July · 222,058–222,082 now #28</text>
 <line x1="1000" y1="228" x2="1040" y2="228" stroke="#ffd166" stroke-width="1.6" opacity="1.0"/>
 <polygon points="1033.6558454907436,230.9583278321849 1040,228 1033.6558454907436,225.0416721678151" fill="#ffd166" stroke="#ffd166" stroke-width="1.4"/>
 <text x="560" y="310" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">DETAIL B — ONE LIFECYCLE EVENT, ISSUED AND ATTESTED (SV-10c excerpt)</text>
@@ -148,9 +148,9 @@
 <text x="54" y="178" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   and requires signer == attester; forged and replayed</text>
 <text x="54" y="192" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   attestations revert.</text>
 <text x="54" y="206" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">3. Cost of the fix is reported as evidence: 121,110 →</text>
-<text x="54" y="220" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   192,718 gas on the July build; 192,671 receipt gas</text>
-<text x="54" y="234" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   (169,295 execution) on the current build (#28). The MOBI</text>
-<text x="54" y="248" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   Replay cell now passes.</text>
+<text x="54" y="220" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   192,718 gas on the July build; 222,058–222,082 receipt</text>
+<text x="54" y="234" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   gas (198,694 execution) on the current build (#28). The</text>
+<text x="54" y="248" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   MOBI Replay cell now passes.</text>
 <rect x="1134" y="46" width="420" height="92" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="1142" y="60" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="2">REVISIONS</text>
 <line x1="1134" y1="66" x2="1554" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
@@ -232,6 +232,6 @@
 <text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
 <line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
-<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">21 OF 46</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">21 OF 47</text>
 <line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 </svg>

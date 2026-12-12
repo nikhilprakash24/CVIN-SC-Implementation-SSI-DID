@@ -24,7 +24,7 @@ Not data-bound, by design (listed so the exemption is explicit):
   * EVM protocol constants on BP-102 (SSTORE 20,000, LOG 375, ...): they are the
     EVM's gas schedule, not measurements of this repository.
   * Structural counts (12 basic-set functions, 11 event types, 10 schemas,
-    9 roles, 23 sheets): they describe code shape and change only with code.
+    9 roles, 24 sheets): they describe code shape and change only with code.
   * Basic-set coverage fractions on BP-104 (11/11, 10/11, ...): copied from
     BASIC_ID_SET_EXTENSION.md section 2.2; structural, not measured.
   * Per-suite test counts on BP-202/BP-601 (28, 32 + 6, 12/12) and contract
@@ -61,6 +61,8 @@ CRUD = "1_blockchain-identity/results/metrics/latest/crud.json"
 HTTP_SCALE = "1_blockchain-identity/results/metrics-rpc/latest/scale.json"
 HTTP_RESOLVE = "1_blockchain-identity/results/metrics-rpc/latest/resolve.json"
 RES_M0 = "docs/figures/resolution_latency_M0.json"
+CAV = "cv2x-testbed/cav/results/verdicts.json"
+CAV_H6B = "cv2x-testbed/cav/results_h6/h6_retest.json"
 
 _cache: Dict[str, Any] = {}
 
@@ -310,15 +312,17 @@ reg("w3c.fail", lambda: _num(_pat(_row(4), r"([0-9]+) FAIL", "fail")), asis, REG
 reg("w3c.ext", lambda: _pat(_row(24), r"\*\*([0-9]+/[0-9]+) generated tests\*\*", "external suite"), asis, REGISTER, "#24")
 reg("attest.before", lambda: _num(_pat(_row(28), r"found-and-fixed ([0-9,]+) →", "attest before")), g, REGISTER, "#28")
 reg("attest.july", lambda: _num(_pat(_row(28), r"→ ([0-9,]+) gas \(July", "attest July")), g, REGISTER, "#28")
-reg("attest.now", lambda: _num(_pat(_row(28), r"run of record ([0-9,]+)", "attest now")), g, REGISTER, "#28")
+reg("attest.now", lambda: _pat(_row(28), r"`receipt\.gasUsed` ([0-9,]+–[0-9,]+)", "attest now"), asis, REGISTER, "#28")  # a range since WM-2 C2 (report 40)
 reg("attest.exec", lambda: _num(_pat(_row(28), r"\*\*([0-9,]+) execution gas", "attest exec")), g, REGISTER, "#28")
 reg("pstar.extrap", lambda: _num(_pat(_file("docs/LATENCY_BUDGET.md"), r"P\* ≈ ([0-9]+)\*\*", "P* extrapolated")), asis, "docs/LATENCY_BUDGET.md", "#26")
 reg("canon.p1", lambda: _num(_pat(_file("docs/BASIC_ID_SET_EXTENSION.md"), r"createPresentation` ([0-9,]+)", "canon P1")), g,
     "docs/BASIC_ID_SET_EXTENSION.md", "canon S1")
-reg("tests.total", lambda: _num(_pat(_file("README.md"), r"\*\*([0-9]+) automated tests green\*\*", "tests total")), asis, "README.md", "status")
-reg("tests.hardhat", lambda: _num(_pat(_file("README.md"), r"\(([0-9]+) Hardhat incl", "hardhat tests")), asis, "README.md", "status")
-reg("tests.python", lambda: _num(_pat(_file("README.md"), r"\+ ([0-9]+) Python across", "python tests")), asis, "README.md", "status")
-reg("w3c.floor", lambda: _num(_pat(_file("README.md"), r"CI floor ([0-9.]+)%", "CI floor")), pct1, "README.md", "status")
+GRAND = "sandbox/grand/report/GRAND_REPORT.md"  # the test totals of the last grand run (report 40; README no longer carries them)
+reg("tests.hardhat", lambda: _num(_pat(_file(GRAND), r"\| L1\+L2 \| ✓ \| \{'passing': ([0-9]+)", "hardhat tests")), asis, GRAND, "grand run")
+reg("tests.python", lambda: _num(_pat(_file(GRAND), r"\| L3\+L4 \| ✓ \| \{'passed': ([0-9]+)", "python tests")), asis, GRAND, "grand run")
+reg("tests.total", lambda: raw("tests.hardhat") + raw("tests.python"), asis, GRAND, "grand run (Hardhat + Python)")
+reg("w3c.floor", lambda: _num(_pat(_file(".github/workflows/w3c-compliance.yml"), r"COMPLIANCE_FLOOR: '([0-9.]+)'", "CI floor")), pct1,
+    ".github/workflows/w3c-compliance.yml", "#4 (the gate itself; report 40)")
 
 
 # extra keys used by the sheets
@@ -326,7 +330,6 @@ reg("fk.t_chain1", lambda: _file(FRESH)["derived"]["t_chain_ms"], ms1, FRESH, "#
 reg("fk.fit_pct", lambda: _num(_pat(_row(32), r"within ±([0-9]+) %", "fit tolerance")), asis, REGISTER, "#32")
 reg("t9.max_age", lambda: _file(FRESH)["environment"]["freshness"]["max_age_s"], ms1, FRESH, "#32")
 reg("t9.cache", lambda: _file(FRESH)["environment"]["freshness"]["replay_cache_size"], g, FRESH, "#32")
-reg("http.factor", lambda: _pat(_row(39), r"latency ≈([0-9.]+–[0-9.]+)×", "http factor"), asis, REGISTER, "#39")
 reg("v2v.margin", lambda: 100 / raw("v2v.ssi.warm"), lambda v: f"≈{round(v, -1):.0f}×", V2V, "#27")
 
 
@@ -393,3 +396,38 @@ def check_lock(update: bool = False) -> int:
     return len(diffs)
 reg("probe.t_local", lambda: _file(PROBE)["derived"]["t_local_ms"], ms2, PROBE, "#37")
 reg("sec.defended", lambda: int(raw("sec.total").split("/")[0]), asis, ATTACK, "#28")
+
+
+# CAV scenario suite, #63 to #68 (docs/cav-scenarios/CAV_SCENARIO_ATLAS.md)
+_cavh = lambda h: _file(CAV)["hypotheses"][h]
+
+
+def _cav_row(h, **match):
+    for r in _cavh(h)["rows"]:
+        if all(r.get(k) == v for k, v in match.items()):
+            return r
+    raise DataError(f"CAV verdicts: no {h} row for {match}")
+
+
+for _sc in ("C1", "C2", "C3", "C4", "C5", "C6"):
+    for _st in ("PKI", "SSI"):
+        reg(f"cav.H.{_sc}.{_st}", lambda sc=_sc, st=_st: _cav_row("H-2", scenario=sc, stack=st)["headroom_median"], ms1, CAV, "#63")
+    reg(f"cav.ratio.{_sc}", lambda sc=_sc: _cav_row("H-3", scenario=sc)["ratio_median"], ms2, CAV, "#63")
+reg("cav.share.max", lambda: 100 * max(r["share_median"] for r in _cavh("H-1")["rows"]), pct1, CAV, "#63")
+reg("cav.h2.passed", lambda: f"{_cavh('H-2')['passed']} of {_cavh('H-2')['of']}", asis, CAV, "#63")
+reg("cav.attacks.refused", lambda: _cavh("H-4")["rejected_total"], g, CAV, "#64")
+reg("cav.attacks.rows", lambda: _cavh("H-4")["of"], asis, CAV, "#64")
+reg("cav.exposure.k30", lambda: _cav_row("H-5", k=30)["accepted_max_over_runs"], i0, CAV, "#65")
+reg("cav.h6.role.runs", lambda: _cav_row("H-6", layer="SSI-role")["runs_all_receivers_still_accept"], asis, CAV, "#65")
+reg("cav.ev.main_s", lambda: _cavh("H-7")["travel_time_main_s"]["median"], ms1, CAV, "#66")
+reg("cav.ev.saving_s", lambda: _cavh("H-7")["saving_s"]["median"], ms1, CAV, "#66")
+reg("cav.intruder.grants", lambda: _cavh("H-8")["b_grants_median"], i0, CAV, "#66")
+reg("cav.cross.wait_s", lambda: _cavh("H-8")["c_difference_s"]["median"], ms2, CAV, "#66")
+reg("cav.h9.ratio", lambda: _cavh("H-9")["ratio_SSI"]["median"], ms3, CAV, "#67")
+reg("cav.h10.ssi", lambda: _cavh("H-10")["ratio"]["SSI"]["median"], ms3, CAV, "#67")
+reg("cav.h10.pki", lambda: _cavh("H-10")["ratio"]["PKI"]["median"], ms3, CAV, "#67")
+for _h in ("H-1", "H-2", "H-3", "H-4", "H-5", "H-6", "H-7", "H-8", "H-9", "H-10"):
+    reg(f"cav.verdict.{_h}", lambda h=_h: _cavh(h)["verdict"], asis, CAV, "#63–#67")
+reg("cav.verdict.H-6b", lambda: _file(CAV_H6B)["verdict"], asis, CAV_H6B, "#68")
+reg("cav.h6b.trusting.role", lambda: _file(CAV_H6B)["summary"]["SSI-role"]["trusting_receivers_total"], asis, CAV_H6B, "#68")
+reg("cav.h6b.late", lambda: _file(CAV_H6B)["summary"]["SSI-role"]["late_receivers_total"], asis, CAV_H6B, "#68")

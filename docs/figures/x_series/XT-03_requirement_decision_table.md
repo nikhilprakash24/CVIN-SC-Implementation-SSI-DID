@@ -10,4 +10,4 @@
 | identity that cannot be stolen by transfer | ERC-1155 (soulbound) | only DEFENDED identity-theft cell | no delegates; attributes off-chain |
 | VIN never visible on-chain | MOBI VID profile | only family that hashes and encrypts (matrix privacy) | application profile on top of a substrate |
 | agent that can act (execute) | ERC-725xy or ERC-4337 | only substrates with X1 (BASIC_ID_SET §4) | contract per identity; 1.68 M create |
-| verifier with no chain access at message time | any, with a cache | 0.153 ms warm (#27) | revocation lag ≤ (k − 1)/10 s (#32) |
+| verifier with no chain access at message time | any, with a cache | 0.142 ms warm (#27) | revocation lag ≤ (k − 1)/10 s (#32) |

@@ -140,7 +140,7 @@
 <text x="1128" y="484" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DIDOwnerChanged · prev = 0</text>
 <line x1="1080" y1="472" x2="1120" y2="472" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <polygon points="1113.6558454907436,474.9583278321849 1120,472 1113.6558454907436,469.0416721678151" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.4"/>
-<text x="480" y="520" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">Resolver cost: hops = number of changes; eth_getLogs per hop. Measured read path at h=50: 203 ms median over HTTP RPC, over the J2945/1 budget (#39) — hence the cache on BP-302.</text>
+<text x="480" y="520" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">Resolver cost: hops = number of changes; eth_getLogs per hop. Measured read path at h=50: 153 ms median over HTTP RPC, over the J2945/1 budget (#39) — hence the cache on BP-302.</text>
 <text x="480" y="560" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">DETAIL C — SIGNED (META-TX) ENVELOPE, ERC-1056 REFERENCE PATTERN</text>
 <line x1="480" y1="565" x2="1024.0" y2="565" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
 <rect x="480" y="580" width="980" height="36" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
@@ -246,6 +246,6 @@
 <text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
 <line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
-<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">6 OF 46</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">6 OF 47</text>
 <line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 </svg>

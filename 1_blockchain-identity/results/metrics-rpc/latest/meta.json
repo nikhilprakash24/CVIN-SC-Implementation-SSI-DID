@@ -1,18 +1,18 @@
 {
-  "runId": "2026-10-04T22-09-23Z_c3b7cb1",
-  "commit": "c3b7cb16c18e4cca0908f27f07b9875a3fe5959c",
-  "commitShort": "c3b7cb1",
-  "branch": "claude/clone-cvin-id-scs-011CUyxScetMdSQFkuQUNLTt",
+  "runId": "2026-11-30T00-12-51Z_db9e00a",
+  "commit": "db9e00a75f86e2777bc8e732c2bfedfbb48f401c",
+  "commitShort": "db9e00a",
+  "branch": "claude/upbeat-hawking-9v0s2i",
   "measured": {
-    "benchmarksTree": "2c821dedf6d4fbfe1b47b36f0bcfbfcfaa3d1cd9",
-    "contractsTree": "6c58b31e9a58101aac8e5d07ea0341e363077471",
+    "benchmarksTree": "d91134ea8124565c1f93fef96937267fb31826e9",
+    "contractsTree": "ca0c8cc4f6ed370a1240d6fc45dab11597949c18",
     "hardhatConfigBlob": "3c665d67e00f3d3290584dd0addf2e4e98470937",
-    "lockfileBlob": "7115e9d1ea9bd8cfe975560066c46a30cde2637c"
+    "lockfileBlob": "a2965fbad20dc0259041461e4fa6c5d19a9c08d0"
   },
   "dirty": true,
   "dirtyMeasured": false,
-  "date": "2026-10-04T22:09:24.835Z",
-  "node": "v22.22.2",
+  "date": "2026-11-30T00:12:52.065Z",
+  "node": "v22.23.5",
   "hardhat": "2.28.6",
   "ethers": "6.17.0",
   "solc": "0.8.24",
@@ -31,7 +31,8 @@
     "warmup": 5,
     "scaleN": [
       0,
-      100
+      100,
+      1000
     ],
     "scaleH": [
       1,
@@ -81,11 +82,11 @@
     "ethUSD": 3000
   },
   "scenarioSeconds": {
-    "crud": 562.777,
-    "lifecycle": 9.891,
-    "scale": 115.285,
-    "batch": 74.875,
-    "throughput": 90.91,
-    "resolve": 18.397
+    "crud": 395.188,
+    "lifecycle": 5.91,
+    "scale": 344.634,
+    "batch": 44.4,
+    "throughput": 46.642,
+    "resolve": 12.769
   }
 }

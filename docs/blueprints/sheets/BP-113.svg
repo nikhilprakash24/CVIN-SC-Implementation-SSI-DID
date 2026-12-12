@@ -256,22 +256,22 @@
 <text x="1336" y="492" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">GAS</text>
 <rect x="1130" y="498" width="420" height="20" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="1136" y="512" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">create identity</text>
-<text x="1336" y="512" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">149,615</text>
+<text x="1336" y="512" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">152,644</text>
 <rect x="1130" y="518" width="420" height="20" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="1136" y="532" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">update attribute</text>
-<text x="1336" y="532" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">55,114</text>
+<text x="1336" y="532" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">55,133</text>
 <rect x="1130" y="538" width="420" height="20" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="1136" y="552" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">delegate / claim</text>
 <text x="1336" y="552" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#5c78ad" text-anchor="start" font-weight="normal" opacity="1.0">n/a</text>
 <rect x="1130" y="558" width="420" height="20" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="1136" y="572" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">revoke</text>
-<text x="1336" y="572" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">42,141</text>
+<text x="1336" y="572" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">42,116</text>
 <rect x="1130" y="578" width="420" height="20" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="1136" y="592" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">transfer control</text>
-<text x="1336" y="592" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">80,600</text>
+<text x="1336" y="592" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">80,568</text>
 <rect x="1130" y="598" width="420" height="20" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="1136" y="612" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">deploy (shared)</text>
-<text x="1336" y="612" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">1,614,592</text>
+<text x="1336" y="612" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">1,670,271</text>
 <line x1="1330" y1="478" x2="1330" y2="618" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="60" y="620" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">DETAIL A — REVOKE AND RE-MINT: THE GENERATION GUARD (K-8)</text>
 <line x1="60" y1="625" x2="544.5" y2="625" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
@@ -379,6 +379,6 @@
 <text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
 <line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
-<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">16 OF 46</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">16 OF 47</text>
 <line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 </svg>

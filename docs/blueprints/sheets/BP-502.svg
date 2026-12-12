@@ -83,52 +83,52 @@
 <text x="896" y="355" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">VERDICT</text>
 <rect x="120" y="361" width="970" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="126" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">PKI verify, n=50 (#21, M0)</text>
-<text x="456" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">0.253 / 0.329</text>
-<text x="686" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">98</text>
-<text x="756" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">197</text>
-<text x="826" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">395</text>
+<text x="456" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">0.226 / 0.294</text>
+<text x="686" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">110</text>
+<text x="756" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">221</text>
+<text x="826" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">443</text>
 <text x="896" y="377" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">viable, dense</text>
 <rect x="120" y="383" width="970" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="126" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-1056 k = 1 uncached (#32)</text>
-<text x="456" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">mean 11.76 · med 10.946</text>
-<text x="686" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2</text>
-<text x="756" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">4</text>
-<text x="826" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">8</text>
+<text x="456" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">mean 14.67 · med 14.284</text>
+<text x="686" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1</text>
+<text x="756" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">3</text>
+<text x="826" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">6</text>
 <text x="896" y="399" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ff7b7b" text-anchor="start" font-weight="normal" opacity="1.0">not viable</text>
 <rect x="120" y="405" width="970" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="126" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-1056 refresh every k = 25 (#32)</text>
-<text x="456" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">mean 0.85 · med 0.425</text>
-<text x="686" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">29</text>
-<text x="756" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">58</text>
-<text x="826" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">117</text>
+<text x="456" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">mean 0.94 · med 0.371</text>
+<text x="686" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">26</text>
+<text x="756" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">52</text>
+<text x="826" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">105</text>
 <text x="896" y="421" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">marginal</text>
 <rect x="120" y="427" width="970" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="126" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">ERC-1056 cached, k = ∞ (#32)</text>
-<text x="456" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">mean 0.453 · med 0.428</text>
-<text x="686" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">55</text>
-<text x="756" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">110</text>
-<text x="826" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">220</text>
+<text x="456" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">mean 0.357 · med 0.346</text>
+<text x="686" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">70</text>
+<text x="756" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">140</text>
+<text x="826" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">280</text>
 <text x="896" y="443" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">viable, dense</text>
 <rect x="120" y="449" width="970" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="126" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SSI warm VC verify, V2V sim (#27)</text>
-<text x="456" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">0.153 [0.151, 0.154]</text>
-<text x="686" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">163</text>
-<text x="756" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">327</text>
-<text x="826" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">654</text>
-<text x="896" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">viable; ≈650× under 100 ms</text>
+<text x="456" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">0.142 [0.141, 0.143]</text>
+<text x="686" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">175</text>
+<text x="756" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">351</text>
+<text x="826" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">702</text>
+<text x="896" y="465" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">viable; ≈700× under 100 ms</text>
 <line x1="450" y1="339" x2="450" y2="471" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <line x1="680" y1="339" x2="680" y2="471" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <line x1="750" y1="339" x2="750" y2="471" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <line x1="820" y1="339" x2="820" y2="471" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <line x1="890" y1="339" x2="890" y2="471" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="120" y="508" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">t_eff(k) = 0.428 + 10.52 / k   — refresh every k messages (#32)</text>
+<text x="120" y="508" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">t_eff(k) = 0.346 + 13.94 / k   — refresh every k messages (#32)</text>
 <line x1="120" y1="513" x2="655.5" y2="513" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
 <rect x="120" y="520" width="620" height="240" rx="0" fill="none" stroke="#b9c9e8" stroke-width="1.0" opacity="1.0"/>
-<polyline points="120.0,525.9828279431522 189.15178642660902,568.5838151201339 229.6029883440535,592.5602795908978 280.56547571559406,621.2392514973868 327.455359279827,645.5319812403798 367.90656119727157,664.376378098864 441.13095143118807,692.3423356245602 510.28273785779703,710.8733082018065 579.434524284406,722.5870116105169 617.1892123404593,726.761864291212 670.8482135733909,730.7828896368927 740.0,733.761542006904" fill="none" stroke="#ffd166" stroke-width="2.0"/>
-<circle cx="120.0" cy="525.9828279431522" r="4" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.6"/>
-<circle cx="280.56547571559406" cy="625.2809341579608" r="4" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.6"/>
-<circle cx="441.13095143118807" cy="692.278982897911" r="4" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.6"/>
-<circle cx="740.0" cy="733.1547240668874" r="4" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.6"/>
+<polyline points="120.0,508.6631005976302 189.15178642660902,552.2025681591015 229.6029883440535,577.0617138068687 280.56547571559406,607.3577127953182 327.455359279827,633.7633495486872 367.90656119727157,654.9653743708426 441.13095143118807,688.2717398229047 510.28273785779703,712.2759817220939 568.9232388303101,726.6573026726403 579.434524284406,728.7008982907363 670.8482135733909,741.0049029553876 740.0,745.6839978693885" fill="none" stroke="#ffd166" stroke-width="2.0"/>
+<circle cx="120.0" cy="508.6631005976302" r="4" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="280.56547571559406" cy="606.9851974592546" r="4" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="441.13095143118807" cy="685.4448218618795" r="4" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.6"/>
+<circle cx="740.0" cy="748.7650627818476" r="4" fill="#f2f6ff" stroke="#f2f6ff" stroke-width="1.6"/>
 <line x1="120.0" y1="760" x2="120.0" y2="765" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
 <text x="120.0" y="777" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="middle" font-weight="normal" opacity="1.0">1</text>
 <line x1="280.56547571559406" y1="760" x2="280.56547571559406" y2="765" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
@@ -153,19 +153,19 @@
 <text x="80" y="640.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="middle" font-weight="normal" opacity="1.0" transform="rotate(-90 80 640.0)">ms</text>
 <line x1="120" y1="726.7654768260012" x2="740" y2="726.7654768260012" stroke="#9be7a5" stroke-width="1.2" opacity="1.0" stroke-dasharray="6,4"/>
 <text x="734" y="720.7654768260012" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#9be7a5" text-anchor="end" font-weight="normal" opacity="1.0">P*(0.5) = 100 ⇔ t = 0.5 ms</text>
-<line x1="617.1892123404593" y1="520" x2="617.1892123404593" y2="760" stroke="#9be7a5" stroke-width="1.0" opacity="1.0" stroke-dasharray="3,3"/>
-<text x="621.1892123404593" y="534" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">k ≈ 146</text>
+<line x1="568.9232388303101" y1="520" x2="568.9232388303101" y2="760" stroke="#9be7a5" stroke-width="1.0" opacity="1.0" stroke-dasharray="3,3"/>
+<text x="572.9232388303101" y="534" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">k ≈ 90</text>
 <text x="120" y="816" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">dots = measured medians (amortised mean at k = 5, 25); line = fit. Staleness: a revoked key is honoured for ≤ k − 1 further messages.</text>
 <text x="800" y="508" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">VERDICT ON H3</text>
 <line x1="800" y1="513" x2="910.5" y2="513" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
-<text x="800" y="534" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Reading the chain at message time fails even sparse traffic (P* = 4).</text>
+<text x="800" y="534" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Reading the chain at message time fails even sparse traffic (P* = 3).</text>
 <text x="800" y="550" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Fully off-chain verification is within a small factor of PKI</text>
-<text x="800" y="566" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">(0.453 vs 0.253 ms): the substrate is not the bottleneck once the</text>
+<text x="800" y="566" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">(0.357 vs 0.226 ms): the substrate is not the bottleneck once the</text>
 <text x="800" y="582" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">chain is off the hot path.</text>
 <text x="800" y="598" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0"></text>
 <text x="800" y="614" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">The engineering question is freshness: how stale may a cached</text>
 <text x="800" y="630" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">key / revocation be? k trades P* against a bounded staleness —</text>
-<text x="800" y="646" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">at 10 Hz and k = 146 a revocation can lag ≤ 14.5 s.</text>
+<text x="800" y="646" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">at 10 Hz and k = 90 a revocation can lag ≤ 8.9 s.</text>
 <text x="800" y="662" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0"></text>
 <text x="800" y="678" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Caveats: no radio / MAC / PHY; mobility simulated; single core;</text>
 <text x="800" y="694" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">P* is an extrapolation beyond the tested P ≤ 80 (#26).</text>
@@ -174,7 +174,7 @@
 <line x1="46" y1="66" x2="1106" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="54" y="80" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1. Identity budget = f × 100 ms (f = 0.5 working assumption; results for f ∈ {0.25, 0.5, 1.0}). P*(f) = floor(f·100 ms / t) = neighbours serviceable per</text>
 <text x="54" y="94" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   interval; viable in dense traffic when P* ≫ 100.</text>
-<text x="54" y="108" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2. t_eff(k) = 0.428 + 10.52/k ms fits the k ∈ {1, 5, 25, ∞} sweep within ±7 % (#32). On a second host with t_local ≈ 0.54 ms no k reaches P*(0.5) = 100</text>
+<text x="54" y="108" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2. t_eff(k) = 0.346 + 13.94/k ms fits the k ∈ {1, 5, 25, ∞} sweep within ±7 % (#32). On a second host with t_local ≈ 0.40 ms no k reaches P*(0.5) = 100</text>
 <text x="54" y="122" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   (#37): the knee is host-dependent and is always quoted with its t_local.</text>
 <text x="54" y="136" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">3. All ERC-1056 round-trips are to a local Hardhat node (≈2.5 ms); a public network makes the uncached rows worse, not better, and leaves the off-chain rows</text>
 <text x="54" y="150" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   unchanged.</text>
@@ -227,6 +227,6 @@
 <text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
 <line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
-<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">42 OF 46</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">42 OF 47</text>
 <line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 </svg>

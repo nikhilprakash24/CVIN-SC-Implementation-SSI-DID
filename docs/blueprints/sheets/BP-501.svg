@@ -75,40 +75,40 @@
 <text x="359.96957592083663" y="311" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">52,594</text>
 <text x="449.96957592083663" y="311" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">shared registry · event log</text>
 <rect x="280" y="337" width="1000" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="0.8" opacity="1.0"/>
-<rect x="280" y="337" width="244.03602820016062" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<rect x="280" y="337" width="253.25499336505797" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="270" y="357" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="end" font-weight="normal" opacity="1.0">ERC-1155</text>
-<text x="534.0360282001607" y="357" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">103,913</text>
-<text x="624.0360282001607" y="357" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">shared · soulbound balances</text>
+<text x="543.254993365058" y="357" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">107,729</text>
+<text x="633.254993365058" y="357" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">shared · soulbound balances</text>
 <rect x="280" y="383" width="1000" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="0.8" opacity="1.0"/>
-<rect x="280" y="383" width="337.2132198479507" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<rect x="280" y="383" width="342.3366776818959" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="270" y="403" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="end" font-weight="normal" opacity="1.0">LSP8</text>
-<text x="627.2132198479508" y="403" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">149,615</text>
-<text x="717.2132198479508" y="403" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">shared collection · bytes32 token (minimal)</text>
+<text x="632.3366776818959" y="403" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">152,644</text>
+<text x="722.3366776818959" y="403" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">shared collection · bytes32 token (minimal)</text>
 <rect x="280" y="429" width="1000" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="0.8" opacity="1.0"/>
-<rect x="280" y="429" width="514.3227079759548" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<rect x="280" y="429" width="514.341506617499" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="270" y="449" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="end" font-weight="normal" opacity="1.0">MOBI-VID-V2</text>
-<text x="804.3227079759548" y="449" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">299,143</text>
-<text x="894.3227079759548" y="449" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">application profile · birth anchor</text>
+<text x="804.341506617499" y="449" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">299,165</text>
+<text x="894.341506617499" y="449" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">application profile · birth anchor</text>
 <rect x="280" y="475" width="1000" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="0.8" opacity="1.0"/>
 <rect x="280" y="475" width="655.3550519278981" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="270" y="495" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="end" font-weight="normal" opacity="1.0">ERC-725</text>
 <text x="945.3550519278981" y="495" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">519,384</text>
 <text x="1035.355051927898" y="495" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">contract per identity · key map</text>
 <rect x="280" y="521" width="1000" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="0.8" opacity="1.0"/>
-<rect x="280" y="521" width="666.4285249857178" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<rect x="280" y="521" width="667.7086614408892" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="270" y="541" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="end" font-weight="normal" opacity="1.0">ERC-721</text>
-<text x="956.4285249857178" y="541" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">542,378</text>
-<text x="1046.4285249857178" y="541" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">shared · token = identity, rich struct</text>
+<text x="957.7086614408892" y="541" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">545,101</text>
+<text x="1047.708661440889" y="541" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">shared · token = identity, rich struct</text>
 <rect x="280" y="567" width="1000" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="0.8" opacity="1.0"/>
 <rect x="280" y="567" width="752.3570936331453" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="270" y="587" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="end" font-weight="normal" opacity="1.0">ERC-4337</text>
 <text x="1042.3570936331453" y="587" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">759,088</text>
 <text x="1132.3570936331453" y="587" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">account per identity (minimal EntryPoint)</text>
 <rect x="280" y="613" width="1000" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="0.8" opacity="1.0"/>
-<rect x="280" y="613" width="932.4872605718206" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<rect x="280" y="613" width="967.0167461722149" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="270" y="633" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="end" font-weight="normal" opacity="1.0">ERC-735</text>
-<text x="1222.4872605718206" y="633" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">1,535,776</text>
-<text x="1312.4872605718206" y="633" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">contract per identity · claim store</text>
+<text x="1257.0167461722149" y="633" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">1,757,893</text>
+<text x="1347.0167461722149" y="633" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">contract per identity · claim store</text>
 <rect x="280" y="659" width="1000" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="0.8" opacity="1.0"/>
 <rect x="280" y="659" width="955.555529571576" height="30" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="270" y="679" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="end" font-weight="normal" opacity="1.0">ERC-725xy</text>
@@ -128,19 +128,19 @@
 <text x="120" y="759" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">RATIO DIALS (the H1 claim, four honest ways)</text>
 <line x1="120" y1="764" x2="494.0" y2="764" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
 <circle cx="230" cy="829" r="48" fill="none" stroke="#f2f6ff" stroke-width="2.0"/>
-<text x="230" y="835" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="15" fill="#ffd166" text-anchor="middle" font-weight="bold" opacity="1.0">32.2×</text>
+<text x="230" y="835" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="15" fill="#ffd166" text-anchor="middle" font-weight="bold" opacity="1.0">33.7×</text>
 <text x="230" y="895" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="middle" font-weight="normal" opacity="1.0">spread, cheapest → dearest</text>
 <text x="230" y="909" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="middle" font-weight="normal" opacity="1.0">52,216 → 1,680,816</text>
 <circle cx="480" cy="829" r="48" fill="none" stroke="#f2f6ff" stroke-width="2.0"/>
 <text x="480" y="835" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="15" fill="#ffd166" text-anchor="middle" font-weight="bold" opacity="1.0">≈10×</text>
 <text x="480" y="895" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="middle" font-weight="normal" opacity="1.0">ERC-1056 bare vs ERC-721 VIN-bound</text>
-<text x="480" y="909" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="middle" font-weight="normal" opacity="1.0">52,594 vs 542,378</text>
+<text x="480" y="909" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="middle" font-weight="normal" opacity="1.0">52,594 vs 545,101</text>
 <circle cx="730" cy="829" r="48" fill="none" stroke="#f2f6ff" stroke-width="2.0"/>
 <text x="730" y="835" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="15" fill="#ffd166" text-anchor="middle" font-weight="bold" opacity="1.0">≈7×</text>
 <text x="730" y="895" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="middle" font-weight="normal" opacity="1.0">VIN bound on both sides</text>
-<text x="730" y="909" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="middle" font-weight="normal" opacity="1.0">78,068 vs 542,378</text>
+<text x="730" y="909" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="middle" font-weight="normal" opacity="1.0">78,068 vs 545,101</text>
 <circle cx="980" cy="829" r="48" fill="none" stroke="#f2f6ff" stroke-width="2.0"/>
-<text x="980" y="835" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="15" fill="#ffd166" text-anchor="middle" font-weight="bold" opacity="1.0">2.57× / 3.00×</text>
+<text x="980" y="835" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="15" fill="#ffd166" text-anchor="middle" font-weight="bold" opacity="1.0">2.58× / 3.00×</text>
 <text x="980" y="895" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="middle" font-weight="normal" opacity="1.0">lifetime, vs ERC-721 / ERC-725</text>
 <text x="980" y="909" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="middle" font-weight="normal" opacity="1.0">#30, 17-event sequence</text>
 <circle cx="1230" cy="829" r="48" fill="none" stroke="#f2f6ff" stroke-width="2.0"/>
@@ -152,7 +152,7 @@
 <line x1="46" y1="66" x2="1106" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="54" y="80" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1. Operation definitions differ by design (bare createIdentity vs VIN-bound mintVehicle); the reconciliation is in MEASUREMENT_CONDITIONS #6/#25: ≈10× bare,</text>
 <text x="54" y="94" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   ≈7× when the VIN is bound on both sides (createVehicleDID 78,068).</text>
-<text x="54" y="108" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2. Over a full MOBI VID lifecycle (#30) the minimal registry is cheapest by 2.57× (vs ERC-721) and 3.00× (vs ERC-725), not ≈10×; H1&#x27;s restatement is the</text>
+<text x="54" y="108" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2. Over a full MOBI VID lifecycle (#30) the minimal registry is cheapest by 2.58× (vs ERC-721) and 3.00× (vs ERC-725), not ≈10×; H1&#x27;s restatement is the</text>
 <text x="54" y="122" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   author&#x27;s framing decision.</text>
 <text x="54" y="136" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">3. ERC-4337 EntryPoint and LSP8 are minimal representatives (lower bounds). MOBI-VID-V2 is an application profile. Fiat is a parameter and is not drawn.</text>
 <rect x="1134" y="46" width="420" height="92" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
@@ -204,6 +204,6 @@
 <text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
 <line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
-<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">41 OF 46</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">41 OF 47</text>
 <line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 </svg>

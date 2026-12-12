@@ -61,7 +61,7 @@
 <text x="800.0" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="middle" letter-spacing="3">UNCLASSIFIED // THESIS RESEARCH — MEASURED</text>
 <text x="800.0" y="990" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="middle" letter-spacing="3">UNCLASSIFIED // THESIS RESEARCH — MEASURED</text>
 <text x="28" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" letter-spacing="2">CVIN-SSI PROGRAMME</text>
-<text x="1572" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="end" letter-spacing="2">BP-000  REV G</text>
+<text x="1572" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="end" letter-spacing="2">BP-000  REV H</text>
 <text x="56" y="278" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">DRAWING INDEX</text>
 <line x1="56" y1="283" x2="166.5" y2="283" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
 <rect x="56" y="292" width="780" height="13.6" rx="0" fill="#071d41" stroke="#b9c9e8" stroke-width="1.0" opacity="1.0"/>
@@ -237,23 +237,27 @@
 <text x="142" y="870.800000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Latency budget — J2945/1, P*(f), freshness-k curve</text>
 <text x="702" y="870.800000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">instrument panel</text>
 <rect x="56" y="876.800000000001" width="780" height="13.6" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="884.400000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-601</text>
-<text x="142" y="884.400000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Deployment and test harness — the shipyard</text>
-<text x="702" y="884.400000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-1 / wiring</text>
+<text x="62" y="884.400000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-503</text>
+<text x="142" y="884.400000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">CAV scenario instruments — headroom and verdicts</text>
+<text x="702" y="884.400000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">instrument panel</text>
 <rect x="56" y="890.400000000001" width="780" height="13.6" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="898.000000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-701</text>
-<text x="142" y="898.000000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Consensus and finality — deck L2 (context, not measured)</text>
-<text x="702" y="898.000000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">context</text>
+<text x="62" y="898.000000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-601</text>
+<text x="142" y="898.000000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Deployment and test harness — the shipyard</text>
+<text x="702" y="898.000000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">SV-1 / wiring</text>
 <rect x="56" y="904.000000000001" width="780" height="13.6" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="911.600000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-702</text>
-<text x="142" y="911.600000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Network and people — deck L1 (context, not measured)</text>
+<text x="62" y="911.600000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-701</text>
+<text x="142" y="911.600000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Consensus and finality — deck L2 (context, not measured)</text>
 <text x="702" y="911.600000000001" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">context</text>
 <rect x="56" y="917.600000000001" width="780" height="13.6" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<text x="62" y="925.2000000000011" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-703</text>
-<text x="142" y="925.2000000000011" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Compute, keys and energy — deck L0 (context, not measured)</text>
+<text x="62" y="925.2000000000011" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-702</text>
+<text x="142" y="925.2000000000011" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Network and people — deck L1 (context, not measured)</text>
 <text x="702" y="925.2000000000011" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">context</text>
-<line x1="136" y1="292" x2="136" y2="931.2000000000011" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
-<line x1="696" y1="292" x2="696" y2="931.2000000000011" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<rect x="56" y="931.2000000000011" width="780" height="13.6" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="62" y="938.8000000000011" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">BP-703</text>
+<text x="142" y="938.8000000000011" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">Compute, keys and energy — deck L0 (context, not measured)</text>
+<text x="702" y="938.8000000000011" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8.2" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">context</text>
+<line x1="136" y1="292" x2="136" y2="944.8000000000011" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<line x1="696" y1="292" x2="696" y2="944.8000000000011" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
 <text x="870" y="248" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">LEGEND — LINE AND SYMBOL CONVENTIONS</text>
 <line x1="870" y1="253" x2="1176.0" y2="253" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
 <line x1="870" y1="278" x2="960" y2="278" stroke="#f2f6ff" stroke-width="2.4" opacity="1.0"/>
@@ -320,7 +324,7 @@
 <text x="54" y="178" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   / untrusted or adversary-reachable.</text>
 <text x="54" y="192" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">4. Balloon ③ on this sheet is BP-xxx/③ when cited from</text>
 <text x="54" y="206" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   another sheet.</text>
-<rect x="1134" y="46" width="420" height="164" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<rect x="1134" y="46" width="420" height="182" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
 <text x="1142" y="60" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="2">REVISIONS</text>
 <line x1="1134" y1="66" x2="1554" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1142" y="79" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">REV</text>
@@ -347,8 +351,11 @@
 <text x="1142" y="205" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">G</text>
 <text x="1184" y="205" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">INDEX: BP-404, BP-405</text>
 <text x="1464" y="205" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-12</text>
-<line x1="1178" y1="66" x2="1178" y2="210" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
-<line x1="1458" y1="66" x2="1458" y2="210" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1142" y="223" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">H</text>
+<text x="1184" y="223" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">MERGE: BP-503 (CAV suite) INDEXED</text>
+<text x="1464" y="223" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-12</text>
+<line x1="1178" y1="66" x2="1178" y2="228" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<line x1="1458" y1="66" x2="1458" y2="228" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 
 <rect x="1034" y="782" width="520" height="48" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.0" opacity="0.95"/>
 <text x="1042" y="795" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="1">REFERENCE DOCUMENTS / SOURCE OF TRUTH</text>
@@ -364,7 +371,7 @@
 <text x="1342" y="861" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">BP-000</text>
 <text x="1042" y="878" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">TITLE</text>
 <text x="1042" y="894" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">DRAWING INDEX, LEGEND AND HOW TO READ A SHEET</text>
-<text x="1042" y="908" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">Set: CVIN-SSI identity system, 46 sheets</text>
+<text x="1042" y="908" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">Set: CVIN-SSI identity system, 47 sheets</text>
 <text x="1040" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DRAWN</text>
 <text x="1040" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">N. PRAKASH</text>
 <line x1="1144" y1="914" x2="1144" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
@@ -381,6 +388,6 @@
 <text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
 <line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 <text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
-<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1 OF 46</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1 OF 47</text>
 <line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
 </svg>

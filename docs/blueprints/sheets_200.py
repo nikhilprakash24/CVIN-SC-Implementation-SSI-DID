@@ -6,7 +6,7 @@ from data import D, raw, lens1, lens2  # noqa: E402  (P2: every measured value c
 def bp201():
     s = Sheet("BP-201", "DID resolution assembly", "Schematic: did:ethr identifier → event-log walk → W3C DID Core document; four methods, one resolver",
               notes=["Resolution is offline/local for the address-bearing methods; caching amortises repeats. In-process M0 cold resolve: " + D("m0.resolve.ethr.cold") + " ms median (docs/figures/resolution_latency_M0.json; no register row).",
-                     "Over HTTP RPC (M1-H/HTTP) resolve costs " + D("http.factor") + "× the in-process latency; at history h = 50 the ERC-1056 walk takes " + D("http.r3.erc1056.h50") + " ms median, over the J2945/1 budget (#39) — the reason BP-302 caches.",
+                     "Over HTTP RPC (M1-H/HTTP), at history h = 50 the ERC-1056 walk takes " + D("http.r3.erc1056.h50") + " ms median, over the J2945/1 budget (#39; descriptive only, never compared with the in-process run) — the reason BP-302 caches.",
                      "External W3C DID test suite: " + D("w3c.ext") + " generated tests (#24; never compare with the old /441 denominator); internal checker " + D("w3c.score") + " (#4). Documents carry @context, verificationMethod (EcdsaSecp256k1VerificationKey2019, blockchainAccountId) and the relationships."],
               parts=[(1, "DIDResolver.resolve(did)", "entry; returns DIDResolutionResult {didDocument, didResolutionMetadata, didDocumentMetadata}"),
                      (2, "method dispatch", "did:ethr → ERC-1056 · did:nft → ERC-721 · did:key → ERC-725 · did:mobi → MOBI VID"),

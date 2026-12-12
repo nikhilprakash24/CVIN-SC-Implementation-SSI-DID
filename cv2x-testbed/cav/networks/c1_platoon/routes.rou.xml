@@ -1,0 +1,20 @@
+<routes>
+    <!-- C1: six trucks under SUMO's CACC car-following model at a 0.6 s time gap (Milanes et al. 2014),
+         a seventh truck that asks to join at the tail, and passenger traffic in the other lanes. -->
+    <vType id="platoon_truck" vClass="truck" carFollowModel="CACC" tau="0.6" accel="1.5" decel="4.0" emergencyDecel="7.0"
+           sigma="0" length="12.0" minGap="2.0" maxSpeed="25.0" speedFactor="1.0" speedDev="0" lcStrategic="-1" lcSpeedGain="0" lcKeepRight="0"/>
+    <vType id="lead_truck" vClass="truck" carFollowModel="Krauss" tau="1.0" accel="1.2" decel="4.0" emergencyDecel="7.0"
+           sigma="0" length="12.0" minGap="2.5" maxSpeed="22.2" speedFactor="1.0" speedDev="0" lcStrategic="-1" lcSpeedGain="0" lcKeepRight="0"/>
+    <vType id="join_truck" vClass="truck" carFollowModel="Krauss" tau="1.4" accel="1.5" decel="4.0" emergencyDecel="7.0"
+           sigma="0" length="12.0" minGap="2.5" maxSpeed="25.0" speedFactor="1.0" speedDev="0" lcStrategic="-1" lcSpeedGain="0" lcKeepRight="0"/>
+    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="8.0" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="33.33"/>
+    <route id="r" edges="hw"/>
+    <flow id="cars" type="car" route="r" begin="0" end="120" vehsPerHour="1400" departLane="random" departSpeed="max"/>
+    <vehicle id="p0" type="lead_truck" route="r" depart="0" departLane="0" departSpeed="22"/>
+    <vehicle id="p1" type="platoon_truck" route="r" depart="2" departLane="0" departSpeed="22"/>
+    <vehicle id="p2" type="platoon_truck" route="r" depart="4" departLane="0" departSpeed="22"/>
+    <vehicle id="p3" type="platoon_truck" route="r" depart="6" departLane="0" departSpeed="22"/>
+    <vehicle id="p4" type="platoon_truck" route="r" depart="8" departLane="0" departSpeed="22"/>
+    <vehicle id="p5" type="platoon_truck" route="r" depart="10" departLane="0" departSpeed="22"/>
+    <vehicle id="joiner" type="join_truck" route="r" depart="14" departLane="0" departSpeed="22"/>
+</routes>
