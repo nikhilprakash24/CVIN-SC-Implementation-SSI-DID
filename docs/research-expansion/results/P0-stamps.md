@@ -66,3 +66,6 @@ After the default branch was merged here again, `check_stamps.py --check-coverag
 For each producer's scope (`check_stamps.code_paths`), the diff from its stamped commit (`fdfbd207`, `de48aff7`) to HEAD lists exactly three files: `bitstring_status_list.py`, `vc_issuer.py` and `vc_verifier.py`. That is the WP 0.5 additive change described above, so the 16 paths join the second reason group, by name rather than by glob.
 
 The same commit also fixes the CI failure on PR #30: `check_test_counts.py` failed because the grand report recorded 563 Hardhat passes while the suite ran 653. Earlier passes restored `sandbox/grand/report` after each run instead of regenerating it. `python3 sandbox/grand/run.py all` was re-run (GRAND: ALL OK; 653 passing). The dashboard, presentation and test register were then regenerated from it.
+
+## Addendum, 2026-12-12: the re-check sweep (PR #35)
+The trunk's `cv2x-testbed/cav/results_k/recheck_sweep.json` (register #69, stamped at `4678a78`) was flagged after merging. Its scope diff from that commit to HEAD lists only the three WP 0.5 VC-layer files, so it joins the second reason group.
