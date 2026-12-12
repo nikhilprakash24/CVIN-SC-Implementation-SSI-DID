@@ -5,25 +5,25 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 73
-  L2u:F:asserted: 156
+  L2u:A:asserted: 74
+  L2u:F:asserted: 159
   L2u:G:asserted: 48
   L2u:L:asserted: 2
-  L2u:N:asserted: 192
+  L2u:N:asserted: 194
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
   SSI:F:pass: 283
   demo:F:pass: 92
-  py:A:asserted: 52
+  py:A:asserted: 53
   py:D:asserted: 22
-  py:F:asserted: 157
+  py:F:asserted: 158
   py:G:asserted: 4
   py:I:asserted: 17
   py:L:asserted: 2
-  py:N:asserted: 85
+  py:N:asserted: 92
   py:S:asserted: 1
-  py:W:asserted: 1
+  py:W:asserted: 2
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
@@ -13533,6 +13533,191 @@ tests:
   title: buyCredit charges k x fee, locks the epoch price and rejects empty or past-epoch deposits
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-C1-F-f237a086
+  layer: L2u
+  sut: scenario-x10
+  op: C1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AgentRegistry.test.js:45
+  title: registers the robotaxi DID and binds its wallet with the wallet's own signature
+  mapped_by: class default; op title:create|mint|register|deploy|constructor|new identity
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-K3-N-3b5d3dcd
+  layer: py
+  sut: scenario-x10
+  op: K3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:110
+  title: age required but not disclosed is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:selective disclosure|disclos|salted|SD-JWT
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-K5-A-a5681669
+  layer: py
+  sut: scenario-x10
+  op: K5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:100
+  title: passenger vp replay is rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-K7-W-cb118841
+  layer: py
+  sut: scenario-x10
+  op: K7
+  class: W
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:30
+  title: scenario schemas validate with keyword arguments
+  mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op title:schema
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-V5-F-e888554f
+  layer: L2u
+  sut: scenario-x10
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AgentRegistry.test.js:82
+  title: rates one ride once; only the author revokes
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-V5-N-e41029e2
+  layer: py
+  sut: scenario-x10
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:50
+  title: revoked model hash is refused at the av lane
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-A-4eb27435
+  layer: L2u
+  sut: scenario-x10
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AgentRegistry.test.js:70
+  title: rejects feedback from a non-passenger (outsider replays the passenger's receipt)
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:scenarios/AgentRegistry
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-F-1c5ab93c
+  layer: L2u
+  sut: scenario-x10
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AgentRegistry.test.js:61
+  title: accepts feedback from the passenger on a receipt the agent signed
+  mapped_by: class default; op file:scenarios/AgentRegistry
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-F-e4741dc4
+  layer: py
+  sut: scenario-x10
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:41
+  title: full ride hail toll charge reputation
+  mapped_by: class default; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-N-06d0250c
+  layer: py
+  sut: scenario-x10
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:63
+  title: spend over the daily cap fails
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x10_robotaxi
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-N-97395ef8
+  layer: py
+  sut: scenario-x10
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:95
+  title: out of zone request is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x10_robotaxi
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-N-98c3f319
+  layer: py
+  sut: scenario-x10
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:86
+  title: operator delegation expired
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x10_robotaxi
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-N-c03fd200
+  layer: py
+  sut: scenario-x10
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:73
+  title: reputation entry from a non passenger is rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x10_robotaxi
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-N-c3a749c8
+  layer: py
+  sut: scenario-x10
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x10_robotaxi.py:57
+  title: uncertified model swap is refused at the av lane
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x10_robotaxi
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-N-e31913bf
+  layer: L2u
+  sut: scenario-x10
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AgentRegistry.test.js:76
+  title: rejects a receipt not signed by the agent wallet (self-made receipt)
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/AgentRegistry
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x10-misc-N-fc589f44
+  layer: L2u
+  sut: scenario-x10
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AgentRegistry.test.js:52
+  title: rejects a wallet binding not signed by the wallet, and metadata from a non-owner
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:scenarios/AgentRegistry
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x11-K1-F-fac34a41
   layer: py
