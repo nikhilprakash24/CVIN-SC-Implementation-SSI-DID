@@ -1,0 +1,440 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>BP-701 — Consensus and finality — deck L2</title>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#5c78ad" stroke-width="0.35" opacity="0.55"/></pattern><pattern id="grid2" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M 200 0 L 0 0 0 200" fill="none" stroke="#5c78ad" stroke-width="0.7" opacity="0.6"/></pattern></defs>
+<rect width="1600" height="1000" fill="#0b2a5b"/>
+<rect x="46" y="46" width="1508" height="908" fill="url(#grid)"/>
+<rect x="46" y="46" width="1508" height="908" fill="url(#grid2)"/>
+<rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f2f6ff" stroke-width="2.6"/>
+<rect x="46" y="46" width="1508" height="908" fill="none" stroke="#f2f6ff" stroke-width="1.2"/>
+<text x="140.25" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">8</text>
+<text x="140.25" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">8</text>
+<text x="328.75" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">7</text>
+<text x="328.75" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">7</text>
+<line x1="234.5" y1="28" x2="234.5" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="234.5" y1="954" x2="234.5" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="517.25" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">6</text>
+<text x="517.25" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">6</text>
+<line x1="423.0" y1="28" x2="423.0" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="423.0" y1="954" x2="423.0" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="705.75" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">5</text>
+<text x="705.75" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">5</text>
+<line x1="611.5" y1="28" x2="611.5" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="611.5" y1="954" x2="611.5" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="894.25" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">4</text>
+<text x="894.25" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">4</text>
+<line x1="800.0" y1="28" x2="800.0" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="800.0" y1="954" x2="800.0" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="1082.75" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">3</text>
+<text x="1082.75" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">3</text>
+<line x1="988.5" y1="28" x2="988.5" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="988.5" y1="954" x2="988.5" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="1271.25" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">2</text>
+<text x="1271.25" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">2</text>
+<line x1="1177.0" y1="28" x2="1177.0" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1177.0" y1="954" x2="1177.0" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="1459.75" y="41" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">1</text>
+<text x="1459.75" y="967" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">1</text>
+<line x1="1365.5" y1="28" x2="1365.5" y2="46" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1365.5" y1="954" x2="1365.5" y2="972" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="125.66666666666667" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">A</text>
+<text x="1563" y="125.66666666666667" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">A</text>
+<text x="37" y="277.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">B</text>
+<text x="1563" y="277.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">B</text>
+<line x1="28" y1="197.33333333333334" x2="46" y2="197.33333333333334" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="197.33333333333334" x2="1572" y2="197.33333333333334" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="428.33333333333337" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">C</text>
+<text x="1563" y="428.33333333333337" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">C</text>
+<line x1="28" y1="348.6666666666667" x2="46" y2="348.6666666666667" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="348.6666666666667" x2="1572" y2="348.6666666666667" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="579.6666666666667" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">D</text>
+<text x="1563" y="579.6666666666667" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">D</text>
+<line x1="28" y1="500.0" x2="46" y2="500.0" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="500.0" x2="1572" y2="500.0" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="731.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">E</text>
+<text x="1563" y="731.0" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">E</text>
+<line x1="28" y1="651.3333333333334" x2="46" y2="651.3333333333334" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="651.3333333333334" x2="1572" y2="651.3333333333334" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="37" y="882.3333333333334" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">F</text>
+<text x="1563" y="882.3333333333334" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="middle">F</text>
+<line x1="28" y1="802.6666666666667" x2="46" y2="802.6666666666667" stroke="#b9c9e8" stroke-width="0.8"/>
+<line x1="1554" y1="802.6666666666667" x2="1572" y2="802.6666666666667" stroke="#b9c9e8" stroke-width="0.8"/>
+<text x="800.0" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="middle" letter-spacing="3">UNCLASSIFIED // THESIS RESEARCH — MEASURED</text>
+<text x="800.0" y="990" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#ffd166" text-anchor="middle" letter-spacing="3">UNCLASSIFIED // THESIS RESEARCH — MEASURED</text>
+<text x="28" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" letter-spacing="2">CVIN-SSI PROGRAMME</text>
+<text x="1572" y="20" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#b9c9e8" text-anchor="end" letter-spacing="2">BP-701  REV A</text>
+<rect x="60" y="222" width="1490" height="30" rx="0" fill="none" stroke="#5c78ad" stroke-width="1.0" opacity="1.0"/>
+<clipPath id="hc259059235814757941"><rect x="60" y="222" width="1490" height="30"/></clipPath>
+<g clip-path="url(#hc259059235814757941)">
+<line x1="30" y1="252" x2="60" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="39" y1="252" x2="69" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="48" y1="252" x2="78" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="57" y1="252" x2="87" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="66" y1="252" x2="96" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="75" y1="252" x2="105" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="84" y1="252" x2="114" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="93" y1="252" x2="123" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="102" y1="252" x2="132" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="111" y1="252" x2="141" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="120" y1="252" x2="150" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="129" y1="252" x2="159" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="138" y1="252" x2="168" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="147" y1="252" x2="177" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="156" y1="252" x2="186" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="165" y1="252" x2="195" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="174" y1="252" x2="204" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="183" y1="252" x2="213" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="192" y1="252" x2="222" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="201" y1="252" x2="231" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="210" y1="252" x2="240" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="219" y1="252" x2="249" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="228" y1="252" x2="258" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="237" y1="252" x2="267" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="246" y1="252" x2="276" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="255" y1="252" x2="285" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="264" y1="252" x2="294" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="273" y1="252" x2="303" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="282" y1="252" x2="312" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="291" y1="252" x2="321" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="300" y1="252" x2="330" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="309" y1="252" x2="339" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="318" y1="252" x2="348" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="327" y1="252" x2="357" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="336" y1="252" x2="366" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="345" y1="252" x2="375" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="354" y1="252" x2="384" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="363" y1="252" x2="393" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="372" y1="252" x2="402" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="381" y1="252" x2="411" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="390" y1="252" x2="420" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="399" y1="252" x2="429" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="408" y1="252" x2="438" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="417" y1="252" x2="447" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="426" y1="252" x2="456" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="435" y1="252" x2="465" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="444" y1="252" x2="474" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="453" y1="252" x2="483" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="462" y1="252" x2="492" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="471" y1="252" x2="501" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="480" y1="252" x2="510" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="489" y1="252" x2="519" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="498" y1="252" x2="528" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="507" y1="252" x2="537" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="516" y1="252" x2="546" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="525" y1="252" x2="555" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="534" y1="252" x2="564" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="543" y1="252" x2="573" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="552" y1="252" x2="582" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="561" y1="252" x2="591" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="570" y1="252" x2="600" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="579" y1="252" x2="609" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="588" y1="252" x2="618" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="597" y1="252" x2="627" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="606" y1="252" x2="636" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="615" y1="252" x2="645" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="624" y1="252" x2="654" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="633" y1="252" x2="663" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="642" y1="252" x2="672" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="651" y1="252" x2="681" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="660" y1="252" x2="690" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="669" y1="252" x2="699" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="678" y1="252" x2="708" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="687" y1="252" x2="717" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="696" y1="252" x2="726" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="705" y1="252" x2="735" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="714" y1="252" x2="744" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="723" y1="252" x2="753" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="732" y1="252" x2="762" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="741" y1="252" x2="771" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="750" y1="252" x2="780" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="759" y1="252" x2="789" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="768" y1="252" x2="798" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="777" y1="252" x2="807" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="786" y1="252" x2="816" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="795" y1="252" x2="825" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="804" y1="252" x2="834" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="813" y1="252" x2="843" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="822" y1="252" x2="852" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="831" y1="252" x2="861" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="840" y1="252" x2="870" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="849" y1="252" x2="879" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="858" y1="252" x2="888" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="867" y1="252" x2="897" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="876" y1="252" x2="906" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="885" y1="252" x2="915" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="894" y1="252" x2="924" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="903" y1="252" x2="933" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="912" y1="252" x2="942" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="921" y1="252" x2="951" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="930" y1="252" x2="960" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="939" y1="252" x2="969" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="948" y1="252" x2="978" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="957" y1="252" x2="987" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="966" y1="252" x2="996" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="975" y1="252" x2="1005" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="984" y1="252" x2="1014" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="993" y1="252" x2="1023" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1002" y1="252" x2="1032" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1011" y1="252" x2="1041" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1020" y1="252" x2="1050" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1029" y1="252" x2="1059" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1038" y1="252" x2="1068" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1047" y1="252" x2="1077" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1056" y1="252" x2="1086" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1065" y1="252" x2="1095" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1074" y1="252" x2="1104" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1083" y1="252" x2="1113" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1092" y1="252" x2="1122" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1101" y1="252" x2="1131" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1110" y1="252" x2="1140" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1119" y1="252" x2="1149" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1128" y1="252" x2="1158" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1137" y1="252" x2="1167" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1146" y1="252" x2="1176" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1155" y1="252" x2="1185" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1164" y1="252" x2="1194" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1173" y1="252" x2="1203" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1182" y1="252" x2="1212" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1191" y1="252" x2="1221" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1200" y1="252" x2="1230" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1209" y1="252" x2="1239" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1218" y1="252" x2="1248" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1227" y1="252" x2="1257" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1236" y1="252" x2="1266" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1245" y1="252" x2="1275" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1254" y1="252" x2="1284" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1263" y1="252" x2="1293" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1272" y1="252" x2="1302" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1281" y1="252" x2="1311" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1290" y1="252" x2="1320" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1299" y1="252" x2="1329" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1308" y1="252" x2="1338" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1317" y1="252" x2="1347" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1326" y1="252" x2="1356" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1335" y1="252" x2="1365" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1344" y1="252" x2="1374" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1353" y1="252" x2="1383" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1362" y1="252" x2="1392" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1371" y1="252" x2="1401" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1380" y1="252" x2="1410" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1389" y1="252" x2="1419" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1398" y1="252" x2="1428" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1407" y1="252" x2="1437" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1416" y1="252" x2="1446" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1425" y1="252" x2="1455" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1434" y1="252" x2="1464" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1443" y1="252" x2="1473" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1452" y1="252" x2="1482" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1461" y1="252" x2="1491" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1470" y1="252" x2="1500" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1479" y1="252" x2="1509" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1488" y1="252" x2="1518" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1497" y1="252" x2="1527" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1506" y1="252" x2="1536" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1515" y1="252" x2="1545" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1524" y1="252" x2="1554" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1533" y1="252" x2="1563" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+<line x1="1542" y1="252" x2="1572" y2="222" stroke="#5c78ad" stroke-width="0.6" opacity="1.0"/>
+</g>
+<rect x="60" y="222" width="1490" height="30" rx="0" fill="none" stroke="#ff7b7b" stroke-width="1.6" opacity="1.0"/>
+<text x="805" y="242" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#ff7b7b" text-anchor="middle" font-weight="bold" opacity="1.0" letter-spacing="1">CONTEXT — NOT IMPLEMENTED OR MEASURED IN THIS REPOSITORY (trust base T1, THREAT_MODEL §3)</text>
+<text x="80" y="300" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">DETAIL A — SLOTS, EPOCHS AND THE TWO-STEP FINALITY OF A CHECKPOINT</text>
+<line x1="80" y1="305" x2="641.0" y2="305" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
+<rect x="80" y="330" width="430" height="60" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<text x="88" y="348" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">epoch N</text>
+<rect x="88.0" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="100.9375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="113.875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="126.8125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="139.75" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="152.6875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="165.625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="178.5625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="191.5" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="204.4375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="217.375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="230.3125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="243.25" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="256.1875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="269.125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="282.0625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="295.0" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="307.9375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="320.875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="333.8125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="346.75" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="359.6875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="372.625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="385.5625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="398.5" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="411.4375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="424.375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="437.3125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="450.25" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="463.1875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="476.125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="489.0625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="86" y="355" width="14" height="28" rx="0" fill="none" stroke="#ffd166" stroke-width="2.2" opacity="1.0"/>
+<text x="93" y="408" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">checkpoint</text>
+<rect x="520" y="330" width="430" height="60" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<text x="528" y="348" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">epoch N+1</text>
+<rect x="528.0" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="540.9375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="553.875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="566.8125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="579.75" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="592.6875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="605.625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="618.5625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="631.5" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="644.4375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="657.375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="670.3125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="683.25" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="696.1875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="709.125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="722.0625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="735.0" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="747.9375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="760.875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="773.8125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="786.75" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="799.6875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="812.625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="825.5625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="838.5" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="851.4375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="864.375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="877.3125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="890.25" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="903.1875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="916.125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="929.0625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="526" y="355" width="14" height="28" rx="0" fill="none" stroke="#ffd166" stroke-width="2.2" opacity="1.0"/>
+<text x="533" y="408" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">checkpoint</text>
+<rect x="960" y="330" width="430" height="60" rx="0" fill="none" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<text x="968" y="348" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="11" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">epoch N+2</text>
+<rect x="968.0" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="980.9375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="993.875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1006.8125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1019.75" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1032.6875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1045.625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1058.5625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1071.5" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1084.4375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1097.375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1110.3125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1123.25" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1136.1875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1149.125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1162.0625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1175.0" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1187.9375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1200.875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1213.8125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1226.75" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1239.6875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1252.625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1265.5625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1278.5" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1291.4375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1304.375" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1317.3125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1330.25" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1343.1875" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1356.125" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="1369.0625" y="358" width="10.9375" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.6" opacity="1.0"/>
+<rect x="966" y="355" width="14" height="28" rx="0" fill="none" stroke="#ffd166" stroke-width="2.2" opacity="1.0"/>
+<text x="973" y="408" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="middle" font-weight="normal" opacity="1.0">checkpoint</text>
+<text x="1394" y="348" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#b9c9e8" text-anchor="end" font-weight="normal" opacity="1.0">32 slots × 12 s = 6.4 min per epoch</text>
+<line x1="93" y1="420" x2="533" y2="420" stroke="#9be7a5" stroke-width="1.6" opacity="1.0"/>
+<polygon points="524.8432299166701,423.8035643556663 533,420 524.8432299166701,416.1964356443337" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.4"/>
+<text x="313.0" y="434.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#9be7a5" text-anchor="middle" font-weight="normal" opacity="1.0" transform="rotate(0.0 313.0 434.0)">supermajority link ≥ 2/3</text>
+<line x1="533" y1="450" x2="973" y2="450" stroke="#9be7a5" stroke-width="1.6" opacity="1.0"/>
+<polygon points="964.8432299166701,453.8035643556663 973,450 964.8432299166701,446.1964356443337" fill="#9be7a5" stroke="#9be7a5" stroke-width="1.4"/>
+<text x="753.0" y="464.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#9be7a5" text-anchor="middle" font-weight="normal" opacity="1.0" transform="rotate(0.0 753.0 464.0)">supermajority link ≥ 2/3</text>
+<text x="93" y="490" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">checkpoint N: justified, then finalized when N+1 is justified on it — ≈ 2 epochs ≈ 12.8 min after its slot under normal participation</text>
+<text x="80" y="530" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#b9c9e8" text-anchor="start" font-weight="bold" opacity="1.0" letter-spacing="2">DETAIL B — WHAT AN IDENTITY OPERATION HAS AT EACH STAGE (same as a value transfer, BP-402)</text>
+<line x1="80" y1="535" x2="845.0" y2="535" stroke="#b9c9e8" stroke-width="0.9" opacity="1.0"/>
+<rect x="80" y="544" width="1200" height="22" rx="0" fill="#071d41" stroke="#b9c9e8" stroke-width="1.0" opacity="1.0"/>
+<text x="86" y="560" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">STAGE</text>
+<text x="276" y="560" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">STATUS OF THE TRANSACTION</text>
+<text x="746" y="560" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">MEANING FOR A VEHICLE IDENTITY RECORD</text>
+<rect x="80" y="566" width="1200" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="86" y="582" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#ff7b7b" text-anchor="start" font-weight="normal" opacity="1.0">in mempool</text>
+<text x="276" y="582" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">nothing: can be dropped, replaced or reordered</text>
+<text x="746" y="582" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">A1 can front-run or censor; never trust</text>
+<rect x="80" y="588" width="1200" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="86" y="604" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">in a block (head)</text>
+<text x="276" y="604" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">included, but the fork choice can still reorg it</text>
+<text x="746" y="604" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">resolver reads here are tentative</text>
+<rect x="80" y="610" width="1200" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="86" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">justified</text>
+<text x="276" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">≥ 2/3 stake has attested</text>
+<text x="746" y="626" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">a revert now needs ≥ 1/3 stake to equivocate</text>
+<rect x="80" y="632" width="1200" height="22" rx="0" fill="none" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<text x="86" y="648" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#9be7a5" text-anchor="start" font-weight="normal" opacity="1.0">finalized</text>
+<text x="276" y="648" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">irreversible without destroying ≥ 1/3 of stake</text>
+<text x="746" y="648" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">the inherited guarantee T1 (BP-402)</text>
+<line x1="270" y1="544" x2="270" y2="654" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<line x1="740" y1="544" x2="740" y2="654" stroke="#b9c9e8" stroke-width="0.8" opacity="1.0"/>
+<rect x="80" y="680" width="1200" height="50" rx="0" fill="#071d41" stroke="#ffd166" stroke-width="1.4" opacity="1.0"/>
+<text x="90" y="700" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">Design consequence: a verifier that must not be reorged reads at the finalized block, ≈ 13 min behind the head. That is</text>
+<text x="90" y="717" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">another reason the V2V path verifies off-chain from a cache (BP-302): the safety budget is 100 ms, finality is minutes.</text>
+<rect x="46" y="46" width="1060" height="116" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.4" opacity="0.95"/>
+<text x="54" y="60" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="2">GENERAL NOTES</text>
+<line x1="46" y1="66" x2="1106" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="54" y="80" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">1. Gasper = LMD-GHOST fork choice + Casper FFG finality. Only epoch-boundary blocks (checkpoints) are justified and finalized; each step needs attestations</text>
+<text x="54" y="94" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   from validators holding ≥ 2/3 of total stake.</text>
+<text x="54" y="108" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2. Reverting a finalized block requires validators holding ≥ 1/3 of stake to sign conflicting votes, which slashing destroys: finality is economic, not</text>
+<text x="54" y="122" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   probabilistic. If more than 1/3 stays offline, finality stalls and the inactivity leak drains the absent stake until 2/3 is restored.</text>
+<text x="54" y="136" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">3. Every M1 number in this repository comes from Hardhat in-process automine: one node, one block per transaction, no fork choice, no finality gadget, no</text>
+<text x="54" y="150" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">   reorgs. T1 holds there trivially. The public-testnet run (M2, Sepolia) that would exercise real consensus is authored but not executed.</text>
+<rect x="1134" y="46" width="420" height="56" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.6" opacity="1.0"/>
+<text x="1142" y="60" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="2">REVISIONS</text>
+<line x1="1134" y1="66" x2="1554" y2="66" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1142" y="79" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">REV</text>
+<text x="1184" y="79" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">DESCRIPTION</text>
+<text x="1464" y="79" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#ffd166" text-anchor="start" font-weight="normal" opacity="1.0">DATE</text>
+<text x="1142" y="97" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">A</text>
+<text x="1184" y="97" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">INITIAL RELEASE (PLAN 2 P6)</text>
+<text x="1464" y="97" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-12</text>
+<line x1="1178" y1="66" x2="1178" y2="102" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<line x1="1458" y1="66" x2="1458" y2="102" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+
+<rect x="1034" y="769" width="520" height="61" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="1.0" opacity="0.95"/>
+<text x="1042" y="782" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0" letter-spacing="1">REFERENCE DOCUMENTS / SOURCE OF TRUTH</text>
+<text x="1042" y="797" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">github.com/ethereum/consensus-specs — specs/phase0/beacon-chain.md (SECONDS_PER_SLOT, SLOTS_PER_EPOCH)</text>
+<text x="1042" y="810" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/ · …/pos/attack-and-defense/</text>
+<text x="1042" y="823" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">1_blockchain-identity/SEPOLIA_VALIDATION.md (M2, unrun) · docs/MEASUREMENT_CONDITIONS.md (M1 = Hardhat local)</text>
+<rect x="1034" y="836" width="520" height="118" rx="0" fill="#071d41" stroke="#f2f6ff" stroke-width="2.0" opacity="1.0"/>
+<line x1="1034" y1="866" x2="1554" y2="866" stroke="#f2f6ff" stroke-width="1.0" opacity="1.0"/>
+<line x1="1034" y1="914" x2="1554" y2="914" stroke="#f2f6ff" stroke-width="1.0" opacity="1.0"/>
+<line x1="1334" y1="836" x2="1334" y2="866" stroke="#f2f6ff" stroke-width="1.0" opacity="1.0"/>
+<text x="1042" y="848" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">PROGRAMME</text>
+<text x="1042" y="861" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">CVIN-SSI PROGRAMME</text>
+<text x="1342" y="848" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DRAWING NO.</text>
+<text x="1342" y="861" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#ffd166" text-anchor="start" font-weight="bold" opacity="1.0">BP-701</text>
+<text x="1042" y="878" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">TITLE</text>
+<text x="1042" y="894" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#f2f6ff" text-anchor="start" font-weight="bold" opacity="1.0">CONSENSUS AND FINALITY — DECK L2</text>
+<text x="1042" y="908" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">What &#x27;T1 chain integrity&#x27; means on a proof-of-stake EVM chain, and what the testbed actua…</text>
+<text x="1040" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DRAWN</text>
+<text x="1040" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">N. PRAKASH</text>
+<line x1="1144" y1="914" x2="1144" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1150" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">CHECKED</text>
+<text x="1150" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">MEASUREMENT_CONDITIONS.md</text>
+<line x1="1314" y1="914" x2="1314" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1320" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">APPROVED</text>
+<text x="1320" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">—</text>
+<line x1="1384" y1="914" x2="1384" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1390" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">DATE</text>
+<text x="1390" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">2026-12-12</text>
+<line x1="1464" y1="914" x2="1464" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1470" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SCALE</text>
+<text x="1470" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">NTS</text>
+<line x1="1514" y1="914" x2="1514" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+<text x="1520" y="926" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="8" fill="#b9c9e8" text-anchor="start" font-weight="normal" opacity="1.0">SHEET</text>
+<text x="1520" y="944" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" fill="#f2f6ff" text-anchor="start" font-weight="normal" opacity="1.0">42 OF 44</text>
+<line x1="1554" y1="914" x2="1554" y2="954" stroke="#f2f6ff" stroke-width="0.8" opacity="1.0"/>
+</svg>
