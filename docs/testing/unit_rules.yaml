@@ -73,6 +73,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [cv2x-testbed/tests/test_x6_plug_and_charge, scenario-x6]  # WP 4.3 (X6) sovereign Plug & Charge
   - [cv2x-testbed/tests/test_cost_model, cost-model]      # WP 4.1 (P14) fiat cost model
   - [cv2x-testbed/tests/test_x8_black_box, scenario-x8]  # WP 4.4 (X8) consent-scoped crash black box
+  - [cv2x-testbed/tests/test_m9_fifteen_year, moonshot-m9]  # WP 6.3 (M9) fifteen-year identity, crypto-agility
   - [cv2x-testbed/tests/, cv2x-erc1056]                    # erc1056 provider: key resolution, freshness, D51
   - [L3-ssi/test_external_did_conformance, did-resolver]
   - [L3-ssi/test_internal_compliance_checker, vc-layer]
@@ -173,6 +174,7 @@ file_op_defaults:           # applied when no op rule fires
   - [test_anchor_log, V3]
   - [scenarios/PaymentChannel, misc]
   - [test_x8_black_box, V3]
+  - [test_m9_fifteen_year, V3]
   - [L2-identity-system/scenarios/, misc]
   - [test_x1_toll_corridor, misc]
   - [test_x2_rental_handoff, misc]

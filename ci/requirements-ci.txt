@@ -3,6 +3,7 @@
 cbor2==5.6.5
 coincurve==21.0.0
 cryptography==41.0.7
+dilithium-py==1.5.1
 eclipse-sumo==1.28.0
 eth-account==0.14.0
 libsumo==1.28.0
