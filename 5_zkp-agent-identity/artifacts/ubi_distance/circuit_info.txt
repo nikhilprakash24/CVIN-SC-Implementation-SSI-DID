@@ -1,0 +1,8 @@
+M=10 minutes (N=600 samples), tree depth 4, circom --O2
+non-linear constraints: 59146
+linear constraints: 0
+public inputs: 5
+private inputs: 610 (609 belong to witness)
+public outputs: 0
+wires: 58558
+circom compiler 2.2.2

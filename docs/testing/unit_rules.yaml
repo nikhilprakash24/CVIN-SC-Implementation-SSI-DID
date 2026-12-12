@@ -8,6 +8,7 @@ about: >-
 sources:                    # bodies the trunk's register does not yet cover (A7 covers 2_w3c-ssi-layer and sandbox/py-suites)
   mocha:
     - 1_blockchain-identity/test/L2-identity-system/per-option
+    - 1_blockchain-identity/test/L2-identity-system/scenarios
     - 1_blockchain-identity/test/benchmarks
     - phase2/idtx/test
     - 5_zkp-agent-identity/test-contracts
@@ -24,6 +25,20 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [phase2/idtx/, phase2-idtx]
   - [phase2/backends/, phase2-backends]
   - [tools/run_identity/, pipeline]
+  - [scenarios/TrustRegistry, scenario-trust-registry]  # P7 trust registry (docs/research-expansion)
+  - [L2-identity-system/scenarios/Eip712Replay, eip712-p1]   # WP 0.4 (P1) typed-data variants and replay cells
+  - [scenarios/VINOracle, scenario-vin-oracle]          # WP 1.3 (P9) quorum VIN oracle (docs/research-expansion)
+  - [scenarios/SaleSettlement, scenario-used-car-sale]  # WP 1.4 (X3) atomic used-car sale (docs/research-expansion)
+  - [scenarios/TollCorridorZK, scenario-x1-zk]         # WP 2.1 (P5) unlinkable toll passage (docs/research-expansion)
+  - [scenarios/AccountHardened, erc-4337-hardened]    # WP 3.1 (P8) hardened 4337 account (docs/research-expansion)
+  - [scenarios/RentalHandoff, scenario-x2]           # WP 3.2 (X2) rental handoff (docs/research-expansion)
+  - [scenarios/AnchorLog, scenario-anchor-log]        # WP 4.2 (P15) Merkle batch anchoring (docs/research-expansion)
+  - [scenarios/PaymentChannel, scenario-x6]          # WP 4.3 (X6) sovereign Plug & Charge payment channel
+  - [scenarios/UBI, moonshot-m4]                     # WP 6.2 (M4) zero-knowledge usage-based insurance
+  - [scenarios/Invariants, assurance-p12]            # WP 5.3 (P12) seeded invariant driver; Foundry campaigns in 1_blockchain-identity/foundry/
+  - [scenarios/FirmwareAnchor, scenario-x7]          # WP 5.1 (X7) recall -> OTA per-release firmware anchor
+  - [scenarios/AgentRegistry, scenario-x10]          # WP 6.4 (X10) robotaxi agent registry (docs/research-expansion)
+  - [L2-identity-system/scenarios/, scenario-x1]       # composed scenarios (docs/research-expansion)
   - [per-option/CVINCombined/, cvin-combined]
   - [per-option/ERC1056/CVINVehicleDIDRegistry, erc-1056-vehicle]
   - [per-option/ERC1056/ERC1056Registry, mobi-vid]          # the MOBI layer's own ERC-1056 registry
@@ -42,6 +57,9 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [verifiable-credentials/tests/test_s3_key_binding, did-resolver]
   - [verifiable-credentials/tests/, vc-layer]
   - [mobi-vid/tests/, mobi-vid]
+  - [cv2x-testbed/tests/test_x1_toll_corridor, scenario-x1]  # composed scenario X1 (docs/research-expansion)
+  - [cv2x-testbed/tests/test_x4_dual_stack, scenario-x4]       # composed scenario X4 (docs/research-expansion)
+  - [cv2x-testbed/tests/test_x11_parking_inversion, scenario-x11]  # composed scenario X11 (docs/research-expansion)
   - [cv2x-testbed/tests/test_pki_certificate_chain, baseline-pki]
   - [cv2x-testbed/tests/test_lifecycle_parity, baseline-centralized]
   - [cv2x-testbed/tests/test_mobi_vid_verify, mobi-vid]
@@ -50,8 +68,20 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [cv2x-testbed/tests/test_sumo_replay_cache, v2v-path]
   - [cv2x-testbed/tests/test_t12_comparison_framework, pipeline]
   - [cv2x-testbed/tests/test_experiment_harness, pipeline]
+  - [cv2x-testbed/tests/test_vin_oracle, scenario-vin-oracle]  # WP 1.3 (P9) quorum VIN oracle
+  - [cv2x-testbed/tests/test_x3_used_car_sale, scenario-used-car-sale]  # WP 1.4 (X3) atomic used-car sale
   - [cv2x-testbed/tests/test_cav_queue, pipeline]          # CAV scenario suite: the verification-queue replay
   - [cv2x-testbed/tests/test_cav_scenarios, v2v-path]      # CAV scenario suite: scenarios on real SUMO
+  - [cv2x-testbed/tests/test_x2_rental_handoff, scenario-x2]  # WP 3.2 (X2) rental handoff
+  - [cv2x-testbed/tests/test_anchor_log, scenario-anchor-log]  # WP 4.2 (P15) Merkle batch anchoring
+  - [cv2x-testbed/tests/test_x6_plug_and_charge, scenario-x6]  # WP 4.3 (X6) sovereign Plug & Charge
+  - [cv2x-testbed/tests/test_cost_model, cost-model]      # WP 4.1 (P14) fiat cost model
+  - [cv2x-testbed/tests/test_x8_black_box, scenario-x8]  # WP 4.4 (X8) consent-scoped crash black box
+  - [cv2x-testbed/tests/test_x7_recall_ota, scenario-x7]  # WP 5.1 (X7) recall -> OTA chain of custody
+  - [cv2x-testbed/tests/test_x10_robotaxi, scenario-x10]  # WP 6.4 (X10) robotaxi as an economic agent
+  - [cv2x-testbed/tests/test_m1_pq_hybrid, moonshot-m1]  # WP 6.1 (M1) post-quantum hybrid BSMs
+  - [cv2x-testbed/tests/test_x5_ambulance, scenario-x5]  # WP 5.2 (X5) ambulance green wave, accountable anonymity
+  - [cv2x-testbed/tests/test_m9_fifteen_year, moonshot-m9]  # WP 6.3 (M9) fifteen-year identity, crypto-agility
   - [cv2x-testbed/tests/, cv2x-erc1056]                    # erc1056 provider: key resolution, freshness, D51
   - [L3-ssi/test_external_did_conformance, did-resolver]
   - [L3-ssi/test_internal_compliance_checker, vc-layer]
@@ -140,13 +170,42 @@ op_rules:                   # [regex (case-insensitive), op or ops separated by 
 
 file_op_defaults:           # applied when no op rule fires
   - [test_figures_check, pipeline-stats]
+  - [scenarios/Eip712Replay, V3]
+  - [scenarios/VINOracle, V3]
+  - [test_vin_oracle, V3]
+  - [scenarios/SaleSettlement, V3]
+  - [test_x3_used_car_sale, V3]
+  - [scenarios/TollCorridorZK, V3]
+  - [scenarios/UBI, V3]
+  - [scenarios/AccountHardened, U1]
+  - [scenarios/RentalHandoff, misc]
+  - [scenarios/AnchorLog, V3]
+  - [test_anchor_log, V3]
+  - [scenarios/PaymentChannel, misc]
+  - [test_x8_black_box, V3]
+  - [scenarios/Invariants, V3]
+  - [scenarios/FirmwareAnchor, V3]
+  - [test_x7_recall_ota, V3]
+  - [scenarios/AgentRegistry, misc]
+  - [test_x5_ambulance, V3]
+  - [test_m9_fifteen_year, V3]
+  - [L2-identity-system/scenarios/, misc]
+  - [test_x1_toll_corridor, misc]
+  - [test_x2_rental_handoff, misc]
+  - [test_x6_plug_and_charge, misc]
+  - [test_cost_model, pipeline-stats]
   - [test_cav_queue, pipeline-stats]
   - [test_cav_scenarios, M3]
   - [test_steward, misc]
+  - [test_x4_dual_stack, M3]
+  - [test_m1_pq_hybrid, M3]
+  - [test_x11_parking_inversion, misc]
+  - [test_x10_robotaxi, misc]
   - [5_zkp-agent-identity, K11]
   - [test_sumo_replay_cache, M3]
   - [test_vin_cipher, K11]
   - [test_t3_testbed_trusted_issuers, V1]
+  - [test_bitstring_status_list, V6]
   - [test_lifecycle_parity, L02]
   - [tools/run_identity, pipeline-stats]
   - [phase2/backends, L02]
@@ -181,6 +240,7 @@ results_derived:
 # Test files deliberately not registered, each with its reason. --check-complete fails on any tracked test file
 # that is in none of: sources, results_derived, excluded.
 excluded:
+  - [1_blockchain-identity/foundry/, "WP 5.3 Foundry invariant campaigns (.t.sol, opt-in, not mocha/pytest); results in docs/research-expansion/results/P5.3.md; the Hardhat twin scenarios/Invariants.test.js is registered"]
   - [1_blockchain-identity/_research-copies/, "archived copies of the pre-sandbox ERC-721 tests; not run by any suite or CI job"]
   - [cv2x-testbed/scripts/test_use_cases.py, "script-style; its 12 use cases run as tests in sandbox/py-suites/L4-exemplar-interactions/test_lifecycle_use_cases.py, which is registered"]
   - [cv2x-testbed/scripts/test_vin_encryption.py, "pytest file outside every CI collection path (inventory II.8 #8); the same cipher is tested by 2_w3c-ssi-layer/mobi-vid/tests/test_vin_cipher.py, which is registered"]

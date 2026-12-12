@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:30:13.210Z",
+  "generatedAt": "2026-12-12T09:15:07.110Z",
   "suite": "1_blockchain-identity/test/L1-identity-mechanisms",
   "options": [
     "cvin-combined",
@@ -511,7 +511,7 @@
       "outcome": "ok",
       "gasUsed": "287354",
       "reason": null,
-      "note": "recordLifecycleEvent(REPAIR) by SERVICE_CENTER issuer; VC hash stored, signature not verified (attestEvent is separate); claimId (0x94d5f2766f7d5f60522733e0ca845b821db8379a8c2…)"
+      "note": "recordLifecycleEvent(REPAIR) by SERVICE_CENTER issuer; VC hash stored, signature not verified (attestEvent is separate); claimId (0x9c632760c9d2dc8d5d98e50995565a55054bfa71fc0…)"
     },
     {
       "option": "cvin-combined",

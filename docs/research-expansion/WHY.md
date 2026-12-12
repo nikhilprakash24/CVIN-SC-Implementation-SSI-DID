@@ -19,7 +19,7 @@ The expansion turns the thesis from "the parts are good" into "the parts compose
 
 ## 2. Why composition is a research contribution, not a demo
 
-**Unit results do not imply system results.** H3 says verifying a message takes 0.142 ms (#27). H1 says creating an identity costs 52k gas. Neither says what happens when a revocation lives in two places, or when a privacy-preserving pseudonym is used to pay a bill that names the owner. Those are emergent properties of the composition, and they are where real systems fail.
+**Unit results do not imply system results.** H3 says verifying a message takes 0.142 ms (register #27). H1 says creating an identity costs 52k gas. Neither says what happens when a revocation lives in two places, or when a privacy-preserving pseudonym is used to pay a bill that names the owner. Those are emergent properties of the composition, and they are where real systems fail.
 
 **X1 already proved this.** Building the toll corridor surfaced two findings that no per-primitive measurement in the repo could have produced:
 
@@ -159,7 +159,7 @@ The repo's culture is pre-registration with PASS/FAIL reported as observed (#33,
 - **Scope creep.** This catalogue holds about 35 items. A thesis needs perhaps 4. The plan (`../PLAN_RESEARCH_EXPANSION.md`) separates a thesis track (Phases 0–3) from side-paper and future-work tracks. Choosing the cut is the author's decision.
 - **Demo-ware.** A scenario that prints success is not evidence; the repo's own review 02 found use cases that asserted nothing. Every X scenario must carry negative tests (X1 has 14 attack cells and an off-chain/on-chain revocation pair), computed pass/fail, and a stated condition tag.
 - **Mocked legacy systems.** The oracle, the CAD system and ANPR are simulated. Results about them are architecture results, not field results, and must say so. X1 already declines to report a legacy-lane latency because there is no ANPR model.
-- **Measurement condition.** X1 latency is M1 over HTTP on one host. Gas is deterministic per input but varies by about 12 gas run to run, because fresh keys change calldata zero bytes. Those numbers need register rows with that caveat before entering a chapter (proposed #55/#56).
+- **Measurement condition.** X1 latency is M1 over HTTP on one host. Gas is deterministic given identical calldata, but X1 calldata embeds chain-time deadlines, keys and VC hashes, so it varies by up to 96 gas (0.03%) run to run (`results/P0.2.md`, N=30). Those numbers need register rows with that caveat before entering a chapter (proposed #70/#71).
 - **Novelty claims.** S31 (zero-trust DID for AVs, 2025) and S85 (DID benchmarking, 2026) are close prior art. Read both before writing "first". Use the repo's existing SC-04 rewording: "measured, domain-constrained, reproducible".
 
 ## 9. The method: how the ideas were generated (reusable)

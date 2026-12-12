@@ -1,0 +1,4 @@
+# WP 3.3 (P11) mdoc module. cbor2 only: COSE_Sign1 / COSE_Mac0 are built in mdoc.py (see its docstring).
+# cryptography is the repo-wide pin (ci/requirements-ci.txt).
+cbor2==5.6.5
+cryptography==41.0.7

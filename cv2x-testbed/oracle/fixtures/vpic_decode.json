@@ -1,0 +1,93 @@
+{
+ "_synthetic": "SYNTHETIC recorded fixture for WP 1.3 (P9). Shaped like the NHTSA vPIC DecodeVinValues JSON response (SOURCES S49, https://vpic.nhtsa.dot.gov/api/). Values are invented; serials are fabricated. Not a recording of a live call.",
+ "responses": {
+  "clean": {
+   "Count": 1,
+   "Message": "Results returned successfully. NOTE: Any missing decoded values should be interpreted as NHTSA does not have data on the specific variable. Missing value should NOT be interpreted as an indication that a specific feature or technology is unavailable for a vehicle.",
+   "SearchCriteria": "VIN:1HGCV1F3XPA012345",
+   "Results": [
+    {
+     "ErrorCode": "0",
+     "ErrorText": "0 - VIN decoded clean. Check Digit (9th position) is correct",
+     "Make": "HONDA",
+     "Manufacturer": "AMERICAN HONDA MOTOR CO., INC.",
+     "Model": "Accord",
+     "ModelYear": "2023",
+     "Series": "",
+     "Trim": "",
+     "BodyClass": "Sedan/Saloon",
+     "VehicleType": "PASSENGER CAR",
+     "FuelTypePrimary": "Gasoline",
+     "PlantCountry": "UNITED STATES (USA)",
+     "VIN": "1HGCV1F3XPA012345"
+    }
+   ]
+  },
+  "rollback": {
+   "Count": 1,
+   "Message": "Results returned successfully. NOTE: Any missing decoded values should be interpreted as NHTSA does not have data on the specific variable. Missing value should NOT be interpreted as an indication that a specific feature or technology is unavailable for a vehicle.",
+   "SearchCriteria": "VIN:2T1BURHE1JC054321",
+   "Results": [
+    {
+     "ErrorCode": "0",
+     "ErrorText": "0 - VIN decoded clean. Check Digit (9th position) is correct",
+     "Make": "TOYOTA",
+     "Manufacturer": "TOYOTA MOTOR MANUFACTURING CANADA",
+     "Model": "Corolla",
+     "ModelYear": "2018",
+     "Series": "",
+     "Trim": "",
+     "BodyClass": "Sedan/Saloon",
+     "VehicleType": "PASSENGER CAR",
+     "FuelTypePrimary": "Gasoline",
+     "PlantCountry": "CANADA",
+     "VIN": "2T1BURHE1JC054321"
+    }
+   ]
+  },
+  "washed": {
+   "Count": 1,
+   "Message": "Results returned successfully. NOTE: Any missing decoded values should be interpreted as NHTSA does not have data on the specific variable. Missing value should NOT be interpreted as an indication that a specific feature or technology is unavailable for a vehicle.",
+   "SearchCriteria": "VIN:1FTFW1E54LF077777",
+   "Results": [
+    {
+     "ErrorCode": "0",
+     "ErrorText": "0 - VIN decoded clean. Check Digit (9th position) is correct",
+     "Make": "FORD",
+     "Manufacturer": "FORD MOTOR COMPANY, USA",
+     "Model": "F-150",
+     "ModelYear": "2020",
+     "Series": "",
+     "Trim": "",
+     "BodyClass": "Pickup",
+     "VehicleType": "TRUCK",
+     "FuelTypePrimary": "Gasoline",
+     "PlantCountry": "UNITED STATES (USA)",
+     "VIN": "1FTFW1E54LF077777"
+    }
+   ]
+  },
+  "cloned": {
+   "Count": 1,
+   "Message": "Results returned successfully. NOTE: Any missing decoded values should be interpreted as NHTSA does not have data on the specific variable. Missing value should NOT be interpreted as an indication that a specific feature or technology is unavailable for a vehicle.",
+   "SearchCriteria": "VIN:5YJ3E1EA9KF031337",
+   "Results": [
+    {
+     "ErrorCode": "0",
+     "ErrorText": "0 - VIN decoded clean. Check Digit (9th position) is correct",
+     "Make": "TESLA",
+     "Manufacturer": "TESLA, INC.",
+     "Model": "Model 3",
+     "ModelYear": "2019",
+     "Series": "",
+     "Trim": "",
+     "BodyClass": "Sedan/Saloon",
+     "VehicleType": "PASSENGER CAR",
+     "FuelTypePrimary": "Electric",
+     "PlantCountry": "UNITED STATES (USA)",
+     "VIN": "5YJ3E1EA9KF031337"
+    }
+   ]
+  }
+ }
+}
