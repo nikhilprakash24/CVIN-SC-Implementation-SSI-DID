@@ -294,7 +294,7 @@ entries:
   pending: ['docs/thesis/*/*.md']
   pending_reason: thesis text frozen here since 2026-10-30 (D-R9); the fix is a hub import into nikhilprakash24/cvin-sc
 - pattern: '2751406|3952603'
-  current: ERC-721 deploy 2,787,276; MOBI-VID-V2 4,370,866
+  current: ERC-721 deploy 2,787,288; MOBI-VID-V2 4,370,866
   row: 25
   pending: ['docs/thesis/*/*.md']
   pending_reason: thesis text frozen here since 2026-10-30 (D-R9); the fix is a hub import into nikhilprakash24/cvin-sc
@@ -305,8 +305,10 @@ entries:
 - pattern: '4370878'
   current: 4,370,866 MOBI-VID-V2 deploy (report 38, metadata)
   row: 25
-- pattern: '2787288'
-  current: 2,787,276 ERC-721 deploy (report 38, metadata)
+# PR #24 (mintVehicle re-entrancy fix) moved the ERC-721 deploy back by +12 (metadata hash again; execution
+# unchanged): 2,787,288 is current again and the report-38 value 2,787,276 is the old one.
+- pattern: '2787276'
+  current: 2,787,288 ERC-721 deploy (PR #24, mintVehicle fix, metadata)
   row: 34
 - pattern: '11692092|16659198|6724987'
   current: 11,692,104 ERC-735 lifetime (band 6,724,999 to 16,659,210; report 38)
@@ -316,3 +318,10 @@ entries:
 - pattern: '5797549'
   current: 5,797,561 ERC-735 lifetime (report 38)
   row: 35
+# PR #24, ZkVinGate front-running fix: the proof's challenge is bound to (service, identity, action, submitter), so
+# admit pays for one keccak256 and a mod r more (+497 gas). Old value of record:
+- pattern: '301163'
+  current: 301,660 ZkVinGate.admit with on-chain Groth16 verification (PR #24, front-running fix)
+  row: 58
+  pending: ['docs/thesis/*/*.md', 'docs/thesis/README.md']
+  pending_reason: thesis text is frozen here (docs/thesis/THESIS_FREEZE.md, ruling D-R9); the new value reaches it as a hub import
