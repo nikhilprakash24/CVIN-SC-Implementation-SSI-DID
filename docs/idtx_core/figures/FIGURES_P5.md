@@ -19,14 +19,14 @@ x = 17-event lifetime gas (#35); y = function-set coverage = Set A ops supported
 | ERC-1056 (wrapper) | 1,025,469 | 10/12 | 5/5 | 15/17 | no |
 | ERC-721 | 2,706,685 | 10/12 | 4/5 | 14/17 | no |
 | ERC-725 | 3,155,103 | 11/12 | 5/5 | 16/17 | no |
-| ERC-735 † | 5,797,549 | 8/12 | 4/5 | 12/17 | no |
+| ERC-735 † | 5,797,561 | 8/12 | 4/5 | 12/17 | no |
 | ERC-1155 † | 1,261,575 | 8/12 | 4/5 | 12/17 | no |
 | ERC-725xy † | 2,956,507 | 9/12 | 5/5 | 14/17 | no |
 | LSP8 † | 1,508,413 | 8/12 | 3/5 | 11/17 | no |
 | ERC-4337 | 2,221,290 | 12/12 | 5/5 | 17/17 | **yes** |
 | CVIN-Combined | 2,559,537 | 11/12 | 5/5 | 16/17 | no |
 
-**F1.** ERC-4337 is the sole natively complete substrate (17/17) yet its 2,221,290 gas is rank 5 of 10 — **2.11x** the ERC-1056 baseline and **2.17x** the cheapest (ERC-1056 wrapper, 1,025,469). The cheapest substrates reach only 15-16/17; the dearest (ERC-735, 5,797,549†) reaches only 12/17. Native completeness and cost are orthogonal.
+**F1.** ERC-4337 is the sole natively complete substrate (17/17) yet its 2,221,290 gas is rank 5 of 10 — **2.11x** the ERC-1056 baseline and **2.17x** the cheapest (ERC-1056 wrapper, 1,025,469). The cheapest substrates reach only 15-16/17; the dearest (ERC-735, 5,797,561†) reaches only 12/17. Native completeness and cost are orthogonal.
 
 ## P5-2 Footprint vs read-path (`p5_2_footprint_vs_read.svg`)
 Per substrate (ordered by SSTOREs ascending): write footprint = zero->nonzero SSTOREs over the 17-event lifecycle (#49); read path = R3 `resolve_document` at h=50 (#51), as RPC call count and bytes.
@@ -60,7 +60,7 @@ Ten substrates ranked cheapest -> dearest lifetime gas (#35); ERC-4337 (native 1
 | 7 | ERC-721 | 2,706,685 |  |
 | 8 | ERC-725xy | 2,956,507 | † excl. n/a events (not directly comparable) |
 | 9 | ERC-725 | 3,155,103 |  |
-| 10 | ERC-735 | 5,797,549 | † excl. n/a events (not directly comparable) |
+| 10 | ERC-735 | 5,797,561 | † excl. n/a events (not directly comparable) |
 
 The cost ranking and the footprint ranking (#49) do not coincide (ERC-721 is 7th on cost but 9th on footprint; ERC-4337 is 5th on cost but 4th on footprint): a single admit/reject verdict hides a two-dimensional cost surface, and the admitted substrate (ERC-4337) is top of neither ranking (MEASURED_MATRIX.md §3).
 

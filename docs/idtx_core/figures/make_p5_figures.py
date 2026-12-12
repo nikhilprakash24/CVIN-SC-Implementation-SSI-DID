@@ -170,7 +170,7 @@ SUBS = [
     ("ERC-1056 (wrapper)",1_025_469, 10, 5,   9,    55,  57_323, False, False, -8, -12),
     ("ERC-721",           2_706_685, 10, 4,  92,     7,  31_388, False, False,  8,  14),
     ("ERC-725",           3_155_103, 11, 5,  83,    61,  15_540, False, False,  8,  -6),
-    ("ERC-735",           5_797_549,  8, 4, 149,     3, 180_558, True,  False, -8,   4),
+    ("ERC-735",           5_797_561,  8, 4, 149,     3, 180_558, True,  False, -8,   4),
     ("ERC-1155",          1_261_575,  8, 4,  21,     3,     908, True,  False,  8,  14),
     ("ERC-725xy",         2_956_507,  9, 5,  38,     2,  17_992, True,  False,  8,  16),
     ("LSP8",              1_508_413,  8, 3,  42,     3,  18_060, True,  False,  8,  14),
@@ -254,7 +254,7 @@ def fig_p5_1():
 
     body.append(footer(w, h - 40, [
         "Reading. ADMISSION is NOT COST. ERC-4337 is the sole natively complete substrate (12/12 Set A + 5/5 Set B, A6 = 17/17 here, top of the figure), yet its 2,221,290 gas is rank 5 of 10 (#35) — 2.11x the ERC-1056 baseline, 2.17x the cheapest (ERC-1056 wrapper, 1,025,469). "
-        "The cheapest substrates (ERC-1056 wrapper / ERC-1056, far left) sit at 15-16/17, not full coverage; the dearest (ERC-735, far right, 5,797,549†) sits at only 12/17. Cost and native completeness are orthogonal axes: a single admit/reject verdict hides the two-dimensional surface this scatter makes visible.",
+        "The cheapest substrates (ERC-1056 wrapper / ERC-1056, far left) sit at 15-16/17, not full coverage; the dearest (ERC-735, far right, 5,797,561†) sits at only 12/17. Cost and native completeness are orthogonal axes: a single admit/reject verdict hides the two-dimensional surface this scatter makes visible.",
         "Every plotted value is copied from a committed table of the run of record (no interpolation): gas from lifecycle_gas.md (#35), coverage from analysis_basic_set.md (A6). Position + label + glyph each encode the point; colour is never the only channel. Source: MEASURED_MATRIX.md §1A, §1B, F1."]))
     return "p5_1_cost_vs_coverage.svg", doc(w, h, "\n".join(body), "P5-1 Cost vs coverage scatter")
 
@@ -332,7 +332,7 @@ def fig_p5_3():
     body.append(cond_band(20, 44, w - 40))
 
     rows = sorted(SUBS, key=lambda r: r[1])      # by gas ascending
-    gmax = 5_797_549
+    gmax = 5_797_561
     lx = 230
     bar_x = lx + 12
     bar_w = w - bar_x - 250    # leave room for trailing gas value + native/† caveat labels
@@ -426,7 +426,7 @@ def markdown():
     L += ["",
           "**F1.** ERC-4337 is the sole natively complete substrate (17/17) yet its 2,221,290 gas is rank 5 of 10 — "
           "**2.11x** the ERC-1056 baseline and **2.17x** the cheapest (ERC-1056 wrapper, 1,025,469). The cheapest "
-          "substrates reach only 15-16/17; the dearest (ERC-735, 5,797,549†) reaches only 12/17. Native completeness "
+          "substrates reach only 15-16/17; the dearest (ERC-735, 5,797,561†) reaches only 12/17. Native completeness "
           "and cost are orthogonal.", ""]
 
     # P5-2 table

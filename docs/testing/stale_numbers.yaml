@@ -21,6 +21,7 @@ history:
 - docs/figures/verification_dashboard.html   # the verification snapshot of 2026-10-03 at cac1729; current totals are the grand report (report 41)
 - docs/thesis-code-side/READING_COPY_*.md   # a generated concatenation; each source document is checked on its own (report 53)
 - docs/thesis-code-side/content-blocks/CB-APP-F-preregistrations.md   # the pre-registrations verbatim, dated records (report 53)
+- docs/idtx_core/PROGRESS.md   # the IDTx line's dated progress log (report 53)
 - docs/tdp/REVIEW_2026-10.md   # the TDP review quotes the stale values it found (report 37)
 - docs/thesis/CHAPTER_AUDIT_2026-10.md   # quotes the stale values it found, on purpose (report 37)
 - docs/review02/*

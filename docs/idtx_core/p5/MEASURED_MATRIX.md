@@ -64,7 +64,7 @@ credential ops `{V1, V3, V5, V6, P1}`. Admission in A6 = **native** primitive fo
 | 7 | ERC-721 | 2,706,685 | |
 | 8 | ERC-725xy | 2,956,507 | † excl. 2 n/a events |
 | 9 | ERC-725 | 3,155,103 | |
-| 10 | ERC-735 | 5,797,549 | † excl. 3 n/a events |
+| 10 | ERC-735 | 5,797,561 | † excl. 3 n/a events |
 
 † "excl. k n/a" totals omit lifecycle events whose primitive the substrate lacks; per register #35
 they are **not directly comparable** with full totals (they understate, not overstate, the gap).
@@ -238,7 +238,7 @@ to read-path.
 **F3 — ERC-735 is the worst on both state and log cost.** ERC-735 has the highest SSTORE footprint
 (**149**, 18.63× baseline per `analysis_ratios.md`) *and* the highest log-bytes (**12,960**, #49), *and*
 the fastest-growing read bytes (13,774 → 44,398 → **180,558** B at h = 1/10/50, #51), *and* the most
-expensive lifetime gas (5,797,549†, #35). Its per-op U3 footprint alone is 12 zero→nonzero SSTOREs
+expensive lifetime gas (5,797,561†, #35). Its per-op U3 footprint alone is 12 zero→nonzero SSTOREs
 (13 SSTORE opcodes executed) / 1,024 log bytes (#49) — the per-claim issuer-registry + sticky-revocation
 machinery (register #25 K-2).
 
@@ -303,7 +303,7 @@ The basic set answers one question — admit or reject. On that question nine of
 7. ERC-721 2,706,685
 8. ERC-725xy 2,956,507†
 9. ERC-725 3,155,103
-10. ERC-735 5,797,549†
+10. ERC-735 5,797,561†
 
 **Ranking on footprint (zero→nonzero SSTOREs, lowest → highest; #49):**
 
