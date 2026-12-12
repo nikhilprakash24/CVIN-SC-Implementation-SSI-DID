@@ -17,12 +17,19 @@
  *          5_zkp-agent-identity/hh-artifacts/build-info 5_zkp-agent-identity/contracts/
  *
  * Exempt: 5_zkp-agent-identity/contracts/Groth16Verifier.sol (snarkjs output, pinned by sha256 in
- * 5_zkp-agent-identity/artifacts/MANIFEST.json). Exit 0 = complete, 1 = gaps (listed).
+ * 5_zkp-agent-identity/artifacts/MANIFEST.json) and 1_blockchain-identity/contracts/Scenarios/
+ * TollPassageGroth16Verifier.sol (snarkjs output, pinned by sha256 in
+ * 5_zkp-agent-identity/artifacts/toll_passage/MANIFEST.json). Exit 0 = complete, 1 = gaps (listed).
  */
 const fs = require("fs");
 const path = require("path");
 
-const EXEMPT = new Set(["5_zkp-agent-identity/contracts/Groth16Verifier.sol"]);
+// Generated verifiers are exempt: they are snarkjs output pinned by sha256 in a MANIFEST.json, so
+// adding NatSpec would break the pin (and they must stay byte-identical to what snarkjs emits).
+const EXEMPT = new Set([
+  "5_zkp-agent-identity/contracts/Groth16Verifier.sol", // pinned in 5_zkp-agent-identity/artifacts/MANIFEST.json
+  "1_blockchain-identity/contracts/Scenarios/TollPassageGroth16Verifier.sol", // pinned in 5_zkp-agent-identity/artifacts/toll_passage/MANIFEST.json
+]);
 
 function docText(node) {
   const d = node.documentation;

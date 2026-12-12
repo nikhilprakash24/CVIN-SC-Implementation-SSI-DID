@@ -7,11 +7,22 @@ import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol";
 
+/// @notice The EthereumDIDRegistry (ERC-1056) calls the sale settlement makes.
 interface ISaleDIDRegistry {
+    /// @notice ERC-1056 identityOwner.
+    /// @param identity The vehicle identity.
+    /// @return Its current owner.
     function identityOwner(address identity) external view returns (address);
+    /// @notice ERC-1056 changeOwnerSigned (owner's ERC-191 v0 signature, nonce[owner]).
+    /// @param identity The vehicle identity.
+    /// @param sigV Owner signature v.
+    /// @param sigR Owner signature r.
+    /// @param sigS Owner signature s.
+    /// @param newOwner New owner.
     function changeOwnerSigned(address identity, uint8 sigV, bytes32 sigR, bytes32 sigS, address newOwner) external;
 }
 
+/// @notice The CVINVINOracle views the sale settlement reads.
 interface ISaleVINOracle {
     struct VINReport {
         bytes32 vinCommitment;
@@ -21,7 +32,13 @@ interface ISaleVINOracle {
         uint64 observedAt;
         bytes32 sourceId;
     }
+    /// @notice Whether a report exists for the commitment.
+    /// @param vinCommitment Salted VIN commitment.
+    /// @return True if a report is on record.
     function hasReport(bytes32 vinCommitment) external view returns (bool);
+    /// @notice The latest report for the commitment.
+    /// @param vinCommitment Salted VIN commitment.
+    /// @return The report.
     function getReport(bytes32 vinCommitment) external view returns (VINReport memory);
 }
 
@@ -73,22 +90,42 @@ contract CVINSaleSettlement is EIP712 {
         bytes32 s;
     }
 
+    /// @notice EIP-712 type hash of Sale.
     bytes32 public constant SALE_TYPEHASH = keccak256(
         "Sale(address identity,address seller,address buyer,uint256 price,bytes32 vinCommitment,uint32 declaredOdometer,uint64 minObservedAt,uint8 acceptedBrands,uint64 deadline,uint256 nonce)"
     );
+    /// @notice EIP-712 type hash of the DMV's RegistrationGrant(bytes32 saleDigest,bytes32 credentialHash).
     bytes32 public constant GRANT_TYPEHASH = keccak256(
         "RegistrationGrant(bytes32 saleDigest,bytes32 credentialHash)"
     );
+    /// @notice CVINVINOracle.TitleBrand.THEFT; never accepted whatever the buyer's mask says.
     uint8 public constant BRAND_THEFT = 5;
 
+    /// @notice Settlement stablecoin.
     IERC20 public immutable token;
+    /// @notice ERC-1056 registry whose identity owner moves from seller to buyer.
     ISaleDIDRegistry public immutable registry;
+    /// @notice VIN oracle checked by {checkTerms}.
     ISaleVINOracle public immutable oracle;
+    /// @notice DMV key that signs RegistrationGrants and may call {anchorRegistration}.
     address public immutable dmv;
 
+    /// @notice seller => sale nonce => used (single-use Sale).
     mapping(address => mapping(uint256 => bool)) public nonceUsed; // seller => nonce => used
 
+    /// @notice Emitted when a sale settles atomically.
+    /// @param saleDigest EIP-712 Sale digest.
+    /// @param identity Vehicle identity transferred.
+    /// @param buyer New owner.
+    /// @param seller Previous owner (paid).
+    /// @param price Price in token base units.
+    /// @param titleBrand Title brand on the oracle report.
+    /// @param odometerOnRecord Odometer on the oracle report (miles).
     event SaleSettled(bytes32 indexed saleDigest, address indexed identity, address indexed buyer, address seller, uint256 price, uint8 titleBrand, uint32 odometerOnRecord);
+    /// @notice Emitted with the DMV's registration credential digest.
+    /// @param identity Vehicle identity.
+    /// @param owner Registered owner.
+    /// @param credentialHash RegistrationCredential digest.
     event RegistrationCredentialIssued(address indexed identity, address indexed owner, bytes32 credentialHash);
 
     error DeadlinePassed();
@@ -103,6 +140,10 @@ contract CVINSaleSettlement is EIP712 {
     error OdometerBelowRecord(uint32 declared, uint32 onRecord);
     error NotDmv();
 
+    /// @param token_ Settlement stablecoin.
+    /// @param registry_ ERC-1056 DID registry.
+    /// @param oracle_ CVINVINOracle.
+    /// @param dmv_ DMV signing key.
     constructor(address token_, address registry_, address oracle_, address dmv_) EIP712("CVINSaleSettlement", "1") {
         token = IERC20(token_);
         registry = ISaleDIDRegistry(registry_);
@@ -110,6 +151,9 @@ contract CVINSaleSettlement is EIP712 {
         dmv = dmv_;
     }
 
+    /// @notice EIP-712 digest of a Sale (signed by both seller and buyer).
+    /// @param s The sale.
+    /// @return The typed-data digest.
     function hashSale(Sale calldata s) public view returns (bytes32) {
         return _hashTypedDataV4(keccak256(abi.encode(
             SALE_TYPEHASH, s.identity, s.seller, s.buyer, s.price, s.vinCommitment,
@@ -117,11 +161,24 @@ contract CVINSaleSettlement is EIP712 {
         )));
     }
 
+    /// @notice EIP-712 digest of a RegistrationGrant (signed by the DMV).
+    /// @param saleDigest The Sale digest.
+    /// @param credentialHash RegistrationCredential digest.
+    /// @return The typed-data digest.
     function hashGrant(bytes32 saleDigest, bytes32 credentialHash) public view returns (bytes32) {
         return _hashTypedDataV4(keccak256(abi.encode(GRANT_TYPEHASH, saleDigest, credentialHash)));
     }
 
-    /// @notice Atomic sale; the buyer has approved this contract for at least `price`.
+    /// @notice Atomic sale; the buyer has approved this contract for at least `price`. Reverts
+    /// DeadlinePassed, SaleReplayed, Bad{Seller,Buyer,Dmv}Signature, SellerNotIdentityOwner or
+    /// any {checkTerms} error; any failure reverts the whole sale.
+    /// @param s The sale.
+    /// @param sellerSig Seller's EIP-712 signature over `s`.
+    /// @param buyerSig Buyer's EIP-712 signature over `s`.
+    /// @param credentialHash RegistrationCredential digest the DMV granted.
+    /// @param dmvSig DMV's EIP-712 RegistrationGrant signature.
+    /// @param o Seller's pre-signed changeOwnerSigned(identity -> buyer) signature.
+    /// @return digest The Sale digest.
     function settle(
         Sale calldata s, bytes calldata sellerSig, bytes calldata buyerSig,
         bytes32 credentialHash, bytes calldata dmvSig, OwnerSig calldata o
@@ -129,7 +186,17 @@ contract CVINSaleSettlement is EIP712 {
         return _settle(s, sellerSig, buyerSig, credentialHash, dmvSig, o);
     }
 
-    /// @notice Same, with the buyer's EIP-2612 permit relayed in the same transaction.
+    /// @notice Same as {settle}, with the buyer's EIP-2612 permit relayed in the same transaction
+    /// (a failing permit is tolerated).
+    /// @param s The sale.
+    /// @param sellerSig Seller's EIP-712 signature over `s`.
+    /// @param buyerSig Buyer's EIP-712 signature over `s`.
+    /// @param credentialHash RegistrationCredential digest the DMV granted.
+    /// @param dmvSig DMV's EIP-712 RegistrationGrant signature.
+    /// @param o Seller's pre-signed changeOwnerSigned signature.
+    /// @param permitDeadline Permit deadline.
+    /// @param p Buyer's EIP-2612 permit signature (v, r, s) for `price`.
+    /// @return digest The Sale digest.
     function settleWithPermit(
         Sale calldata s, bytes calldata sellerSig, bytes calldata buyerSig,
         bytes32 credentialHash, bytes calldata dmvSig, OwnerSig calldata o,
@@ -140,13 +207,20 @@ contract CVINSaleSettlement is EIP712 {
         return _settle(s, sellerSig, buyerSig, credentialHash, dmvSig, o);
     }
 
-    /// @notice A DMV registration anchored on its own (baseline for the gas comparison).
+    /// @notice A DMV registration anchored on its own (baseline for the gas comparison). DMV only.
+    /// @param identity Vehicle identity.
+    /// @param owner Registered owner.
+    /// @param credentialHash RegistrationCredential digest.
     function anchorRegistration(address identity, address owner, bytes32 credentialHash) external {
         if (msg.sender != dmv) revert NotDmv();
         emit RegistrationCredentialIssued(identity, owner, credentialHash);
     }
 
-    /// @notice Oracle terms check without state change (what the buyer's wallet shows).
+    /// @notice Oracle terms check without state change (what the buyer's wallet shows). Reverts
+    /// NoOracleReport, OracleReportTooOld, BrandNotAccepted or OdometerBelowRecord.
+    /// @param s The sale.
+    /// @return brand Title brand on the report.
+    /// @return odometer Odometer on the report (miles).
     function checkTerms(Sale calldata s) public view returns (uint8 brand, uint32 odometer) {
         if (!oracle.hasReport(s.vinCommitment)) revert NoOracleReport();
         ISaleVINOracle.VINReport memory r = oracle.getReport(s.vinCommitment);

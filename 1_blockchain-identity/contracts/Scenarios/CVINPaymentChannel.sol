@@ -7,8 +7,17 @@ import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol";
 
+/// @notice The two ERC-1056 registry views the channel reads when it pins the voucher signer.
 interface IDIDRegistry1056Channel {
+    /// @notice ERC-1056 identityOwner.
+    /// @param identity The identity (vehicle DID address).
+    /// @return Its current owner.
     function identityOwner(address identity) external view returns (address);
+    /// @notice ERC-1056 validDelegate.
+    /// @param identity The identity.
+    /// @param delegateType Delegate type (here "veriKey").
+    /// @param delegate Candidate delegate.
+    /// @return True if the delegate is live now.
     function validDelegate(address identity, bytes32 delegateType, address delegate) external view returns (bool);
 }
 
@@ -71,22 +80,48 @@ contract CVINPaymentChannel is EIP712 {
         uint64 deadline;
     }
 
+    /// @notice EIP-712 type hash of Voucher(bytes32 channelId,uint128 cumulativeAmount,uint64 sequence).
     bytes32 public constant VOUCHER_TYPEHASH =
         keccak256("Voucher(bytes32 channelId,uint128 cumulativeAmount,uint64 sequence)");
+    /// @notice EIP-712 type hash of the payer's OpenChannel request.
     bytes32 public constant OPEN_TYPEHASH = keccak256(
         "OpenChannel(address payer,address identity,address payee,address signer,uint128 amount,uint64 challengePeriod,bytes32 salt,uint64 deadline)");
+    /// @notice ERC-1056 delegate type a voucher signer may hold instead of being the identity owner.
     bytes32 public constant VERIKEY = "veriKey";
+    /// @notice Shortest allowed challenge period (1 hour).
     uint64 public constant MIN_CHALLENGE_PERIOD = 1 hours;
 
+    /// @notice Settlement stablecoin (CVINTestStable, EIP-2612).
     IERC20 public immutable token;
+    /// @notice ERC-1056 registry consulted at open to check the voucher signer.
     IDIDRegistry1056Channel public immutable registry;
 
+    /// @notice channelId => channel state.
     mapping(bytes32 => Channel) public channels;
 
+    /// @notice Emitted when a channel is opened and the deposit locked.
+    /// @param channelId Channel id ({channelIdOf}).
+    /// @param payer Account whose tokens are locked.
+    /// @param payee Account that may close with a voucher.
+    /// @param identity Vehicle DID address.
+    /// @param signer Voucher key pinned at open.
+    /// @param deposit Locked amount in token base units.
+    /// @param challengePeriod Timeout length in seconds.
     event ChannelOpened(bytes32 indexed channelId, address indexed payer, address indexed payee,
                         address identity, address signer, uint128 deposit, uint64 challengePeriod);
+    /// @notice Emitted when the payee closes the channel.
+    /// @param channelId Channel id.
+    /// @param paid Amount paid to the payee (the voucher's cumulativeAmount).
+    /// @param refunded Amount returned to the payer.
+    /// @param sequence Sequence number of the voucher used.
     event ChannelClosed(bytes32 indexed channelId, uint128 paid, uint128 refunded, uint64 sequence);
+    /// @notice Emitted when the payer starts the timeout.
+    /// @param channelId Channel id.
+    /// @param timeoutAt Unix time after which the payer may reclaim.
     event TimeoutStarted(bytes32 indexed channelId, uint64 timeoutAt);
+    /// @notice Emitted when the payer reclaims the full deposit after the timeout.
+    /// @param channelId Channel id.
+    /// @param refunded Amount returned to the payer.
     event Reclaimed(bytes32 indexed channelId, uint128 refunded);
 
     error ChannelExists();
@@ -103,6 +138,8 @@ contract CVINPaymentChannel is EIP712 {
     error TimeoutNotStarted();
     error TimeoutNotExpired(uint64 timeoutAt);
 
+    /// @param token_ Settlement stablecoin.
+    /// @param registry_ ERC-1056 DID registry.
     constructor(address token_, address registry_) EIP712("CVINPaymentChannel", "1") {
         token = IERC20(token_);
         registry = IDIDRegistry1056Channel(registry_);
@@ -110,26 +147,49 @@ contract CVINPaymentChannel is EIP712 {
 
     // -------------------------------------------------------------- hashing
 
+    /// @notice Deterministic channel id.
+    /// @param payer Payer.
+    /// @param payee Payee.
+    /// @param salt Caller-chosen salt.
+    /// @return keccak256(chainid, this, payer, payee, salt).
     function channelIdOf(address payer, address payee, bytes32 salt) public view returns (bytes32) {
         return keccak256(abi.encode(block.chainid, address(this), payer, payee, salt));
     }
 
+    /// @notice EIP-712 digest of a voucher.
+    /// @param channelId Channel id.
+    /// @param cumulativeAmount Total owed to the payee so far, in token base units.
+    /// @param sequence Voucher sequence number.
+    /// @return The typed-data digest the signer signs.
     function hashVoucher(bytes32 channelId, uint128 cumulativeAmount, uint64 sequence) public view returns (bytes32) {
         return _hashTypedDataV4(keccak256(abi.encode(VOUCHER_TYPEHASH, channelId, cumulativeAmount, sequence)));
     }
 
+    /// @notice EIP-712 digest of an OpenChannel request.
+    /// @param r The request.
+    /// @return The typed-data digest the payer signs.
     function hashOpen(OpenRequest calldata r) public view returns (bytes32) {
         return _hashTypedDataV4(keccak256(abi.encode(
             OPEN_TYPEHASH, r.payer, r.identity, r.payee, r.signer, r.amount, r.challengePeriod, r.salt, r.deadline)));
     }
 
+    /// @notice The EIP-712 domain separator ("CVINPaymentChannel", "1").
+    /// @return The domain separator for this chain and contract.
     function domainSeparator() external view returns (bytes32) {
         return _domainSeparatorV4();
     }
 
     // ----------------------------------------------------------------- open
 
-    /// @notice Open from an existing allowance; msg.sender is the payer.
+    /// @notice Open from an existing allowance; msg.sender is the payer. Reverts ZeroDeposit,
+    /// ChallengeTooShort, BadSigner (signer is neither owner nor live veriKey delegate) or ChannelExists.
+    /// @param identity Vehicle DID address.
+    /// @param payee Account that may close.
+    /// @param signer Voucher key (owner or veriKey delegate of `identity`).
+    /// @param amount Deposit in token base units.
+    /// @param challengePeriod Timeout length in seconds (>= MIN_CHALLENGE_PERIOD).
+    /// @param salt Salt for {channelIdOf}.
+    /// @return channelId The new channel id.
     function open(address identity, address payee, address signer, uint128 amount, uint64 challengePeriod, bytes32 salt)
         external returns (bytes32 channelId)
     {
@@ -137,6 +197,14 @@ contract CVINPaymentChannel is EIP712 {
     }
 
     /// @notice Gasless open: a relayer submits the payer's OpenChannel request and its EIP-2612 permit.
+    /// Reverts RequestExpired or BadSignature; a failing permit is tolerated (allowance may exist).
+    /// @param r The payer's OpenChannel request.
+    /// @param payerSig Payer's EIP-712 signature over `r`.
+    /// @param permitDeadline EIP-2612 permit deadline.
+    /// @param v Permit signature v.
+    /// @param rs Permit signature r.
+    /// @param ss Permit signature s.
+    /// @return channelId The new channel id.
     function openWithPermit(
         OpenRequest calldata r, bytes calldata payerSig, uint256 permitDeadline, uint8 v, bytes32 rs, bytes32 ss
     ) external returns (bytes32 channelId) {
@@ -165,7 +233,13 @@ contract CVINPaymentChannel is EIP712 {
 
     // ---------------------------------------------------------------- close
 
-    /// @notice Would this voucher close the channel? 0 = yes; else the reason (read path for the charger).
+    /// @notice Would this voucher close the channel? 0 = yes; else the reason (read path for the charger):
+    /// 1 unknown channel, 2 already closed, 3 over deposit, 4 bad signature.
+    /// @param channelId Channel id.
+    /// @param cumulativeAmount Total owed to the payee, in token base units.
+    /// @param sequence Voucher sequence number.
+    /// @param sig Signer's EIP-712 voucher signature.
+    /// @return 0 if valid, else the reason code.
     function checkVoucher(bytes32 channelId, uint128 cumulativeAmount, uint64 sequence, bytes calldata sig)
         public view returns (uint8)
     {
@@ -178,6 +252,12 @@ contract CVINPaymentChannel is EIP712 {
         return 0;
     }
 
+    /// @notice Payee closes once with any voucher: pays cumulativeAmount to the payee and refunds the rest.
+    /// Reverts UnknownChannel, AlreadyClosed, NotPayee, VoucherOverDeposit or BadSignature.
+    /// @param channelId Channel id.
+    /// @param cumulativeAmount Total owed to the payee, in token base units.
+    /// @param sequence Voucher sequence number.
+    /// @param sig Signer's EIP-712 voucher signature.
     function close(bytes32 channelId, uint128 cumulativeAmount, uint64 sequence, bytes calldata sig) external {
         Channel storage c = channels[channelId];
         if (c.payer == address(0)) revert UnknownChannel();
@@ -195,6 +275,9 @@ contract CVINPaymentChannel is EIP712 {
 
     // -------------------------------------------------------------- timeout
 
+    /// @notice Payer starts the challenge window (idempotent once started). Reverts UnknownChannel,
+    /// AlreadyClosed or NotPayer.
+    /// @param channelId Channel id.
     function startTimeout(bytes32 channelId) external {
         Channel storage c = channels[channelId];
         if (c.payer == address(0)) revert UnknownChannel();
@@ -206,6 +289,9 @@ contract CVINPaymentChannel is EIP712 {
         }
     }
 
+    /// @notice Payer reclaims the full deposit after the timeout expired. Reverts UnknownChannel,
+    /// AlreadyClosed, NotPayer, TimeoutNotStarted or TimeoutNotExpired.
+    /// @param channelId Channel id.
     function reclaim(bytes32 channelId) external {
         Channel storage c = channels[channelId];
         if (c.payer == address(0)) revert UnknownChannel();

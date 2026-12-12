@@ -36,16 +36,30 @@ import "./CVINTrustRegistry.sol";
  * anchor block time with the incident time).
  */
 contract CVINAnchorLog {
+    /// @notice Deployer; the only address that may add or remove listed anchorers.
     address public immutable governor;
+    /// @notice Optional CVINTrustRegistry consulted by {isAnchorer}; zero means the governor list only.
     ITrustRegistry public immutable registry; // optional; zero = governor list only
+    /// @notice Registry action an address must be authorised for to count as an anchorer.
     bytes32 public immutable regAction;
+    /// @notice Registry resource an address must be authorised for to count as an anchorer.
     bytes32 public immutable regResource;
+    /// @notice Registry framework an address must be authorised under to count as an anchorer.
     bytes32 public immutable regFramework;
 
+    /// @notice anchorer => enabled by the governor (independent of the registry).
     mapping(address => bool) public isListedAnchorer;
     mapping(address => mapping(uint64 => bytes32)) private _roots; // anchorer => minute => root
 
+    /// @notice Emitted when the governor adds or removes a listed anchorer.
+    /// @param anchorer The anchorer address.
+    /// @param enabled True if added, false if removed.
     event AnchorerSet(address indexed anchorer, bool enabled);
+    /// @notice Emitted when an anchorer anchors a Merkle root for a minute.
+    /// @param anchorer The anchoring RSU (msg.sender).
+    /// @param minute Unix minute (timestamp / 60) the batch covers.
+    /// @param root Merkle root of the batch.
+    /// @param count Number of records in the batch (emitted only, not stored).
     event Anchored(address indexed anchorer, uint64 indexed minute, bytes32 root, uint32 count);
 
     error NotGovernor();
@@ -55,6 +69,10 @@ contract CVINAnchorLog {
     error FutureMinute(uint64 minute, uint64 currentMinute);
     error AlreadyAnchored(address anchorer, uint64 minute);
 
+    /// @param trustRegistry Optional CVINTrustRegistry (zero = governor list only).
+    /// @param action Registry action that makes an address an anchorer.
+    /// @param resource Registry resource that makes an address an anchorer.
+    /// @param framework Registry framework that makes an address an anchorer.
     constructor(address trustRegistry, bytes32 action, bytes32 resource, bytes32 framework) {
         governor = msg.sender;
         registry = ITrustRegistry(trustRegistry);
@@ -63,12 +81,19 @@ contract CVINAnchorLog {
         regFramework = framework;
     }
 
+    /// @notice Add or remove a listed anchorer. Reverts NotGovernor unless called by the governor.
+    /// @param anchorer The anchorer address.
+    /// @param enabled True to add, false to remove.
     function setAnchorer(address anchorer, bool enabled) external {
         if (msg.sender != governor) revert NotGovernor();
         isListedAnchorer[anchorer] = enabled;
         emit AnchorerSet(anchorer, enabled);
     }
 
+    /// @notice Whether `who` may anchor: listed by the governor, or authorised in the registry for
+    /// (regAction, regResource, regFramework). A reverting registry counts as "no".
+    /// @param who Address to check.
+    /// @return True if `who` is an anchorer.
     function isAnchorer(address who) public view returns (bool) {
         if (isListedAnchorer[who]) return true;
         if (address(registry) == address(0)) return false;
@@ -79,10 +104,18 @@ contract CVINAnchorLog {
         }
     }
 
+    /// @notice The current block's Unix minute.
+    /// @return block.timestamp / 60.
     function currentMinute() public view returns (uint64) {
         return uint64(block.timestamp / 60);
     }
 
+    /// @notice Anchor the Merkle root of the records the caller handled in `minute`. Reverts
+    /// NotAnchorer, ZeroRoot, ZeroCount, FutureMinute (minute after the current minute) or
+    /// AlreadyAnchored (one root per (anchorer, minute)).
+    /// @param root Merkle root (OZ sorted-pair tree over {leafOf} leaves).
+    /// @param minute Unix minute (timestamp / 60) the batch covers; not in the future.
+    /// @param count Number of records in the batch (> 0; emitted, not stored).
     function anchor(bytes32 root, uint64 minute, uint32 count) external {
         if (!isAnchorer(msg.sender)) revert NotAnchorer(msg.sender);
         if (root == bytes32(0)) revert ZeroRoot();
@@ -94,17 +127,28 @@ contract CVINAnchorLog {
         emit Anchored(msg.sender, minute, root, count);
     }
 
+    /// @notice The root `anchorer` anchored for `minute`.
+    /// @param anchorer The anchoring RSU.
+    /// @param minute Unix minute.
+    /// @return The root, or zero if none was anchored.
     function rootOf(address anchorer, uint64 minute) external view returns (bytes32) {
         return _roots[anchorer][minute];
     }
 
-    /// The domain-separated tree leaf for a 32-byte record digest (see the contract notice).
+    /// @notice The domain-separated tree leaf for a 32-byte record digest (see the contract notice).
+    /// @param record The record digest (leaf preimage).
+    /// @return keccak256(bytes.concat(keccak256(abi.encode(record)))).
     function leafOf(bytes32 record) public pure returns (bytes32) {
         return keccak256(bytes.concat(keccak256(abi.encode(record))));
     }
 
-    /// True iff `record` is in the tree whose root `anchorer` anchored for `minute`.
+    /// @notice True iff `record` is in the tree whose root `anchorer` anchored for `minute`.
     /// `record` is the leaf PREIMAGE (record digest); the contract derives the leaf.
+    /// @param anchorer The anchoring RSU.
+    /// @param minute Unix minute of the batch.
+    /// @param record The record digest (not a leaf).
+    /// @param proof OZ MerkleProof sibling path.
+    /// @return False if no root is anchored for (anchorer, minute) or the proof fails.
     function verifyInclusion(address anchorer, uint64 minute, bytes32 record, bytes32[] calldata proof)
         external view returns (bool)
     {

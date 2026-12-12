@@ -24,7 +24,14 @@ interface IRentalMOBIEvents {
         bytes signature;
         uint256 timestamp;
     }
+    /// @notice MOBIVIDRegistryV2.getEvent.
+    /// @param vehicleIdentity The vehicle's MOBI identity.
+    /// @param eventId Lifecycle event id.
+    /// @return The recorded lifecycle event.
     function getEvent(address vehicleIdentity, bytes32 eventId) external view returns (LifecycleEvent memory);
+    /// @notice MOBIVIDRegistryV2.getEventAttestations.
+    /// @param eventId Lifecycle event id.
+    /// @return The co-attestations recorded for the event.
     function getEventAttestations(bytes32 eventId) external view returns (EventAttestation[] memory);
 }
 
@@ -52,14 +59,23 @@ contract CVINRentalEscrow {
     /// @notice Domain tag inside the inspection dataHash.
     bytes32 public constant INSPECTION_TAG = keccak256("CVIN-X2-RETURN-INSPECTION-v1");
 
+    /// @notice Deposit token (cUSD).
     IERC20 public immutable token;
+    /// @notice MOBIVIDRegistryV2 holding the return inspection.
     IRentalMOBIEvents public immutable mobi;
+    /// @notice The car's MOBI vehicle identity.
     address public immutable vehicle;
+    /// @notice Fleet owner; receives the deposit when damage = true.
     address public immutable owner;
+    /// @notice Renter; pays the deposit, receives it back when damage = false.
     address public immutable renter;
+    /// @notice Insurer; third approving party.
     address public immutable insurer;
+    /// @notice Inspection station that must issue the return INSPECTION event.
     address public immutable inspector;
+    /// @notice Deposit in token base units.
     uint256 public immutable deposit;
+    /// @notice Earliest acceptable inspection timestamp (Unix seconds).
     uint256 public immutable rentalStart;
 
     /// @notice Deposit pulled from the renter.
@@ -86,7 +102,7 @@ contract CVINRentalEscrow {
     /// @param amount Deposit.
     event Released(bytes32 indexed decision, address indexed to, bool damage, uint256 amount);
 
-    /// @dev Owner, renter or insurer.
+    /// @notice Restricts to the owner, renter or insurer. Reverts "Escrow: not a party".
     modifier onlyParty() {
         require(msg.sender == owner || msg.sender == renter || msg.sender == insurer, "Escrow: not a party");
         _;
@@ -147,7 +163,7 @@ contract CVINRentalEscrow {
         return keccak256(abi.encode(address(this), eventId, damage, reportHash));
     }
 
-    /// @notice Renter pulls the deposit in (needs an allowance).
+    /// @notice Renter pulls the deposit in (needs an allowance). Reverts unless called once by the renter.
     function fund() external {
         require(msg.sender == renter, "Escrow: not renter");
         require(!funded, "Escrow: already funded");
