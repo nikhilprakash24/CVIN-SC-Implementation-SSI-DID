@@ -152,3 +152,40 @@ H-6 to be tested as its text reads. H-6 keeps its FAIL; H-6b is a new hypothesis
   least one in the last second of the run. Any refusal by a trusting receiver in any run is a FAIL.
 - **Reported without a threshold.** The number of late receivers per run and how many of them refuse the member's
   first message.
+
+**A4 (2026-12-11), written before the runs it concerns: the re-check sweep, hypotheses K-1 to K-4.** The suite
+measured a re-check at three isolated points (C1 at k = 1 and 30, C6 at k = 10). It does not say how exposure and
+cost move between them, so no re-check interval can be chosen from it. This amendment adds one study. It changes no
+earlier hypothesis, verdict or result file.
+
+- **Disclosure.** Written after all of the suite's results. Already seen: C1 keeps 50.9 % of SSI platoon-control
+  headroom at k = 1; exposure at k = 30 is at most 24 messages (0.80 s on the role layer, 2.43 s on the vehicle
+  layer); C6 keeps 0.936 [0.885, 0.958] at k = 10 (register #65, #67). Seen today while sizing and testing the
+  driver, one run each: C6 never, seed 1 (SSI headroom 7.3); C1 k = 1, seed 1 (platoon-control SSI headroom 3.6);
+  C1 k = 3, seed 2 (platoon-control SSI headroom 6.3; exposure 0 messages on the role layer and 1 on the vehicle
+  layer). K-1 and K-4 therefore confirm or refute patterns already seen. K-2 and K-3 concern values of k not yet run
+  on all seeds.
+- **Run.** C1 (`c1_platoon`) and C6 (`c6_grid`), the unchanged engine, scenarios and networks, with a re-check
+  every k messages for k = 1, 3, 10, 30 and never: 10 configurations. **Seeds 1 to 20** (20, not the suite's 30, to
+  keep the session to about four and a half hours; stated here before the runs). One run at a time, nothing else
+  running. The 10 configurations of a seed run back to back, in an order rotated by seed, so that every ratio is
+  paired within minutes on the same host. Driver: `cv2x-testbed/cav/recheck_sweep.py`. Result:
+  `cv2x-testbed/cav/results_k/recheck_sweep.json`. No run is dropped; a failed run stops the driver.
+- **Statistics.** Headroom is the pre-registered quantity of section 2, on the tightest high-rate class: platoon
+  control (10 ms) in C1 and the safety message (100 ms) in C6. The *ratio* of a run is its headroom divided by the
+  headroom of the "never" run of the same seed. Results are medians over the 20 seeds with a 95 % bootstrap interval
+  of the median (10,000 resamples, seed 20261211). Exposure is the suite's: messages accepted after the revocation
+  by the worst receiver, and the seconds until the last of them, for the revoked platoon member in C1. C6 has no
+  revocation, so it gives cost only.
+- **K-1, exposure is bounded by k.** C1, both SSI layers, every k in 1, 3, 10, 30: the worst receiver's count,
+  taken at its largest over the 20 runs, is less than k.
+- **K-2, cost falls as k grows.** For SSI in C1 and in C6, the median ratio does not decrease along k = 1, 3, 10, 30.
+- **K-3, the platoon has a workable interval.** For SSI in C1, at least one swept k has a median ratio of at least
+  0.90 **and** an exposure of at most 1.0 s on both layers in every run. The 0.90 and the 1.0 s are this work's own
+  design thresholds; no standard states them.
+- **K-4, the earlier C6 point is reproduced.** For SSI in C6 at k = 10, the median ratio lies inside the interval
+  of register #67, 0.885 to 0.958.
+- **Reported without a threshold.** The same ratios for PKI; headroom in absolute terms (a within-session figure, not
+  to be compared with the suite's); the table of k against exposure and ratio, from which a reader may choose k.
+- **What this cannot show.** The cost of a re-check here is an in-process verification. A re-check that reads a
+  chain or a status service costs more (atlas §3). The sweep gives the shape of the trade-off on this host only.
