@@ -115,6 +115,11 @@ COMMENT_ONLY_COMMITS = {
 # code that moves results then fails CI until the producer is re-run, or the commit is listed above as stamp-only or
 # comment-only, or the result is listed here. Added after the NatSpec pass reached the default branch with CI green
 # while it had moved three register gas values.
+_CAV_PR23 = ("the CAV suite imports PKIIdentityLayer/SSIIdentityLayer, which PR #23 changed only to record a "
+             "failure reason and, with --stage-timers, stage timings. H-6b retest seed 1: every non-timing field "
+             "identical, trunk harness vs PR harness; C6 grid is not seed-reproducible on the trunk itself (two "
+             "trunk runs of seed 1: 600 vs 625 first contacts, PR run 607). Not re-run, so the results of record "
+             "stand (#63-#68; author decision 2026-12-12)")
 KNOWN_STALE = {
     "4_comparison-framework/results/infrastructure_gas_run1.json":
         "the first I4 run (2026-10-09); the result of record is the range study over seeds 1-30 (#47)",
@@ -130,6 +135,31 @@ KNOWN_STALE = {
         "WM-2 C3 ran #32's and #37's configurations at their own code by design (#52)",
     "cv2x-testbed/results/freshness_k_samehost/r*_full.json": "same-host replicates at their own code (#55)",
     "cv2x-testbed/results/freshness_k_samehost/r*_probe.json": "same-host replicates at their own code (#55)",
+    "cv2x-testbed/sumo/results/v2v_latency_stats.json":
+        "PR #23 (visual layer) changed the harness only by additive, default-off features (trace fields, --rogue, "
+        "--stage-timers, GUI capture, failure reasons); no-change gate on seed 7, trunk harness vs PR harness: every "
+        "non-timing field identical; not re-run, so the timings of record stand (#27; author decision 2026-12-03)",
+    "cv2x-testbed/sumo/results/infrastructure_stats.json":
+        "as above; gate also with --rsu: every non-timing field identical (#44-#48; author decision 2026-12-03)",
+    "cv2x-testbed/sumo/results/infrastructure_revocation.json":
+        "as above; gate also with --rsu --refresh-k 5 --revoke-rsu-at 10: every non-timing field identical "
+        "(#46; author decision 2026-12-03)",
+    "cv2x-testbed/cav/results/c1_platoon__main.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c1_platoon__refresh_k1.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c1_platoon__refresh_k30.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c2_eebl__main.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c3_intersection__main.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c4_preemption__accept_all.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c4_preemption__main.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c4_preemption__no_preemption.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c4_preemption__revocation_k5.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c4_preemption__revocation_kinf.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c5_merge__main.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c5_merge__no_cooperation.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c6_grid__flood.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c6_grid__main.json": _CAV_PR23,
+    "cv2x-testbed/cav/results/c6_grid__refresh_k10.json": _CAV_PR23,
+    "cv2x-testbed/cav/results_h6/h6_retest.json": _CAV_PR23,
 }
 COMMENT_LINE = r"^\s*(//|/\*|\*|\*/)|^\s*$"
 

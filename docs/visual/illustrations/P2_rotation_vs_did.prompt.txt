@@ -1,0 +1,10 @@
+**P2 — Chapter 6 opener, "pseudonym rotation vs persistent DID".**
+"Two horizontal timelines stacked, flat vector, paper background. Top timeline
+labelled 'PKI pseudonym certificate' in ochre: every 100 ticks a certificate icon
+is replaced and a heavy black dot marks 'full chain check again'. Bottom
+timeline labelled 'SSI did:ethr credential' in blue: one heavy black dot at the
+start marked 'verified once', then a continuous thin grey line of small ticks
+labelled 'signature checks'. Monospace stencil title: 'WHO PAYS FOR TRUST, AND
+HOW OFTEN'. Minimal, no decoration."
+
+Realised as a hand-built SVG by make_diagrams.py (labels drawn exactly; no image model).
