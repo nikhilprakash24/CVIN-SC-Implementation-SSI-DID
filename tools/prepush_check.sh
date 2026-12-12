@@ -54,6 +54,10 @@ CHECKS=(
   "docs/cav-scenarios/make_atlas.py --check"
   "tools/thesis_code_side/make_gas_appendix.py --check"
   "docs/cav-scenarios/make_recheck_sweep.py --check"
+  "tools/thesis_code_side/make_security_v2v_appendix.py --check"
+  "tools/thesis_code_side/make_prereg_appendix.py --check"
+  "tools/thesis_code_side/make_sessions_index.py --check"
+  "tools/thesis_code_side/make_reading_copy.py --check"
 )
 for c in "${CHECKS[@]}"; do
   echo "== $c"

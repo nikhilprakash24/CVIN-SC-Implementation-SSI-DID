@@ -29,8 +29,8 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 | CB-05-1-cav-per-scenario | continued | Ch. 5 §5.4.4 | stub | `CB-05-1-cav-per-scenario.md` |
 | CB-06-1-asymmetry-tables | continued | Ch. 6 §6.3 | stub | `CB-06-1-asymmetry-tables.md` |
 | CB-APP-C-gas-tables | appendix | App. A | drafted (generated; `tools/thesis_code_side/make_gas_appendix.py --check` in prepush) | `CB-APP-C-gas-tables.md` |
-| CB-APP-D-security-and-v2v | appendix | Ch. 5 §5.4, §5.6 | stub | `CB-APP-D-security-and-v2v.md` |
-| CB-APP-F-preregistrations | appendix | Ch. 3 §3.9 | stub | `CB-APP-F-preregistrations.md` |
+| CB-APP-D-security-and-v2v | appendix | Ch. 5 §5.4, §5.6 | drafted (generated; `make_security_v2v_appendix.py --check` in prepush) | `CB-APP-D-security-and-v2v.md` |
+| CB-APP-F-preregistrations | appendix | Ch. 3 §3.9 | drafted (generated; `make_prereg_appendix.py --check` in prepush) | `CB-APP-F-preregistrations.md` |
 | CB-MN-1-twelve-gas | method-note | Ch. 3 §3.11, Ch. 6 §6.9 | drafted | `CB-MN-1-twelve-gas.md` |
 | CB-PAPER-1-nine-standards | paper-cut | Ch. 5, 6 | stub | `CB-PAPER-1-nine-standards.md` |
 | CB-PAPER-2-cav-headroom | paper-cut | Ch. 5 §5.4.4 | stub | `CB-PAPER-2-cav-headroom.md` |

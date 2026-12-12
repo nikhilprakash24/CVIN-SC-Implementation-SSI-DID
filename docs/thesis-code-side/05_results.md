@@ -337,8 +337,8 @@ ERC-4337, and nowhere else. ERC-4337 is the only column every mapped operation o
 | Quantity | Value | Expectation | Verdict |
 |---|---|---|---|
 | Circuit | 3,498 constraints (1,667 non-linear), 3,505 wires, 6 public and 27 private inputs, 1 output | | |
-| Prove, median (N = 10) | **398.6 ms** (360.2–431.5) | Z-E1 < 2 s | PASS |
-| Verify off-chain, median (N = 30) | **18.42 ms** (15.45–26.59) | Z-E2 < 50 ms | PASS |
+| Prove, median (N = 10) | **398.6 ms** (360.2–431.5) | Z-E2 < 10 s | PASS |
+| Verify off-chain, median (N = 30) | **18.42 ms** (15.45–26.59) | Z-E1 < 100 ms | PASS |
 | `ZkVinGate.admit`, on-chain Groth16 | **301,660** gas; anchor 51,558; verifier deploy 500,396, gate 580,616 | Z-E3 | PASS |
 | Proof size | 256 B calldata (725 B JSON), 7 public signals | Z-E4 | PASS |
 | Schnorr proof-of-knowledge tx | 28,775 gas | | |
