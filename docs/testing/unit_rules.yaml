@@ -80,6 +80,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [cv2x-testbed/tests/test_x7_recall_ota, scenario-x7]  # WP 5.1 (X7) recall -> OTA chain of custody
   - [cv2x-testbed/tests/test_x10_robotaxi, scenario-x10]  # WP 6.4 (X10) robotaxi as an economic agent
   - [cv2x-testbed/tests/test_m1_pq_hybrid, moonshot-m1]  # WP 6.1 (M1) post-quantum hybrid BSMs
+  - [cv2x-testbed/tests/test_x5_ambulance, scenario-x5]  # WP 5.2 (X5) ambulance green wave, accountable anonymity
   - [cv2x-testbed/tests/, cv2x-erc1056]                    # erc1056 provider: key resolution, freshness, D51
   - [L3-ssi/test_external_did_conformance, did-resolver]
   - [L3-ssi/test_internal_compliance_checker, vc-layer]
@@ -185,6 +186,7 @@ file_op_defaults:           # applied when no op rule fires
   - [scenarios/FirmwareAnchor, V3]
   - [test_x7_recall_ota, V3]
   - [scenarios/AgentRegistry, misc]
+  - [test_x5_ambulance, V3]
   - [L2-identity-system/scenarios/, misc]
   - [test_x1_toll_corridor, misc]
   - [test_x2_rental_handoff, misc]

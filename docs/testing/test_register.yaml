@@ -17,13 +17,13 @@ counts:
   SSI:F:pass: 355
   SSI:F:skipped: 58
   demo:F:pass: 92
-  py:A:asserted: 59
+  py:A:asserted: 62
   py:D:asserted: 22
-  py:F:asserted: 166
+  py:F:asserted: 170
   py:G:asserted: 4
   py:I:asserted: 17
-  py:L:asserted: 2
-  py:N:asserted: 103
+  py:L:asserted: 3
+  py:N:asserted: 112
   py:S:asserted: 2
   py:W:asserted: 2
 tests:
@@ -15724,6 +15724,203 @@ tests:
   verdict: asserted
   location: cv2x-testbed/tests/test_x4_dual_stack.py:86
   title: revoked path fails before first contact
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-K11-A-801bb043
+  layer: py
+  sut: scenario-x5
+  op: K11
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:161
+  title: tampered share fails on gcm tag
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:vin.?cipher|AES|GCM|HKDF|encrypt|decrypt|VIN
+    privacy|vin normalis|normaliz
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-K5-A-ba0d6679
+  layer: py
+  sut: scenario-x5
+  op: K5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:121
+  title: replayed presentation is refused
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V1-N-d233262f
+  layer: py
+  sut: scenario-x5
+  op: V1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:88
+  title: authority from untrusted issuer is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-A-f9940648
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:107
+  title: stolen grant replayed by another vehicle is refused
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-F-2ecffd5e
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:169
+  title: escrow is bound to its grant
+  mapped_by: class default; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-F-40e165a1
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:153
+  title: any two committee members open
+  mapped_by: class default; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-F-9119e7de
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:180
+  title: shamir threshold properties
+  mapped_by: class default; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-F-a10a89a9
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:33
+  title: happy path green wave along route
+  mapped_by: class default; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-L-12973192
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: L
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:191
+  title: decision latency within budget
+  mapped_by: class title:latenc|throughput|p95|percentile|bootstrap|mann|timing; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-N-071d17d8
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:131
+  title: single committee member cannot open
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-N-13e78328
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:59
+  title: overlong grant window is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-N-2f330f33
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:80
+  title: dispatch without authority is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-N-46935328
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:198
+  title: trust registry delisting refuses
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-N-86c07332
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:51
+  title: expired grant is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-N-a6346562
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:65
+  title: off route intersection is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V3-N-c714f69d
+  layer: py
+  sut: scenario-x5
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:70
+  title: nullifier reuse at same intersection is refused
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x5_ambulance
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x5-V5-N-e4a35b4e
+  layer: py
+  sut: scenario-x5
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x5_ambulance.py:98
+  title: revoked dispatch authority is refused
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
   source: docs/testing/unit_rules.yaml
