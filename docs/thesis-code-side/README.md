@@ -19,7 +19,7 @@ It is the account a reader gets by opening the code first.
 Three things distinguish it from the frozen chapters:
 
 1. It quotes only the **current** register values. The frozen chapters carry figures the chapter audit
-   (`docs/thesis/CHAPTER_AUDIT_2026-10.md`) marks stale: V2V 0.153 ms, P* ≈ 609, "ERC-4337 second-highest",
+   (`docs/thesis/CHAPTER_AUDIT_2026-10.md`) marks as superseded: V2V 0.153 ms, P* ≈ 609, "ERC-4337 second-highest",
    "all five hypotheses supported". This draft uses 0.142 ms, P* ≈ 641, third-highest, and reports H1's update half
    as not supported.
 2. It includes the work that landed after the freeze: the CAV scenario suite on real SUMO traffic

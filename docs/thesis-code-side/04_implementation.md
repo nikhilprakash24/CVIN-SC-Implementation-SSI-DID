@@ -68,7 +68,7 @@ keys (D21).
 
 The NFT contract mints one token per vehicle under a manufacturer role, keeps a VIN-to-token map and a per-token
 history, and carries the features an NFT marketplace expects: royalties, approvals, a toll-payment hook. Transferring
-the token transfers the identity and the VIN with it, which is the identity-theft property of §5.6. The NatSpec pass of 2026-10-24 moved its deployment from 2,787,288 to 2,787,276 through the metadata hash alone; the
+the token transfers the identity and the VIN with it, which is the identity-theft property of §5.6. The NatSpec pass of 2026-10-24 moved its deployment from 2,787,288 to 2,787,276 through the metadata hash alone (a value since superseded: PR #24 brought it back to 2,787,288); the
 `mintVehicle` re-entrancy fix (PR #24, re-run of record `e3a8014`, 2026-10-31) moved it to 2,787,288 and nothing else. LSP8 keys the token by
 `keccak256(VIN)` and attaches a data store per token; it omits the LUKSO package's universal receiver and the extra
 interfaces its header lists.
@@ -123,7 +123,7 @@ That recovery is the found-and-fixed result of §5.6: the first version stored t
 The resolver implements DID Core resolution over four methods: `did:ethr` on the ERC-1056 registry, `did:nft` on
 ERC-721, `did:key` on the 725 key holder, and `did:mobi` on the MOBI registry. It returns a DID document with
 verification methods, services and metadata, `methodNotSupported` for an unknown method (the fix that moved the
-checker from 93.2 % to 94.3 %), and `notFound` and `deactivated` where the method can express them. The external W3C DID
+checker 93.2 % → 94.3 %), and `notFound` and `deactivated` where the method can express them. The external W3C DID
 test suite scores its output at 335 of 336 generated tests, also on a `did:ethr` minted by the MOBI registry on Hardhat
 (#24). The resolver of record synthesises the document from the identifier for the V2V path and does not read chain
 state; the limitation is stated wherever its results are.

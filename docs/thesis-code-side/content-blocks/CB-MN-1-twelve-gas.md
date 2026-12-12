@@ -18,7 +18,7 @@ operation does, and all three were seen in this repository:
    key anchor ranges 52,582–52,606 across seeds (#47). Remedy: seed every incidental input and report the mode with
    the range; report an input that is the thing measured as a range over declared seeds.
 2. **The metadata hash.** A comments-only NatSpec pass changed the compiler's embedded metadata hash, which is part of
-   the deployment calldata, and moved ERC-735 creation (a deployment) from 1,757,881 to 1,757,893 and two deployments
+   the deployment calldata, and moved ERC-735 creation (a deployment) 1,757,881 → 1,757,893 and two deployments
    by −12 (report 38). Execution gas was unchanged. Remedy: every unit-precise figure names its commit; a bytecode
    equivalence check (tools/run_identity/bytecode_equiv.py) separates metadata moves from code moves.
 3. **The toolchain.** An unpinned Hardhat 2.29.1 moved two ERC-721 cells by +12 and +25 against the lockfile's 2.28.6

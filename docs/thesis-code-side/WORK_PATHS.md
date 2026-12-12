@@ -12,7 +12,7 @@
 | Frozen spoke thesis | Untouched | `docs/thesis/` |
 | Hub unified thesis U1–U7 v2.0 | Read for alignment; not edited (read-only clone) | `cvin-sc/docs/10_drafts/` |
 | Post-freeze work carried into the draft | CAV suite #63–#68, I1–I5 on verifier v3, freshness #52/#55, basic set #53/#54 | Ch. 5 §5.4.3–5.4.4, §5.8 |
-| Divergences from the hub | I1 verdict wording; admit gas 301,660 (register #58 after the 2026-11-30 re-run) vs hub B-G-ZK 301,163; Python tests 380 vs hub 376; see `HUB_RECONCILIATION_2026-12-12.md` | `B_number_register.md` §B.2 |
+| Divergences from the hub | I1 verdict wording; admit gas 301,660 (register #58 after the 2026-11-30 re-run) vs hub B-G-ZK 301,163 (superseded here); Python tests 380 vs hub 376; see `HUB_RECONCILIATION_2026-12-12.md` | `B_number_register.md` §B.2 |
 | Open for the author | Rewrite of all prose in the author's words; attribution statement; AI-use disclosure; whether this draft feeds the hub's Ch. 6/7 or stands as the implementation companion | §4 below |
 
 ## 2. Two work paths

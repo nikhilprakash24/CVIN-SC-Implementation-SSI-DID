@@ -6,8 +6,8 @@ says so.
 | Number | Where used | Source | Status | Note |
 |---|---|---|---|---|
 | 52,216 / 52,594 / 107,729 / 152,644 / 299,165 / 519,384 / 545,101 / 759,088 / 1,680,816 / 1,757,893 create gas | §5.2.1 | `gas_comparison.csv`; #25 | V | hub Table 6.7 agrees |
-| 33.7× create spread | §5.2.1 | #25 | V | frozen ch.5 "~34×"; 32.2× is S |
-| +46,830 EntryPoint indirection (49,343 → 96,173) | §5.2.1 | #25 | V | 46,862 is S |
+| 33.7× create spread | §5.2.1 | #25 | V | frozen ch.5 "~34×"; 32.2× is superseded (S) |
+| +46,830 EntryPoint indirection (49,343 → 96,173) | §5.2.1 | #25 | V | 46,862 is superseded (S) |
 | 3.4× / 3.9× update (ERC-721, ERC-725 vs ERC-1056) | §5.2.1 | `gas_comparison.csv` | V | |
 | Deploy 958,726 / 2,787,288 / 2,871,435 / 1,670,271 / 4,370,866 / 456,294 / 1,531,487 | §5.2.1 | `gas_comparison.csv` at `e3a8014` | V | 2,787,276 (NatSpec run) is history; agrees with hub B-D-721 |
 | Harness C1/U3 cells; +47,116; +27,622 | §5.2.2 | #34, #50 | V | |
@@ -68,7 +68,7 @@ The full comparison, row by row with proposed rulings, is `HUB_RECONCILIATION_20
 
 - I1: hub U6 §6.3.3 reports 1.197 as "inside the band, so I1 passes"; register #44 words the verdict "at the edge of
   the band, not falsified". This draft follows the register.
-- `ZkVinGate.admit`: register #58 now 301,660 (re-run 2026-11-30); hub B-G-ZK 301,163. Python tests 380 (default branch) vs hub 376 (`291a801`).
+- `ZkVinGate.admit`: register #58 now 301,660 (re-run 2026-11-30); hub B-G-ZK 301,163 (superseded in this repository). Python tests 380 (default branch) vs hub 376 (`291a801`).
 - Lifecycle ERC-735 (#35) 5,797,561 is not in the hub tables; the hub's Table 6.6 lifetime row for ERC-735 is the
   modelled 11,692,104, which agrees with this draft.
 - The CAV suite (#63–#68) is not in the hub drafts; it reached the hub only as PR #1's source import.
