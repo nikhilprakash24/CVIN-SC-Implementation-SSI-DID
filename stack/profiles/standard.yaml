@@ -1,0 +1,18 @@
+# standard: quick plus the chain-backed Python suites, multi-run statistics with intervals, the layer 5 contracts
+# and the IDTx prototype. Starts one Hardhat node for the stages that need it. About fifteen minutes here.
+name: standard
+description: "Quick, plus the chain-backed suites, multi-run V2V and infrastructure statistics, the freshness-k experiment on a live registry, the layer 5 contracts and the IDTx prototype."
+settings:
+  seed: 1
+  vehicles: 50
+  duration: 10
+  runs: 5            # v2v-stats and infra-stats (results of record use 30)
+  boot: 2000         # bootstrap resamples (results of record use 10000)
+  fk_n: 50           # freshness-k verifies per k (the result of record uses 250)
+  fk_ks: "1,5,25,inf"
+  rpc_port: 8549
+  did: did:ethr:0x1:0x1234567890abcdef1234567890abcdef12345678
+  cav_scenario: c1_platoon
+  cav_arm: main
+  cav_duration: 30
+stages: [compile, hardhat-tree, gas-benchmark, zk-contracts, idtx-tests, vc-suite, did-resolve, compliance, mobi-vid-suite, use-cases, python-layers, testbed-tests, freshness-k, v2v-sim, v2v-stats, infra-stats, cav-run, zk-prove, zk-tests, steward-demo, stack-check]

@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1702" height="1094" viewBox="0 0 1702 1094" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="1702" height="1094" fill="#fcfcfb"/>
+<text x="36" y="40" font-size="20" font-weight="700" fill="#0b0b0b">The stack as built — every part of the implementation, by layer</text>
+<text x="36" y="62" font-size="11.5" fill="#52514e">Each box is one component of this repository. Its id (W-nn) names its dossier in docs/stack/. Shaded boxes have a dossier; dashed boxes name the phase in which theirs is written. Layer numbers follow the full-stack atlas (L1 primitives … L7 application).</text>
+<rect x="36" y="92" width="1300" height="252" fill="#f3f3ee" stroke="#d8d7d0"/>
+<text x="48" y="113" font-size="12.5" font-weight="700" fill="#0b0b0b" letter-spacing="0.3">L7 — Application and identity-to-identity communication</text>
+<g>
+<rect x="48" y="126" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="48" y="126" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="70" y="139" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-01</text>
+<text x="56" y="162" font-size="11.5" font-weight="600" fill="#0b0b0b">V2V message path</text>
+<text x="56" y="196" font-size="9" fill="#52514e">SAE J2735 BSM at 10 Hz; IEEE …</text>
+<text x="56" y="210" font-size="8.5" fill="#898781">dossier: phase 4</text>
+</g>
+<g>
+<rect x="258" y="126" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="258" y="126" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="280" y="139" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-02</text>
+<text x="266" y="162" font-size="11.5" font-weight="600" fill="#0b0b0b">Infrastructure messaging</text>
+<text x="266" y="196" font-size="9" fill="#52514e">SAE J2735 SPaT/MAP; IEEE 1609.2 …</text>
+<text x="266" y="210" font-size="8.5" fill="#898781">dossier: phase 4</text>
+</g>
+<g>
+<rect x="468" y="126" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="468" y="126" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="490" y="139" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-03</text>
+<text x="476" y="162" font-size="11.5" font-weight="600" fill="#0b0b0b">CAV scenario suite</text>
+<text x="476" y="196" font-size="9" fill="#52514e">SAE J2945/1 and J2735 message classes …</text>
+<text x="476" y="210" font-size="8.5" fill="#898781">dossier: phase 4</text>
+</g>
+<g>
+<rect x="678" y="126" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="678" y="126" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="700" y="139" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-04</text>
+<text x="686" y="162" font-size="11.5" font-weight="600" fill="#0b0b0b">Lifecycle use cases and</text>
+<text x="686" y="176" font-size="11.5" font-weight="600" fill="#0b0b0b">backends</text>
+<text x="686" y="196" font-size="9" fill="#52514e">MOBI VID II lifecycle event set</text>
+<text x="686" y="210" font-size="8.5" fill="#898781">dossier: phase 4</text>
+</g>
+<g>
+<rect x="888" y="126" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="888" y="126" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="910" y="139" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-05</text>
+<text x="896" y="162" font-size="11.5" font-weight="600" fill="#0b0b0b">Identity providers and the</text>
+<text x="896" y="176" font-size="11.5" font-weight="600" fill="#0b0b0b">comparison framework</text>
+<text x="896" y="196" font-size="9" fill="#52514e">thesis-defined provider interface</text>
+<text x="896" y="210" font-size="8.5" fill="#898781">dossier: phase 4</text>
+</g>
+<g>
+<rect x="1098" y="126" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1098" y="126" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="1120" y="139" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-06</text>
+<text x="1106" y="162" font-size="11.5" font-weight="600" fill="#0b0b0b">Baselines — PKI and the</text>
+<text x="1106" y="176" font-size="11.5" font-weight="600" fill="#0b0b0b">centralised registry</text>
+<text x="1106" y="196" font-size="9" fill="#52514e">IEEE 1609.2 / X.509 with P-256; a …</text>
+<text x="1106" y="210" font-size="8.5" fill="#898781">dossier: phase 4</text>
+</g>
+<g>
+<rect x="48" y="232" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="48" y="232" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="70" y="245" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-07</text>
+<text x="56" y="268" font-size="11.5" font-weight="600" fill="#0b0b0b">The Steward (agent-wrapped</text>
+<text x="56" y="282" font-size="11.5" font-weight="600" fill="#0b0b0b">identity)</text>
+<text x="56" y="302" font-size="9" fill="#52514e">thesis-defined</text>
+<text x="56" y="316" font-size="8.5" fill="#898781">dossier: phase 4</text>
+</g>
+<g>
+<rect x="258" y="232" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="258" y="232" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="280" y="245" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-08</text>
+<text x="266" y="268" font-size="11.5" font-weight="600" fill="#0b0b0b">Freshness-k and the replay</text>
+<text x="266" y="282" font-size="11.5" font-weight="600" fill="#0b0b0b">cache</text>
+<text x="266" y="302" font-size="9" fill="#52514e">thesis-defined; bounds revocation lag …</text>
+<text x="266" y="316" font-size="8.5" fill="#898781">dossier: phase 4</text>
+</g>
+<rect x="36" y="360" width="1300" height="146" fill="#f3f3ee" stroke="#d8d7d0"/>
+<text x="48" y="381" font-size="12.5" font-weight="700" fill="#0b0b0b" letter-spacing="0.3">L6 — Identity: DIDs, credentials, profiles, proofs</text>
+<g>
+<rect x="48" y="394" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="48" y="394" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="70" y="407" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-09</text>
+<text x="56" y="430" font-size="11.5" font-weight="600" fill="#0b0b0b">DID resolver</text>
+<text x="56" y="464" font-size="9" fill="#52514e">W3C DID Core v1.0; did:ethr DID method …</text>
+<text x="56" y="478" font-size="8.5" fill="#898781">dossier: phase 3</text>
+</g>
+<g>
+<rect x="258" y="394" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="258" y="394" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="280" y="407" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-10</text>
+<text x="266" y="430" font-size="11.5" font-weight="600" fill="#0b0b0b">Verifiable credentials</text>
+<text x="266" y="464" font-size="9" fill="#52514e">W3C VC Data Model v2.0; Data Integrity …</text>
+<text x="266" y="478" font-size="8.5" fill="#898781">dossier: phase 3</text>
+</g>
+<g>
+<rect x="468" y="394" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="468" y="394" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="490" y="407" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-11</text>
+<text x="476" y="430" font-size="11.5" font-weight="600" fill="#0b0b0b">MOBI VID I and II (Python</text>
+<text x="476" y="444" font-size="11.5" font-weight="600" fill="#0b0b0b">layer)</text>
+<text x="476" y="464" font-size="9" fill="#52514e">MOBI VID I (birth) and VID II …</text>
+<text x="476" y="478" font-size="8.5" fill="#898781">dossier: phase 3</text>
+</g>
+<g>
+<rect x="678" y="394" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="678" y="394" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="700" y="407" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-12</text>
+<text x="686" y="430" font-size="11.5" font-weight="600" fill="#0b0b0b">W3C compliance checker</text>
+<text x="686" y="464" font-size="9" fill="#52514e">W3C DID Core v1.0; VC Data Model v2.0</text>
+<text x="686" y="478" font-size="8.5" fill="#898781">dossier: phase 3</text>
+</g>
+<g>
+<rect x="888" y="394" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="888" y="394" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="910" y="407" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-13</text>
+<text x="896" y="430" font-size="11.5" font-weight="600" fill="#0b0b0b">ZK-VIN and the zkid</text>
+<text x="896" y="444" font-size="11.5" font-weight="600" fill="#0b0b0b">primitives</text>
+<text x="896" y="464" font-size="9" fill="#52514e">Groth16 over BN254; Poseidon …</text>
+<text x="896" y="478" font-size="8.5" fill="#898781">dossier: phase 3</text>
+</g>
+<rect x="36" y="522" width="1300" height="252" fill="#f3f3ee" stroke="#d8d7d0"/>
+<text x="48" y="543" font-size="12.5" font-weight="700" fill="#0b0b0b" letter-spacing="0.3">L5 — Ledger semantics: the contracts (the nine substrates and the thesis's own)</text>
+<a href="W-14_erc1056_registry.md" xlink:href="W-14_erc1056_registry.md">
+<rect x="48" y="556" width="196" height="92" rx="4" fill="#e6f0fb" stroke="#52514e" stroke-width="1"/>
+<rect x="48" y="556" width="44" height="18" rx="3" fill="#2a78d6"/>
+<text x="70" y="569" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-14</text>
+<text x="56" y="592" font-size="11.5" font-weight="600" fill="#0b0b0b">ERC-1056 registry and the</text>
+<text x="56" y="606" font-size="11.5" font-weight="600" fill="#0b0b0b">vehicle profile</text>
+<text x="56" y="626" font-size="9" fill="#52514e">ERC-1056 Ethereum Lightweight …</text>
+<text x="56" y="640" font-size="8.5" fill="#2a78d6">dossier</text>
+</a>
+<g>
+<rect x="258" y="556" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="258" y="556" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="280" y="569" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-15</text>
+<text x="266" y="592" font-size="11.5" font-weight="600" fill="#0b0b0b">CVIN-Combined hybrid</text>
+<text x="266" y="626" font-size="9" fill="#52514e">thesis-defined composition of ERC-1056 …</text>
+<text x="266" y="640" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="468" y="556" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="468" y="556" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="490" y="569" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-16</text>
+<text x="476" y="592" font-size="11.5" font-weight="600" fill="#0b0b0b">ERC-721 vehicle NFT</text>
+<text x="476" y="626" font-size="9" fill="#52514e">ERC-721</text>
+<text x="476" y="640" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="678" y="556" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="678" y="556" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="700" y="569" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-17</text>
+<text x="686" y="592" font-size="11.5" font-weight="600" fill="#0b0b0b">ERC-725 proxy account</text>
+<text x="686" y="626" font-size="9" fill="#52514e">ERC-725 (proxy account, early form)</text>
+<text x="686" y="640" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="888" y="556" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="888" y="556" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="910" y="569" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-18</text>
+<text x="896" y="592" font-size="11.5" font-weight="600" fill="#0b0b0b">ERC-725 X/Y account</text>
+<text x="896" y="626" font-size="9" fill="#52514e">ERC-725X and ERC-725Y</text>
+<text x="896" y="640" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="1098" y="556" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1098" y="556" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="1120" y="569" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-19</text>
+<text x="1106" y="592" font-size="11.5" font-weight="600" fill="#0b0b0b">ERC-735 claim holder</text>
+<text x="1106" y="626" font-size="9" fill="#52514e">ERC-735</text>
+<text x="1106" y="640" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="48" y="662" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="48" y="662" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="70" y="675" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-20</text>
+<text x="56" y="698" font-size="11.5" font-weight="600" fill="#0b0b0b">ERC-1155 soulbound</text>
+<text x="56" y="712" font-size="11.5" font-weight="600" fill="#0b0b0b">credential</text>
+<text x="56" y="732" font-size="9" fill="#52514e">ERC-1155</text>
+<text x="56" y="746" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="258" y="662" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="258" y="662" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="280" y="675" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-21</text>
+<text x="266" y="698" font-size="11.5" font-weight="600" fill="#0b0b0b">ERC-4337 vehicle account</text>
+<text x="266" y="712" font-size="11.5" font-weight="600" fill="#0b0b0b">and minimal EntryPoint</text>
+<text x="266" y="732" font-size="9" fill="#52514e">ERC-4337 (EntryPoint is a minimal …</text>
+<text x="266" y="746" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="468" y="662" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="468" y="662" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="490" y="675" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-22</text>
+<text x="476" y="698" font-size="11.5" font-weight="600" fill="#0b0b0b">LSP8 identifiable digital</text>
+<text x="476" y="712" font-size="11.5" font-weight="600" fill="#0b0b0b">asset</text>
+<text x="476" y="732" font-size="9" fill="#52514e">LSP8 (representative; no LUKSO …</text>
+<text x="476" y="746" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="678" y="662" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="678" y="662" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="700" y="675" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-23</text>
+<text x="686" y="698" font-size="11.5" font-weight="600" fill="#0b0b0b">MOBI VID registries (on</text>
+<text x="686" y="712" font-size="11.5" font-weight="600" fill="#0b0b0b">chain)</text>
+<text x="686" y="732" font-size="9" fill="#52514e">MOBI VID I and II as an application …</text>
+<text x="686" y="746" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="888" y="662" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="888" y="662" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="910" y="675" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-24</text>
+<text x="896" y="698" font-size="11.5" font-weight="600" fill="#0b0b0b">ZkVinGate and the Groth16</text>
+<text x="896" y="712" font-size="11.5" font-weight="600" fill="#0b0b0b">verifier</text>
+<text x="896" y="732" font-size="9" fill="#52514e">Groth16 on-chain verification …</text>
+<text x="896" y="746" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="1098" y="662" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1098" y="662" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="1120" y="675" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-25</text>
+<text x="1106" y="698" font-size="11.5" font-weight="600" fill="#0b0b0b">IDTx prototype</text>
+<text x="1106" y="712" font-size="11.5" font-weight="600" fill="#0b0b0b">(IdtxExecutor)</text>
+<text x="1106" y="732" font-size="9" fill="#52514e">thesis-defined (Phase 2 F1)</text>
+<text x="1106" y="746" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<rect x="36" y="790" width="1300" height="146" fill="#f3f3ee" stroke="#d8d7d0"/>
+<text x="48" y="811" font-size="12.5" font-weight="700" fill="#0b0b0b" letter-spacing="0.3">L1 to L4 — Primitives, authenticated data, agreement, execution</text>
+<g>
+<rect x="48" y="824" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="48" y="824" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="70" y="837" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-26</text>
+<text x="56" y="860" font-size="11.5" font-weight="600" fill="#0b0b0b">Cryptographic primitives</text>
+<text x="56" y="874" font-size="11.5" font-weight="600" fill="#0b0b0b">and libraries</text>
+<text x="56" y="894" font-size="9" fill="#52514e">SEC 2; EIP-191 and EIP-2; FIPS 186 …</text>
+<text x="56" y="908" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="258" y="824" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="258" y="824" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="280" y="837" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-27</text>
+<text x="266" y="860" font-size="11.5" font-weight="600" fill="#0b0b0b">Chain and execution</text>
+<text x="266" y="874" font-size="11.5" font-weight="600" fill="#0b0b0b">environment</text>
+<text x="266" y="894" font-size="9" fill="#52514e">Ethereum execution semantics; EIP-170 …</text>
+<text x="266" y="908" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<g>
+<rect x="468" y="824" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="468" y="824" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="490" y="837" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-28</text>
+<text x="476" y="860" font-size="11.5" font-weight="600" fill="#0b0b0b">Authenticated data and</text>
+<text x="476" y="874" font-size="11.5" font-weight="600" fill="#0b0b0b">storage</text>
+<text x="476" y="894" font-size="9" fill="#52514e">Ethereum receipts, logs and storage …</text>
+<text x="476" y="908" font-size="8.5" fill="#898781">dossier: phase 2</text>
+</g>
+<rect x="1366" y="92" width="300" height="464" fill="#f3f3ee" stroke="#d8d7d0"/>
+<text x="1378" y="113" font-size="12.5" font-weight="700" fill="#0b0b0b" letter-spacing="0.3">Measurement and process (cross-cutting)</text>
+<g>
+<rect x="1378" y="126" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1378" y="126" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="1400" y="139" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-29</text>
+<text x="1386" y="162" font-size="11.5" font-weight="600" fill="#0b0b0b">Gas benchmark and metrics</text>
+<text x="1386" y="176" font-size="11.5" font-weight="600" fill="#0b0b0b">harness</text>
+<text x="1386" y="196" font-size="9" fill="#52514e">thesis-defined method (operation …</text>
+<text x="1386" y="210" font-size="8.5" fill="#898781">dossier: phase 5</text>
+</g>
+<g>
+<rect x="1378" y="232" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1378" y="232" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="1400" y="245" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-30</text>
+<text x="1386" y="268" font-size="11.5" font-weight="600" fill="#0b0b0b">Security harness and threat</text>
+<text x="1386" y="282" font-size="11.5" font-weight="600" fill="#0b0b0b">model</text>
+<text x="1386" y="302" font-size="9" fill="#52514e">thesis-defined</text>
+<text x="1386" y="316" font-size="8.5" fill="#898781">dossier: phase 5</text>
+</g>
+<g>
+<rect x="1378" y="338" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1378" y="338" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="1400" y="351" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-31</text>
+<text x="1386" y="374" font-size="11.5" font-weight="600" fill="#0b0b0b">Grand sandbox</text>
+<text x="1386" y="408" font-size="9" fill="#52514e">thesis-defined</text>
+<text x="1386" y="422" font-size="8.5" fill="#898781">dossier: phase 5</text>
+</g>
+<g>
+<rect x="1378" y="444" width="196" height="92" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1378" y="444" width="44" height="18" rx="3" fill="#52514e"/>
+<text x="1400" y="457" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">W-32</text>
+<text x="1386" y="480" font-size="11.5" font-weight="600" fill="#0b0b0b">Reproducibility machinery</text>
+<text x="1386" y="514" font-size="9" fill="#52514e">thesis-defined</text>
+<text x="1386" y="528" font-size="8.5" fill="#898781">dossier: phase 5</text>
+</g>
+<rect x="36" y="960" width="1630" height="118" fill="#fcfcfb" stroke="#52514e"/>
+<line x1="36" y1="990" x2="1666" y2="990" stroke="#d8d7d0"/>
+<text x="48" y="980" font-size="12" font-weight="700" fill="#0b0b0b">STACK MAP — CVIN self-sovereign vehicle identity, the implementation of this repository</text>
+<text x="1654" y="980" font-size="10.5" fill="#52514e" text-anchor="end">Rev A (2026-12-12, after-action report 51)</text>
+<text x="48" y="1010" font-size="10" fill="#52514e">Generated by stack/make_stack_map.py from stack/stack.yaml; do not edit. 32 components; 1 with a dossier. Plan: docs/PLAN_STACK_WALKTHROUGH.md. Runner: stack/run_stack.py (profiles in stack/profiles/).</text>
+<text x="48" y="1028" font-size="10" fill="#52514e">Reading order of a dossier: what it is · why it is secure · why it is needed · why this choice · the standard build and its consequences · our build against the standard · detail · runs and reporting · running it yourself · open items.</text>
+<text x="48" y="1046" font-size="10" fill="#52514e">Cross-references on each dossier: register rows (#n, docs/MEASUREMENT_CONDITIONS.md), drawings (BP-nnn, docs/blueprints/), atlas rows (IMP-, docs/roots/phase2/), defects (Dn, docs/DEFECT_LOG.md).</text>
+<text x="48" y="1064" font-size="10" fill="#898781">What the map does not show: the baselines run in process and touch no ledger; L3 (agreement) and L4 (economics) are the Hardhat development chain here, a consortium chain in the design; nothing has run on a public network yet (register §1, M2).</text>
+</svg>

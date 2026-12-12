@@ -1,0 +1,18 @@
+# full: standard at the sizes of the results of record, plus the grand sandbox demos and the metrics harness.
+# Hours, not minutes. Meant for a clean tree on a dedicated host (plan, phase 6).
+name: full
+description: "Standard at the sizes of record (30 runs, 50 vehicles, 30 s, 10,000 resamples, 250 verifies per k), plus every demo and the metrics harness."
+settings:
+  seed: 1
+  vehicles: 50
+  duration: 30
+  runs: 30
+  boot: 10000
+  fk_n: 250
+  fk_ks: "1,5,25,inf"
+  rpc_port: 8549
+  did: did:ethr:0x1:0x1234567890abcdef1234567890abcdef12345678
+  cav_scenario: c1_platoon
+  cav_arm: main
+  cav_duration: null  # null = the scenario's own length (the flag is dropped)
+stages: [compile, hardhat-tree, gas-benchmark, zk-contracts, idtx-tests, vc-suite, did-resolve, compliance, mobi-vid-suite, use-cases, python-layers, testbed-tests, freshness-k, v2v-sim, v2v-stats, infra-stats, cav-run, zk-prove, zk-tests, steward-demo, grand-demos, metrics-harness, stack-check]

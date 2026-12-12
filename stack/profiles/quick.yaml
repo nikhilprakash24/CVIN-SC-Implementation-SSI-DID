@@ -1,0 +1,13 @@
+# quick: the whole stack once, small simulations, about two minutes on a four-core host. No chain of its own is
+# started (the MOBI suite starts and stops one). Settings equal the defaults of the scripts unless noted.
+name: quick
+description: "Every layer exercised once, end to end; small simulation sizes; the determinism of the gas table and the L1 report checked against the committed files."
+settings:
+  seed: 1            # CVIN_SEED for the Hardhat tree; the simulation seed
+  vehicles: 20       # v2v-sim (results of record use 50)
+  duration: 10       # v2v-sim seconds (results of record use 30 per run)
+  did: did:ethr:0x1:0x1234567890abcdef1234567890abcdef12345678
+  cav_scenario: c2_eebl
+  cav_arm: main
+  cav_duration: 20   # seconds of SUMO time (the arms of record run the scenario's full length)
+stages: [compile, hardhat-tree, gas-benchmark, vc-suite, did-resolve, compliance, mobi-vid-suite, use-cases, v2v-sim, cav-run, zk-prove, zk-tests, stack-check]

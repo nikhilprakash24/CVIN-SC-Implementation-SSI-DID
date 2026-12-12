@@ -1,0 +1,528 @@
+# The stack model: every part of this implementation as one component (plan: docs/PLAN_STACK_WALKTHROUGH.md §3).
+# Read by stack/make_stack_map.py (map and index) and stack/run_stack.py (which stages exercise which component).
+# Nothing here is copied from the code; every field points at it. Layer numbers are the full-stack atlas's
+# (docs/roots/phase2/60_R6_full_stack_atlas): L1 primitives, L2 data and storage, L3 agreement, L4 economics and
+# governance, L5 ledger semantics and contracts, L6 identity, L7 application; "cross" is measurement and process.
+revision: "A (2026-12-12, after-action report 51)"
+layers:
+  L7: {title: "L7 — Application and identity-to-identity communication", order: 1}
+  L6: {title: "L6 — Identity: DIDs, credentials, profiles, proofs", order: 2}
+  L5: {title: "L5 — Ledger semantics: the contracts (the nine substrates and the thesis's own)", order: 3}
+  SUB: {title: "L1 to L4 — Primitives, authenticated data, agreement, execution", order: 4}
+  CROSS: {title: "Measurement and process (cross-cutting)", order: 5}
+components:
+
+- id: W-01
+  layer: L7
+  name: V2V message path
+  short: "SUMO-style V2V simulation: PKI and SSI layers sign and verify 10 Hz safety messages; injected attacks"
+  kind: experiment
+  standard: "SAE J2735 BSM at 10 Hz; IEEE 1609.2-style signing as the baseline"
+  code: [cv2x-testbed/sumo/sumo_identity_integration.py, cv2x-testbed/sumo/run_v2v_stats.py, cv2x-testbed/sumo/run_verify_scaling.py, cv2x-testbed/sumo/render_trace.py]
+  tests: [cv2x-testbed/tests/test_sumo_replay_cache.py, cv2x-testbed/tests/test_verify_scaling_driver.py, sandbox/py-suites/L4-exemplar-interactions/test_v2v_harness_smoke.py]
+  results: [cv2x-testbed/sumo/results/v2v_latency_stats.json, 4_comparison-framework/results/scaling_verify.json]
+  register: [27, 36, 39]
+  drawings: [BP-302, BP-502]
+  atlas: [IMP-L7.3-01, IMP-L7.2-02]
+  docs: [docs/LATENCY_BUDGET.md, cv2x-testbed/sumo/README.md]
+  stages: [v2v-sim, v2v-stats]
+  dossier: {path: docs/stack/W-01_v2v_message_path.md, phase: 4}
+
+- id: W-02
+  layer: L7
+  name: Infrastructure messaging
+  short: "RSU, signal controller and TMC as DIDs issued by a road authority; verifier v3; signed SPaT at 10 Hz"
+  kind: experiment
+  standard: "SAE J2735 SPaT/MAP; IEEE 1609.2 application certificates and ETSI TS 103 097 as the model"
+  code: [cv2x-testbed/sumo/infrastructure_layer.py, cv2x-testbed/sumo/run_infra_stats.py, 1_blockchain-identity/scripts/infrastructure_gas.js]
+  tests: [sandbox/py-suites/L3-ssi/test_infrastructure_layer.py, sandbox/py-suites/L3-ssi/test_infrastructure_v3.py, sandbox/py-suites/L3-ssi/mutation/mutate_infrastructure_layer.py]
+  results: [cv2x-testbed/sumo/results/infrastructure_stats.json, cv2x-testbed/sumo/results/infrastructure_revocation.json, 4_comparison-framework/results/infrastructure_gas.json]
+  register: [44, 45, 46, 47, 48]
+  drawings: []
+  atlas: [IMP-L7.2-03, IMP-L7.3-02]
+  docs: [docs/design/INFRASTRUCTURE_MESSAGING.md, docs/design/INFRASTRUCTURE_PREREG.md]
+  stages: [infra-stats]
+  dossier: {path: docs/stack/W-02_infrastructure_messaging.md, phase: 4}
+
+- id: W-03
+  layer: L7
+  name: CAV scenario suite
+  short: "Six connected-vehicle applications on real SUMO traffic, both identity stacks on the same messages"
+  kind: experiment
+  standard: "SAE J2945/1 and J2735 message classes; per-application latency budgets read at source"
+  code: [cv2x-testbed/cav/engine.py, cv2x-testbed/cav/vqueue.py, cv2x-testbed/cav/registry.py, cv2x-testbed/cav/run_one.py, cv2x-testbed/cav/run_cav_stats.py, cv2x-testbed/cav/recheck_sweep.py, cv2x-testbed/cav/scenarios, cv2x-testbed/cav/networks]
+  tests: [cv2x-testbed/tests/test_cav_scenarios.py, cv2x-testbed/tests/test_cav_queue.py]
+  results: [cv2x-testbed/cav/results, cv2x-testbed/cav/results_k/recheck_sweep.json]
+  register: [63, 64, 65, 66, 67, 68, 69]
+  drawings: []
+  atlas: []
+  docs: [docs/cav-scenarios/CAV_SCENARIO_ATLAS.md, docs/cav-scenarios/PREREGISTRATION.md, docs/cav-scenarios/REQUIREMENTS.md, docs/cav-scenarios/RECHECK_SWEEP.md, docs/PLAN_CAV_SCENARIOS.md]
+  stages: [cav-run]
+  dossier: {path: docs/stack/W-03_cav_scenario_suite.md, phase: 4}
+
+- id: W-04
+  layer: L7
+  name: Lifecycle use cases and backends
+  short: "Twelve end-to-end vehicle lifecycle use cases with real verification; lifecycle backends with parity"
+  kind: experiment
+  standard: "MOBI VID II lifecycle event set"
+  code: [cv2x-testbed/scripts/test_use_cases.py, cv2x-testbed/identity/lifecycle_backends.py, cv2x-testbed/scripts/experiment_lifecycle_parity.py, phase2/backends/sqlite_lifecycle.py]
+  tests: [sandbox/py-suites/L4-exemplar-interactions/test_lifecycle_use_cases.py, cv2x-testbed/tests/test_lifecycle_parity.py, phase2/backends/test_sqlite_lifecycle.py]
+  results: [cv2x-testbed/results/lifecycle_parity.json]
+  register: [33, 35]
+  drawings: [BP-301, BP-303, BP-304]
+  atlas: [IMP-L7.3-03]
+  docs: [docs/CVIN-DATA-COLLECTION-FRAMEWORK.md]
+  stages: [use-cases]
+  dossier: {path: docs/stack/W-04_lifecycle_use_cases.md, phase: 4}
+
+- id: W-05
+  layer: L7
+  name: Identity providers and the comparison framework
+  short: "One provider interface over ERC-1056, MOBI VID, the centralised registry and PKI; the framework that compares them"
+  kind: library
+  standard: "thesis-defined provider interface"
+  code: [cv2x-testbed/identity/base.py, cv2x-testbed/identity/erc1056_provider.py, cv2x-testbed/identity/mobi_vid_provider.py, cv2x-testbed/identity/comparison_framework.py, cv2x-testbed/identity/w3c_verifiable_credentials.py, cv2x-testbed/scripts/experiment_pki_vs_erc1056.py]
+  tests: [cv2x-testbed/tests/test_erc1056_key_resolution.py, cv2x-testbed/tests/test_t12_comparison_framework.py, cv2x-testbed/tests/test_mobi_vid_verify.py, sandbox/py-suites/L3-ssi/test_mobi_provider_key_binding.py, sandbox/py-suites/L3-ssi/test_mobi_provider_onchain_key.py]
+  results: [cv2x-testbed/results/pki_vs_erc1056.json]
+  register: [21]
+  drawings: []
+  atlas: [IMP-L7.1-04]
+  docs: [cv2x-testbed/README.md]
+  stages: [testbed-tests]
+  dossier: {path: docs/stack/W-05_identity_providers.md, phase: 4}
+
+- id: W-06
+  layer: L7
+  name: Baselines — PKI and the centralised registry
+  short: "An IEEE 1609.2-style certificate stack and a plain mutable registry, the two non-ledger comparators"
+  kind: baseline
+  standard: "IEEE 1609.2 / X.509 with P-256; a database"
+  code: [cv2x-testbed/identity/standard/pki_identity.py, cv2x-testbed/identity/centralized_provider.py, cv2x-testbed/identity/centralized_vehicle_registry.py]
+  tests: [cv2x-testbed/tests/test_pki_certificate_chain.py, cv2x-testbed/tests/test_attack_scenarios_identity_theft.py]
+  results: [cv2x-testbed/results/pki_vs_erc1056.json]
+  register: [21, 27]
+  drawings: [BP-402]
+  atlas: [IMP-L2.2-03, IMP-L2.2-04]
+  docs: [sandbox/options/baseline-pki/manifest.yaml, sandbox/options/baseline-centralized/manifest.yaml]
+  stages: [v2v-sim, testbed-tests]
+  dossier: {path: docs/stack/W-06_baselines.md, phase: 4}
+
+- id: W-07
+  layer: L7
+  name: The Steward (agent-wrapped identity)
+  short: "An agent that holds the vehicle's keys, compiles the owner's rules to a signed policy, computes proofs and bounds leakage"
+  kind: library
+  standard: "thesis-defined"
+  code: [5_zkp-agent-identity/steward, 5_zkp-agent-identity/attacks, 5_zkp-agent-identity/demos/full_circle_demo.py]
+  tests: [5_zkp-agent-identity/tests]
+  results: [5_zkp-agent-identity/results]
+  register: [59, 60, 61, 62]
+  drawings: []
+  atlas: [IMP-L7.1-05]
+  docs: [5_zkp-agent-identity/README.md, docs/zkp/PLAN_1_ZKP_AND_AGENT_IDENTITY.md]
+  stages: [zk-tests, steward-demo]
+  dossier: {path: docs/stack/W-07_steward_agent.md, phase: 4}
+
+- id: W-08
+  layer: L7
+  name: Freshness-k and the replay cache
+  short: "Re-check identity state every k messages; message age window; bounded per-receiver replay cache"
+  kind: algorithm
+  standard: "thesis-defined; bounds revocation lag at k − 1 messages"
+  code: [cv2x-testbed/identity/freshness.py, cv2x-testbed/scripts/experiment_freshness_k.py, cv2x-testbed/scripts/summarize_freshness_k_samehost.py]
+  tests: [cv2x-testbed/tests/test_t9_freshness.py, cv2x-testbed/tests/test_freshness_k.py, cv2x-testbed/tests/test_freshness_k_probe.py, cv2x-testbed/tests/test_freshness_k_samehost.py, cv2x-testbed/tests/test_d51_chain_time.py]
+  results: [cv2x-testbed/results/freshness_k.json, cv2x-testbed/results/freshness_k_probe.json, cv2x-testbed/results/freshness_k_samehost.json]
+  register: [32, 37, 46, 65, 69]
+  drawings: [BP-302, BP-502]
+  atlas: [IMP-L7.2-01, IMP-L7.2-04, IMP-L2.3-06]
+  docs: [docs/LATENCY_BUDGET.md, cv2x-testbed/results/freshness_k.md]
+  stages: [freshness-k, v2v-sim]
+  dossier: {path: docs/stack/W-08_freshness_k.md, phase: 4}
+
+- id: W-09
+  layer: L6
+  name: DID resolver
+  short: "did:ethr, did:nft, did:key and did:mobi to W3C DID documents; the external W3C DID test suite"
+  kind: library
+  standard: "W3C DID Core v1.0; did:ethr DID method specification"
+  code: [2_w3c-ssi-layer/did-resolution/did_resolver.py]
+  tests: [2_w3c-ssi-layer/did-resolution/tests, 2_w3c-ssi-layer/did-resolution/mutation, sandbox/py-suites/L3-ssi/test_external_did_conformance_regression.py]
+  results: [docs/conformance, docs/figures/resolution_latency_M0.json]
+  register: [24, 26]
+  drawings: [BP-201]
+  atlas: [IMP-L6.1-02, IMP-L2.1-04]
+  docs: [docs/conformance/W3C_DID_TEST_SUITE.md, docs/DID_METHOD_RUBRIC.md]
+  stages: [did-resolve, python-layers]
+  dossier: {path: docs/stack/W-09_did_resolver.md, phase: 3}
+
+- id: W-10
+  layer: L6
+  name: Verifiable credentials
+  short: "Issuer, holder wallet with selective disclosure, seven-stage offline verifier, revocation registry, ten schemas"
+  kind: library
+  standard: "W3C VC Data Model v2.0; Data Integrity proofs (thesis-defined EIP-191 cryptosuite); SD-JWT-style digests"
+  code: [2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py, 2_w3c-ssi-layer/verifiable-credentials/vc_holder.py, 2_w3c-ssi-layer/verifiable-credentials/vc_verifier.py, 2_w3c-ssi-layer/verifiable-credentials/vc_schemas.py]
+  tests: [2_w3c-ssi-layer/verifiable-credentials/tests]
+  results: []
+  register: [4]
+  drawings: [BP-202, BP-203]
+  atlas: [IMP-L6.2-01, IMP-L6.2-02, IMP-L2.3-01]
+  docs: [2_w3c-ssi-layer/verifiable-credentials/README.md, docs/review02/PASS1_S.md]
+  stages: [vc-suite]
+  dossier: {path: docs/stack/W-10_verifiable_credentials.md, phase: 3}
+
+- id: W-11
+  layer: L6
+  name: MOBI VID I and II (Python layer)
+  short: "Birth certificate as a W3C VC anchored by content hash; eleven lifecycle event types; AES-256-GCM VIN cipher"
+  kind: library
+  standard: "MOBI VID I (birth) and VID II (lifecycle)"
+  code: [2_w3c-ssi-layer/mobi-vid/birth_certificate.py, 2_w3c-ssi-layer/mobi-vid/lifecycle_events.py, 2_w3c-ssi-layer/mobi-vid/mobi_vid_registry.py, cv2x-testbed/scripts/test_vin_encryption.py]
+  tests: [2_w3c-ssi-layer/mobi-vid/tests]
+  results: [4_comparison-framework/results/mobi_vid_backends.csv]
+  register: [28, 34]
+  drawings: [BP-204, BP-205]
+  atlas: [IMP-L6.2-05]
+  docs: [2_w3c-ssi-layer/mobi-vid/README.md, docs/MOBI_VID_CHECKLIST.md, MOBI_VID2_SSI_DESIGN.md]
+  stages: [mobi-vid-suite]
+  dossier: {path: docs/stack/W-11_mobi_vid.md, phase: 3}
+
+- id: W-12
+  layer: L6
+  name: W3C compliance checker
+  short: "Forty-four executable checks against DID Core v1.0 and VC Data Model v2.0, with the two documented deviations counted as failures"
+  kind: tool
+  standard: "W3C DID Core v1.0; VC Data Model v2.0"
+  code: [cv2x-testbed/scripts/w3c_compliance_checker.py]
+  tests: [sandbox/py-suites/L3-ssi/test_internal_compliance_checker.py]
+  results: []
+  register: [4]
+  drawings: []
+  atlas: []
+  docs: [.github/workflows/w3c-compliance.yml]
+  stages: [compliance]
+  dossier: {path: docs/stack/W-12_compliance_checker.md, phase: 3}
+
+- id: W-13
+  layer: L6
+  name: ZK-VIN and the zkid primitives
+  short: "Prove manufacturer, model year and region of a committed VIN without revealing it; Groth16 circuit; sigma protocols"
+  kind: library
+  standard: "Groth16 over BN254; Poseidon; Fiat–Shamir; thesis-defined statement"
+  code: [5_zkp-agent-identity/circuits/zkvin.circom, 5_zkp-agent-identity/circuits/build_circuit.sh, 5_zkp-agent-identity/scripts, 5_zkp-agent-identity/zkid, 5_zkp-agent-identity/artifacts]
+  tests: [5_zkp-agent-identity/tests, 5_zkp-agent-identity/mutate_zkid.sh]
+  results: [5_zkp-agent-identity/results]
+  register: [55, 56, 57]
+  drawings: []
+  atlas: [IMP-L6.2-06, IMP-L1.2-07, IMP-L1.2-08, IMP-L1.2-09, IMP-L2.3-04]
+  docs: [5_zkp-agent-identity/README.md, docs/smart-contracts/05-zkp-and-idtx.md]
+  stages: [zk-prove, zk-tests]
+  dossier: {path: docs/stack/W-13_zk_vin.md, phase: 3}
+
+- id: W-14
+  layer: L5
+  name: ERC-1056 registry and the vehicle profile
+  short: "The upstream-faithful event-log DID registry (identities exist before any transaction) and the VIN-binding wrapper"
+  kind: contract
+  standard: "ERC-1056 Ethereum Lightweight Identity; DIF ethr-did-registry; did:ethr"
+  code: [1_blockchain-identity/contracts/ERC1056/EthereumDIDRegistry.sol, 1_blockchain-identity/contracts/ERC1056/CVINVehicleDIDRegistry.sol, sandbox/options/erc-1056-uport/adapter.js, sandbox/options/erc-1056-vehicle/adapter.js, 1_blockchain-identity/benchmarks/adapters/erc1056.adapter.js, 1_blockchain-identity/benchmarks/adapters/erc1056w.adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/ERC1056, 1_blockchain-identity/test/L1-identity-mechanisms, 1_blockchain-identity/test/L2-identity-system/security/securityScenarios.test.js]
+  results: [4_comparison-framework/results/gas_benchmark.json, sandbox/grand/report/L1-asymmetry.json, 4_comparison-framework/security-analysis/results/security_matrix.csv, 1_blockchain-identity/results/metrics/latest/lifecycle.json]
+  register: [1, 2, 6, 25, 30, 32, 47]
+  drawings: [BP-103, BP-106, BP-201, BP-501]
+  atlas: [IMP-L2.1-04, IMP-L2.1-02]
+  docs: [docs/smart-contracts/01-erc1056-did-registry.md, sandbox/options/erc-1056-uport/README.md, sandbox/options/erc-1056-vehicle/README.md]
+  defects: [D52]
+  stages: [hardhat-tree, gas-benchmark, freshness-k]
+  dossier: {path: docs/stack/W-14_erc1056_registry.md, phase: 1}
+
+- id: W-15
+  layer: L5
+  name: CVIN-Combined hybrid
+  short: "The thesis's own substrate: an ERC-1056-style event identity with ERC-735-style on-chain claims, paying the claim price only when a claim is needed"
+  kind: contract
+  standard: "thesis-defined composition of ERC-1056 and ERC-735"
+  code: [1_blockchain-identity/contracts/CVINCombined/CVINCombinedIdentity.sol, sandbox/options/cvin-combined/adapter.js, 1_blockchain-identity/benchmarks/adapters/cvin.adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/CVINCombined]
+  results: [4_comparison-framework/results/gas_benchmark.json, 4_comparison-framework/results/mobi_vid_backends.csv, 1_blockchain-identity/results/metrics/latest/lifecycle.json]
+  register: [25, 29, 30, 34]
+  drawings: [BP-105, BP-106]
+  atlas: []
+  docs: [docs/smart-contracts/04-account-claim-identity-erc725-735-4337-combined.md, sandbox/options/cvin-combined/README.md]
+  stages: [hardhat-tree, gas-benchmark]
+  dossier: {path: docs/stack/W-15_cvin_combined.md, phase: 2}
+
+- id: W-16
+  layer: L5
+  name: ERC-721 vehicle NFT
+  short: "The vehicle as a non-fungible token with VIN binding, roles and records; thin and monolithic variants"
+  kind: contract
+  standard: "ERC-721"
+  code: [1_blockchain-identity/contracts/ERC721/CVINVehicleNFT.sol, 1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721.sol, 1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721_Monolithic.sol, sandbox/options/erc-721/adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/ERC721]
+  results: [4_comparison-framework/results/gas_benchmark.json]
+  register: [3, 6, 25]
+  drawings: [BP-106]
+  atlas: [IMP-L7.3-05]
+  docs: [docs/smart-contracts/03-token-standards-erc721-erc1155-lsp8.md, sandbox/options/erc-721/README.md]
+  stages: [hardhat-tree, gas-benchmark]
+  dossier: {path: docs/stack/W-16_erc721_vehicle_nft.md, phase: 2}
+
+- id: W-17
+  layer: L5
+  name: ERC-725 proxy account
+  short: "The 2018 proxy-account form: one owner, key store, execute"
+  kind: contract
+  standard: "ERC-725 (proxy account, early form)"
+  code: [1_blockchain-identity/contracts/ERC725/CVIN_DID_ERC725.sol, sandbox/options/erc-725/adapter.js]
+  tests: [1_blockchain-identity/test/L1-identity-mechanisms]
+  results: [4_comparison-framework/results/gas_benchmark.json]
+  register: [25, 29]
+  drawings: [BP-106]
+  atlas: []
+  docs: [docs/smart-contracts/04-account-claim-identity-erc725-735-4337-combined.md, sandbox/options/erc-725/README.md]
+  stages: [hardhat-tree, gas-benchmark]
+  dossier: {path: docs/stack/W-17_erc725_proxy.md, phase: 2}
+
+- id: W-18
+  layer: L5
+  name: ERC-725 X/Y account
+  short: "Generic executor (X) and key-value data store (Y) as the vehicle's account"
+  kind: contract
+  standard: "ERC-725X and ERC-725Y"
+  code: [1_blockchain-identity/contracts/ERC725xy/CVINVehicleERC725XY.sol, 1_blockchain-identity/contracts/ERC725xy/CVINExecuteTarget.sol, sandbox/options/erc-725xy/adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/ERC725xy]
+  results: [4_comparison-framework/results/gas_benchmark.json]
+  register: [25]
+  drawings: [BP-106]
+  atlas: [IMP-L5.1-02]
+  docs: [sandbox/options/erc-725xy/README.md]
+  defects: [D24]
+  stages: [hardhat-tree, gas-benchmark]
+  dossier: {path: docs/stack/W-18_erc725xy_account.md, phase: 2}
+
+- id: W-19
+  layer: L5
+  name: ERC-735 claim holder
+  short: "Claims signed by issuers and held on chain by the identity"
+  kind: contract
+  standard: "ERC-735"
+  code: [1_blockchain-identity/contracts/ERC735/CVINVehicleClaimHolder.sol, sandbox/options/erc-735/adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/ERC735]
+  results: [4_comparison-framework/results/gas_benchmark.json]
+  register: [25]
+  drawings: [BP-106]
+  atlas: []
+  docs: [docs/smart-contracts/04-account-claim-identity-erc725-735-4337-combined.md, sandbox/options/erc-735/README.md]
+  stages: [hardhat-tree, gas-benchmark]
+  dossier: {path: docs/stack/W-19_erc735_claim_holder.md, phase: 2}
+
+- id: W-20
+  layer: L5
+  name: ERC-1155 soulbound credential
+  short: "Multi-token credentials bound to the vehicle; transfer blocked so the identity cannot be stolen by moving it"
+  kind: contract
+  standard: "ERC-1155"
+  code: [1_blockchain-identity/contracts/ERC1155/CVINVehicleCredential1155.sol, sandbox/options/erc-1155/adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/ERC1155]
+  results: [4_comparison-framework/results/gas_benchmark.json, 4_comparison-framework/security-analysis/results/security_matrix.csv]
+  register: [25, 28]
+  drawings: [BP-106, BP-403]
+  atlas: []
+  docs: [docs/smart-contracts/03-token-standards-erc721-erc1155-lsp8.md, sandbox/options/erc-1155/README.md]
+  stages: [hardhat-tree, gas-benchmark]
+  dossier: {path: docs/stack/W-20_erc1155_soulbound.md, phase: 2}
+
+- id: W-21
+  layer: L5
+  name: ERC-4337 vehicle account and minimal EntryPoint
+  short: "Account abstraction: UserOperations validated by the account, guardian recovery; a representative EntryPoint"
+  kind: contract
+  standard: "ERC-4337 (EntryPoint is a minimal representative; gas is a lower bound)"
+  code: [1_blockchain-identity/contracts/ERC4337/CVINVehicleAccount.sol, 1_blockchain-identity/contracts/ERC4337/CVINMinimalEntryPoint.sol, sandbox/options/erc-4337/adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/ERC4337]
+  results: [4_comparison-framework/results/gas_benchmark.json, 4_comparison-framework/security-analysis/results/security_matrix.csv]
+  register: [25, 28]
+  drawings: [BP-106, BP-403]
+  atlas: []
+  docs: [docs/smart-contracts/04-account-claim-identity-erc725-735-4337-combined.md, sandbox/options/erc-4337/README.md]
+  stages: [hardhat-tree, gas-benchmark]
+  dossier: {path: docs/stack/W-21_erc4337_account.md, phase: 2}
+
+- id: W-22
+  layer: L5
+  name: LSP8 identifiable digital asset
+  short: "LUKSO's identifiable asset with a data store per token, as the vehicle identity"
+  kind: contract
+  standard: "LSP8 (representative; no LUKSO package)"
+  code: [1_blockchain-identity/contracts/LSP8/CVINVehicleLSP8.sol, sandbox/options/lsp8/adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/LSP8]
+  results: [4_comparison-framework/results/gas_benchmark.json]
+  register: [25]
+  drawings: [BP-106]
+  atlas: []
+  docs: [docs/smart-contracts/03-token-standards-erc721-erc1155-lsp8.md, sandbox/options/lsp8/README.md]
+  stages: [hardhat-tree, gas-benchmark]
+  dossier: {path: docs/stack/W-22_lsp8_asset.md, phase: 2}
+
+- id: W-23
+  layer: L5
+  name: MOBI VID registries (on chain)
+  short: "VID I birth registration and VID II lifecycle events with owner-consented, chain-bound attestation (found and fixed); the ERC-1056 copy the layer uses"
+  kind: contract
+  standard: "MOBI VID I and II as an application profile on ERC-1056"
+  code: [1_blockchain-identity/contracts/MOBI/MOBIVIDRegistry.sol, 1_blockchain-identity/contracts/MOBI/MOBIVIDRegistryV2.sol, 1_blockchain-identity/contracts/MOBI/ERC1056Registry.sol, cv2x-testbed/contracts, sandbox/options/mobi-vid/adapter.js]
+  tests: [1_blockchain-identity/test/L2-identity-system/per-option/MOBIVID, 2_w3c-ssi-layer/mobi-vid/tests]
+  results: [4_comparison-framework/results/gas_benchmark.json, 4_comparison-framework/results/mobi_vid_backends.csv]
+  register: [25, 28, 34]
+  drawings: [BP-204, BP-205]
+  atlas: [IMP-L6.3-04, IMP-L1.2-11]
+  docs: [docs/smart-contracts/02-mobi-vid.md, MOBI_VID1_TECHNICAL_SPEC.md, sandbox/options/mobi-vid/README.md]
+  defects: [D54]
+  stages: [hardhat-tree, gas-benchmark, mobi-vid-suite]
+  dossier: {path: docs/stack/W-23_mobi_vid_registries.md, phase: 2}
+
+- id: W-24
+  layer: L5
+  name: ZkVinGate and the Groth16 verifier
+  short: "An identity-dependent transaction admitted only with a valid ZK-VIN proof; per-scope nullifier; generated verifier"
+  kind: contract
+  standard: "Groth16 on-chain verification (snarkjs-generated verifier)"
+  code: [5_zkp-agent-identity/contracts/ZkVinGate.sol, 5_zkp-agent-identity/contracts/Groth16Verifier.sol, 5_zkp-agent-identity/contracts/SchnorrEcrecoverVerifier.sol, 1_blockchain-identity/hardhat.zkp.config.js]
+  tests: [5_zkp-agent-identity/test-contracts, 5_zkp-agent-identity/mutate_zkvin_gate.sh]
+  results: [5_zkp-agent-identity/results]
+  register: [58]
+  drawings: []
+  atlas: [IMP-L6.3-03]
+  docs: [docs/smart-contracts/05-zkp-and-idtx.md]
+  stages: [zk-contracts]
+  dossier: {path: docs/stack/W-24_zkvin_gate.md, phase: 2}
+
+- id: W-25
+  layer: L5
+  name: IDTx prototype (IdtxExecutor)
+  short: "Identity-dependent transactions against the unmodified ERC-1056 registry: owner, delegate and commitment dependencies"
+  kind: contract
+  standard: "thesis-defined (Phase 2 F1)"
+  code: [phase2/idtx/contracts/IdtxExecutor.sol, 1_blockchain-identity/hardhat.phase2.config.js]
+  tests: [phase2/idtx/test/idtx.test.js, phase2/idtx/mutate_idtx.sh]
+  results: []
+  register: []
+  drawings: []
+  atlas: [IMP-L6.3-02]
+  docs: [docs/smart-contracts/05-zkp-and-idtx.md, docs/phase2/README.md]
+  stages: [idtx-tests]
+  dossier: {path: docs/stack/W-25_idtx_prototype.md, phase: 2}
+
+- id: W-26
+  layer: SUB
+  name: Cryptographic primitives and libraries
+  short: "secp256k1 ECDSA with recovery, keccak-256, EIP-191, P-256, AES-256-GCM, Poseidon; coincurve, cryptography, OpenZeppelin ECDSA, noble"
+  kind: library
+  standard: "SEC 2; EIP-191 and EIP-2; FIPS 186; NIST SP 800-38D"
+  code: [2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py, cv2x-testbed/identity/standard/pki_identity.py, 5_zkp-agent-identity/zkid, ci/requirements-ci.txt, 1_blockchain-identity/package.json]
+  tests: [5_zkp-agent-identity/tests]
+  results: []
+  register: [27, 55]
+  drawings: [BP-101]
+  atlas: [IMP-L1.2-01, IMP-L1.2-02, IMP-L1.2-03, IMP-L1.2-04, IMP-L1.2-11]
+  docs: [docs/blueprints/SECURITY_GUARANTEE_INHERITANCE.md]
+  stages: [vc-suite, zk-tests]
+  dossier: {path: docs/stack/W-26_crypto_primitives.md, phase: 2}
+
+- id: W-27
+  layer: SUB
+  name: Chain and execution environment
+  short: "Hardhat network (chain 31337), EVM cancun, solc 0.8.24 with optimizer and viaIR, the gas schedule, block gas limit; Besu consortium as designed, Sepolia as the pending witness"
+  kind: environment
+  standard: "Ethereum execution semantics; EIP-170 (disabled here); EIP-2028 calldata pricing"
+  code: [1_blockchain-identity/hardhat.config.js, cv2x-testbed/hardhat.config.js, 1_blockchain-identity/scripts/validate_sepolia.js, cv2x-testbed/docker]
+  tests: []
+  results: [4_comparison-framework/results/gas_benchmark.json]
+  register: [25, 47]
+  drawings: [BP-102]
+  atlas: [IMP-L3.2-02, IMP-L4.3-01, IMP-L4.3-02, IMP-L5.1-01]
+  docs: [docs/MEASUREMENT_CONDITIONS.md, 1_blockchain-identity/SEPOLIA_VALIDATION.md]
+  stages: [compile]
+  dossier: {path: docs/stack/W-27_chain_environment.md, phase: 2}
+
+- id: W-28
+  layer: SUB
+  name: Authenticated data and storage
+  short: "The event log and the changed() linked list the resolver walks; contract mappings; the bounded replay cache; the revocation registry"
+  kind: data
+  standard: "Ethereum receipts, logs and storage tries; thesis-defined caches"
+  code: [1_blockchain-identity/contracts/ERC1056/EthereumDIDRegistry.sol, cv2x-testbed/identity/freshness.py, 2_w3c-ssi-layer/verifiable-credentials/vc_issuer.py, cv2x-testbed/identity/lifecycle_backends.py]
+  tests: [cv2x-testbed/tests/test_sumo_replay_cache.py]
+  results: [1_blockchain-identity/results/metrics/latest/crud.json]
+  register: [29, 30, 31]
+  drawings: [BP-103, BP-201]
+  atlas: [IMP-L2.1-02, IMP-L2.1-03, IMP-L2.1-04, IMP-L2.3-01, IMP-L2.3-06]
+  docs: [docs/CVIN-DATA-COLLECTION-FRAMEWORK.md]
+  stages: [hardhat-tree]
+  dossier: {path: docs/stack/W-28_authenticated_data.md, phase: 2}
+
+- id: W-29
+  layer: CROSS
+  name: Gas benchmark and metrics harness
+  short: "The nine-standard gas table, the 18-operation catalogue with lifecycle and scale, scaling experiments, the pseudonym pool"
+  kind: measurement
+  standard: "thesis-defined method (operation definitions in docs/MEASUREMENT_CONDITIONS.md)"
+  code: [1_blockchain-identity/scripts/benchmark_gas.js, 1_blockchain-identity/scripts/benchmark_scaling.js, 1_blockchain-identity/scripts/experiment_pseudonym_pool.js, 1_blockchain-identity/scripts/mobi_vid_backend_sweep.js, 1_blockchain-identity/benchmarks, 4_comparison-framework/performance-metrics]
+  tests: [1_blockchain-identity/test/benchmarks]
+  results: [4_comparison-framework/results, 1_blockchain-identity/results/metrics/latest]
+  register: [25, 29, 30, 31, 34, 38, 40, 41]
+  drawings: [BP-501, BP-503]
+  atlas: []
+  docs: [docs/MEASUREMENT_CONDITIONS.md, docs/SCALING_EXPERIMENTS.md, 1_blockchain-identity/benchmarks/README.md, docs/testing/GAS_CHARTER.md]
+  stages: [gas-benchmark, metrics-harness]
+  dossier: {path: docs/stack/W-29_gas_and_metrics.md, phase: 5}
+
+- id: W-30
+  layer: CROSS
+  name: Security harness and threat model
+  short: "Fifty-four attack cells with exact expected reverts and a differential control; the Dolev–Yao adversary model A1 to A4, goals G1 to G8"
+  kind: measurement
+  standard: "thesis-defined"
+  code: [1_blockchain-identity/test/L2-identity-system/security/attackHarness.js, 1_blockchain-identity/test/L2-identity-system/security/securityScenarios.test.js, 1_blockchain-identity/scripts/security_scenarios.js, 4_comparison-framework/security-analysis/attack_scenarios.py, 4_comparison-framework/security-analysis/generate_attack_tables.py]
+  tests: [1_blockchain-identity/test/L2-identity-system/security/securityScenarios.test.js]
+  results: [4_comparison-framework/security-analysis/results]
+  register: [28]
+  drawings: [BP-401, BP-402, BP-403]
+  atlas: []
+  docs: [docs/THREAT_MODEL.md, 4_comparison-framework/security-analysis/README.md, docs/smart-contracts/06-security-review.md]
+  stages: [hardhat-tree]
+  dossier: {path: docs/stack/W-30_security_harness.md, phase: 5}
+
+- id: W-31
+  layer: CROSS
+  name: Grand sandbox
+  short: "Per-option manifests (stances), adapters, the nine uniform L1 mechanisms, demos of every public function, one runner"
+  kind: measurement
+  standard: "thesis-defined"
+  code: [sandbox/grand/run.py, sandbox/grand/make_manifests.py, sandbox/grand/smoke.js, sandbox/lib/identity_option.js, sandbox/lib/determinism.js, sandbox/options, sandbox/py-suites]
+  tests: [1_blockchain-identity/test/L1-identity-mechanisms]
+  results: [sandbox/grand/report]
+  register: []
+  drawings: [BP-104]
+  atlas: [IMP-L6.3-01]
+  docs: [sandbox/README.md, docs/PLAN_SANDBOX_AND_SUITES.md, docs/FEATURE_ASYMMETRY_MATRIX.md, docs/testing/README.md]
+  stages: [hardhat-tree, python-layers, grand-demos]
+  dossier: {path: docs/stack/W-31_grand_sandbox.md, phase: 5}
+
+- id: W-32
+  layer: CROSS
+  name: Reproducibility machinery
+  short: "Run stamps with clean-code flags, the determinism seed, the claim register and test register, the stale-figure and guard checks, CI"
+  kind: process
+  standard: "thesis-defined"
+  code: [tools/run_identity, tools/prepush_check.sh, docs/testing, docs/figures/make_dashboard_data.py, .github/workflows, sandbox/lib/determinism.js]
+  tests: [tools/run_identity/test_promote.py, docs/testing/probe_run_identity.sh, docs/testing/probe_check_claims.sh]
+  results: [docs/figures/dashboard_snapshot.json, docs/testing/test_register.yaml]
+  register: []
+  drawings: [BP-601]
+  atlas: [IMP-LH.1-03]
+  docs: [docs/STYLE_AND_RIGOUR_GUIDE.md, docs/MEASUREMENT_CONDITIONS.md, docs/testing/STAMP_INVENTORY.md]
+  stages: [stack-check]
+  dossier: {path: docs/stack/W-32_reproducibility.md, phase: 5}

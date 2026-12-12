@@ -1,0 +1,218 @@
+# The stage catalogue of the stack runner (stack/run_stack.py). A profile (stack/profiles/*.yaml) chooses stages
+# from here, in order, and sets the settings they read. Placeholders in a command are filled from the settings and
+# from the run: {root} repository root, {out} the stage's output folder, {rpc_url} the chain the runner started.
+#
+# touches: tracked files a stage rewrites. The runner snapshots them, compares after the stage (bytes, or JSON
+# leaves with the listed top-level keys ignored), writes the verdict in the report, and restores them unless
+# --keep-results was given (plan principle 2).
+# summary: how the one-line result is read from the stage: regexes with named groups over the output, and dotted
+# paths into a JSON file the stage wrote.
+stages:
+
+- id: compile
+  title: Compile the contracts (solc 0.8.24, optimizer, viaIR, cancun)
+  components: [W-27]
+  cwd: 1_blockchain-identity
+  cmd: [npx, hardhat, compile]
+  timeout_s: 900
+  summary_regex: ["(?P<compiled>Compiled \\d+ Solidity files?)", "(?P<state>Nothing to compile)"]
+
+- id: hardhat-tree
+  title: The whole Hardhat tree — L1 mechanisms, per-option tests, the 54-cell security harness
+  components: [W-14, W-15, W-16, W-17, W-18, W-19, W-20, W-21, W-22, W-23, W-28, W-30, W-31]
+  cwd: 1_blockchain-identity
+  cmd: [npx, hardhat, test]
+  env: {CVIN_SEED: "{seed}"}
+  seeded: true
+  timeout_s: 1800
+  touches: [sandbox/grand/report/L1-asymmetry.json, sandbox/grand/report/L1-asymmetry.md]
+  touches_ignore_keys: [generatedAt]
+  summary_regex: ["(?P<passing>\\d+) passing", "(?P<failing>\\d+) failing", "(?P<pending>\\d+) pending"]
+
+- id: gas-benchmark
+  title: Nine-standard gas benchmark (deploy, create, update, delegate-or-claim, revoke, transfer)
+  components: [W-29, W-14, W-15, W-16, W-17, W-18, W-19, W-20, W-21, W-22, W-23]
+  cwd: 1_blockchain-identity
+  cmd: [npx, hardhat, run, scripts/benchmark_gas.js]
+  timeout_s: 900
+  touches: [4_comparison-framework/results/gas_benchmark.json]
+  touches_ignore_keys: [metadata]
+  summary_regex: ["createIdentity\\t(?P<create_row>[^\\n]+)"]
+
+- id: vc-suite
+  title: Verifiable-credential layer tests (issuer, holder, verifier, revocation, key binding)
+  components: [W-10, W-26]
+  cwd: .
+  cmd: [python3, -m, pytest, -q, 2_w3c-ssi-layer/verifiable-credentials/tests]
+  timeout_s: 600
+  summary_regex: ["(?P<passed>\\d+) passed", "(?P<failed>\\d+) failed"]
+
+- id: did-resolve
+  title: Resolve one did:ethr to a DID document (in process, no chain)
+  components: [W-09]
+  cwd: 2_w3c-ssi-layer/did-resolution
+  cmd: [python3, did_resolver.py, "{did}"]
+  timeout_s: 120
+  summary_regex: ["Resolved (?P<did>\\S+) in (?P<resolve_ms>[\\d.]+)ms"]
+
+- id: compliance
+  title: W3C compliance checker (44 executable checks)
+  components: [W-12, W-09, W-10]
+  cwd: .
+  cmd: [python3, cv2x-testbed/scripts/w3c_compliance_checker.py]
+  timeout_s: 300
+  summary_regex: ["Result: (?P<score_pct>[\\d.]+)% [^\\n]*exit (?P<exit>\\d)"]
+
+- id: mobi-vid-suite
+  title: MOBI VID I and II tests (starts its own Hardhat node on port 8547)
+  components: [W-11, W-23]
+  cwd: 2_w3c-ssi-layer/mobi-vid
+  cmd: [python3, -m, pytest, -q, tests]
+  timeout_s: 900
+  summary_regex: ["(?P<passed>\\d+) passed", "(?P<failed>\\d+) failed", "(?P<skipped>\\d+) skipped"]
+
+- id: use-cases
+  title: Twelve lifecycle use cases with real verification
+  components: [W-04, W-10, W-06]
+  cwd: .
+  cmd: [python3, cv2x-testbed/scripts/test_use_cases.py]
+  timeout_s: 600
+  summary_regex: ["(?P<passed>\\d+)/(?P<total>\\d+) use cases passed"]
+
+- id: v2v-sim
+  title: V2V simulation — PKI and SSI layers on 10 Hz safety messages, injected attacks ({vehicles} vehicles, {duration} s, seed {seed})
+  components: [W-01, W-06, W-08]
+  cwd: .
+  cmd: [python3, cv2x-testbed/sumo/sumo_identity_integration.py, --simulate, --duration, "{duration}", --vehicles, "{vehicles}", --seed, "{seed}", --results, "{out}/v2v.json"]
+  timeout_s: 1800
+  summary_json:
+    file: "{out}/v2v.json"
+    keys: {ssi_warm_p95_ms: ssi.warm_ms.p95_ms, ssi_warm_median_ms: ssi.warm_ms.median_ms, pki_warm_p95_ms: pki.warm_ms.p95_ms, verified: messages_verified, failures: verification_failures, attacks: attack_tests}
+
+- id: cav-run
+  title: One CAV scenario run on real SUMO traffic ({cav_scenario}, arm {cav_arm}, seed {seed}, {cav_duration} s)
+  components: [W-03, W-08]
+  cwd: cv2x-testbed/cav
+  cmd: [python3, run_one.py, "{cav_scenario}", "{cav_arm}", "{seed}", --out, "{out}/cav.json", --duration, "{cav_duration}"]
+  timeout_s: 1800
+  summary_json:
+    file: "{out}/cav.json"
+    keys: {vehicles_seen: vehicles_seen, wall_s: wall_s, neighbours_p99: load.neighbours_in_range.p99, bsm_ssi_deliveries: classes.BSM.stacks.SSI.deliveries, bsm_ssi_accepted: classes.BSM.stacks.SSI.accepted}
+
+- id: zk-prove
+  title: ZK-VIN — one honest Groth16 proof verified, five false statements rejected
+  components: [W-13]
+  cwd: 5_zkp-agent-identity
+  cmd: [node, scripts/prove_and_verify.js]
+  timeout_s: 600
+  summary_regex: ["(?P<pass_lines>PASS)"]
+  count_matches: pass_lines
+
+- id: zk-tests
+  title: Layer 5 Python tests (zkid primitives, the Steward, attacks)
+  components: [W-07, W-13, W-26]
+  cwd: 5_zkp-agent-identity
+  cmd: [python3, -m, pytest]
+  timeout_s: 1200
+  summary_regex: ["(?P<passed>\\d+) passed", "(?P<failed>\\d+) failed"]
+
+- id: stack-check
+  title: The walkthrough's own guard — map and index up to date with the model
+  components: [W-32]
+  cwd: .
+  cmd: [python3, stack/make_stack_map.py, --check]
+  timeout_s: 120
+  summary_regex: ["(?P<state>up to date)"]
+
+# ---- stages the standard and full profiles add ----
+
+- id: testbed-tests
+  title: Testbed Python suites against a Hardhat node (providers, freshness, parity, PKI chain, attacks)
+  components: [W-05, W-06, W-08, W-04]
+  cwd: .
+  cmd: [python3, -m, pytest, -q, cv2x-testbed/tests, -p, no:cacheprovider]
+  needs_chain: true
+  env: {CV2X_TEST_RPC_URL: "{rpc_url}"}
+  timeout_s: 1800
+  summary_regex: ["(?P<passed>\\d+) passed", "(?P<failed>\\d+) failed", "(?P<skipped>\\d+) skipped"]
+
+- id: python-layers
+  title: Sandbox Python layers L3 and L4 and the SSI-layer suites
+  components: [W-31, W-09, W-10, W-11, W-02]
+  cwd: .
+  cmd: [bash, sandbox/py-suites/run.sh, -q, -p, no:cacheprovider]
+  timeout_s: 1800
+  summary_regex: ["(?P<passed>\\d+) passed", "(?P<failed>\\d+) failed", "(?P<skipped>\\d+) skipped"]
+
+- id: v2v-stats
+  title: V2V multi-run statistics ({runs} seeded runs, {vehicles} vehicles, {duration} s each; bootstrap interval of the median)
+  components: [W-01, W-06]
+  cwd: .
+  cmd: [python3, cv2x-testbed/sumo/run_v2v_stats.py, --runs, "{runs}", --duration, "{duration}", --vehicles, "{vehicles}", --out, "{out}/v2v_stats.json", --log-dir, "{out}/v2v_logs", --boot, "{boot}"]
+  timeout_s: 3600
+  summary_json:
+    file: "{out}/v2v_stats.json"
+    keys: {ssi_warm_median_of_medians_ms: ssi.warm_ms.median_of_medians_ms, ssi_warm_ci: ssi.warm_ms.ci95_median_ms, pki_warm_median_of_medians_ms: pki.warm_ms.median_of_medians_ms}
+
+- id: infra-stats
+  title: Infrastructure messaging statistics ({runs} runs, {duration} s; signed SPaT from credentialed RSUs)
+  components: [W-02, W-08]
+  cwd: cv2x-testbed/sumo
+  cmd: [python3, run_infra_stats.py, --runs, "{runs}", --duration, "{duration}"]
+  timeout_s: 3600
+  touches: [cv2x-testbed/sumo/results/infrastructure_stats.json]
+  touches_ignore_keys: [environment]
+  summary_regex: ["(?P<line>I1[^\\n]*)"]
+
+- id: freshness-k
+  title: Freshness-k experiment on a live ERC-1056 registry ({fk_n} verifies per k; k in {fk_ks})
+  components: [W-08, W-14, W-05]
+  cwd: cv2x-testbed/scripts
+  cmd: [python3, experiment_freshness_k.py, --n, "{fk_n}", --ks, "{fk_ks}", --rpc-url, "{rpc_url}", --deploy, --out-dir, "{out}", --out-name, freshness_k]
+  needs_chain: true
+  timeout_s: 3600
+  summary_json:
+    file: "{out}/freshness_k.json"
+    keys: {derived: derived}
+
+- id: zk-contracts
+  title: ZkVinGate and the Groth16 verifier — contract tests
+  components: [W-24, W-13]
+  cwd: 1_blockchain-identity
+  cmd: [npx, hardhat, --config, hardhat.zkp.config.js, test]
+  timeout_s: 900
+  summary_regex: ["(?P<passing>\\d+) passing", "(?P<failing>\\d+) failing"]
+
+- id: idtx-tests
+  title: IDTx prototype — behaviour tests against the unmodified ERC-1056 registry
+  components: [W-25, W-14]
+  cwd: 1_blockchain-identity
+  cmd: [npx, hardhat, --config, hardhat.phase2.config.js, test]
+  timeout_s: 900
+  summary_regex: ["(?P<passing>\\d+) passing", "(?P<failing>\\d+) failing"]
+
+- id: steward-demo
+  title: The full-circle demo — commitment, proof, policy, the Steward, delegation, in one terminal session
+  components: [W-07, W-13]
+  cwd: 5_zkp-agent-identity
+  cmd: [python3, demos/full_circle_demo.py]
+  timeout_s: 1200
+  summary_regex: ["(?P<last>[^\\n]*(?:verified|admitted|accepted)[^\\n]*)"]
+
+- id: grand-demos
+  title: Every public function of every option exercised (the grand sandbox demos)
+  components: [W-31]
+  cwd: .
+  cmd: [python3, sandbox/grand/run.py, demos]
+  env: {CVIN_SEED: "{seed}"}
+  timeout_s: 7200
+  touches: [sandbox/grand/report/demos.json, sandbox/grand/report/demos.md]
+  summary_regex: ["(?P<line>demos[^\\n]*)"]
+
+- id: metrics-harness
+  title: The metrics harness — 18-operation catalogue across the ten adapters (writes under results/metrics/runs, which git ignores)
+  components: [W-29]
+  cwd: 1_blockchain-identity
+  cmd: [npm, run, metrics]
+  timeout_s: 7200
+  summary_regex: ["(?P<line>run[^\\n]*written[^\\n]*)"]

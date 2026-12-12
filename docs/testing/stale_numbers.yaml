@@ -38,6 +38,7 @@ history:
 - docs/AFTER_ACTION_REPORT.md
 - docs/AUDIT_*.md
 - docs/milestones/*
+- stack/runs/*   # stack-runner reproductions: each report keeps the figures of its own run and host (plan docs/PLAN_STACK_WALKTHROUGH.md, ST-1; report 51)
 - docs/phase2/focus/*/CAPTURE.md
 - docs/HANDOFF_*.md
 - docs/REVIEW_*.md

@@ -118,6 +118,7 @@ jobs:
         python3 docs/tdp/check_icd.py --check
         python3 docs/cav-scenarios/make_atlas.py --check
         python3 docs/cav-scenarios/make_recheck_sweep.py --check
+        python3 stack/make_stack_map.py --check   # the stack walkthrough map and index (after-action report 51)
 
     - name: Probe that the TDP document checks fire (after-action report 20; guide rule 1.3.11)
       # Each TDP generator's --check must fail on a tampered output and pass again after restore.
