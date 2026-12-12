@@ -48,3 +48,5 @@ phase2/idtx/artifacts/
 5_zkp-agent-identity/artifacts/ubi_distance/*.wasm
 5_zkp-agent-identity/artifacts/ubi_distance/*.ptau
 5_zkp-agent-identity/artifacts/ubi_distance/bench_M*/
+# A symlinked node_modules (as made in throwaway worktrees) is a file, not a directory; ignore it too (report 53)
+node_modules
