@@ -52,3 +52,9 @@ Three things distinguish it from the frozen chapters:
 
 Where this draft and the hub disagree on a number, the register row named here is the current value in this
 repository, and the hub's `numbers_of_record_v1-0.csv` should be re-checked against it (section B lists the cases).
+
+## Generated files
+
+Five scripts under `tools/thesis_code_side/` generate the gas, security/V2V and pre-registration appendices, the
+sessions index and the reading copy `READING_COPY_<date>.md`; each has a `--check` that runs in `tools/prepush_check.sh`.
+Edit the parts and the sources, never the generated files.
