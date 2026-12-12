@@ -17,13 +17,13 @@ counts:
   SSI:F:pass: 355
   SSI:F:skipped: 58
   demo:F:pass: 92
-  py:A:asserted: 57
+  py:A:asserted: 59
   py:D:asserted: 22
-  py:F:asserted: 162
+  py:F:asserted: 166
   py:G:asserted: 4
   py:I:asserted: 17
   py:L:asserted: 2
-  py:N:asserted: 99
+  py:N:asserted: 103
   py:S:asserted: 2
   py:W:asserted: 2
 tests:
@@ -8110,6 +8110,120 @@ tests:
   steps: 10
   location: sandbox/options/mobi-vid/demos/vin-linkage.js
   source: sandbox/grand/report/demos.json
+- id: TC-moonshot-m1-K4-A-3dba4802
+  layer: py
+  sut: moonshot-m1
+  op: K4
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:102
+  title: mldsa only verify and replay rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:verify_credential|verify credential|verify|verification|verified
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-K4-F-d2d9b7b4
+  layer: py
+  sut: moonshot-m1
+  op: K4
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:56
+  title: hybrid sign verify ok
+  mapped_by: class default; op title:verify_credential|verify credential|verify|verification|verified
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-M3-A-f360be18
+  layer: py
+  sut: moonshot-m1
+  op: M3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:65
+  title: tampered payload fails both signatures and all policies
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_m1_pq_hybrid
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-M3-F-cf8f658b
+  layer: py
+  sut: moonshot-m1
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:43
+  title: sizes match fips204 table2 and cross implementation
+  mapped_by: class default; op file:test_m1_pq_hybrid
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-M3-F-e56d6e2c
+  layer: py
+  sut: moonshot-m1
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:118
+  title: budget verdicts computed from sizes
+  mapped_by: class default; op file:test_m1_pq_hybrid
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-M3-N-26c139e6
+  layer: py
+  sut: moonshot-m1
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:94
+  title: pq signature by another vehicle key fails
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_m1_pq_hybrid
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-M3-N-72e897c1
+  layer: py
+  sut: moonshot-m1
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:86
+  title: stripped pq signature fails hybrid
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_m1_pq_hybrid
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-M3-N-81e0b01b
+  layer: py
+  sut: moonshot-m1
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:75
+  title: ecdsa valid but mldsa invalid fails hybrid
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_m1_pq_hybrid
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-M3-N-d1010030
+  layer: py
+  sut: moonshot-m1
+  op: M3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:111
+  title: unknown sender pq key fails
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_m1_pq_hybrid
+  source: docs/testing/unit_rules.yaml
+- id: TC-moonshot-m1-U3-F-6efc20d6
+  layer: py
+  sut: moonshot-m1
+  op: U3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_m1_pq_hybrid.py:128
+  title: pq key published as erc1056 attribute and resolved
+  mapped_by: class default; op title:service endpoint|serviceEndpoint|service record|setAttribute|attribute|setData|data key|tokenURI|uri
+  source: docs/testing/unit_rules.yaml
 - id: TC-moonshot-m4-K1-N-e28a8c54
   layer: L2u
   sut: moonshot-m4

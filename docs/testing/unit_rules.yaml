@@ -79,6 +79,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [cv2x-testbed/tests/test_x8_black_box, scenario-x8]  # WP 4.4 (X8) consent-scoped crash black box
   - [cv2x-testbed/tests/test_x7_recall_ota, scenario-x7]  # WP 5.1 (X7) recall -> OTA chain of custody
   - [cv2x-testbed/tests/test_x10_robotaxi, scenario-x10]  # WP 6.4 (X10) robotaxi as an economic agent
+  - [cv2x-testbed/tests/test_m1_pq_hybrid, moonshot-m1]  # WP 6.1 (M1) post-quantum hybrid BSMs
   - [cv2x-testbed/tests/, cv2x-erc1056]                    # erc1056 provider: key resolution, freshness, D51
   - [L3-ssi/test_external_did_conformance, did-resolver]
   - [L3-ssi/test_internal_compliance_checker, vc-layer]
@@ -193,6 +194,7 @@ file_op_defaults:           # applied when no op rule fires
   - [test_cav_scenarios, M3]
   - [test_steward, misc]
   - [test_x4_dual_stack, M3]
+  - [test_m1_pq_hybrid, M3]
   - [test_x11_parking_inversion, misc]
   - [test_x10_robotaxi, misc]
   - [5_zkp-agent-identity, K11]
