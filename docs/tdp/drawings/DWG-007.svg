@@ -44,7 +44,7 @@
 <text x="670" y="141" font-size="9.5" text-anchor="start" fill="#ffb454" font-weight="bold">5 ADMIT ON CHAIN</text>
 <line x1="662" y1="147" x2="807" y2="147" stroke="#ffb454" stroke-width="0.8"/>
 <text x="670" y="161.0" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">ZkVinGate.admit</text>
-<text x="670" y="173.5" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">301,163 gas</text>
+<text x="670" y="173.5" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">301,660 gas</text>
 <text x="670" y="186.0" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">an IDTx: effect gated</text>
 <text x="670" y="198.5" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">on knowledge of opening</text>
 <circle cx="797" cy="220" r="9" stroke="#7cc9ff" fill="#0f2d5c" stroke-width="1.4"/>
@@ -55,7 +55,7 @@
 <line x1="815" y1="147" x2="960" y2="147" stroke="#e3ecf9" stroke-width="0.8"/>
 <text x="823" y="161.0" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">ecrecover-based verifier</text>
 <text x="823" y="173.5" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">28,775 gas (tx)</text>
-<text x="823" y="186.0" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">deploy 211,332</text>
+<text x="823" y="186.0" font-size="8.6" text-anchor="start" fill="#e3ecf9" font-weight="normal">deploy 211,320</text>
 <circle cx="950" cy="220" r="9" stroke="#7cc9ff" fill="#0f2d5c" stroke-width="1.4"/>
 <text x="950" y="223.5" font-size="9.5" text-anchor="middle" fill="#7cc9ff" font-weight="bold">6</text>
 <text x="50" y="252" font-size="10" text-anchor="start" fill="#e3ecf9" font-weight="bold">PRE-REGISTERED EXPECTATIONS AS THEY FELL (Plan 1, written before any run):</text>

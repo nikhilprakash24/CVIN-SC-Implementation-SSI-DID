@@ -109,7 +109,9 @@ OpenZeppelin `ECDSA` and `MessageHashUtils`.
   That matches the did:ethr method syntax with a hex chain id; it was fixed by D10 / Review-02 K-15
   and is tested in `MOBIVIDRegistry.regression.test.js`. The DID document is built off-chain
   by replaying the ERC-1056 events (`2_w3c-ssi-layer/did-resolution/did_resolver.py`, on-chain mode,
-  `cvinResolutionMode: "mobi-vid-registry"`). The resolver also accepts `did:mobi:<salted VIN hash>`
+  `cvinResolutionMode: "mobi-vid-registry"`). The vehicle key is written under
+  `keccak256("did/pub/secp256k1/veriKey/base64")`, which a stock did:ethr resolver drops; the repo resolver maps it
+  when constructed with `decode_cvin_hashed_names=True` (see doc 01, "Resolver-side mapping"). The resolver also accepts `did:mobi:<salted VIN hash>`
   and maps it through `lookupByVINHash`, then `getVehicleDID`. The SSI layer README rejects
   `did:mobi:<VIN>`, with the raw VIN, on privacy grounds.
 

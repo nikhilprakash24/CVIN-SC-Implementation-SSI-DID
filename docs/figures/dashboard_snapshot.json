@@ -48,7 +48,7 @@
     "source": {
       "path": "4_comparison-framework/results/gas_benchmark.json"
     },
-    "measured": "2026-10-24T12:29:04.178Z",
+    "measured": "2026-10-31T03:26:55.992Z",
     "condition": "M1",
     "operations": [
       "deployRegistry",
@@ -70,7 +70,7 @@
         "transferOwnership": 51754
       },
       "ERC-721": {
-        "deployRegistry": 2787276,
+        "deployRegistry": 2787288,
         "createIdentity": 545101,
         "updateAttribute": 119737,
         "updateAttributeVia4337": null,
@@ -292,7 +292,7 @@
           "native": true
         },
         "thirdPartyAttestation": {
-          "gas": 222070,
+          "gas": 222082,
           "native": true
         },
         "fidelity": "5/5"
@@ -604,7 +604,7 @@
     "source": {
       "path": "1_blockchain-identity/results/metrics/latest/analysis.json"
     },
-    "runId": "2026-10-24T12-29-26Z_7a59058",
+    "runId": "2026-10-31T03-29-43Z_291a801",
     "dirty": true,
     "criteria": [
       "Lifetime gas",
@@ -766,8 +766,8 @@
     "source": {
       "path": "sandbox/grand/report/GRAND_REPORT.md"
     },
-    "generated": "2026-10-24T14:01:19Z",
-    "commit": "243c2bb",
+    "generated": "2026-12-03T12:32:37Z",
+    "commit": "997cddd",
     "stages": {
       "smoke": {
         "ok": true,
@@ -779,11 +779,11 @@
       },
       "L1+L2": {
         "ok": true,
-        "result": "{'passing': 563, 'failing': 0}"
+        "result": "{'passing': 564, 'failing': 0}"
       },
       "L3+L4": {
         "ok": true,
-        "result": "{'passed': 376}"
+        "result": "{'passed': 380}"
       },
       "demos": {
         "ok": true,
@@ -1779,7 +1779,7 @@
     "31": {
       "row": 31,
       "status": "V",
-      "claim": "Harness L3/L6: per-op gas flat in population N ≤ 1 000 (≤ 12 gas from tokenId width); ERC-1056 resolution grows linearly in history: 14 → 32 → 112 RPC calls / 87 KB at h = 50, median 153.786 ms (p95 175.9; 10 samples, de…",
+      "claim": "Harness L3/L6: per-op gas flat in population N ≤ 1 000 (≤ 12 gas from tokenId width); ERC-1056 resolution grows linearly in history: 14 → 32 → 112 RPC calls / 87 KB at h = 50, median 113.287 ms (p95 139.429; 10 samples, …",
       "tag": "M1-H"
     },
     "32": {
@@ -1941,7 +1941,7 @@
     "58": {
       "row": 58,
       "status": "V",
-      "claim": "(Layer 5 (ZKP and agent-wrapped identity; Plan 1, Plan 3), was proposed row Z3) ZK-VIN on chain: `ZkVinGate.admit` with on-chain Groth16 verification 301,163 gas; anchor commitment 51,558; `verifyProof` view estimate 256…",
+      "claim": "(Layer 5 (ZKP and agent-wrapped identity; Plan 1, Plan 3), was proposed row Z3) ZK-VIN on chain: `ZkVinGate.admit` with on-chain Groth16 verification 301,660 gas; anchor commitment 51,558; `verifyProof` view estimate 256…",
       "tag": "M1 (Hardhat 2.28.6, solc 0.8.24, optimizer 200 + viaIR, cancun)"
     },
     "59": {
