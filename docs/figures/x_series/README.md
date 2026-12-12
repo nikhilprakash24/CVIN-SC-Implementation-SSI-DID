@@ -41,7 +41,7 @@ Each item complements a sheet in the blueprint set. The blueprint sheets show th
 
 These are observations, not claims.
 
-1. **The wrapper is cheaper than pure ERC-1056 over a life.** XT-02 shows 1,025,381 against 1,050,787, because it uses fewer transactions (20 against 26). Register #35 lists both, but the "ERC-1056 cheapest" phrasing should name the mode.
-2. **CVIN-Combined is the cheapest create on #25 but the fifth-cheapest C1 in the harness** (266,995). The harness C1 anchors a manufacturer-signed VIN claim; #25's create does not. X-03 uses one harness definition throughout so the two are never mixed.
+1. **The wrapper is cheaper than pure ERC-1056 over a life.** XT-02 shows 1,025,469 against 1,050,809, because it uses fewer transactions (20 against 26). Register #35 lists both, but the "ERC-1056 cheapest" phrasing should name the mode.
+2. **CVIN-Combined is the cheapest create on #25 but the fifth-cheapest C1 in the harness** (271,402, #34). The harness C1 anchors a manufacturer-signed VIN claim; #25's create does not. X-03 uses one harness definition throughout so the two are never mixed.
 3. **X-04's score weights all six Lens 2 threats equally.** That is Claude's choice. A different weighting moves the frontier. The figure says so on its face.
 4. **X-05 is host-bound** to the #32 run. On the #37 host no finite k reaches P*(0.5) = 100.

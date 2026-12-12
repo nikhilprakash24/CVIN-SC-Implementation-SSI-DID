@@ -6,8 +6,8 @@
   "row": "#28"
  },
  "attest.exec": {
-  "value": 169295,
-  "shown": "169,295",
+  "value": 198694,
+  "shown": "198,694",
   "source": "docs/MEASUREMENT_CONDITIONS.md",
   "row": "#28"
  },
@@ -18,8 +18,8 @@
   "row": "#28"
  },
  "attest.now": {
-  "value": 192671,
-  "shown": "192,671",
+  "value": "222,058–222,082",
+  "shown": "222,058–222,082",
   "source": "docs/MEASUREMENT_CONDITIONS.md",
   "row": "#28"
  },
@@ -29,111 +29,375 @@
   "source": "docs/BASIC_ID_SET_EXTENSION.md",
   "row": "canon S1"
  },
+ "cav.H.C1.PKI": {
+  "value": 18.970386178560638,
+  "shown": "19.0",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C1.SSI": {
+  "value": 10.233454711853781,
+  "shown": "10.2",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C2.PKI": {
+  "value": 76.36188874583867,
+  "shown": "76.4",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C2.SSI": {
+  "value": 46.74542546059058,
+  "shown": "46.7",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C3.PKI": {
+  "value": 19.854162060207067,
+  "shown": "19.9",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C3.SSI": {
+  "value": 12.704323852690486,
+  "shown": "12.7",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C4.PKI": {
+  "value": 24.89886477807005,
+  "shown": "24.9",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C4.SSI": {
+  "value": 16.01281821775005,
+  "shown": "16.0",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C5.PKI": {
+  "value": 33.054394102794866,
+  "shown": "33.1",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C5.SSI": {
+  "value": 20.3634049094904,
+  "shown": "20.4",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C6.PKI": {
+  "value": 13.228911853710247,
+  "shown": "13.2",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.H.C6.SSI": {
+  "value": 8.529198132033386,
+  "shown": "8.5",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.attacks.refused": {
+  "value": 5438171,
+  "shown": "5,438,171",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#64"
+ },
+ "cav.attacks.rows": {
+  "value": 27,
+  "shown": "27",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#64"
+ },
+ "cav.cross.wait_s": {
+  "value": 1.7049999999999996,
+  "shown": "1.70",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#66"
+ },
+ "cav.ev.main_s": {
+  "value": 60.1,
+  "shown": "60.1",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#66"
+ },
+ "cav.ev.saving_s": {
+  "value": 34.9,
+  "shown": "34.9",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#66"
+ },
+ "cav.exposure.k30": {
+  "value": 24,
+  "shown": "24",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#65"
+ },
+ "cav.h10.pki": {
+  "value": 1.054563361547745,
+  "shown": "1.055",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#67"
+ },
+ "cav.h10.ssi": {
+  "value": 1.0652884292640017,
+  "shown": "1.065",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#67"
+ },
+ "cav.h2.passed": {
+  "value": "11 of 12",
+  "shown": "11 of 12",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.h6.role.runs": {
+  "value": 8,
+  "shown": "8",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#65"
+ },
+ "cav.h6b.late": {
+  "value": 22,
+  "shown": "22",
+  "source": "cv2x-testbed/cav/results_h6/h6_retest.json",
+  "row": "#68"
+ },
+ "cav.h6b.trusting.role": {
+  "value": 157,
+  "shown": "157",
+  "source": "cv2x-testbed/cav/results_h6/h6_retest.json",
+  "row": "#68"
+ },
+ "cav.h9.ratio": {
+  "value": 0.9363472438548437,
+  "shown": "0.936",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#67"
+ },
+ "cav.intruder.grants": {
+  "value": 55.0,
+  "shown": "55",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#66"
+ },
+ "cav.ratio.C1": {
+  "value": 1.8421295601682681,
+  "shown": "1.84",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C2": {
+  "value": 1.6273732155942198,
+  "shown": "1.63",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C3": {
+  "value": 1.5947701614476553,
+  "shown": "1.59",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C4": {
+  "value": 1.55296657859702,
+  "shown": "1.55",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C5": {
+  "value": 1.6397704743087271,
+  "shown": "1.64",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.ratio.C6": {
+  "value": 1.5647970107716218,
+  "shown": "1.56",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.share.max": {
+  "value": 7.289553399726853,
+  "shown": "7.3%",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63"
+ },
+ "cav.verdict.H-1": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-10": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-2": {
+  "value": "FAIL",
+  "shown": "FAIL",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-3": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-4": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-5": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-6": {
+  "value": "FAIL",
+  "shown": "FAIL",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-6b": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results_h6/h6_retest.json",
+  "row": "#68"
+ },
+ "cav.verdict.H-7": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-8": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
+ "cav.verdict.H-9": {
+  "value": "PASS",
+  "shown": "PASS",
+  "source": "cv2x-testbed/cav/results/verdicts.json",
+  "row": "#63–#67"
+ },
  "fk.1.P0.25": {
-  "value": 2,
-  "shown": "2",
+  "value": 1,
+  "shown": "1",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.1.P0.5": {
-  "value": 4,
-  "shown": "4",
+  "value": 3,
+  "shown": "3",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.1.P1.0": {
-  "value": 8,
-  "shown": "8",
+  "value": 6,
+  "shown": "6",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.1.mean": {
-  "value": 11.755668796,
-  "shown": "11.76",
+  "value": 14.67277144,
+  "shown": "14.67",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.1.median": {
-  "value": 10.945720999999999,
-  "shown": "10.946",
+  "value": 14.284264499999999,
+  "shown": "14.284",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.1.p95": {
-  "value": 16.15257405,
-  "shown": "16.153",
+  "value": 17.088557899999998,
+  "shown": "17.089",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.25.P0.25": {
-  "value": 29,
-  "shown": "29",
+  "value": 26,
+  "shown": "26",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.25.P0.5": {
-  "value": 58,
-  "shown": "58",
+  "value": 52,
+  "shown": "52",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.25.P1.0": {
-  "value": 117,
-  "shown": "117",
+  "value": 105,
+  "shown": "105",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.25.mean": {
-  "value": 0.8495246240000001,
-  "shown": "0.85",
+  "value": 0.943616888,
+  "shown": "0.94",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.25.median": {
-  "value": 0.42482949999999997,
-  "shown": "0.425",
+  "value": 0.3709615,
+  "shown": "0.371",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.25.p95": {
-  "value": 0.7644553999999993,
-  "shown": "0.764",
+  "value": 0.6735618499999999,
+  "shown": "0.674",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.5.P0.25": {
-  "value": 10,
-  "shown": "10",
+  "value": 7,
+  "shown": "7",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.5.P0.5": {
-  "value": 21,
-  "shown": "21",
+  "value": 15,
+  "shown": "15",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.5.P1.0": {
-  "value": 42,
-  "shown": "42",
+  "value": 31,
+  "shown": "31",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.5.mean": {
-  "value": 2.37905616,
-  "shown": "2.38",
+  "value": 3.1516160959999997,
+  "shown": "3.15",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.5.median": {
-  "value": 0.45567100000000005,
-  "shown": "0.456",
+  "value": 0.397207,
+  "shown": "0.397",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.5.p95": {
-  "value": 10.4792277,
-  "shown": "10.479",
+  "value": 15.2016891,
+  "shown": "15.202",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
@@ -144,68 +408,68 @@
   "row": "#32"
  },
  "fk.inf.P0.25": {
-  "value": 55,
-  "shown": "55",
+  "value": 70,
+  "shown": "70",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.inf.P0.5": {
-  "value": 110,
-  "shown": "110",
+  "value": 140,
+  "shown": "140",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.inf.P1.0": {
-  "value": 220,
-  "shown": "220",
+  "value": 280,
+  "shown": "280",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.inf.mean": {
-  "value": 0.4532316,
-  "shown": "0.453",
+  "value": 0.356547396,
+  "shown": "0.357",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.inf.median": {
-  "value": 0.4279885,
-  "shown": "0.428",
+  "value": 0.345962,
+  "shown": "0.346",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.inf.p95": {
-  "value": 0.6311948999999992,
-  "shown": "0.631",
+  "value": 0.41524244999999993,
+  "shown": "0.415",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.knee": {
-  "value": 146.05628962040782,
-  "shown": "146",
+  "value": 90.48613004583284,
+  "shown": "90",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.knee.stale_s": {
-  "value": 14.5,
-  "shown": "14.5 s",
+  "value": 8.9,
+  "shown": "8.9 s",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.t_chain": {
-  "value": 10.5177325,
-  "shown": "10.52",
+  "value": 13.938302499999999,
+  "shown": "13.94",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.t_chain1": {
-  "value": 10.5177325,
-  "shown": "10.5",
+  "value": 13.938302499999999,
+  "shown": "13.9",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
  "fk.t_local": {
-  "value": 0.4279885,
-  "shown": "0.428",
+  "value": 0.345962,
+  "shown": "0.346",
   "source": "cv2x-testbed/results/freshness_k.json",
   "row": "#32"
  },
@@ -216,8 +480,8 @@
   "row": "#25"
  },
  "gas.CVIN-Combined.addDelegateOrClaim": {
-  "value": 287570,
-  "shown": "287,570",
+  "value": 291977,
+  "shown": "291,977",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
@@ -228,14 +492,14 @@
   "row": "#25"
  },
  "gas.CVIN-Combined.deployRegistry": {
-  "value": 1490166,
-  "shown": "1,490,166",
+  "value": 1531487,
+  "shown": "1,531,487",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.CVIN-Combined.revoke": {
-  "value": 69721,
-  "shown": "69,721",
+  "value": 73248,
+  "shown": "73,248",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
@@ -288,38 +552,38 @@
   "row": "#25"
  },
  "gas.ERC-1155.addDelegateOrClaim": {
-  "value": 57147,
-  "shown": "57,147",
+  "value": 80131,
+  "shown": "80,131",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ERC-1155.createIdentity": {
-  "value": 103913,
-  "shown": "103,913",
+  "value": 107729,
+  "shown": "107,729",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ERC-1155.deployRegistry": {
-  "value": 2304865,
-  "shown": "2,304,865",
+  "value": 2871435,
+  "shown": "2,871,435",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ERC-1155.revoke": {
-  "value": 30625,
-  "shown": "30,625",
+  "value": 33049,
+  "shown": "33,049",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ERC-1155.transferOwnership": {
-  "value": 83947,
-  "shown": "83,947",
+  "value": 86298,
+  "shown": "86,298",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ERC-1155.updateAttribute": {
-  "value": 49130,
-  "shown": "49,130",
+  "value": 51199,
+  "shown": "51,199",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
@@ -372,14 +636,14 @@
   "row": "#25"
  },
  "gas.ERC-721.createIdentity": {
-  "value": 542378,
-  "shown": "542,378",
+  "value": 545101,
+  "shown": "545,101",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ERC-721.deployRegistry": {
-  "value": 2721476,
-  "shown": "2,721,476",
+  "value": 2787288,
+  "shown": "2,787,288",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
@@ -450,14 +714,14 @@
   "row": "#25"
  },
  "gas.ERC-735.addDelegateOrClaim": {
-  "value": 292730,
-  "shown": "292,730",
+  "value": 298358,
+  "shown": "298,358",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ERC-735.createIdentity": {
-  "value": 1535776,
-  "shown": "1,535,776",
+  "value": 1757893,
+  "shown": "1,757,893",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
@@ -468,97 +732,97 @@
   "row": "#25"
  },
  "gas.ERC-735.transferOwnership": {
-  "value": 28746,
-  "shown": "28,746",
+  "value": 28812,
+  "shown": "28,812",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ERC-735.updateAttribute": {
-  "value": 77713,
-  "shown": "77,713",
+  "value": 83341,
+  "shown": "83,341",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.LSP8.createIdentity": {
-  "value": 149615,
-  "shown": "149,615",
+  "value": 152644,
+  "shown": "152,644",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.LSP8.deployRegistry": {
-  "value": 1614592,
-  "shown": "1,614,592",
+  "value": 1670271,
+  "shown": "1,670,271",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.LSP8.revoke": {
-  "value": 42141,
-  "shown": "42,141",
+  "value": 42116,
+  "shown": "42,116",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.LSP8.transferOwnership": {
-  "value": 80600,
-  "shown": "80,600",
+  "value": 80568,
+  "shown": "80,568",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.LSP8.updateAttribute": {
-  "value": 55114,
-  "shown": "55,114",
+  "value": 55133,
+  "shown": "55,133",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.MOBI-VID-V2.addDelegateOrClaim": {
-  "value": 35277,
-  "shown": "35,277",
+  "value": 57667,
+  "shown": "57,667",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.MOBI-VID-V2.createIdentity": {
-  "value": 299143,
-  "shown": "299,143",
+  "value": 299165,
+  "shown": "299,165",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.MOBI-VID-V2.deployRegistry": {
-  "value": 4058713,
-  "shown": "4,058,713",
+  "value": 4370866,
+  "shown": "4,370,866",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.MOBI-VID-V2.revoke": {
-  "value": 75052,
-  "shown": "75,052",
+  "value": 75404,
+  "shown": "75,404",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.MOBI-VID-V2.transferOwnership": {
-  "value": 200023,
-  "shown": "200,023",
+  "value": 200155,
+  "shown": "200,155",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.MOBI-VID-V2.updateAttribute": {
-  "value": 307166,
-  "shown": "307,166",
+  "value": 307254,
+  "shown": "307,254",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.create.spread": {
-  "value": 32.18967366324498,
-  "shown": "32.2×",
+  "value": 33.6657920943772,
+  "shown": "33.7×",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ratio.721_over_1056": {
-  "value": 10.31254515724227,
+  "value": 10.364319123854433,
   "shown": "≈10×",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
  "gas.ratio.vinbound": {
-  "value": 6.9475073013270485,
+  "value": 6.982387149664395,
   "shown": "≈7×",
   "source": "docs/MEASUREMENT_CONDITIONS.md",
   "row": "#6"
@@ -569,21 +833,15 @@
   "source": "docs/MEASUREMENT_CONDITIONS.md",
   "row": "#6"
  },
- "http.factor": {
-  "value": "2–2.5",
-  "shown": "2–2.5",
-  "source": "docs/MEASUREMENT_CONDITIONS.md",
-  "row": "#39"
- },
  "http.r3.erc1056.h50": {
-  "value": 202.881,
-  "shown": "203",
+  "value": 152.726,
+  "shown": "153",
   "source": "1_blockchain-identity/results/metrics-rpc/latest/scale.json",
   "row": "#39"
  },
  "life.cvin.gas": {
-  "value": 2533978,
-  "shown": "2,533,978",
+  "value": 2559537,
+  "shown": "2,559,537",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
@@ -594,8 +852,8 @@
   "row": "#35"
  },
  "life.erc1056.gas": {
-  "value": 1050787,
-  "shown": "1,050,787",
+  "value": 1050809,
+  "shown": "1,050,809",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
@@ -606,8 +864,8 @@
   "row": "#35"
  },
  "life.erc1056w.gas": {
-  "value": 1025381,
-  "shown": "1,025,381",
+  "value": 1025469,
+  "shown": "1,025,469",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
@@ -618,14 +876,14 @@
   "row": "#35"
  },
  "life.erc1155.gas": {
-  "value": 1150981,
-  "shown": "1,150,981",
+  "value": 1261575,
+  "shown": "1,261,575",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
  "life.erc1155.newslots": {
-  "value": 18,
-  "shown": "18",
+  "value": 21,
+  "shown": "21",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
@@ -642,8 +900,8 @@
   "row": "#35"
  },
  "life.erc721.gas": {
-  "value": 2701239,
-  "shown": "2,701,239",
+  "value": 2706685,
+  "shown": "2,706,685",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
@@ -678,20 +936,20 @@
   "row": "#35"
  },
  "life.erc735.gas": {
-  "value": 5369010,
-  "shown": "5,369,010",
+  "value": 5797561,
+  "shown": "5,797,561",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
  "life.erc735.newslots": {
-  "value": 145,
-  "shown": "145",
+  "value": 149,
+  "shown": "149",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
  "life.lsp8.gas": {
-  "value": 1505258,
-  "shown": "1,505,258",
+  "value": 1508413,
+  "shown": "1,508,413",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#35"
  },
@@ -702,13 +960,13 @@
   "row": "#35"
  },
  "life.ratio.721": {
-  "value": 2.570681784224586,
-  "shown": "2.57×",
+  "value": 2.5758106373280016,
+  "shown": "2.58×",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#30"
  },
  "life.ratio.725": {
-  "value": 3.0026094727095023,
+  "value": 3.0025466093267186,
   "shown": "3.00×",
   "source": "1_blockchain-identity/results/metrics/latest/lifecycle.json",
   "row": "#30"
@@ -720,56 +978,56 @@
   "row": "—"
  },
  "parity.mobi.birth.gas": {
-  "value": 398298,
-  "shown": "398,298",
+  "value": 398285,
+  "shown": "398,285",
   "source": "cv2x-testbed/results/lifecycle_parity.json",
   "row": "#33"
  },
  "parity.mobi.birth.median": {
-  "value": 17.689009,
-  "shown": "17.69",
+  "value": 33.051332,
+  "shown": "33.05",
   "source": "cv2x-testbed/results/lifecycle_parity.json",
   "row": "#33"
  },
  "pki.P0.25": {
-  "value": 98,
-  "shown": "98",
+  "value": 110,
+  "shown": "110",
   "source": "cv2x-testbed/results/pki_vs_erc1056.json",
   "row": "#21"
  },
  "pki.P0.5": {
-  "value": 197,
-  "shown": "197",
+  "value": 221,
+  "shown": "221",
   "source": "cv2x-testbed/results/pki_vs_erc1056.json",
   "row": "#21"
  },
  "pki.P1.0": {
-  "value": 395,
-  "shown": "395",
+  "value": 443,
+  "shown": "443",
   "source": "cv2x-testbed/results/pki_vs_erc1056.json",
   "row": "#21"
  },
  "pki.verify.median": {
-  "value": 0.25293699999999997,
-  "shown": "0.253",
+  "value": 0.225507,
+  "shown": "0.226",
   "source": "cv2x-testbed/results/pki_vs_erc1056.json",
   "row": "#21"
  },
  "pki.verify.p95": {
-  "value": 0.32867004999999994,
-  "shown": "0.329",
+  "value": 0.29421955,
+  "shown": "0.294",
   "source": "cv2x-testbed/results/pki_vs_erc1056.json",
   "row": "#21"
  },
  "probe.t_chain": {
-  "value": 2.7579040000000004,
-  "shown": "2.76",
+  "value": 3.2218139999999997,
+  "shown": "3.22",
   "source": "cv2x-testbed/results/freshness_k_probe.json",
   "row": "#37"
  },
  "probe.t_local": {
-  "value": 0.5398655,
-  "shown": "0.54",
+  "value": 0.3956765,
+  "shown": "0.40",
   "source": "cv2x-testbed/results/freshness_k_probe.json",
   "row": "#37"
  },
@@ -848,9 +1106,9 @@
  "span.contract": {
   "value": [
    519384,
-   1680816
+   1757893
   ],
-  "shown": "519k–1.68M",
+  "shown": "519k–1.76M",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
@@ -865,10 +1123,10 @@
  },
  "span.shared": {
   "value": [
-   103913,
-   542378
+   107729,
+   545101
   ],
-  "shown": "104k–542k",
+  "shown": "108k–545k",
   "source": "4_comparison-framework/results/gas_benchmark.json",
   "row": "#25"
  },
@@ -885,44 +1143,44 @@
   "row": "#32"
  },
  "tests.hardhat": {
-  "value": 369,
-  "shown": "369",
-  "source": "README.md",
-  "row": "status"
+  "value": 564,
+  "shown": "564",
+  "source": "sandbox/grand/report/GRAND_REPORT.md",
+  "row": "grand run"
  },
  "tests.python": {
-  "value": 358,
-  "shown": "358",
-  "source": "README.md",
-  "row": "status"
+  "value": 380,
+  "shown": "380",
+  "source": "sandbox/grand/report/GRAND_REPORT.md",
+  "row": "grand run"
  },
  "tests.total": {
-  "value": 739,
-  "shown": "739",
-  "source": "README.md",
-  "row": "status"
+  "value": 944,
+  "shown": "944",
+  "source": "sandbox/grand/report/GRAND_REPORT.md",
+  "row": "grand run (Hardhat + Python)"
  },
  "v2v.attacks_per_run": {
-  "value": 5,
-  "shown": "5",
+  "value": 7,
+  "shown": "7",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.failures": {
-  "value": 150,
-  "shown": "150",
+  "value": 210,
+  "shown": "210",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.margin": {
-  "value": 654.4502617801047,
-  "shown": "≈650×",
+  "value": 702.9876977152901,
+  "shown": "≈700×",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.pki.warm": {
-  "value": 0.0939,
-  "shown": "0.094",
+  "value": 0.0904,
+  "shown": "0.090",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
@@ -933,44 +1191,44 @@
   "row": "#27"
  },
  "v2v.ssi.P0.25": {
-  "value": 163,
-  "shown": "163",
+  "value": 175,
+  "shown": "175",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.ssi.P0.5": {
-  "value": 327,
-  "shown": "327",
+  "value": 351,
+  "shown": "351",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.ssi.P1.0": {
-  "value": 654,
-  "shown": "654",
+  "value": 702,
+  "shown": "702",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.ssi.cold": {
-  "value": 0.3991,
-  "shown": "0.399",
+  "value": 0.3627,
+  "shown": "0.363",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.ssi.warm": {
-  "value": 0.1528,
-  "shown": "0.153",
+  "value": 0.14225,
+  "shown": "0.142",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.ssi.warm.hi": {
-  "value": 0.1538,
-  "shown": "0.154",
+  "value": 0.14275,
+  "shown": "0.143",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
  "v2v.ssi.warm.lo": {
-  "value": 0.1513,
-  "shown": "0.151",
+  "value": 0.14065,
+  "shown": "0.141",
   "source": "cv2x-testbed/sumo/results/v2v_latency_stats.json",
   "row": "#27"
  },
@@ -999,10 +1257,10 @@
   "row": "#4"
  },
  "w3c.floor": {
-  "value": 93.0,
-  "shown": "93.0%",
-  "source": "README.md",
-  "row": "status"
+  "value": 94.0,
+  "shown": "94.0%",
+  "source": ".github/workflows/w3c-compliance.yml",
+  "row": "#4 (the gate itself; report 40)"
  },
  "w3c.partial": {
   "value": 1,

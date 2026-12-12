@@ -1,5 +1,8 @@
 # The Basic Digital-ID Set and Its Extension
 
+> *Lineage merge note (2026-10-21, PR #3): register rows from the clone lineage were renumbered on the merged trunk (#40 is #53 and #41 is #54).*
+
+
 **Author:** Nikhil Prakash (MASc, UBC ECE) — nikhil.prakash1995@gmail.com
 **Date:** 2026-10-15
 **Purpose:** state precisely how the measurement catalogue of this repository (`docs/CVIN-DATA-COLLECTION-FRAMEWORK.md`, 18 operations × 10 substrates) **extends** the programme's *basic digital-ID set* — the canonical sandbox's `IMinimalSSI` F1–F12 — and propose the reconciliation the onboarding stream left open (`TEST_ONBOARDING.md`: "this repo's suite + W3C checker vs. the canonical 12-test IMinimalSSI compliance regime are not yet mapped").
@@ -51,24 +54,29 @@ Every basic-set function except `execute` and `createPresentation` therefore has
 
 `npm run metrics:analyze` now emits **A6 — basic-set coverage**: for each substrate, how many Set-A-mapped and Set-B-mapped catalogue operations it supports natively. Reading from `results/metrics/latest/tables/analysis_basic_set.*` (run `0eef6af`):
 
-| | Set A ops | Set B ops | Admitted (strict: every mapped op present) |
-|---|---|---|---|
-| ERC-1056 (pure), ERC-725, ERC-4337, CVIN-Combined | 11/11 | 4/4 | **yes** |
-| ERC-1056 wrapper, ERC-721 | 10/11 (no D2) | 4/4 | no — only attribute revocation missing (**[B1]**: is D2 a Set A function?) |
-| ERC-1155, ERC-725xy | 8/11 (no U2/R4/D1) | 4/4 | no — no delegate primitive |
-| ERC-735, LSP8 | 8/11 (no U2/R4/D1) | 3/4 (no V1) | no — no delegates, no issuer-key anchor |
+With all twelve functions mapped (X1 `execute` in Set A, P1 `createPresentation` in Set B; run `9bdf451`):
 
-The delegate gap in the ERC-725 family is exactly what the canon's expectation column predicted ("claims absent", "Set A native at interface level"), and what the 12-test regime would report as *not admitted* unless a pattern supplies it. Every non-admitted substrate remains measured here, with the gap carried as a finding rather than an exclusion.
+| | Set A ops (12) | Set B ops (5) | **Natively** admitted (every mapped op is a native primitive) |
+|---|---|---|---|
+| ERC-4337 | 12/12 | 5/5 | **yes** — the only substrate whose identity can also *act* (`execute`) |
+| ERC-1056 (pure), ERC-725, CVIN-Combined | 11/12 (no X1) | 5/5 | no — registries cannot act; everything else native |
+| ERC-1056 wrapper, ERC-721 | 10/12 (no D2, X1) | 5/5 · 4/5 (ERC-721: no P1) | no |
+| ERC-725xy | 9/12 (no U2/R4/D1) | 5/5 | no — has `execute` but no delegates |
+| ERC-1155 | 8/12 | 4/5 (no P1) | no — soulbound: holder cannot present |
+| ERC-735 | 8/12 | 4/5 (no V1) | no |
+| LSP8 | 8/12 | 3/5 (no V1, P1) | no |
+
+Two readings. First, the canon admitted **O1_ERC1056 12/12**, while this table admits only ERC-4337 natively: the difference is that the canon's SP-1 is "ERC-1056 anchor **+ credential-anchor pattern**" — functions a bare registry lacks (`execute`, `createPresentation`) are realised by a pattern layered on it. A6 therefore answers a stricter question (*native* primitives) than canon admission (*pattern-realised* compliance); which of the two the thesis should use for "admitted" is the architect ruling the reconciliation needs (**[B1]**, §3). Second, the delegate gap across the ERC-725 family is exactly what the canon's expectation column predicted ("claims absent", "Set A native at interface level"). Every non-admitted substrate remains measured here, with each gap carried as a finding rather than an exclusion.
 
 ## 3. Reconciling the two compliance regimes (the open architect item)
 
 | | Canon (stream B) | This repository (stream C) |
 |---|---|---|
-| Instrument | 12-test `IMinimalSSI` suite, one parameter (`IMPL`) | adapter **conformance gate** (`test/benchmarks/adapters.conformance.test.js`, 87 passing / 23 declared-n/a across 10 adapters) + contract suites (351) + Python W3C checker (94.3 %) + external W3C DID test suite (336/441) |
+| Instrument | 12-test `IMinimalSSI` suite, one parameter (`IMPL`) | adapter **conformance gate** (`test/benchmarks/adapters.conformance.test.js`, 87 passing / 23 declared-n/a across 10 adapters) + contract suites (351) + Python W3C checker (94.3 %) + external W3C DID test suite (335/336, register #24) |
 | Verdict type | binary admission | per-op `supported` flag, then measured cost |
 | Scope | O1_ERC1056 only (O2–O8 empty) | ten substrates |
 
-**Proposal.** Treat the 12-test suite as the *admission layer* and the conformance gate as its *extension*: (a) each of the twelve canon tests maps to one or more gate tests via §2.1 (the gate already asserts post-state for C1/C2, R2, U2/R4/D1, U3/R3, D2, U5, V1/V3/V5/V6, U1/U4, D3 per substrate); (b) a substrate with any `n/a` on a Set-A or Set-B-mapped **core** op is *not admitted* in the canon's sense but **is still measured** here, with the `n/a` reported as a finding (the thesis compares cost only among admitted substrates on the full-coverage subset, as `ANALYSIS.md` A4 already does); (c) the two canon functions the catalogue lacks (§4) are added as catalogue ops before the mapping is called complete; (d) the canon's O1 S1 gas (createDID 178,935 at solc 0.8.24/paris, `cvin-sandbox` operation definition) and the harness's C1 (76,808, cancun, `createVehicleDID`) are **different operation definitions on different EVM targets** and are listed in `MEASUREMENT_CONDITIONS.md` §5.D as non-comparable until one is re-run under the other's definition.
+**Proposal.** Treat the 12-test suite as the *admission layer* and the conformance gate as its *extension*: (a) each of the twelve canon tests maps to one or more gate tests via §2.1 (the gate already asserts post-state for C1/C2, R2, U2/R4/D1, U3/R3, D2, U5, V1/V3/V5/V6, U1/U4, D3 per substrate); (b) a substrate with any `n/a` on a Set-A or Set-B-mapped **core** op is *not admitted* in the canon's sense but **is still measured** here, with the `n/a` reported as a finding (the thesis compares cost only among admitted substrates on the full-coverage subset, as `ANALYSIS.md` A4 already does); (c) the two canon functions the catalogue lacks (§4) are added as catalogue ops before the mapping is called complete; (d) the canon's O1 S1 gas (createDID 178,935 at solc 0.8.24/paris, `cvin-sandbox` operation definition) and the harness's C1 (76,808 on the clone lineage's pre-merge contracts, superseded on the merged trunk by 76,830 (#34); cancun, `createVehicleDID`) are **different operation definitions on different EVM targets** and are listed in `MEASUREMENT_CONDITIONS.md` §5.D as non-comparable until one is re-run under the other's definition.
 
 This keeps the canon's gate semantics intact (admission = all twelve), makes the harness the measured extension of it, and gives the architect a concrete mapping to rule on.
 
@@ -79,11 +87,11 @@ This keeps the canon's gate semantics intact (admission = all twelve), makes the
 | presentation | F8 `createPresentation` | the canon's structural finding (no ERC provides it natively); the harness measures V-ops only up to status | `P1_create_presentation` — anchor a presentation nonce/hash with replay protection (the canon's O1 pattern, 62,441 gas there), realised per substrate like V3 |
 | agent proxy | Set A `execute` | ERC-725X and ERC-4337 accounts can *act*; the other substrates cannot; today only U5 touches it | `X1_execute_call` — the identity performs one external call (n/a on registries without an executor) |
 
-**Implemented 2026-10-15** as `P1_create_presentation` and `X1_execute_call` (framework §2.2c): P1 is holder-written on ERC-1056 (both modes), CVIN-Combined, ERC-735, ERC-725, ERC-725xy and ERC-4337 and n/a where the holder has no write path (ERC-721, ERC-1155, LSP8); X1 exists only where the identity is an account with an executor (ERC-725xy, ERC-4337) — ERC-725 basic's `execute` is a stub, and no registry substrate can act. The conformance gate asserts the anchor appears in R3 and that the call target sees the account as `msg.sender`. Both ops enter the L1 tables and A6 in the run of record that follows the change to the measured tree (register #41).
+**Implemented 2026-10-15** as `P1_create_presentation` and `X1_execute_call` (framework §2.2c): P1 is holder-written on ERC-1056 (both modes), CVIN-Combined, ERC-735, ERC-725, ERC-725xy and ERC-4337 and n/a where the holder has no write path (ERC-721, ERC-1155, LSP8); X1 exists only where the identity is an account with an executor (ERC-725xy, ERC-4337) — ERC-725 basic's `execute` is a stub, and no registry substrate can act. The conformance gate asserts the anchor appears in R3 and that the call target sees the account as `msg.sender`. Both ops enter the L1 tables and A6 in the run of record that follows the change to the measured tree (register #54).
 
 ## 5. Status
 
 - Mapping: **this document** (Set-level exact; F-numbers **[B1]** pending the canon archive).
 - Coverage table: `analysis_basic_set` (A6) generated from the run of record, now over all twelve basic-set functions (X1 in Set A, P1 in Set B).
-- Reconciliation: proposal in §3 for the architect; register row #40.
-- Catalogue gaps: §4 **closed** — P1 and X1 implemented and gated; measured in the run of record (register #41).
+- Reconciliation: proposal in §3 for the architect; register row #53.
+- Catalogue gaps: §4 **closed** — P1 and X1 implemented and gated; measured in the run of record (register #54).

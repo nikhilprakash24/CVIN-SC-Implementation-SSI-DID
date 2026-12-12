@@ -1,0 +1,7 @@
+<nodes>
+    <node id="w" x="0" y="0" type="priority"/>
+    <node id="m" x="800" y="0" type="priority"/>
+    <node id="a" x="1100" y="0" type="priority"/>
+    <node id="e" x="2200" y="0" type="priority"/>
+    <node id="r" x="520" y="-70" type="priority"/>
+</nodes>
