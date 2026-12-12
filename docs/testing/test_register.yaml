@@ -7,23 +7,23 @@ counts:
   L2:A:N/A: 11
   L2u:A:asserted: 74
   L2u:D:asserted: 2
-  L2u:F:asserted: 157
-  L2u:G:asserted: 49
+  L2u:F:asserted: 160
+  L2u:G:asserted: 50
   L2u:L:asserted: 2
-  L2u:N:asserted: 194
+  L2u:N:asserted: 196
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
   SSI:F:pass: 355
   SSI:F:skipped: 58
   demo:F:pass: 92
-  py:A:asserted: 52
+  py:A:asserted: 56
   py:D:asserted: 22
-  py:F:asserted: 157
+  py:F:asserted: 161
   py:G:asserted: 4
   py:I:asserted: 17
   py:L:asserted: 2
-  py:N:asserted: 85
+  py:N:asserted: 92
   py:S:asserted: 2
   py:W:asserted: 1
 tests:
@@ -15818,6 +15818,246 @@ tests:
   title: voucher for another channel is rejected
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op file:test_x6_plug_and_charge
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-K12-A-bc91f39c
+  layer: py
+  sut: scenario-x7
+  op: K12
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:145
+  title: expired timestamp freeze attack rejected on chain time
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:freshness|refresh|probe|staleness|chain.?time|clock
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-K5-A-88874427
+  layer: py
+  sut: scenario-x7
+  op: K5
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:238
+  title: evidence vp replayed to another verifier or twice rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-K5-F-c02e4435
+  layer: py
+  sut: scenario-x7
+  op: K5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:91
+  title: 'evidence size is constant plus log n per sample — Off-chain: proof elements are ceil(log2 N); the VP''s fixed part does not depend on N.'
+  mapped_by: class default; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-K5-F-c9924bbb
+  layer: py
+  sut: scenario-x7
+  op: K5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:76
+  title: r156 evidence vp verifies and fleet root is anchored once
+  mapped_by: class default; op title:(?<!re)presentation|\bVP\b|challenge|domain
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-U1-F-eead7112
+  layer: py
+  sut: scenario-x7
+  op: U1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:280
+  title: root rotation requires old and new thresholds
+  mapped_by: class default; op title:changeOwner|change owner|rotate|rotation|transferOwnership|new owner
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V1-N-5cb280b0
+  layer: py
+  sut: scenario-x7
+  op: V1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:197
+  title: recall vc from untrusted issuer and vin outside recall rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-A-53526447
+  layer: py
+  sut: scenario-x7
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:115
+  title: rollback release counter and replayed old metadata rejected
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x7_recall_ota
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-A-9727e952
+  layer: py
+  sut: scenario-x7
+  op: V3
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:158
+  title: one compromised targets key below threshold rejected — The attacker holds ONE of three targets keys (threshold 2) plus both online keys.
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:test_x7_recall_ota
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-F-2c64edee
+  layer: L2u
+  sut: scenario-x7
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/FirmwareAnchor.test.js:51
+  title: 'rollback guard: the Targets version must strictly increase per (publisher, hardwareId)'
+  mapped_by: class default; op describe:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-F-2d82e978
+  layer: py
+  sut: scenario-x7
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:60
+  title: honest install records mobi modification with firmware hash
+  mapped_by: class default; op file:test_x7_recall_ota
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-F-eaabb543
+  layer: L2u
+  sut: scenario-x7
+  op: V3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/FirmwareAnchor.test.js:21
+  title: anchors a release and reports it anchored only for the exact hashes and version
+  mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-G-01298313
+  layer: L2u
+  sut: scenario-x7
+  op: V3
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/FirmwareAnchor.test.js:74
+  title: 'prints anchoring gas per release (proposed register #91)'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-N-119143a9
+  layer: L2u
+  sut: scenario-x7
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/FirmwareAnchor.test.js:41
+  title: rejects zero hashes, version 0 and a second anchor for the same release id
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-N-25c09317
+  layer: py
+  sut: scenario-x7
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:129
+  title: mix and match metadata rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x7_recall_ota
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-N-430543ff
+  layer: py
+  sut: scenario-x7
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:311
+  title: director duplicate ecu and repo mismatch rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x7_recall_ota
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-N-4ce105b1
+  layer: py
+  sut: scenario-x7
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:216
+  title: install record not in anchored fleet tree rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-N-b5be3343
+  layer: py
+  sut: scenario-x7
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:332
+  title: 'release counter rollback rejected with fresh metadata — Both repositories freshly sign an OLDER image (higher metadata versions): the release counter catches it.'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x7_recall_ota
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-N-c7b639fb
+  layer: py
+  sut: scenario-x7
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:186
+  title: image hash and length mismatch rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:test_x7_recall_ota
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V3-N-e81ebb68
+  layer: L2u
+  sut: scenario-x7
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/FirmwareAnchor.test.js:35
+  title: rejects a non-publisher and a non-governor setPublisher
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op describe:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V5-F-aa3aae07
+  layer: L2u
+  sut: scenario-x7
+  op: V5
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/FirmwareAnchor.test.js:64
+  title: 'revocation: only the release''s publisher; a revoked release is no longer anchored'
+  mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x7-V5-N-6dbd51b4
+  layer: py
+  sut: scenario-x7
+  op: V5
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_x7_recall_ota.py:256
+  title: unanchored and revoked release rejected
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x8-K1-N-20fe63a1
   layer: py
