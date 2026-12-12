@@ -73,7 +73,7 @@ addition; each is status V in the spoke register. If the hub admits them, each n
 
 V2V 0.153 / 0.399 / 0.094 / 150 attacks (now 0.142 / 0.363 / 0.090 / 210, #27); P* 609 and 0.164 ms/neighbour (now 641
 and 0.156, #26); I1 1.226 (now 1.197, #44); "ERC-4337 second-highest" (third); "all five hypotheses supported" (H1 update
-and H5 second half not supported); 32.2× and 46,862 (now 33.7× and 46,830, #25); 93.2 % (now 94.3 %, #4).
+and H5 second half not supported); superseded values 32.2× and 46,862 (now 33.7× and 46,830, #25); 93.2 % (now 94.3 %, #4).
 
 ## 6. What would change where, if the rulings above are taken as proposed
 

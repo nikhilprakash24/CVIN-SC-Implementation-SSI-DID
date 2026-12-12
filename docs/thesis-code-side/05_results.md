@@ -268,7 +268,7 @@ the WM-2 C2 hardening added the owner-or-delegate check and one attestation per 
 tests show a valid attestation succeeds and forged, wrong-key and replayed ones revert. Cost: 121,110 gas unverified
 (July build) → 192,718 with recovery → **198,694 execution gas** after C2 (`receipt.gasUsed` 222,058–222,082 with
 calldata zero bytes). The matrix's replay cell for the profile moved from partial to defended. A second found-and-fixed item, `mintVehicle` re-entrancy on ERC-721 (PR #24, re-run of record `e3a8014`), moved the
-ERC-721 deployment from 2,787,276 to 2,787,288 and no other cell.
+ERC-721 deployment 2,787,276 → 2,787,288 and no other cell.
 
 ### 5.6.4 The pseudonym pool (#38)
 

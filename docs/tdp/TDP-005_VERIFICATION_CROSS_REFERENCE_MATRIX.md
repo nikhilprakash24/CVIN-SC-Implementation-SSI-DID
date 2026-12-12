@@ -9,11 +9,11 @@
 
 | Status | Count | Meaning |
 |---|---|---|
-| VERIFIED | 43 | every evidence row V; files and CI present; threshold met; nothing pending |
+| VERIFIED | 53 | every evidence row V; files and CI present; threshold met; nothing pending |
 | PARTIAL | 1 | some evidence V; at least one row non-V, a threshold unmet, an item missing, or a named trunk item still open |
 | OPEN | 0 | no V evidence |
 
-Register at generation: E 7, S 10, V 51 (68 rows).
+Register at generation: E 7, S 10, V 52 (69 rows).
 
 ## 1. Matrix
 
@@ -63,6 +63,16 @@ Register at generation: E 7, S 10, V 51 (68 rows).
 | L5-05 | Unsalted VIN hash reversal (Z-E7) | Test | #60 (V) | — | — | **VERIFIED** | — |
 | L5-06 | Predicate-narrowing attack and the bounded custodian (Z-E5, Z-E6) | Test | #61 (V) | pre-registered verdict as it fell: **Z-E5 undefended single-verifier attack recovers the exact value in <= 5 queries on every seed: PASS; Z-E6 Steward keeps adversary leakage <= 3.0 bits AND serves >= 90% of honest requests, on every seed of both variants: FAIL** | — | **VERIFIED** | — |
 | L5-07 | Manual-burden inventory | Analysis | #62 (V) | — | — | **VERIFIED** | — |
+| CAV-01 | Identity share of each application's latency budget (H-1) | Test | #63 (V) | pre-registered verdict as it fell: **PASS** | — | **VERIFIED** | — |
+| CAV-02 | Hardware headroom against every budget (H-2) | Test | #63 (V) | pre-registered verdict as it fell: **FAIL** | — | **VERIFIED** | — |
+| CAV-03 | SSI against PKI under load (H-3) | Test | #63 (V) | pre-registered verdict as it fell: **PASS** | — | **VERIFIED** | — |
+| CAV-04 | Scenario attacks refused (H-4) | Test | #64 (V) | pre-registered verdict as it fell: **PASS** | — | **VERIFIED** | — |
+| CAV-05 | Revocation bounded by the re-check cadence in a platoon and at a signal (H-5) | Test | #65 (V) | pre-registered verdict as it fell: **PASS** | — | **VERIFIED** | — |
+| CAV-06 | Revocation unbounded without a re-check (H-6, H-6b) | Test | #65 (V), #68 (V) | pre-registered verdict as it fell: **FAIL** | — | **VERIFIED** | — |
+| CAV-07 | Authenticated signal preemption shortens the emergency vehicle's trip (H-7) | Test | #66 (V) | pre-registered verdict as it fell: **PASS** | — | **VERIFIED** | — |
+| CAV-08 | The identity check is what stops the intruder (H-8) | Test | #66 (V) | pre-registered verdict as it fell: **PASS** | — | **VERIFIED** | — |
+| CAV-09 | A re-check every ten messages is affordable in the densest scenario (H-9) | Test | #67 (V) | pre-registered verdict as it fell: **PASS** | — | **VERIFIED** | — |
+| CAV-10 | A replay flood does not starve the verifier (H-10) | Test | #67 (V) | pre-registered verdict as it fell: **PASS** | — | **VERIFIED** | — |
 
 ## 2. Reverse index: register row → requirements
 
@@ -105,8 +115,14 @@ Register at generation: E 7, S 10, V 51 (68 rows).
 | #60 | V | L5-05 |
 | #61 | V | L5-06 |
 | #62 | V | L5-07 |
+| #63 | V | CAV-01, CAV-02, CAV-03 |
+| #64 | V | CAV-04 |
+| #65 | V | CAV-05, CAV-06 |
+| #66 | V | CAV-07, CAV-08 |
+| #67 | V | CAV-09, CAV-10 |
+| #68 | V | CAV-06 |
 
-V rows cited by no requirement: #1, #2, #3, #22, #29, #39, #42, #43, #63, #64, #65, #66, #67, #68. A V row no requirement cites is evidence without a stated purpose; TDP-PLAN phase 3 decides whether to add a requirement or leave the row as supporting data.
+V rows cited by no requirement: #1, #2, #3, #22, #29, #39, #42, #43, #69. A V row no requirement cites is evidence without a stated purpose; TDP-PLAN phase 3 decides whether to add a requirement or leave the row as supporting data.
 
 ## 3. Requirement-to-test trace (phase 8)
 
@@ -158,6 +174,16 @@ A `TC-` entry is a test-register id (`docs/testing/test_register.yaml`); a path 
 | L5-05 | Test | `5_zkp-agent-identity/bench/vin_bruteforce.py` |
 | L5-06 | Test | `5_zkp-agent-identity/attacks/run_attacks.py`, `5_zkp-agent-identity/tests/test_attacks.py`, `5_zkp-agent-identity/tests/test_steward.py` |
 | L5-07 | Analysis | `5_zkp-agent-identity/bench/manual_burden.py` |
+| CAV-01 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
+| CAV-02 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
+| CAV-03 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
+| CAV-04 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
+| CAV-05 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
+| CAV-06 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py`, `cv2x-testbed/cav/h6_retest.py` |
+| CAV-07 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
+| CAV-08 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
+| CAV-09 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
+| CAV-10 | Test | `cv2x-testbed/cav/run_cav_stats.py`, `docs/cav-scenarios/PREREGISTRATION.md`, `docs/cav-scenarios/make_atlas.py` |
 
 ## 4. Limits carried
 
@@ -207,3 +233,13 @@ A `TC-` entry is a test-register id (`docs/testing/test_register.yaml`); a path 
 | L5-05 | The extrapolations beyond the measured space (VDS unknown; GPU rate) are estimates (E), cited not measured. |
 | L5-06 | A simulation (Sim) with scripted agents, not people or deployed adversaries; Z-E6 FAIL on service (25 of 60 runs below 90 percent, minimum 70.0); a global budget alone bounds leakage as well as the Steward does; the insider variant is post hoc. |
 | L5-07 | Counts V; times and error probabilities E (cited human rates, not measured on people). |
+| CAV-01 | latency share only; the budgets are the thesis's own design values, not taken from a standard. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-02 | FAIL as it fell: 11 of 12, SSI in the congested grid (C6) at 8.5; every other cell at or above 10. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-03 | PKI ÷ SSI headroom between 1.55 and 1.84; a ratio under load, not an absolute latency. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-04 | 5,438,171 of 5,438,171 refused across 27 attack rows; attacks are at the message layer, with the registered reasons. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-05 | at most 24 (k = 30), 4 (k = 5), 0 (k = 1); a message count. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-06 | H-6 FAIL as worded (the test counted receivers that joined after the revocation); H-6b PASS on the unchanged engine with a per-receiver record: 0 of 157 role-layer and 0 of 180 vehicle-layer trusting receivers refused, all 22 late joiners refused; A3 was pre-registered before its run but after a diagnostic look at two seeds, so it confirms, it does not discover. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-07 | the no-preemption vehicle does not finish inside the run in 30 of 30 runs (censored at 95.0 s), so the 34.9 s saving is a lower bound; mobility and signal logic are SUMO's. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-08 | 0 grants with the check, median 55 per run without; cross-street waiting 1.70 s higher; a counterfactual arm with the check removed, not an attack rate. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-09 | 0.936 [0.885, 0.958]; the platoon's every-message re-check leaves about half the headroom (reported, no hypothesis). Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |
+| CAV-10 | 1.065 (SSI) and 1.055 (PKI); the flood is replays the cache refuses, not a channel-level denial of service. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas). |

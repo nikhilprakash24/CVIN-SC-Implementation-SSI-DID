@@ -39,3 +39,6 @@ cv2x-testbed/cache/
 # Phase 2 prototype build output (1_blockchain-identity/hardhat.phase2.config.js)
 phase2/idtx/cache/
 phase2/idtx/artifacts/
+
+# A symlinked node_modules (as made in throwaway worktrees) is a file, not a directory; ignore it too (report 53)
+node_modules

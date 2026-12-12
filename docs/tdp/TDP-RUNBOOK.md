@@ -40,7 +40,7 @@ Standing preamble, prepended to every prompt:
 > requirement at PARTIAL, and which runbook phase of `docs/tdp/TDP-RUNBOOK.md` is next. Run the three TDP checks and
 > report their exit codes. Change nothing.
 
-## Phase 1 — Requirements maintenance
+## Phase 1 — Requirements maintenance (re-run 2026-10-31, report 39, for #53 to #62; 2026-12-12, report 52, for #63 to #68)
 
 **Reads:** `docs/tdp/requirements.yaml`, the register, `docs/PLAN_WM-2.md` section 3, `docs/DEFECT_LOG.md`.
 **Writes:** `requirements.yaml`; regenerated TDP-002 and TDP-005. **Gate:** `python3 docs/tdp/make_vcrm.py --check`.
@@ -71,7 +71,7 @@ revision-block row. **Gate:** `python3 docs/tdp/make_blueprints.py --check` and 
 > revision letter in the generator and add the revision row. Regenerate, run `--check` and the probe, commit as
 > "TDP phase 2: drawings Rev <letter>", and stop.
 
-## Phase 3 — Worksheet and risk re-rating
+## Phase 3 — Worksheet and risk re-rating (re-run 2026-12-12, report 52: R-02's trigger fired)
 
 **Reads:** `docs/DEFECT_LOG.md`, `docs/tdp/TDP-009_RISK_REGISTER.md`, `docs/thesis/CRUX_REGISTER.md`,
 `docs/MILESTONE_NEXT.md`. **Writes:** TDP-009 (hand); regenerated TDP-006. **Gate:** `python3 docs/tdp/make_fmeca.py --check`

@@ -11,18 +11,18 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `01_introduction.md` | 1,814 |
 | `02_background.md` | 1,631 |
 | `03_methodology.md` | 2,166 |
-| `04_implementation.md` | 3,176 |
-| `05_results.md` | 4,632 |
+| `04_implementation.md` | 3,186 |
+| `05_results.md` | 4,631 |
 | `06_discussion.md` | 2,294 |
 | `07_conclusion.md` | 1,311 |
 | `A_artifact_map_and_reproduction.md` | 610 |
-| `B_number_register.md` | 1,190 |
+| `B_number_register.md` | 1,196 |
 | `content-blocks/CB-05-1-cav-per-scenario.md` | 2,738 |
 | `content-blocks/CB-APP-C-gas-tables.md` | 1,755 |
 | `content-blocks/CB-APP-D-security-and-v2v.md` | 7,533 |
-| `content-blocks/CB-APP-F-preregistrations.md` | 11,790 |
-| `content-blocks/CB-MN-1-twelve-gas.md` | 252 |
-| **Total** | **44,052** |
+| `content-blocks/CB-APP-F-preregistrations.md` | 12,427 |
+| `content-blocks/CB-MN-1-twelve-gas.md` | 251 |
+| **Total** | **44,703** |
 
 ## Content blocks not inlined
 
@@ -682,7 +682,7 @@ keys (D21).
 
 The NFT contract mints one token per vehicle under a manufacturer role, keeps a VIN-to-token map and a per-token
 history, and carries the features an NFT marketplace expects: royalties, approvals, a toll-payment hook. Transferring
-the token transfers the identity and the VIN with it, which is the identity-theft property of §5.6. The NatSpec pass of 2026-10-24 moved its deployment from 2,787,288 to 2,787,276 through the metadata hash alone; the
+the token transfers the identity and the VIN with it, which is the identity-theft property of §5.6. The NatSpec pass of 2026-10-24 moved its deployment from 2,787,288 to 2,787,276 through the metadata hash alone (a value since superseded: PR #24 brought it back to 2,787,288); the
 `mintVehicle` re-entrancy fix (PR #24, re-run of record `e3a8014`, 2026-10-31) moved it to 2,787,288 and nothing else. LSP8 keys the token by
 `keccak256(VIN)` and attaches a data store per token; it omits the LUKSO package's universal receiver and the extra
 interfaces its header lists.
@@ -737,7 +737,7 @@ That recovery is the found-and-fixed result of §5.6: the first version stored t
 The resolver implements DID Core resolution over four methods: `did:ethr` on the ERC-1056 registry, `did:nft` on
 ERC-721, `did:key` on the 725 key holder, and `did:mobi` on the MOBI registry. It returns a DID document with
 verification methods, services and metadata, `methodNotSupported` for an unknown method (the fix that moved the
-checker from 93.2 % to 94.3 %), and `notFound` and `deactivated` where the method can express them. The external W3C DID
+checker 93.2 % → 94.3 %), and `notFound` and `deactivated` where the method can express them. The external W3C DID
 test suite scores its output at 335 of 336 generated tests, also on a `did:ethr` minted by the MOBI registry on Hardhat
 (#24). The resolver of record synthesises the document from the identifier for the V2V path and does not read chain
 state; the limitation is stated wherever its results are.
@@ -1151,7 +1151,7 @@ the WM-2 C2 hardening added the owner-or-delegate check and one attestation per 
 tests show a valid attestation succeeds and forged, wrong-key and replayed ones revert. Cost: 121,110 gas unverified
 (July build) → 192,718 with recovery → **198,694 execution gas** after C2 (`receipt.gasUsed` 222,058–222,082 with
 calldata zero bytes). The matrix's replay cell for the profile moved from partial to defended. A second found-and-fixed item, `mintVehicle` re-entrancy on ERC-721 (PR #24, re-run of record `e3a8014`), moved the
-ERC-721 deployment from 2,787,276 to 2,787,288 and no other cell.
+ERC-721 deployment 2,787,276 → 2,787,288 and no other cell.
 
 ### 5.6.4 The pseudonym pool (#38)
 
@@ -1605,8 +1605,8 @@ says so.
 | Number | Where used | Source | Status | Note |
 |---|---|---|---|---|
 | 52,216 / 52,594 / 107,729 / 152,644 / 299,165 / 519,384 / 545,101 / 759,088 / 1,680,816 / 1,757,893 create gas | §5.2.1 | `gas_comparison.csv`; #25 | V | hub Table 6.7 agrees |
-| 33.7× create spread | §5.2.1 | #25 | V | frozen ch.5 "~34×"; 32.2× is S |
-| +46,830 EntryPoint indirection (49,343 → 96,173) | §5.2.1 | #25 | V | 46,862 is S |
+| 33.7× create spread | §5.2.1 | #25 | V | frozen ch.5 "~34×"; 32.2× is superseded (S) |
+| +46,830 EntryPoint indirection (49,343 → 96,173) | §5.2.1 | #25 | V | 46,862 is superseded (S) |
 | 3.4× / 3.9× update (ERC-721, ERC-725 vs ERC-1056) | §5.2.1 | `gas_comparison.csv` | V | |
 | Deploy 958,726 / 2,787,288 / 2,871,435 / 1,670,271 / 4,370,866 / 456,294 / 1,531,487 | §5.2.1 | `gas_comparison.csv` at `e3a8014` | V | 2,787,276 (NatSpec run) is history; agrees with hub B-D-721 |
 | Harness C1/U3 cells; +47,116; +27,622 | §5.2.2 | #34, #50 | V | |
@@ -1667,7 +1667,7 @@ The full comparison, row by row with proposed rulings, is `HUB_RECONCILIATION_20
 
 - I1: hub U6 §6.3.3 reports 1.197 as "inside the band, so I1 passes"; register #44 words the verdict "at the edge of
   the band, not falsified". This draft follows the register.
-- `ZkVinGate.admit`: register #58 now 301,660 (re-run 2026-11-30); hub B-G-ZK 301,163. Python tests 380 (default branch) vs hub 376 (`291a801`).
+- `ZkVinGate.admit`: register #58 now 301,660 (re-run 2026-11-30); hub B-G-ZK 301,163 (superseded in this repository). Python tests 380 (default branch) vs hub 376 (`291a801`).
 - Lifecycle ERC-735 (#35) 5,797,561 is not in the hub tables; the hub's Table 6.6 lifetime row for ERC-735 is the
   modelled 11,692,104, which agrees with this draft.
 - The CAV suite (#63–#68) is not in the hub drafts; it reached the hub only as PR #1's source import.
@@ -3028,7 +3028,7 @@ variants changed: the new branch is taken only when `variant == "insider"`.
 
 ## F.4 The CAV scenario suite H-1–H-10
 
-Source `docs/cav-scenarios/PREREGISTRATION.md`, 154 lines, SHA-256 `1a03c5b795ed2b0b320674031cd7f8088b1b8b1b32c45d3b5520e3c2eb0aafb6`.
+Source `docs/cav-scenarios/PREREGISTRATION.md`, 191 lines, SHA-256 `6427ad1b9f36f2c81896754d6a29241bc713a2f11c569394df35656862c2ff2f`.
 
 ### CAV Scenario Suite — Pre-registration
 
@@ -3185,6 +3185,43 @@ H-6 to be tested as its text reads. H-6 keeps its FAIL; H-6b is a new hypothesis
 - **Reported without a threshold.** The number of late receivers per run and how many of them refuse the member's
   first message.
 
+**A4 (2026-12-11), written before the runs it concerns: the re-check sweep, hypotheses K-1 to K-4.** The suite
+measured a re-check at three isolated points (C1 at k = 1 and 30, C6 at k = 10). It does not say how exposure and
+cost move between them, so no re-check interval can be chosen from it. This amendment adds one study. It changes no
+earlier hypothesis, verdict or result file.
+
+- **Disclosure.** Written after all of the suite's results. Already seen: C1 keeps 50.9 % of SSI platoon-control
+  headroom at k = 1; exposure at k = 30 is at most 24 messages (0.80 s on the role layer, 2.43 s on the vehicle
+  layer); C6 keeps 0.936 [0.885, 0.958] at k = 10 (register #65, #67). Seen today while sizing and testing the
+  driver, one run each: C6 never, seed 1 (SSI headroom 7.3); C1 k = 1, seed 1 (platoon-control SSI headroom 3.6);
+  C1 k = 3, seed 2 (platoon-control SSI headroom 6.3; exposure 0 messages on the role layer and 1 on the vehicle
+  layer). K-1 and K-4 therefore confirm or refute patterns already seen. K-2 and K-3 concern values of k not yet run
+  on all seeds.
+- **Run.** C1 (`c1_platoon`) and C6 (`c6_grid`), the unchanged engine, scenarios and networks, with a re-check
+  every k messages for k = 1, 3, 10, 30 and never: 10 configurations. **Seeds 1 to 20** (20, not the suite's 30, to
+  keep the session to about four and a half hours; stated here before the runs). One run at a time, nothing else
+  running. The 10 configurations of a seed run back to back, in an order rotated by seed, so that every ratio is
+  paired within minutes on the same host. Driver: `cv2x-testbed/cav/recheck_sweep.py`. Result:
+  `cv2x-testbed/cav/results_k/recheck_sweep.json`. No run is dropped; a failed run stops the driver.
+- **Statistics.** Headroom is the pre-registered quantity of section 2, on the tightest high-rate class: platoon
+  control (10 ms) in C1 and the safety message (100 ms) in C6. The *ratio* of a run is its headroom divided by the
+  headroom of the "never" run of the same seed. Results are medians over the 20 seeds with a 95 % bootstrap interval
+  of the median (10,000 resamples, seed 20261211). Exposure is the suite's: messages accepted after the revocation
+  by the worst receiver, and the seconds until the last of them, for the revoked platoon member in C1. C6 has no
+  revocation, so it gives cost only.
+- **K-1, exposure is bounded by k.** C1, both SSI layers, every k in 1, 3, 10, 30: the worst receiver's count,
+  taken at its largest over the 20 runs, is less than k.
+- **K-2, cost falls as k grows.** For SSI in C1 and in C6, the median ratio does not decrease along k = 1, 3, 10, 30.
+- **K-3, the platoon has a workable interval.** For SSI in C1, at least one swept k has a median ratio of at least
+  0.90 **and** an exposure of at most 1.0 s on both layers in every run. The 0.90 and the 1.0 s are this work's own
+  design thresholds; no standard states them.
+- **K-4, the earlier C6 point is reproduced.** For SSI in C6 at k = 10, the median ratio lies inside the interval
+  of register #67, 0.885 to 0.958.
+- **Reported without a threshold.** The same ratios for PKI; headroom in absolute terms (a within-session figure, not
+  to be compared with the suite's); the table of k against exposure and ratio, from which a reader may choose k.
+- **What this cannot show.** The cost of a re-check here is an in-process verification. A re-check that reads a
+  chain or a status service costs more (atlas §3). The sweep gives the shape of the trade-off on this host only.
+
 ## F.5 The gas charter (class G rules every gas figure obeys)
 
 Source `docs/testing/GAS_CHARTER.md`, 100 lines, SHA-256 `171c69ddb9aaef887d5cc15af093729e91685709fdf7ee5b13bdcab2ba591214`.
@@ -3303,7 +3340,7 @@ operation does, and all three were seen in this repository:
    key anchor ranges 52,582–52,606 across seeds (#47). Remedy: seed every incidental input and report the mode with
    the range; report an input that is the thing measured as a range over declared seeds.
 2. **The metadata hash.** A comments-only NatSpec pass changed the compiler's embedded metadata hash, which is part of
-   the deployment calldata, and moved ERC-735 creation (a deployment) from 1,757,881 to 1,757,893 and two deployments
+   the deployment calldata, and moved ERC-735 creation (a deployment) 1,757,881 → 1,757,893 and two deployments
    by −12 (report 38). Execution gas was unchanged. Remedy: every unit-precise figure names its commit; a bytecode
    equivalence check (tools/run_identity/bytecode_equiv.py) separates metadata moves from code moves.
 3. **The toolchain.** An unpinned Hardhat 2.29.1 moved two ERC-721 cells by +12 and +25 against the lockfile's 2.28.6
