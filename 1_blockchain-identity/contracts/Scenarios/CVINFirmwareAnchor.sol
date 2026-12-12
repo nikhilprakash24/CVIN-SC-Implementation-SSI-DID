@@ -40,14 +40,30 @@ contract CVINFirmwareAnchor {
         bool revoked;
     }
 
+    /// @notice Deployer; the only account that may add or remove publishers.
     address public immutable governor;
+    /// @notice Publisher (OEM) allow-list.
     mapping(address => bool) public isPublisher;
     mapping(bytes32 => Release) private _releases;
+    /// @notice Highest anchored Targets version per publisher and hardware id.
     mapping(address => mapping(bytes32 => uint64)) public latestVersion; // publisher => hardwareId => version
 
+    /// @notice A publisher was enabled or disabled.
+    /// @param publisher The publisher address.
+    /// @param enabled True if it may now anchor.
     event PublisherSet(address indexed publisher, bool enabled);
+    /// @notice A release was anchored.
+    /// @param releaseId Release id.
+    /// @param publisher Anchoring OEM.
+    /// @param hardwareId Hardware id the release targets.
+    /// @param targetsHash SHA-256 of the signed Image Targets metadata.
+    /// @param rootHash SHA-256 of the signed Image Root metadata.
+    /// @param targetsVersion Targets metadata version.
     event ReleaseAnchored(bytes32 indexed releaseId, address indexed publisher, bytes32 indexed hardwareId,
                           bytes32 targetsHash, bytes32 rootHash, uint64 targetsVersion);
+    /// @notice A release was revoked by its publisher.
+    /// @param releaseId Release id.
+    /// @param publisher The publisher that revoked it.
     event ReleaseRevoked(bytes32 indexed releaseId, address indexed publisher);
 
     error NotGovernor();
@@ -59,16 +75,26 @@ contract CVINFirmwareAnchor {
     error UnknownRelease(bytes32 releaseId);
     error NotReleasePublisher(bytes32 releaseId, address who);
 
+    /// @notice Sets the deployer as governor.
     constructor() {
         governor = msg.sender;
     }
 
+    /// @notice Enable or disable a publisher (governor only).
+    /// @param publisher The publisher address.
+    /// @param enabled True to allow anchoring.
     function setPublisher(address publisher, bool enabled) external {
         if (msg.sender != governor) revert NotGovernor();
         isPublisher[publisher] = enabled;
         emit PublisherSet(publisher, enabled);
     }
 
+    /// @notice Anchor one release; immutable, version strictly increasing per (publisher, hardwareId).
+    /// @param releaseId Release id (unique).
+    /// @param hardwareId Hardware id the release targets.
+    /// @param targetsHash SHA-256 of the signed Image Targets metadata.
+    /// @param rootHash SHA-256 of the signed Image Root metadata.
+    /// @param targetsVersion Targets metadata version.
     function anchorRelease(bytes32 releaseId, bytes32 hardwareId, bytes32 targetsHash, bytes32 rootHash,
                            uint64 targetsVersion) external {
         if (!isPublisher[msg.sender]) revert NotPublisher(msg.sender);
@@ -84,6 +110,8 @@ contract CVINFirmwareAnchor {
         emit ReleaseAnchored(releaseId, msg.sender, hardwareId, targetsHash, rootHash, targetsVersion);
     }
 
+    /// @notice Revoke a release (its publisher only).
+    /// @param releaseId Release id.
     function revokeRelease(bytes32 releaseId) external {
         Release storage r = _releases[releaseId];
         if (r.publisher == address(0)) revert UnknownRelease(releaseId);
@@ -92,11 +120,19 @@ contract CVINFirmwareAnchor {
         emit ReleaseRevoked(releaseId, msg.sender);
     }
 
+    /// @notice Read a release record.
+    /// @param releaseId Release id.
+    /// @return The stored release (zero publisher if unknown).
     function releaseOf(bytes32 releaseId) external view returns (Release memory) {
         return _releases[releaseId];
     }
 
-    /// True iff the release exists, is not revoked, and matches the given hashes and version.
+    /// @notice True iff the release exists, is not revoked, and matches the given hashes and version.
+    /// @param releaseId Release id.
+    /// @param targetsHash Expected Targets metadata hash.
+    /// @param rootHash Expected Root metadata hash.
+    /// @param targetsVersion Expected Targets version.
+    /// @return True when every check holds.
     function isAnchored(bytes32 releaseId, bytes32 targetsHash, bytes32 rootHash, uint64 targetsVersion)
         external view returns (bool)
     {

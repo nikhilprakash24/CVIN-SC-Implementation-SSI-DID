@@ -71,14 +71,14 @@ describe("X7 firmware anchor: per-release Targets metadata hash", function () {
     expect(await fa.isAnchored(h("r"), h("t"), h("o"), 1)).to.equal(false);
   });
 
-  it("prints anchoring gas per release (proposed register #90)", async function () {
+  it("prints anchoring gas per release (proposed register #91)", async function () {
     const gas = [];
     for (let v = 1; v <= 3; v++) {
       const rc = await (await fa.connect(oem).anchorRelease(h(`rel-${v}`), HW, h(`t-${v}`), h("root"), v)).wait();
       gas.push(Number(rc.gasUsed));
     }
     const est = await fa.isAnchored.estimateGas(h("rel-3"), h("t-3"), h("root"), 3);
-    console.log(`      P5.1 gas (proposed register #90): anchorRelease first=${gas[0]} next=${gas.slice(1).join(",")} isAnchored estimate=${est}`);
+    console.log(`      P5.1 gas (proposed register #91): anchorRelease first=${gas[0]} next=${gas.slice(1).join(",")} isAnchored estimate=${est}`);
     expect(gas[0]).to.be.greaterThan(21000);
   });
 });

@@ -15848,7 +15848,7 @@ tests:
   title: anchors a release and reports it anchored only for the exact hashes and version
   mapped_by: class default; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
   source: docs/testing/unit_rules.yaml
-- id: TC-scenario-x7-V3-G-88c2d7e8
+- id: TC-scenario-x7-V3-G-01298313
   layer: L2u
   sut: scenario-x7
   op: V3
@@ -15856,7 +15856,7 @@ tests:
   evidence: E3
   verdict: asserted
   location: 1_blockchain-identity/test/L2-identity-system/scenarios/FirmwareAnchor.test.js:74
-  title: 'prints anchoring gas per release (proposed register #90)'
+  title: 'prints anchoring gas per release (proposed register #91)'
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x7-V3-N-119143a9
