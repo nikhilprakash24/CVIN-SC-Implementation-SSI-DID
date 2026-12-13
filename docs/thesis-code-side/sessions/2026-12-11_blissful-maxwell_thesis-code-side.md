@@ -41,7 +41,8 @@ or in the hub was edited. No measurement was re-run.
    `tools/thesis_code_side/make_*_appendix.py`, each `--check` in prepush) and `HUB_RECONCILIATION_2026-12-12.md` (seven
    rulings R-1…R-7 for you); then `READING_COPY_2026-12-12.md` (about 41,000 words with the three appendices) and
    `sessions/INDEX.md`, both generated. Then CB-05-1-cav-per-scenario (A-4) drafted; then CB-04-1 (generated), CB-06-1 (generated), CB-05-2 (re-check sweep, #69),
-   and two alternate blocks CB-03-ALT-1 and CB-07-ALT-1. Then the two paper cuts (A-6, A-7) drafted 2026-12-13. Every path-A item is now drafted; left for you: the three
+   and two alternate blocks CB-03-ALT-1 and CB-07-ALT-1. Then the two paper cuts (A-6, A-7) drafted 2026-12-13. Then CB-APP-G (defect log, generated), CB-06-ALT-1 (decision matrix figure, generated) and CB-TALK-1 (talk track).
+   Every path-A item is now drafted; left for you: the three
    author blocks, the slots inside the blocks (16), the seven rulings, and the alternates listed under A-12 if wanted. Correction made while generating F: the draft's Table 5.9 had the Z-E1/Z-E2 labels swapped
    (Z-E1 is verify < 100 ms, Z-E2 prove < 10 s, per `zkvin_bench.json`); fixed in `05_results.md`. The default branch was merged in (`99bb5e7`) and the draft's numbers moved to the re-run of record.
 2. **CB-04-1-contracts-walkthrough**: one page per contract from source and demos.
