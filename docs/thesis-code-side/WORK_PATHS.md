@@ -66,7 +66,8 @@ The two paths are linked: a session document's "where to continue" names content
 | A-8 | **done 2026-12-12** `HUB_RECONCILIATION_2026-12-12.md`: 61 hub rows compared; 7 proposed rulings (R-1…R-7), 4 resolved by the merge, 12 spoke rows absent from the hub | `B_number_register.md` §B.2 | done |
 | A-10 | **done 2026-12-12** `CB-06-1-asymmetry-tables` generated (`make_asymmetry_block.py`); `CB-05-2-recheck-sweep` (register #69, K-1…K-4) drafted | grand report, `RECHECK_SWEEP.md` | done |
 | A-11 | **done 2026-12-12** two *alternate* blocks: `CB-03-ALT-1-what-the-rules-caught` (methodology through defects D33–D62) and `CB-07-ALT-1-decision-guide` (Ch. 7 as a practitioner's decision guide) | `DEFECT_LOG.md`, Ch. 5–7 | done |
-| A-12 | More alternates on request: Ch. 1 opened from the 2020 CVIN design (needs CB-AUTH-2); Ch. 6 §6.2 as a one-page matrix figure; a 10-minute talk track | — | ½ session each |
+| A-12 | **done 2026-12-13** `CB-06-ALT-1-decision-matrix` (generated SVG + table), `CB-TALK-1-ten-minutes` (twelve-slide talk track), `CB-APP-G-defect-log` (generated, 66 rows) | §6.2, Ch. 7, `DEFECT_LOG.md` | done |
+| A-13 | Alternates that need you first: Ch. 1 opened from the 2020 CVIN design (CB-AUTH-2); the attribution statement (CB-AUTH-3) | — | after the author blocks |
 | A-9 | **done 2026-12-12** `READING_COPY_<date>.md` by `make_reading_copy.py` (parts + drafted blocks inlined, stubs listed, word count per part; `--check` in prepush) | all | done |
 
 ### 3.3 Next session(s), Path B
