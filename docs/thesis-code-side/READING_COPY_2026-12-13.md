@@ -1,4 +1,4 @@
-# Reading copy — implementation-side thesis draft — 2026-12-12
+# Reading copy — implementation-side thesis draft — 2026-12-13
 
 Assembled by `tools/thesis_code_side/make_reading_copy.py` from `docs/thesis-code-side/` as committed; not a source file.
 Edit the parts, not this copy. Content blocks with status *drafted* are inlined after Appendix B; the rest are listed.
@@ -27,7 +27,9 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `content-blocks/CB-APP-D-security-and-v2v.md` | 7,533 |
 | `content-blocks/CB-APP-F-preregistrations.md` | 12,427 |
 | `content-blocks/CB-MN-1-twelve-gas.md` | 251 |
-| **Total** | **58,849** |
+| `content-blocks/CB-PAPER-1-nine-standards.md` | 1,625 |
+| `content-blocks/CB-PAPER-2-cav-headroom.md` | 1,424 |
+| **Total** | **61,898** |
 
 ## Content blocks not inlined
 
@@ -36,8 +38,6 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `CB-AUTH-1-contributions-in-own-words.md` | author-input | open | 3 | Ch. 1 §1.3–1.4 |
 | `CB-AUTH-2-cvin-2020-lineage.md` | author-input | open | 2 | Ch. 1 §1.1, Ch. 2 §2.3 |
 | `CB-AUTH-3-attribution-statement.md` | author-input | open | 1 | 00_front_matter.md |
-| `CB-PAPER-1-nine-standards.md` | paper-cut | stub | 2 | Ch. 5 §5.2 §5.7, Ch. 6 §6.1–6.3 |
-| `CB-PAPER-2-cav-headroom.md` | paper-cut | stub | 1 | Ch. 5 §5.4.4, Ch. 6 §6.4 §6.6 |
 
 
 <!-- ===== 00_front_matter.md ===== -->
@@ -4535,3 +4535,247 @@ operation does, and all three were seen in this repository:
 
 A reader who meets a figure 12 gas from one in this thesis is almost certainly reading the same measurement under one
 of these three. A figure that differs by more is a code change, and the register's superseded rows say which.
+
+<!-- ===== content-blocks/CB-PAPER-1-nine-standards.md (paper-cut, extends Ch. 5 §5.2 §5.6.5 §5.7, Ch. 6 §6.1–6.3) ===== -->
+
+
+# Paper cut 1 — Nine Blockchain Identity Standards on One Vehicular Operation Set: Exact Gas, Lifetime Reversal, and the Price of the Unused Surface
+
+*Shape: 8 pages, two-column. Register rows in footnote form `[#n]`. No number here is new; every one is in Chapter 5
+or 6 with its row. Section word budgets are given in brackets as a cutting guide. Figures and tables are named by their
+thesis numbers; the paper renumbers them.*
+
+## Abstract [150 words]
+
+We implement nine Ethereum identity standards (ERC-1056, ERC-721, ERC-725, ERC-725xy, ERC-735, ERC-1155, ERC-4337,
+LSP8, a MOBI VID V2 application profile) and one hybrid as vehicle identities under one compiler, one optimiser setting
+and one identical six-operation set, and measure exact gas on a local chain (N = 30, σ = 0 for fixed inputs). Creating
+an identity spans 33.7×, in three cost classes fixed by the design (implicit, minted, deployed), while updating spans
+3.4–3.9×. Account abstraction adds a fixed 46,830 gas per operation. Over a modelled fifteen-year lifetime the order
+reverses: the event-log standard is cheapest by 2.6–8×, and claim-storing standards pay the claim price per event. A
+six-criterion dominance analysis places the hybrid off the frontier, dominated by ERC-4337. A feature-asymmetry audit
+of the declared union (13 options × 14 families) against the exercised surface (92 demos, 1,758 steps) finds twenty of
+the first twenty-six latent defects in features outside the measured intersection. We state when each standard fits
+and release the harness.
+
+## 1. Problem [½ page]
+
+Vehicles need an identity that a verifier can check on the road and a regulator can trace over fifteen years. The
+Ethereum ecosystem offers at least nine standards that could carry it, and the literature compares them by feature
+tables, not by measurement on one workload. The question this paper answers is narrow and reproducible: for the same
+six operations a vehicle identity must support, what does each standard cost in gas, exactly, and does the answer change
+when the workload is a lifetime rather than a birth? A second question follows from doing the first honestly: what
+does each standard carry that the operation set never touches, and what does that surface cost?
+
+Contributions: (i) nine standards plus a hybrid implemented to one operation set under one toolchain, with the
+condition under which every figure is exact [#25, Ch. 3 §3.4]; (ii) a creation/update/lifetime cost structure with
+three classes and a reversal [#25, #30, #35]; (iii) a six-criterion dominance analysis [#36]; (iv) the feature-asymmetry
+method and its defect yield [§6.3]; (v) a decision procedure [§6.2].
+
+## 2. The nine contracts and the operation set [1 page]
+
+One paragraph per standard from Ch. 4 §4.2.1–4.2.7, cut to two sentences each: what the identity *is* (an address with
+an event log; a token; a per-vehicle contract; a smart account; a hybrid; a profile) and what creation means for it.
+Table 4.1 (file, standard, lines, what it adds) as the paper's Table 1.
+
+The operation set: create identity, update attribute, add delegate or claim, revoke, transfer, resolve. Each standard
+maps the six to its own primitives; "—" where no primitive exists is a finding, not a gap in the method (Ch. 3 §3.3,
+and the N/A reasons of the asymmetry block). Resolve is a read and costs no gas; it is measured in time in the thesis
+and omitted here.
+
+## 3. Method [1 page]
+
+**Exactness.** solc 0.8.24, optimiser 200 runs with viaIR, cancun, OpenZeppelin 5.0.2, Hardhat 2.28.6, chainId 31337.
+Thirty runs per cell, σ = 0 for fixed inputs; inputs include the keys, so random keys move calldata by multiples of 12
+gas (the zero-byte rule) and are fixed by seed (Ch. 3 §3.4, CB-MN-1). The ordering is stable under optimiser runs of 1,
+200 and 10,000 and under an HTTP-RPC node (491 of 491 common cells identical [#39]).
+
+**Two fixtures, never mixed.** The point benchmark (Table 5.1) deploys once and measures each operation on a prepared
+identity; the metrics harness (Table 5.2) uses fresh accounts and a fixed dataset and so sees cold-slot effects and a
+different notion of "create" for the deployed class. Every number says which fixture it comes from.
+
+**Lifetime.** A modelled profile (1 birth, 35 appends, 3 transfers, ±50 % band on the recurring load) priced from the
+point benchmark [#30], and a measured 17-event lifecycle on the harness [#35]. Both are reported; they agree on the
+order.
+
+**Dominance.** Six declared criteria: lifetime gas, fresh storage writes, read-path RPC calls at history 50, read-path
+time after the lifecycle, core operations supported, constant-time on-chain credential check [#36].
+
+**Asymmetry.** Per-option manifests declare 14 capability families (M measured / I implemented / — not applicable); an
+L1 test matrix observes 9 mechanisms on 11 options with gas; 92 demos exercise every public function (Ch. 6 §6.3, CB-06-1).
+
+## 4. Results [3 pages]
+
+**4.1 Creation spans 33.7×; update does not.** Table 5.1 as the paper's Table 2. Create: 52,216 (hybrid, first key
+write on an implicit identity) to 1,757,893 (ERC-735, a per-vehicle deployment) [#25]. The three classes appear in order:
+implicit (52k), minted (108k–545k), deployed (519k–1.76 M). Update: 35,116–137,096, with ERC-721 and ERC-725 at 3.4× and
+3.9× of ERC-1056, not 10×; the half of H1 that fails. Transfer is cheapest where it is an owner-key write (28k) and dearest
+where a record moves with the owner (174,670 ERC-721; 200,155 MOBI).
+
+**4.2 Account abstraction costs a fixed 46,830 gas per operation.** 49,343 direct against 96,173 through the EntryPoint
+[#25]; the harness measures +47,116 on its own fixture [#34, #50]; bundler and paymaster costs excluded, so a lower
+bound. The only other relayed write path, ERC-1056's signed attribute, costs +27,622 [#50].
+
+**4.3 A verifiable claim on chain costs several event writes.** 291,977 (hybrid) and 298,358 (ERC-735) for a claim with a
+recovered issuer signature against 54,831 for an ERC-1056 delegate [#25].
+
+**4.4 Footprint.** For the same attribute write: ERC-1056 1 SSTORE, 0 fresh slots, 288 bytes of log; ERC-721 4/4;
+ERC-725 5/4; ERC-735 13/12 [#49]. Over the 17-event lifecycle, fresh-slot writes run from 8 (ERC-1056) to 149 (ERC-735)
+[#35]. Figure: fresh slots per lifecycle, one bar per standard.
+
+**4.5 The lifetime reversal.** Table 5.8 as the paper's Table 3: ERC-1056 1,450,146; ERC-1155 1,865,183; hybrid
+9,831,477; MOBI 9,858,020; ERC-735 11,692,104 [#30]. Measured 17-event totals agree on the order and give ERC-1056
+cheapest by 2.58× over ERC-721 and 3.00× over ERC-725 [#35]. Marginal cost is constant from the second append
+(slope 0; a one-time 17,100-gas cold-slot penalty) [#26]. Which standard is economical depends on whether the workload is
+a birth or a history, and a point benchmark cannot see that.
+
+**4.6 Dominance.** On cost alone the frontier is {ERC-1056, its wrapper}; adding the read path adds ERC-1155 and
+ERC-725xy; on all six criteria it is {ERC-1056, wrapper, ERC-721, ERC-1155, ERC-725xy, ERC-4337}. The hybrid is dominated
+by ERC-4337 on all six and by five substrates on cost alone; ERC-725 and ERC-735 on every set [#36]. On the two-axis
+fidelity-against-gas plane of the MOBI backend sweep the hybrid is the cheapest backend to reach full fidelity (Table
+5.3); the paper reports both planes and says why the six-criterion one is the stronger.
+
+## 5. Asymmetry and defects [1 page]
+
+The comparison measures an intersection of six; the sandbox makes the union explicit: 13 options × 14 families declared,
+92 demos over every public function. MOBI VID V2 exposes 54 public functions, ERC-721 52, ERC-1056 16, bringing an
+identity into existence with none. Three axes organise the asymmetry: creation (implicit, minted, deployed are three
+trust models as well as three cost classes); veracity (five options hold claims a contract can read; four rely on a
+verifier running); cryptography as a design surface (three incompatible signing conventions on four options, so the
+two claim contracts cannot accept each other's claims, D25b). The budget: of the first 26 latent defects found, 20
+lived outside the measured intersection; six were rated high because they touched a thesis claim. The one real
+vulnerability, an authorisation gate where authentication was needed in the MOBI attestation path, cost 77,584
+execution gas to fix [#28]. Table: the union table of CB-06-1 §1, compressed to M/I/— counts per option.
+
+## 6. Related work and limits [½ page]
+
+Related work: the feature-table comparisons of DID methods and the gas studies of single standards (to be cited from
+`SOURCES.md`; the thesis's Chapter 2 §2.4). Limits: one local chain, one compiler setting (ordering shown stable under
+three optimiser settings); gas, not currency; the lifetime is a model over an assumed profile, with a measured 17-event
+lifecycle beside it; the operation set is an intersection by construction; the hybrid is the authors' own and is priced,
+not recommended.
+
+## 7. Which standard, when [½ page]
+
+Ch. 6 §6.2's five bullets as a table (CB-07-ALT-1, Q1): an event-log registry when the workload is history; a soulbound
+credential when the identity must not move and issuers must re-bind it; a smart account when recovery matters more than
+per-operation cost; a claim holder or the profile when a contract must read the attestation; not a transferable NFT for
+the identity itself. The corollary for infrastructure: a roadside-unit identity on ERC-1056 costs 0 to create, 52,606 to
+anchor a key, 35,062 to revoke [#47].
+
+---
+
+**Cutting notes.** The thesis text to lift, in order: §5.2.1 findings 1–5 (verbatim, trimmed), §5.2.3, §5.7 RQ-S1 and
+RQ-S2, §5.6.5, §6.1 paragraph 2, §6.3 paragraphs 1–3, §6.2 bullets. Tables: 5.1, 5.8, and the M/I/— count lines of the
+asymmetry union. One figure to draw: fresh-slot writes per lifecycle (data in #35). Everything else is cut.
+
+⟦AUTHOR: target venue and page limit (the shape assumes 8 pages two-column; a 6-page venue loses §4.4 and §5's table).⟧
+
+⟦AUTHOR: author list and the priority sentence, if any, in your words and bounded by the search in SOURCES.md §8.⟧
+
+<!-- ===== content-blocks/CB-PAPER-2-cav-headroom.md (paper-cut, extends Ch. 5 §5.4.4, Ch. 6 §6.4 §6.6; CB-05-1, CB-05-2) ===== -->
+
+
+# Paper cut 2 — Headroom: Measuring the Identity Path Inside Six Connected-Vehicle Applications on Real Traffic
+
+*Shape: 6–8 pages. Every interval kept. Figures 1 and 2 are the committed SVGs under `docs/cav-scenarios/figures/`.
+Register rows `[#n]`. Section budgets in brackets.*
+
+## Abstract [150 words]
+
+Identity verification is one consumer of a V2X application's latency budget, and its share is usually asserted, not
+measured inside the application. We define *headroom*: the largest factor by which every verification at a receiver
+could slow before the p99 arrival-to-verified time exceeds the class budget, under single-server FIFO verification on
+the message arrivals of real traffic. We measure it for a PKI stack (ECDSA P-256, pseudonym certificates) and an SSI
+stack (W3C credentials, secp256k1, role credentials) inside six SUMO scenarios (platoon, hard-braking warning,
+signalised intersection, emergency preemption, cooperative merge, congested grid), 15 arms, 30 seeds each, with budgets
+taken from 3GPP TS 22.185/22.186 and the 5GAA deployment guide. Identity uses at most 7.3 % of any budget; SSI headroom
+runs from 8.5 to 46.7 and costs 1.55–1.84× PKI; 5,438,171 of 5,438,171 injected attacks are refused; a revocation
+re-check every k messages bounds exposure at k − 1, at a cost we price at five intervals. Two of ten pre-registered
+hypotheses fail and are reported as such.
+
+## 1. Introduction [¾ page]
+
+The published budgets are end-to-end: 100 ms for a basic safety message (TS 22.185), 10 ms for platoon control and
+cooperative lane change at the highest automation degree (TS 22.186), 50 ms for an event warning and 100 ms for signal
+messages (5GAA). Whether an identity layer fits is normally argued from a microbenchmark (one verify takes x ms) and a
+rate. That argument ignores the arrival process: receivers meet bursts, first contacts cost more than warm verifies,
+and a role check costs more than a signature. We measure the identity cost where it is paid, at each receiver inside
+the application, on SUMO traffic, and summarise it as a single number per scenario that an integrator can use: how much
+slower the on-board unit may be than the test host.
+
+Contributions: the headroom measure and its queue model (§2); six scenarios with budgets sourced clause by clause (§3);
+a pre-registered evaluation with its two failures (§4); the exposure-against-cost trade of revocation re-checks at
+five intervals (§5); the physical effect of the identity check on traffic in one scenario (§6).
+
+## 2. The measure [¾ page]
+
+Definitions from the pre-registration §2, verbatim: identity cost of a delivery = sign + verify at that receiver;
+share = p99 identity cost of a class within one run ÷ class budget; headroom H (`cav/vqueue.py`) = the largest slowdown
+of every verification time at which the p99 time from arrival to verified stays within the budget and the receiver's
+utilisation stays below 1, single-server FIFO, with the arrival times of the traffic; signing is not in the queue.
+High-rate class = a critical class with ≥ 1,000 deliveries per stack per run; scenario headroom = the smallest H among
+the scenario's high-rate classes. Event classes (join, warning, signal request, merge) have H reported without a
+threshold because a per-run p99 of a few dozen samples is the worst sample. Statistics: one value per run, median over
+30 seeds with a 95 % bootstrap CI of the median (10,000 resamples); arms of a scenario compared run by run (same seed).
+Both stacks sign and verify every message on the same traffic, order alternating message by message.
+
+## 3. Scenarios, budgets, stacks [1 page]
+
+Table 1 = REQUIREMENTS.md §1 (five budgets with source clause and quote) and §2 (rates: BSM 10 Hz, PCM 30 Hz, SPaT 10 Hz,
+MAP 1 Hz, radio 300 m, CACC gap 0.6 s). Table 2 = one line per scenario from CB-05-1: traffic, high-rate classes, roles,
+attacks, neighbours in range (C1 13, C2 7, C3 19, C4 18, C5 17, C6 40 median). The PKI baseline changes certificate every
+100 messages (a deployed system: about every five minutes), so its first-contact count is pessimistic; it has no
+permission model, so for role-class messages its figures are authentication only, stated as a limit. SUMO 1.28.0 via
+libsumo; Python with coincurve and cryptography; Xeon 2.10 GHz × 4; ideal radio.
+
+## 4. Pre-registered results [1½ pages]
+
+Table 3 = atlas §2 (share, headroom PKI and SSI with intervals, ratio, neighbours). Table 4 = the verdicts (Table 5.6 of
+the thesis): H-1 PASS (16 of 16; largest share 7.3 %, C1 PCM SSI); **H-2 FAIL** (11 of 12; C6 SSI 8.5 [8.1, 8.8] under
+the threshold of 10); H-3 PASS (1.55–1.84); H-4 PASS (5,438,171 of 5,438,171 over 27 attack rows, each for its
+pre-registered reason); H-5 PASS (24 / 4 / 0 accepted after revocation at k = 30 / 5 / 1); **H-6 FAIL as written**
+(role layer 8 of 30 runs) with amendment A2's diagnosis (22 late joiners refusing at first contact) and H-6b PASS (157
+and 180 trusting receivers, 0 refusals; 22 late, 22 refusals); H-7, H-8 (§6); H-9 PASS (0.936 [0.885, 0.958]); H-10 PASS
+(SSI 1.065, PKI 1.055). The two failures are results: H-2 says the design threshold of ten is not met in the densest
+scenario under SSI; H-6's failure is a test that counted first-contact refusals as trust, and the re-test as worded
+passes. Both are reported with their amendments and dates. Figure 1 = the atlas's headroom figure.
+
+**The finding to lead with.** Headroom orders by load, not by cryptography: warm verify is 0.139–0.180 ms under SSI in
+every scenario, while headroom spans 8.5 to 46.7. Whether an identity layer fits an application is a property of the
+application's arrival process read against its budget.
+
+## 5. Revocation: exposure against cost [1 page]
+
+Four measurements of one quantity agree [Ch. 6 §6.4]. In messages: a re-check every k accepts at most k − 1 after a
+revocation (H-5; I3 of the testbed [#46]; K-1 of the sweep at k = 1, 3, 10, 30 [#69]). In seconds: 25 messages is 0.80 s on
+a 30 Hz layer and 2.43 s on a 10 Hz one. In headroom: Table 5 = CB-05-2's two tables (SSI keeps 0.604 / 0.792 / 0.876 /
+0.904 of platoon-control headroom at k = 1 / 3 / 10 / 30, and 0.381 / 0.650 / 0.789 / 0.858 in the grid). In traffic:
+with no re-check a revoked platoon member is trusted to the end of the run by every receiver that already trusted it
+(450 messages, 15 s). No swept interval keeps 0.90 of the platoon's headroom and bounds exposure to one second on both
+layers (K-3 FAIL); the operator trades one against the other and the paper gives the table rather than a choice. A
+status check that adds 10 ms to every first contact leaves the platoon no headroom at all (atlas §3: 10.2 → 0.7).
+
+## 6. The physical effect of the check [½ page]
+
+Figure 2 = `c4_preemption_arms.svg`. Verified preemption: emergency-vehicle travel 60.1 s [60.1, 60.2]; without
+preemption ≥ 95.0 s (30 of 30 unfinished); without the identity check the same 60.1 s but 55 green grants per run to
+an intruder at 3 signals and +1.70 s [1.66, 1.83] of mean waiting on the cross streets (H-7, H-8 PASS). The identity
+check is what stops the intruder, and its absence is measurable in traffic, not only in security terms.
+
+## 7. Limits [½ page]
+
+Ideal radio (figures are the identity cost alone and lower bounds on the total); headroom is a ratio against this host
+and implementation and should not be compared across hosts (the same arm in two sessions gave SSI 7.3 and 10.2; the
+same re-check 0.936 and 0.789); the PKI baseline has no permission model and a 100-message certificate interval;
+budgets are whole end-to-end budgets; mobility is SUMO's; C2 gates no action; encoding is JSON with no on-air size
+claimed; the suite's own thresholds (a tenth, a factor of ten, 0.90, 1.0 s) are design choices, not a standard's.
+
+---
+
+**Cutting notes.** Lift the atlas's §1 bullets for the abstract's numbers, §2 and its detail table for Table 3, §4 for the
+exposure table, §5 for Figure 2's caption, §7 for the attack table, §9 for limits; the pre-registration §2 and §3 for the
+measure and thresholds; RECHECK_SWEEP §3–§4 for Table 5. Nothing in the paper is outside those files.
+
+⟦AUTHOR: venue (ITS, VNC, VTC) and whether the PKI baseline needs a permission model before submission; if it does,
+the role-class comparisons in §4 become SSI-only and the paper says so.⟧
