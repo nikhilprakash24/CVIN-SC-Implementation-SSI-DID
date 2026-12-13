@@ -22,7 +22,7 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `content-blocks/CB-05-1-cav-per-scenario.md` | 2,738 |
 | `content-blocks/CB-05-2-recheck-sweep.md` | 1,152 |
 | `content-blocks/CB-06-1-asymmetry-tables.md` | 3,289 |
-| `content-blocks/CB-06-ALT-1-decision-matrix.md` | 551 |
+| `content-blocks/CB-06-ALT-1-decision-matrix.md` | 561 |
 | `content-blocks/CB-07-ALT-1-decision-guide.md` | 1,246 |
 | `content-blocks/CB-APP-C-gas-tables.md` | 1,755 |
 | `content-blocks/CB-APP-D-security-and-v2v.md` | 7,533 |
@@ -32,7 +32,7 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `content-blocks/CB-PAPER-1-nine-standards.md` | 1,625 |
 | `content-blocks/CB-PAPER-2-cav-headroom.md` | 1,424 |
 | `content-blocks/CB-TALK-1-ten-minutes.md` | 985 |
-| **Total** | **68,095** |
+| **Total** | **68,105** |
 
 ## Content blocks not inlined
 
@@ -3021,7 +3021,7 @@ Heuristics (name regex, case-insensitive) — auditable:
 §6.2 gives the decision procedure as five bullets. This block gives the same procedure as one figure a reader can
 take in at a glance, with the row of each cell. Create gas is the point benchmark's (Table 5.1, #25; first key write
 for the implicit class). Lifetime gas is the harness's measured 17-event lifecycle (#35), not the modelled fifteen-year
-figure of Table 5.8. Security columns read off the 60-cell matrix (#28, Appendix D) and §5.6. Shading is the thesis's
+figure of Table 5.8. Security columns read off the 60-cell matrix (#28, Appendix D: the privacy, recovery and identity-theft cells) and §5.6. Shading is the thesis's
 reading, stated in §6.2, not a score.
 
 ![Decision matrix](../figures/decision_matrix.svg)
@@ -3029,15 +3029,15 @@ reading, stated in §6.2, not a score.
 | Standard | Creation class | Create gas [#25] | Lifetime gas, 17 events [#35] | Sybil cost | Recovery on chain | Identity movable by holder | Attestation readable in EVM | Relayed / signed path | VIN on chain |
 |---|---|---|---|---|---|---|---|---|---|
 | ERC-1056 | implicit | 52,594 | 1,050,809 | zero | no | no (key) | no | yes (+27,622) | no |
-| CVIN-Combined | implicit | 52,216 | 2,559,537 | zero | no | no (key) | yes (claims) | no | no |
+| CVIN-Combined | implicit | 52,216 | 2,559,537 | zero | no | no (key) | yes (claims) | no | claim data readable |
 | ERC-1155 | minted | 107,729 | 1,261,575 | issuer-gated | issuer re-bind | no (soulbound) | yes (credential) | no | plaintext |
-| LSP8 | minted | 152,644 | 1,508,413 | authority-gated | authority re-bind | yes (token) | no | no | tokenId = keccak(VIN) |
-| MOBI-VID-V2 | minted | 299,165 | lifecycle 17 events: see #35 MOBI column | manufacturer-gated | no | no (owner call) | yes (record) | no | salted hash |
+| LSP8 | minted | 152,644 | 1,508,413 | authority-gated | authority re-bind | yes (token) | no | no | plaintext (+ hashed id) |
+| MOBI-VID-V2 | minted | 299,165 | — (the lifecycle is this profile's own) | manufacturer-gated | no | no (owner call) | yes (record) | no | salted hash |
 | ERC-721 | minted | 545,101 | 2,706,685 | manufacturer-gated | no | yes (token) | no | no | plaintext |
 | ERC-725 | deployed | 519,384 | 3,155,103 | deployment | no | no (owner) | no | stub (D23) | no |
-| ERC-4337 | deployed | 759,088 | 2,221,290 | deployment | guardian | no (owner) | no | yes (+46,830) | no |
-| ERC-725xy | deployed | 1,680,816 | 2,956,507 | deployment | no | no (owner) | no | yes (execute) | data key |
-| ERC-735 | deployed | 1,757,893 | 5,797,561 | deployment | no | no (owner) | yes (claims) | no | attestation |
+| ERC-4337 | deployed | 759,088 | 2,221,290 | deployment | guardian | no (owner) | no | yes (+46,830) | app-dependent |
+| ERC-725xy | deployed | 1,680,816 | 2,956,507 | deployment | no | no (owner) | no | yes (execute) | data key (D24) |
+| ERC-735 | deployed | 1,757,893 | 5,797,561 | deployment | no | no (owner) | yes (claims) | no | plaintext |
 
 **How to read it.** Rows are ordered by creation class and then create gas. The first two columns are the cost
 structure of §5.2 (three classes, 33.7× spread); the third is the reversal of §5.7 (the event-log standard cheapest over a

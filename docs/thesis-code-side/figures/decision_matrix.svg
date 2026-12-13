@@ -47,8 +47,8 @@
 <text x="832" y="129">yes (claims)</text>
 <rect x="946" y="112" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
 <text x="950" y="129">no</text>
-<rect x="1064" y="112" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
-<text x="1068" y="129">no</text>
+<rect x="1064" y="112" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="1068" y="129">claim data readable</text>
 <text x="6" y="155" font-weight="bold">ERC-1155</text>
 <rect x="120" y="138" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
 <text x="124" y="155">minted</text>
@@ -85,15 +85,15 @@
 <text x="832" y="181">no</text>
 <rect x="946" y="164" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
 <text x="950" y="181">no</text>
-<rect x="1064" y="164" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
-<text x="1068" y="181">tokenId = keccak(VIN)</text>
+<rect x="1064" y="164" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="1068" y="181">plaintext (+ hashed id)</text>
 <text x="6" y="207" font-weight="bold">MOBI-VID-V2</text>
 <rect x="120" y="190" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
 <text x="124" y="207">minted</text>
 <rect x="238" y="190" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
 <text x="242" y="207">299,165</text>
 <rect x="356" y="190" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
-<text x="360" y="207">lifecycle 17 events: see</text>
+<text x="360" y="207">— (the lifecycle is this</text>
 <rect x="474" y="190" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
 <text x="478" y="207">manufacturer-gated</text>
 <rect x="592" y="190" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
@@ -161,8 +161,8 @@
 <text x="832" y="285">no</text>
 <rect x="946" y="268" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
 <text x="950" y="285">yes (+46,830)</text>
-<rect x="1064" y="268" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
-<text x="1068" y="285">no</text>
+<rect x="1064" y="268" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="1068" y="285">app-dependent</text>
 <text x="6" y="311" font-weight="bold">ERC-725xy</text>
 <rect x="120" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
 <text x="124" y="311">deployed</text>
@@ -181,7 +181,7 @@
 <rect x="946" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
 <text x="950" y="311">yes (execute)</text>
 <rect x="1064" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
-<text x="1068" y="311">data key</text>
+<text x="1068" y="311">data key (D24)</text>
 <text x="6" y="337" font-weight="bold">ERC-735</text>
 <rect x="120" y="320" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
 <text x="124" y="337">deployed</text>
@@ -199,6 +199,6 @@
 <text x="832" y="337">yes (claims)</text>
 <rect x="946" y="320" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
 <text x="950" y="337">no</text>
-<rect x="1064" y="320" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
-<text x="1068" y="337">attestation</text>
+<rect x="1064" y="320" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="1068" y="337">plaintext</text>
 </svg>
