@@ -9,7 +9,7 @@ number: they cite the register row or result file, as the chapters do.
 ```
 ---
 id: CB-<area>-<n>-<slug>        # e.g. CB-05-cav-per-scenario
-kind: continued | appendix | method-note | paper-cut | author-input
+kind: continued | alternate | appendix | method-note | paper-cut | author-input
 extends: <chapter §> | —         # the section this continues, if any
 sources: [<files, register rows>]
 status: stub | drafted | author-reviewed | final
@@ -25,9 +25,12 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 
 | Id | Kind | Extends | Status | File |
 |---|---|---|---|---|
-| CB-04-1-contracts-walkthrough | continued | Ch. 4 §4.2 | stub | `CB-04-1-contracts-walkthrough.md` |
+| CB-04-1-contracts-walkthrough | continued | Ch. 4 §4.2 | drafted (generated; `make_contracts_walkthrough.py --check` in prepush) | `CB-04-1-contracts-walkthrough.md` |
 | CB-05-1-cav-per-scenario | continued | Ch. 5 §5.4.4 | drafted | `CB-05-1-cav-per-scenario.md` |
-| CB-06-1-asymmetry-tables | continued | Ch. 6 §6.3 | stub | `CB-06-1-asymmetry-tables.md` |
+| CB-06-1-asymmetry-tables | continued | Ch. 6 §6.3 | drafted (generated; `make_asymmetry_block.py --check` in prepush) | `CB-06-1-asymmetry-tables.md` |
+| CB-05-2-recheck-sweep | continued | Ch. 5 §5.4.4, Ch. 6 §6.4 | drafted | `CB-05-2-recheck-sweep.md` |
+| CB-03-ALT-1-what-the-rules-caught | alternate | Ch. 3 §3.2, §3.11 | drafted | `CB-03-ALT-1-what-the-rules-caught.md` |
+| CB-07-ALT-1-decision-guide | alternate | Ch. 6 §6.2, Ch. 7 §7.2 | drafted | `CB-07-ALT-1-decision-guide.md` |
 | CB-APP-C-gas-tables | appendix | App. A | drafted (generated; `tools/thesis_code_side/make_gas_appendix.py --check` in prepush) | `CB-APP-C-gas-tables.md` |
 | CB-APP-D-security-and-v2v | appendix | Ch. 5 §5.4, §5.6 | drafted (generated; `make_security_v2v_appendix.py --check` in prepush) | `CB-APP-D-security-and-v2v.md` |
 | CB-APP-F-preregistrations | appendix | Ch. 3 §3.9 | drafted (generated; `make_prereg_appendix.py --check` in prepush) | `CB-APP-F-preregistrations.md` |

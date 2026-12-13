@@ -17,19 +17,22 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `07_conclusion.md` | 1,311 |
 | `A_artifact_map_and_reproduction.md` | 610 |
 | `B_number_register.md` | 1,196 |
+| `content-blocks/CB-03-ALT-1-what-the-rules-caught.md` | 1,028 |
+| `content-blocks/CB-04-1-contracts-walkthrough.md` | 7,431 |
 | `content-blocks/CB-05-1-cav-per-scenario.md` | 2,738 |
+| `content-blocks/CB-05-2-recheck-sweep.md` | 1,152 |
+| `content-blocks/CB-06-1-asymmetry-tables.md` | 3,289 |
+| `content-blocks/CB-07-ALT-1-decision-guide.md` | 1,246 |
 | `content-blocks/CB-APP-C-gas-tables.md` | 1,755 |
 | `content-blocks/CB-APP-D-security-and-v2v.md` | 7,533 |
 | `content-blocks/CB-APP-F-preregistrations.md` | 12,427 |
 | `content-blocks/CB-MN-1-twelve-gas.md` | 251 |
-| **Total** | **44,703** |
+| **Total** | **58,849** |
 
 ## Content blocks not inlined
 
 | Block | Kind | Status | Author slots | Extends |
 |---|---|---|---|---|
-| `CB-04-1-contracts-walkthrough.md` | continued | stub | 1 | Ch. 4 §4.2 |
-| `CB-06-1-asymmetry-tables.md` | continued | stub | 0 | Ch. 6 §6.3 |
 | `CB-AUTH-1-contributions-in-own-words.md` | author-input | open | 3 | Ch. 1 §1.3–1.4 |
 | `CB-AUTH-2-cvin-2020-lineage.md` | author-input | open | 2 | Ch. 1 §1.1, Ch. 2 §2.3 |
 | `CB-AUTH-3-attribution-statement.md` | author-input | open | 1 | 00_front_matter.md |
@@ -1672,6 +1675,813 @@ The full comparison, row by row with proposed rulings, is `HUB_RECONCILIATION_20
   modelled 11,692,104, which agrees with this draft.
 - The CAV suite (#63–#68) is not in the hub drafts; it reached the hub only as PR #1's source import.
 
+<!-- ===== content-blocks/CB-03-ALT-1-what-the-rules-caught.md (alternate, extends Ch. 3 §3.2, §3.11 (an alternate telling of the methodology through the defects its rules caught)) ===== -->
+
+
+# What the rules caught: the methodology told through its own failures (alternate to Ch. 3 §3.2 and §3.11)
+
+Chapter 3 states the measurement discipline as rules: condition tags, a claim register with a status per row, a run
+of record on a clean tree, a stale-figure checker, pre-registration before a run. Stated as rules they read as good
+intentions. This block tells the same methodology the other way: as the list of things the rules caught in this
+repository, taken from the defect log's sections F and G (the adversarial review of 2026-10-09 and the audit that
+closed work milestone WM-1 on 2026-10-10), with the rule each one belongs to. Every item is a defect in the thesis's
+own apparatus, not in a contract. A committee reading §3.11's threats to validity may find this the more convincing
+form.
+
+## The register kept values the harness had already moved (D43, D44, D50, D58)
+
+**Rule 1 (register status).** Six V rows (#29, #30, #34–#36, #39) still carried pre-merge harness values after the
+harness was re-run on 2026-10-09; ERC-735 creation read 1,535,776 where the run of record said 1,757,881 (D43). The
+stale-figure checker had been told to stop flagging 1,535,776 (superseded) on the strength of the stale row (D44). Seven more V rows
+rested on producing code that had changed after the stamped commit, and said nothing about it (D50). Row #31 quoted
+ERC-1056 resolution at h = 50 as "≈65–71 ms" (superseded) where its run of record read 103.177 ms (D58). What came out of it:
+status V now means re-executed on the trunk with a stamp, the stamp inventory column names the code that changed, and
+§5.D of the register lists every superseded value so that a reader meeting one in old text can place it.
+
+## The "dirty tree" flag could never be true (D33, D49)
+
+**Rule 2 (run of record on a clean tree).** The run stamp in three producers used repository-relative pathspecs from a
+subdirectory, so `git status` was asked about paths that did not exist and the flag was always clean (D33). After the
+fix, code outside the scoped paths (the security harness, the testbed scripts, post-processing) still did not mark a
+run dirty (D49). The stamp now anchors at the repository root and the scope is listed in the header of every result
+file; `check_stamps.py` reads it back, and its own inventory had the negation of `tree_clean` inverted (D34). The rule
+that every result file carries `code_clean` and `tree_clean` as two separate booleans is the residue of these three.
+
+## The stale-figure checker let live stale figures pass (D35, D48)
+
+**Rule 3 (no superseded figure in live text).** The checker scanned 7 files; a history marker matched as a substring
+("old " inside "cold "), number formatting let 1,535,776 through as 1535776, and one value it called stale was current
+(D35). In its third round, test-count phrasings ("217 tests", "369-test") were not matched and an ordinary word
+excused a whole line (D48). It now scans 310 files, with a pending list for the frozen chapters whose fix is a hub
+import (35 pending at `99bb5e7`), and its `stale_numbers.yaml` carries rounded and arrowed forms. The appendices in
+this draft are generated and checked for the same reason: a hand-copied table is a stale figure waiting to happen.
+
+## "Deterministic" without "for fixed inputs" (D45, I4 amendment A4)
+
+**Rule 4 (gas is exact for fixed inputs, and inputs include the keys).** Gas was called "deterministic, byte-identical"
+without the qualifier; I4's two-run range understated the spread because the keys were random (D45). The
+pre-registration's amendment A4 fixed the key seed before the registered re-run and I4 was reported over 30 runs; the
+12-gas calldata zero-byte phenomenon (CB-MN-1) is what the rule was missing. The gas charter (`GAS_CHARTER.md`, Appendix
+F.5) lists the 33 harness cells that vary and why.
+
+## A hypothesis called "Pareto-optimal" without its scope (D46)
+
+**Rule 5 (a verdict carries its scope).** Chapter 7 called H5 Pareto-optimal without the six-criterion scope that
+register #36 requires. The row now names the criteria and the finding is reported as "H5 first half supported, second
+half not", which is how §7.3 of this draft states it.
+
+## Tests that could not fail (D55, D47, D56)
+
+**Rule 6 (a count is a result only if a guard would notice its fall).** VC proof options were not pinned, so a mutant
+that changed the signing payload passed 358 tests; odometer rollback had no positive test; forged attestations were
+untested (D55). No guard noticed a deleted test or demo, and pull requests ran no CI (D47). `npx hardhat test` rewrote
+tracked report files as a side effect, so a test run could change a result (D56). The test counts in §5.1 (564 and
+380) are guarded by `check_test_counts.py` because of D47; the security matrix is written to an untracked run
+directory because of D56; the grand report's 92 demos exist because of D55.
+
+## The register and the chapter disagreed on the same number (D59, D60, D62)
+
+**Rule 7 (one source per number).** Chapter 6 said 90 injected attacks (3 × 30; superseded) where the result file said 150 (D59);
+row #33's headline latencies came from a first run whose bytecode was gone, with the committed files holding a second
+run (D60); a scope-change entry cited the parity result as #30 where it is #33 (D62). The convention that every number
+in this draft carries its row, and that Appendix B lists them all, is the answer to these three, and the hub
+reconciliation sheet of 2026-12-12 is the same rule applied across two repositories.
+
+## What this list is for
+
+Section 3.11 names threats to validity in the usual categories. This list is the evidence that the apparatus was
+tested against itself and found wanting fourteen times in two days, and fixed. A reader who wants to know whether a
+number in this thesis can be trusted should ask which of these rules protects it and look for the row.
+
+⟦AUTHOR: whether this replaces §3.11's prose or becomes §3.12; and whether to name the reviewer passes (after-action
+reports 11 and 12) as the methodology's own audit, in your words.⟧
+
+<!-- ===== content-blocks/CB-04-1-contracts-walkthrough.md (continued, extends Ch. 4 §4.2) ===== -->
+
+
+# Contract-by-contract walkthrough (continued from Ch. 4 §4.2)
+
+For every contract of Table 4.1, in the order of §4.2: what its header says it is; its surface as the compiled ABI
+counts it (`docs/FEATURE_ASYMMETRY_MATRIX.md` §1: functions, writes, reads, events); every public function and
+event with the first line of its NatSpec (from the generated API reference `docs/smart-contracts/api/`); the demos
+that exercised the option in the grand report (steps, gas sum of the on-chain steps, steps flagged as a potential
+defect or observation); and the defect-log rows whose *Where* names the contract. No gas figure here is a result;
+the results are Ch. 5 Tables 5.1–5.2 and Appendix C. The *Reading* paragraph under each group is the only typed text.
+Across the 17 source files: 186 documented functions and 65 events.
+
+
+## 4.2.1 ERC-1056: identity as an event log
+
+### `EthereumDIDRegistry` — `1_blockchain-identity/contracts/ERC1056/EthereumDIDRegistry.sol`
+
+**Header.** *EthereumDIDRegistry.* Single shared contract for all DIDs (did:ethr method)
+
+**Surface (compiled ABI).** 16 functions (10 writes, 6 reads), 3 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `identityOwner` | view | Get the owner of a DID |
+| `validDelegate` | view | Check if a delegate is currently valid |
+| `changeOwner` | write | Change the owner of a DID |
+| `changeOwnerSigned` | write | Change owner via signed message (meta-transaction) |
+| `addDelegate` | write | Add a delegate with specific validity period |
+| `addDelegateSigned` | write | Add delegate via signed message (meta-transaction) |
+| `revokeDelegate` | write | Revoke a delegate |
+| `revokeDelegateSigned` | write | Revoke delegate via signed message |
+| `setAttribute` | write | Set an attribute for a DID |
+| `setAttributeSigned` | write | Set attribute via signed message |
+| `revokeAttribute` | write | Revoke an attribute |
+| `revokeAttributeSigned` | write | Revoke attribute via signed message |
+
+| Event | NatSpec |
+|---|---|
+| `DIDOwnerChanged` | Emitted when DID owner changes. |
+| `DIDDelegateChanged` | Emitted when a delegate is added or revoked. |
+| `DIDAttributeChanged` | Emitted when an attribute is set or revoked. |
+
+**Demos (option `erc-1056-uport`, 11 families, 204 steps, 6 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 35 | 3,306,145 | 0 |
+| authorisation-roles | ✓ | 13 | 2,863,943 | 1 |
+| controller | ✓ | 30 | 3,221,209 | 1 |
+| creation | ✓ | 15 | 2,919,927 | 0 |
+| did-resolution | ✓ | 14 | 2,931,754 | 0 |
+| keys-delegates | ✓ | 22 | 3,179,729 | 0 |
+| lifecycle-history | ✓ | 13 | 3,016,684 | 0 |
+| offchain-creation | ✓ | 13 | 2,897,090 | 0 |
+| revocation | ✓ | 21 | 3,418,058 | 2 |
+| signed-execution | ✓ | 13 | 1,253,937 | 0 |
+| vin-linkage | ✓ | 15 | 2,902,321 | 2 |
+
+**Defect log (2 rows naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D52 | the signed digest binds the registry address and nonce but **not the chain id**: replayable on another chain where the registry has the same address and the signer the same nonce (source-based, not executed; upstream ERC-1056 behaviour) [U-F8] | M | documented (threat model G3 narrowed); a fix departs from the upstream bytecode (review-2 K-12 "keep upstream byte-faithful", N-9) — author decision |
+| D53 | for identity `0x0`, a stranger's call with v=27, r=s=0 succeeds (ecrecover returns 0 = `identityOwner(0)`), seizing `owners[address(0)]`; impact limited to DID 0x0 [U-F9, executed by the auditor] | L | open: WM-2 C2 (require a non-zero signer); also an upstream-fidelity question (N-9) |
+
+### `CVINVehicleDIDRegistry` — `1_blockchain-identity/contracts/ERC1056/CVINVehicleDIDRegistry.sol`
+
+**Header.** *CVINVehicleDIDRegistry.* Provides convenience functions for vehicle identity lifecycle
+
+**Surface (compiled ABI).** 34 functions (8 writes, 26 reads), 3 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `setAuthorizedManufacturer` | write | Grant or revoke the manufacturer role. |
+| `createVehicleDID` | write | Create a new vehicle DID with comprehensive attributes |
+| `setVehicleAttributes` | write | Publish the vehicle attribute set (VID-I data) for a DID in one transaction, as eight ERC-1056 DIDAttributeChanged events. |
+| `transferVehicleOwnership` | write | Transfer vehicle ownership in a single step via this registry |
+| `updateOwnershipMapping` | write | Transfer vehicle ownership |
+| `setServiceEndpoint` | write | Set service endpoint for vehicle |
+| `addVerificationDelegate` | write | Add verification key delegate for credential issuance |
+| `revokeVerificationDelegate` | write | Revoke verification delegate |
+| `getDIDFromVIN` | view | Get DID address from VIN |
+| `getVINFromDID` | view | Get VIN from DID address |
+| `vehicleOwnerOf` | view | Resolve the vehicle owner of a DID |
+| `getVehicleOwner` | view | Get vehicle owner |
+| `isValidDelegate` | view | Check if a delegate is valid |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleDIDCreated` | Emitted when a manufacturer registers a VIN for a DID. |
+| `VehicleOwnershipTransferred` | Emitted when vehicle ownership changes. |
+| `ManufacturerAuthorized` | Emitted when the manufacturer role is granted or revoked. |
+
+**Demos (option `erc-1056-vehicle`, 9 families, 115 steps, 4 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 10 | 949,706 | 0 |
+| claims | ✓ | 10 | 764,425 | 0 |
+| controller | ✓ | 13 | 850,065 | 1 |
+| creation | ✓ | 13 | 985,891 | 1 |
+| did-resolution | ✓ | 11 | 836,433 | 0 |
+| keys-delegates | ✓ | 11 | 909,286 | 1 |
+| lifecycle-history | ✓ | 13 | 965,015 | 0 |
+| offchain-messaging | ✓ | 10 | 839,795 | 1 |
+| revocation | ✓ | 24 | 981,757 | 0 |
+
+**Defect log (4 rows naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D1 | service-endpoint and delegate functions unreachable (owner check vs wrapper as sender) | H | fixed `708302a` (`vehicleOwnerOf`) |
+| D18 | passes `type(uint256).max` as validity; `EthereumDIDRegistry.setAttribute` computes `block.timestamp + validity` → arithmetic panic; the eight-attribute birth record is **unreachable** through the wrapper | **H** | **fixed `65a143f`**: `PERMANENT_ATTRIBUTE_VALIDITY = 100 * 365 days`; the eight-attribute birth record is reachable through the wrapper (83,290 gas in the L2 test; `erc-1056-uport/demos/attributes.js` |
+| D19 | after `transferVehicleOwnership` the wrapper stays ERC-1056 `identityOwner` with no release function; the new owner cannot act on the registry directly | M | add a release/hand-back function; document the custody model |
+| D20 | an owner that already has a VIN silently overwrites `didToVIN` (reverse map not one-to-one) | M | require no existing mapping or support many VINs explicitly |
+
+### `ERC1056Registry` — `1_blockchain-identity/contracts/MOBI/ERC1056Registry.sol`
+
+**Header.** *ERC1056 DID Registry for Connected Vehicles.* Shared ERC-1056 ("vehicle profile") DID registry: any address is a did:ethr identity, with owner, delegate and attribute changes published as events, plus a terminal identity revocation.
+
+**Surface (compiled ABI).** 17 functions (8 writes, 9 reads), 4 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `identityOwner` | view | Get the owner of an identity |
+| `isRevoked` | view | Check if identity is revoked |
+| `changeOwner` | write | Transfer ownership of `identity` to `newOwner` (caller must be the owner). |
+| `addDelegate` | write | Add a delegate of `delegateType` to `identity` for `validity` seconds (caller must be the owner). |
+| `revokeDelegate` | write | Revoke a delegate of `identity` (caller must be the owner). |
+| `setAttribute` | write | Set an attribute of `identity` for `validity` seconds (caller must be the owner). |
+| `revokeAttribute` | write | Revoke an attribute of `identity` (caller must be the owner). |
+| `revokeIdentity` | write | Permanently revoke `identity`; afterwards every mutator reverts. |
+| `lastChanged` | view | Get the block number when identity was last changed |
+| `registerVehicle` | write | Publish the vehicle's public key for a self-owned, unrevoked identity. |
+| `updateVehicleKey` | write | Publish a new public key for `vehicleIdentity` (caller must be the owner). |
+| `getIdentityInfo` | view | Get identity metadata |
+
+| Event | NatSpec |
+|---|---|
+| `DIDOwnerChanged` | Emitted when the owner (controller) of `identity` changes. |
+| `DIDDelegateChanged` | Emitted when a delegate is added to or revoked from `identity`. |
+| `DIDAttributeChanged` | Emitted when an attribute of `identity` is set or revoked. |
+| `DIDRevoked` | Emitted once when `identity` is permanently revoked. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Reading** *(typed).* The reference registry is the smallest surface in the suite that still carries a full identity model: three events and one block pointer per identity do the work that other options do with storage. The wrapper around it is where most of the found defects sit (D18–D20), because it turns an address-is-an-identity model into a VIN-keyed one, and that mapping is where the two models disagree. The MOBI-side `ERC1056Registry` is the same idea re-implemented for the application profile, and D21 shows what happens when one event (`DIDRevoked`) forgets the `previousChange` pointer every other event carries.
+
+## 4.2.2 ERC-721 and LSP8: identity as a token
+
+### `CVINVehicleNFT` — `1_blockchain-identity/contracts/ERC721/CVINVehicleNFT.sol`
+
+**Header.** *CVINVehicleNFT.* Each NFT represents a unique vehicle identity
+
+**Surface (compiled ABI).** 45 functions (14 writes, 31 reads), 12 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `mintVehicle` | write | Mint a new vehicle NFT (manufacturer only) |
+| `addServiceRecord` | write | Add service record reference |
+| `getServiceRecords` | view | Get all service records for a vehicle |
+| `getTransferHistory` | view | Get complete transfer history for a vehicle |
+| `getOwnershipChain` | view | Get ownership chain (all previous owners) |
+| `deactivateVehicle` | write | Deactivate vehicle (end-of-life, total loss, etc.) |
+| `isVehicleActive` | view | Check if vehicle is active |
+| `getVehicleDID` | view | Get DID for a vehicle |
+| `getTokenIdFromVIN` | view | Get token ID from VIN |
+| `getVINFromTokenId` | view | Get VIN from token ID |
+| `getVehiclesByOwner` | view | Get all vehicles owned by an address |
+| `getTotalVehicles` | view | Get total number of vehicles minted |
+| `grantManufacturerRole` | write | Grant MANUFACTURER_ROLE to `account`. |
+| `grantInspectorRole` | write | Grant INSPECTOR_ROLE to `account`. |
+| `grantServiceCenterRole` | write | Grant SERVICE_CENTER_ROLE to `account`. |
+| `tokenURI` | view | Metadata URI of `tokenId`. |
+| `supportsInterface` | view | ERC-165 interface detection. |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleMinted` | Emitted when a vehicle NFT is minted. |
+| `VehicleTransferred` | Emitted on every holder-to-holder transfer (not on mint or burn). |
+| `ServiceRecordAdded` | Emitted when a service record URI is appended. |
+| `VehicleDeactivated` | Emitted when a vehicle is soft-revoked. |
+
+**Demos (option `erc-721`, 9 families, 222 steps, 4 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 24 | 451,966 | 0 |
+| authorisation-roles | ✓ | 22 | 859,358 | 2 |
+| controller | ✓ | 37 | 1,103,280 | 0 |
+| creation | ✓ | 38 | 1,284,083 | 0 |
+| did-resolution | ✓ | 8 | 0 | 0 |
+| lifecycle-history | ✓ | 18 | 568,094 | 0 |
+| revocation | ✓ | 16 | 338,694 | 2 |
+| token-economics | ✓ | 44 | 943,147 | 0 |
+| vin-linkage | ✓ | 15 | 500,311 | 0 |
+
+### `CVIN_NFT_DID_ERC721` — `1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721.sol`
+
+**Header.** *CVIN_NFT_DID_ERC721.* OpenZeppelin-based ERC-721 vehicle NFT with ERC-2981 royalties and a toll scenario (the toll operator records zone entries; the token holder pays the toll).
+
+**Surface (compiled ABI).** 21 functions (10 writes, 11 reads), 8 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `tokenURI` | view | Metadata URI of `tokenId`: base URI + stored URI. |
+| `supportsInterface` | view | ERC-165 interface detection. |
+| `mint` | write | Mint `tokenId` to `to` and set its URI. |
+| `recordEntry` | write | Record the time a vehicle entered a tolled zone (operator only) |
+| `getEntryTimestamp` | view | Latest recorded entry timestamp for a vehicle (0 if none) |
+| `payToll` | write | Pay a toll for a vehicle. The caller must hold the vehicle's identity token; the amount is forwarded to the toll operator. |
+
+| Event | NatSpec |
+|---|---|
+| `EntryRecorded` | Emitted when the operator records a toll-zone entry. |
+| `TollPaid` | Emitted when a holder pays a toll. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Defect log (2 rows naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D2 | `_balances += tokenId` instead of `+= 1` | M | fixed `708302a` |
+| D9 | after `renounceOwnership`, tolls are sent to `address(0)` (burned) | M | **fixed `d941ad5`**: `payToll` reverts "no toll operator (ownership renounced)"; 2 regression tests (`payTollAfterRenounce.regression.test.js`); `erc-721/demos/token-economics.js` asserts the revert |
+
+### `CVIN_NFT_DID_ERC721_Monolithic` — `1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721_Monolithic.sol`
+
+**Header.** *CVIN_NFT_DID_ERC721_Monolithic.* Hand-written ERC-721 (core + Metadata) with ERC-2981 royalties in a single file, the same surface as CVIN_NFT_DID_ERC721 without the toll functions.
+
+**Surface (compiled ABI).** 18 functions (8 writes, 10 reads), 4 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `name` | view | ERC-721 Metadata collection name. |
+| `symbol` | view | ERC-721 Metadata collection symbol. |
+| `balanceOf` | view | ERC-721: number of tokens held by `owner`. |
+| `ownerOf` | view | ERC-721: owner of `tokenId`. |
+| `tokenURI` | view | ERC-721 Metadata URI of `tokenId`. |
+| `approve` | write | ERC-721: approve `to` to transfer `tokenId`. |
+| `getApproved` | view | ERC-721: approved address for `tokenId`. |
+| `setApprovalForAll` | write | ERC-721: (un)approve `operator` for all of the caller's tokens. |
+| `isApprovedForAll` | view | ERC-721: whether `operator` is approved for all tokens of `owner`. |
+| `transferFrom` | write | ERC-721: transfer `tokenId` from `from` to `to` (no receiver check). |
+| `safeTransferFrom` | write | ERC-721: safe transfer with empty data. |
+| `safeTransferFrom` | write | ERC-721: transfer, then require onERC721Received acceptance if `to` is a contract. |
+| `royaltyInfo` | view | ERC-2981 royalty for a sale of `_tokenId` at `_salePrice`. |
+| `supportsInterface` | view | ERC-165 interface detection. |
+| `mint` | write | Mint `tokenId` to `to` and set its URI. |
+
+| Event | NatSpec |
+|---|---|
+| `Transfer` | ERC-721 Transfer event (declared locally). |
+| `Approval` | ERC-721 Approval event (declared locally). Also emitted when approvals are cleared on transfer. |
+| `ApprovalForAll` | ERC-721 ApprovalForAll event (declared locally). |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D2 | `_balances += tokenId` instead of `+= 1` | M | fixed `708302a` |
+
+### `CVINVehicleLSP8` — `1_blockchain-identity/contracts/LSP8/CVINVehicleLSP8.sol`
+
+**Header.** *CVINVehicleLSP8.* LSP8-style vehicle identity: one bytes32 token per vehicle (keccak256 of the normalised VIN) with a per-token key/value store; the contract owner is the issuing authority.
+
+**Surface (compiled ABI).** 21 functions (6 writes, 15 reads), 6 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `totalSupply` | view | LSP8: number of existing tokens. |
+| `balanceOf` | view | LSP8: number of tokens owned by `tokenOwner`. |
+| `tokenOwnerOf` | view | LSP8: owner of `tokenId`. |
+| `tokenIdsOf` | view | LSP8: tokenIds owned by `tokenOwner` (order changes on removal, swap-and-pop). |
+| `tokenIdForVIN` | pure | Compute the tokenId for a VIN: keccak256 of the NORMALISED VIN string (upper-cased, ISO 3779 shape checked — see _normalizeVIN), so a lower-cased VIN resolves to the same tokenId as its upper-cased form. |
+| `exists` | view | Whether `tokenId` currently exists. |
+| `mintVehicle` | write | Mint a vehicle identity token to `vehicleOwner`. tokenId = keccak256(bytes(vin)). The VIN is stored in the token's data store under DATA_KEY_VIN. |
+| `transfer` | write | Transfer a vehicle identity token. LSP8 function signature. |
+| `revokeVehicle` | write | Revoke (burn) a vehicle identity token. Callable by the issuing authority (contract owner) or the current token owner. The token's data store is retired by bumping its generation (REVIEW_02 K-8): getDataForTokenId returns empty for the burned token and for any later re-mint of the same VIN. The old values stay in storage (unreachable) and in past events. |
+| `setDataForTokenId` | write | Set a data key-value pair for a specific tokenId (LSP8 signature). Only the issuing authority may write vehicle metadata. |
+| `getDataForTokenId` | view | LSP8: read a per-token data value. |
+| `setDataBatchForTokenIds` | write | Batch variant (LSP8 signature) |
+| `getDataBatchForTokenIds` | view | Batch read variant (LSP8 signature) |
+| `transferOwnership` | write | Transfer the issuing authority to `newOwner`. |
+
+| Event | NatSpec |
+|---|---|
+| `Transfer` | Emitted on mint (from = 0), transfer and revoke (to = 0). |
+| `TokenIdDataChanged` | Emitted when a per-token data value is written. |
+| `DataChanged` | Generic data-change event without tokenId. |
+| `OwnershipTransferred` | Emitted when the issuing authority changes. |
+| `VehicleMinted` | Emitted when a vehicle token is minted. |
+| `VehicleRevoked` | Emitted when a vehicle token is burned. |
+
+**Demos (option `lsp8`, 8 families, 143 steps, 5 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 18 | 324,566 | 0 |
+| claims | ✓ | 14 | 384,731 | 1 |
+| controller | ✓ | 21 | 422,847 | 1 |
+| creation | ✓ | 26 | 426,508 | 0 |
+| lifecycle-history | ✓ | 17 | 472,409 | 0 |
+| revocation | ✓ | 21 | 313,019 | 2 |
+| token-economics | ✓ | 14 | 425,288 | 0 |
+| vin-linkage | ✓ | 12 | 190,557 | 1 |
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D12 | `DATA_KEY_VIN` overwritable by the authority (VIN no longer hashes to the tokenId); a revoked VIN can be re-minted and inherits stale data keys; `force=false` to the collection itself succeeds (no LSP1 probing) | M | **second half fixed by the merge (`bd90004`, review-2 K-8)**: token records carry a generation and the data store is keyed `tokenId => generation => key`, so a revoked and re-minted VIN no longer inhe |
+
+**Reading** *(typed).* The token contracts have the widest surfaces because they inherit a marketplace (approvals, royalties, enumeration, a toll hook) that a vehicle identity does not need; Chapter 6 §6.3 counts that as declared but unmeasured capability. The two older ERC-721 variants are kept as the lineage of the 2020 design and are not in the comparison. LSP8's VIN-as-tokenId makes the VIN the primary key, which is why D12 (VIN data key overwritable, revoked VIN re-mintable) matters more here than the same slip would elsewhere.
+
+## 4.2.3 ERC-1155: a soulbound birth credential
+
+### `CVINVehicleCredential1155` — `1_blockchain-identity/contracts/ERC1155/CVINVehicleCredential1155.sol`
+
+**Header.** *CVINVehicleCredential1155.* Soulbound ERC-1155 credential registry: token IDs are credential types and a vehicle is the address holding a BIRTH_CERT. Only issuers mint, burn and move credentials.
+
+**Surface (compiled ABI).** 34 functions (10 writes, 24 reads), 12 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `registerVehicle` | write | Register a new vehicle identity: mints one BIRTH_CERT credential to the vehicle address and binds its VIN. |
+| `issueCredential` | write | Issue a credential of a given type to a registered vehicle. |
+| `revokeCredential` | write | Revoke (burn) credentials held by a vehicle. |
+| `issuerTransferCredential` | write | Move all units of ONE credential type from one vehicle address to another. Issuer only — holders cannot transfer their own credentials. A non-BIRTH type may only go to a registered vehicle (invariant i); the BIRTH_CERT may only move on its own when the vehicle holds nothing else (invariant ii) — use issuerTransferIdentity to move an identity together with its credentials. |
+| `issuerTransferIdentity` | write | Move a whole vehicle identity — the BIRTH_CERT and every credential type the vehicle holds — to a new address in one transaction, re-binding the VIN indexes (defect D7). Issuer only. The recipient must not be a registered vehicle already. |
+| `setTokenURI` | write | Set the metadata URI of a credential type (attribute update). |
+| `uri` | view | ERC-1155 Metadata URI for a credential type. |
+| `isRegistered` | view | Whether `vehicle` holds a BIRTH_CERT. |
+| `hasCredential` | view | Whether `vehicle` holds at least one unit of `credentialType`. |
+| `credentialTypesOf` | view | Every non-BIRTH credential type the vehicle currently holds (ascending). Enumerable because types are bounded to 1..255 (bitmap per vehicle). |
+| `vinHashOf` | pure | The key of the vinHashToVehicle index for a VIN, computed with the same normalisation as registerVehicle (upper-cased, ISO 3779 shape checked). |
+| `vehicleForVIN` | view | VIN -> registered vehicle address, case-insensitive (zero address if none). |
+| `safeTransferFrom` | pure | Disabled ERC-1155 transfer: always reverts (credentials are soulbound). |
+| `safeBatchTransferFrom` | pure | Disabled ERC-1155 batch transfer: always reverts (credentials are soulbound). |
+| `supportsInterface` | view | ERC-165 interface detection. |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleRegistered` | Emitted when a vehicle identity is registered. |
+| `CredentialIssued` | Emitted when credentials are minted (including the BIRTH_CERT on registration). |
+| `CredentialRevoked` | Emitted when credentials are burned. |
+| `CredentialURIUpdated` | Emitted when a credential type's URI is set. |
+| `IdentityRebound` | Emitted by issuerTransferIdentity. |
+
+**Demos (option `erc-1155`, 9 families, 185 steps, 11 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 13 | 221,810 | 1 |
+| authorisation-roles | ✓ | 19 | 637,364 | 2 |
+| claims | ✓ | 28 | 627,064 | 3 |
+| controller | ✓ | 46 | 819,716 | 1 |
+| creation | ✓ | 20 | 215,458 | 0 |
+| lifecycle-history | ✓ | 14 | 596,226 | 0 |
+| revocation | ✓ | 18 | 378,104 | 2 |
+| token-economics | ✓ | 13 | 117,555 | 2 |
+| vin-linkage | ✓ | 14 | 233,583 | 0 |
+
+**Defect log (3 rows naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D6 | `issuerTransferCredential(from == to)` deleted the VIN mapping | H | fixed `a798370` (+ regression test) |
+| D7 | an issuer that is also an approved operator can move the BIRTH_CERT with standard `safeTransferFrom`, which does **not** re-bind `vehicleVIN`/`vinHashToVehicle`; a later `issuerTransferCredential` propagates an empty VIN (`keccak256("")`) | **H** | **fixed `d941ad5`** (decision D-I): the standard `safeTransferFrom` / `safeBatchTransferFrom` entry points revert for everyone; the only inter-address moves are the issuer paths, and `issuerTransferId |
+| D8 | standard transfers reach unregistered addresses; burning the BIRTH_CERT orphans other credentials; any issuer can revoke any issuer's credentials; `URI` event never emitted | M | **first three fixed `d941ad5`** (decision D-G): a per-vehicle bitmap of held credential types (types bounded to 1..255, `credentialTypesOf`) lets the contract refuse a BIRTH_CERT burn or lone move whi |
+
+**Reading** *(typed).* One contract, many credential types, and the only option whose recovery is issuer-mediated rather than key-mediated. D7 and D8 are the price of building that on a standard whose transfer surface was designed for fungible tokens: every path a standard transfer could take had to be closed one by one.
+
+## 4.2.4 ERC-725, ERC-725xy and ERC-735: identity as an account
+
+### `CVIN_SCBasedAccOrID_DID_ERC725Basic` — `1_blockchain-identity/contracts/ERC725/CVIN_DID_ERC725.sol`
+
+**Header.** *CVIN_SCBasedAccOrID_DID_ERC725Basic.* Basic ERC-725 (v1-era, 2017 "Identity") per-vehicle proxy account. Deploying the contract creates the identity; the deployer becomes the owner.
+
+**Surface (compiled ABI).** 9 functions (6 writes, 3 reads), 4 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `owner` | view | Returns the current owner. |
+| `transferOwnership` | write | Transfers control of the identity. |
+| `renounceOwnership` | write | Permanently gives up ownership (owner becomes zero). |
+| `getKey` | view | Returns a key record. |
+| `getKeys` | view | Returns all key identifiers. |
+| `addKey` | write | Adds (or overwrites) a key. |
+| `removeKey` | write | Removes a key. |
+| `execute` | write | ERC-725 v1 `execute` STUB: emits `Executed` but performs no call. |
+| `approve` | write | ERC-725 v1 `approve` STUB: empty body, no access check, no effect. |
+
+| Event | NatSpec |
+|---|---|
+| `OwnershipTransferred` | Emitted when ownership changes (including at construction and on renounce). |
+| `KeyAdded` | Emitted when a key is added (or overwritten). |
+| `KeyRemoved` | Emitted by `removeKey` (also for keys that did not exist). |
+| `Executed` | Emitted by the `execute` stub. No call is actually performed. |
+
+**Demos (option `erc-725`, 5 families, 74 steps, 7 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| controller | ✓ | 14 | 1,250,683 | 2 |
+| creation | ✓ | 9 | 1,586,542 | 0 |
+| keys-delegates | ✓ | 19 | 1,335,239 | 3 |
+| revocation | ✓ | 19 | 1,506,219 | 1 |
+| signed-execution | ✓ | 13 | 814,929 | 1 |
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D23 | `execute` is a stub (emits `Executed`, performs no call) — the L1 signed-op figure (28,358 gas) is the cost of an event; `approve` is a public no-op; duplicate `addKey` leaves a dangling `getKeys` entry after `removeKey`; `transferOwnership(0)` unguarded | M | manifest reason corrected to "stub" (`2b38536`, reviewed flag kept). **Open**: implement or remove `execute`; fix key bookkeeping; guard `transferOwnership(0)` |
+
+### `CVINVehicleERC725XY` — `1_blockchain-identity/contracts/ERC725xy/CVINVehicleERC725XY.sol`
+
+**Header.** *CVINVehicleERC725XY.* Owner-controlled ERC-725X (executor) + ERC-725Y (key/value store) smart account acting as a vehicle identity; the account address is the stable identifier.
+
+**Surface (compiled ABI).** 21 functions (7 writes, 14 reads), 4 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `owner` | view | Returns the controlling key. |
+| `transferOwnership` | write | Rotate the controlling key of this vehicle identity to `newOwner`. |
+| `renounceOwnership` | write | Permanently removes the controlling key (owner becomes zero). |
+| `getData` | view | Reads one ERC-725Y value. |
+| `getDataBatch` | view | Reads several ERC-725Y values. |
+| `setData` | write | Writes one ERC-725Y value. |
+| `setDataBatch` | write | Writes several ERC-725Y values. |
+| `setVehicleBirthAttributes` | write | Owner-gated convenience setter writing the vehicle's birth attributes (VIN, make, model, year) into the ERC-725Y store in a single transaction. Strings are stored as their UTF-8 bytes; the year is stored abi-encoded as a uint256. |
+| `getVehicleVIN` | view | Convenience view returning the stored VIN decoded as a string. |
+| `execute` | write | Execute a generic operation from this account (owner-gated). |
+| `executeBatch` | write | Batch version of {execute}. All arrays must have equal, non-zero length. |
+| `supportsInterface` | pure | ERC-165 check: true for ERC-165, ERC-725X (0x7545acac) and ERC-725Y (0x629aa694). |
+
+| Event | NatSpec |
+|---|---|
+| `OwnershipTransferred` | Emitted when the controlling key changes (including construction and renounce). |
+| `Executed` | Emitted for CALL / STATICCALL / DELEGATECALL, before the call is made (ERC-725X). |
+| `ContractCreated` | Emitted after a successful CREATE / CREATE2 (ERC-725X). |
+| `DataChanged` | Emitted on every ERC-725Y write. |
+
+**Demos (option `erc-725xy`, 7 families, 125 steps, 2 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 22 | 2,108,814 | 0 |
+| controller | ✓ | 13 | 1,782,757 | 0 |
+| creation | ✓ | 17 | 3,841,206 | 0 |
+| lifecycle-history | ✓ | 14 | 2,118,489 | 0 |
+| revocation | ✓ | 13 | 1,958,402 | 0 |
+| signed-execution | ✓ | 34 | 3,833,449 | 1 |
+| vin-linkage | ✓ | 12 | 1,879,105 | 1 |
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D24 | unrestricted DELEGATECALL can overwrite slot 0 (`_owner`) — spec-conformant but bricks the identity; `setData` payable; VIN freely rewritable and duplicable across accounts | M | document the executor hazard; VIN immutability after creation |
+
+### `CVINExecuteTarget` — `1_blockchain-identity/contracts/ERC725xy/CVINExecuteTarget.sol`
+
+**Header.** *CVINExecuteTarget.* Test/demo call target for ERC-725X `execute` (records value and caller).
+
+**Surface (compiled ABI).** 4 functions (1 writes, 3 reads), 1 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `setValue` | write | Stores `newValue` and the caller. Open to anyone. Emits {ValueSet}. |
+| `willRevert` | pure | Always reverts with "CVINExecuteTarget: forced revert" (tests revert bubbling). |
+
+| Event | NatSpec |
+|---|---|
+| `ValueSet` | Emitted by {setValue}. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+### `CVINVehicleClaimHolder` — `1_blockchain-identity/contracts/ERC735/CVINVehicleClaimHolder.sol`
+
+**Header.** *IERC735 - Claim Holder interface (self-contained, no external deps).* Draft ERC-735 claim-holder interface (no `changeClaim`/`approve`).
+
+**Surface (compiled ABI).** 19 functions (6 writes, 13 reads), 8 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `addClaim` | write | Add (or update) a claim about this vehicle identity. |
+| `removeClaim` | write | Remove (revoke) a claim. Callable by the identity owner or the claim's issuer (issuer-side revocation). |
+| `revokeClaimContent` | write | Issuer-side revocation of signed claim CONTENT, whether or not it is currently anchored (REVIEW_02 K-2, Pass 2). |
+| `getClaim` | view | ERC-735: returns a claim by id (all-zero values if absent). |
+| `getClaimIdsByTopic` | view | ERC-735: claim ids currently anchored for a topic. |
+| `claimExists` | view | Convenience: check whether a live claim exists for (issuer, topic) |
+| `authorizeIssuer` | write | Authorize `issuer` to issue claims on `topic` for this vehicle. |
+| `revokeIssuer` | write | Withdraw `issuer`'s right to issue claims on `topic`. |
+| `isAuthorizedIssuer` | view | Whether `issuer` is currently authorized to issue claims on `topic`. The self-issuance exemption (issuer == owner) is NOT reflected here. |
+| `transferOwnership` | write | Transfer the vehicle identity to a new owner (e.g. vehicle sale). |
+
+| Event | NatSpec |
+|---|---|
+| `OwnershipTransferred` | Emitted on construction and {transferOwnership}. |
+| `VehicleIdentityCreated` | CVIN extension: emitted once at deployment (identity creation). |
+| `IssuerAuthorized` | CVIN extension (D25a): issuer whitelisted for a topic. |
+| `IssuerRevoked` | CVIN extension (D25a): issuer removed from a topic whitelist. |
+
+**Demos (option `erc-735`, 7 families, 147 steps, 0 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| authorisation-roles | ✓ | 27 | 2,727,017 | 0 |
+| claims | ✓ | 41 | 4,016,538 | 0 |
+| controller | ✓ | 16 | 2,228,834 | 0 |
+| creation | ✓ | 12 | 5,302,491 | 0 |
+| lifecycle-history | ✓ | 11 | 2,345,767 | 0 |
+| revocation | ✓ | 23 | 2,951,418 | 0 |
+| vin-linkage | ✓ | 17 | 2,392,509 | 0 |
+
+**Reading** *(typed).* Account-style identities pay a deployment per vehicle, which is what Table 5.1's creation column shows. The basic 725's `execute` stub (D23) is the reason the signed-op cell for that option is the cost of an event; the 725xy executor is complete and carries the DELEGATECALL hazard the standard itself carries (D24). The claim holder is the one place a signature is verified at write time and read in O(1) afterwards, which is the design the hybrid borrows; D25 is the issuer whitelist it lacked.
+
+## 4.2.5 ERC-4337: identity as a smart account
+
+### `CVINVehicleAccount` — `1_blockchain-identity/contracts/ERC4337/CVINVehicleAccount.sol`
+
+**Header.** *CVINVehicleAccount (ERC-4337 Account Abstraction — research implementation).* A smart-contract account representing a connected-vehicle identity. Deploying this account IS the act of creating the vehicle identity: the contract address is the vehicle's stable on-chain identifier, while the signing key (owner) can be rotated or recovered without the identity/address ever changing — the headline identity property of ERC-4337 evaluated in this thesis.
+
+**Surface (compiled ABI).** 10 functions (6 writes, 4 reads), 6 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `validateUserOp` | write | Validate a user operation's signature (called by the entry point). |
+| `execute` | write | Execute an arbitrary call from this vehicle identity. |
+| `transferOwnership` | write | Rotate the signing key. The vehicle identity (this address) is unchanged — only the controlling key moves. |
+| `setGuardian` | write | Designate (or clear, with address(0)) the recovery guardian. |
+| `recoverOwner` | write | Guardian-driven recovery: installs a new signing key when the vehicle's key is lost or compromised. |
+| `setAttribute` | write | Set a vehicle metadata attribute (VIN, make, firmware hash, ...). |
+| `getAttribute` | view | Read a vehicle metadata attribute. |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleAccountCreated` | Emitted once at construction (identity creation). |
+| `OwnershipTransferred` | Emitted on signing-key rotation via {transferOwnership}. |
+| `GuardianChanged` | Emitted when the guardian is set or cleared. |
+| `OwnerRecovered` | Emitted when the guardian installs a new owner via {recoverOwner}. |
+| `AttributeChanged` | Emitted on every attribute write. |
+| `Executed` | Emitted after a successful {execute} call. |
+
+**Demos (option `erc-4337`, 6 families, 109 steps, 1 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 15 | 302,272 | 0 |
+| controller | ✓ | 21 | 257,662 | 0 |
+| creation | ✓ | 14 | 21,062 | 0 |
+| keys-delegates | ✓ | 19 | 205,742 | 1 |
+| lifecycle-history | ✓ | 15 | 295,592 | 0 |
+| signed-execution | ✓ | 25 | 258,512 | 0 |
+
+### `CVINMinimalEntryPoint` — `1_blockchain-identity/contracts/ERC4337/CVINMinimalEntryPoint.sol`
+
+**Header.** *CVINMinimalEntryPoint.* SIMPLIFIED RESEARCH HARNESS — NOT the canonical ERC-4337 EntryPoint.
+
+**Surface (compiled ABI).** 3 functions (1 writes, 2 reads), 1 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `getUserOpHash` | view | Compute the hash the account owner must sign (v0.7-style). |
+| `handleOp` | write | Validate and execute a single user operation. |
+
+| Event | NatSpec |
+|---|---|
+| `UserOperationHandled` | Emitted after a user operation executed successfully. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Reading** *(typed).* The account is small; the indirection is the point. The minimal EntryPoint exists to measure what a UserOperation costs over a direct call (+46,830 gas, #25) with nothing else in the way: no bundler, paymaster, aggregation or `initCode`, as the header says. Guardian recovery is demonstrated and its open property, D15, is that the guardian stays.
+
+## 4.2.6 CVIN-Combined: the hybrid
+
+### `CVINCombinedIdentity` — `1_blockchain-identity/contracts/CVINCombined/CVINCombinedIdentity.sol`
+
+**Header.** *CVINCombinedIdentity — the thesis's proposed hybrid (ERC-1056 + ERC-735).* Single-contract composition of an event-based lightweight identity registry with on-chain claim storage for the safety-critical subset of vehicle credentials.
+
+**Surface (compiled ABI).** 20 functions (8 writes, 12 reads), 6 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `identityOwner` | view | Every address is an identity; it owns itself until changed. |
+| `changeOwner` | write | Transfer control of an identity (key rotation / vehicle sale). |
+| `addDelegate` | write | Add a delegate key (e.g. vehicle session/telematics key) with a TTL. |
+| `revokeDelegate` | write | Revoke a delegate immediately. |
+| `validDelegate` | view | Check whether a delegate is currently valid. |
+| `setAttribute` | write | Publish an identity attribute purely as an event — no storage write except the `changed` pointer. Off-chain resolvers rebuild the DID document by walking the event history. |
+| `revokeAttribute` | write | Revoke a previously published attribute (validTo = 0). |
+| `addClaim` | write | Add a safety-critical claim about `identity`, issued (signed) by `issuer`. The issuer signature over the raw digest keccak256(abi.encodePacked(address(this), identity, topic, data)) is verified with ecrecover before the claim is stored, so later reads are O(1) and need no re-verification. |
+| `removeClaim` | write | Remove a claim (identity owner or the claim's issuer). |
+| `revokeClaimContent` | write | Issuer-side revocation of signed claim CONTENT about `identity`, whether or not it is currently anchored (REVIEW_02 K-2, Pass 2). |
+| `getClaim` | view | O(1) claim lookup for on-chain verifiers. |
+| `getClaimIdsByTopic` | view | All claim ids of a given topic for an identity. |
+| `hasValidClaim` | view | Convenience predicate: does `identity` hold a claim on `topic` from `issuer`? |
+
+| Event | NatSpec |
+|---|---|
+| `DIDOwnerChanged` | ERC-1056: identity owner changed. |
+| `DIDDelegateChanged` | ERC-1056: delegate added or revoked. |
+| `DIDAttributeChanged` | ERC-1056: attribute published or revoked (event-only storage). |
+| `DIDClaimChanged` | CVIN extension: ERC-1056-style change marker for the ERC-735 side. |
+| `ClaimAdded` | ERC-735-style: claim added or updated (also emitted on update). |
+| `ClaimRemoved` | ERC-735-style: claim removed. |
+
+**Demos (option `cvin-combined`, 10 families, 152 steps, 5 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 13 | 2,057,519 | 1 |
+| authorisation-roles | ✓ | 13 | 2,249,681 | 2 |
+| claims | ✓ | 29 | 2,855,606 | 1 |
+| controller | ✓ | 21 | 2,382,309 | 0 |
+| did-resolution | ✓ | 12 | 2,301,232 | 0 |
+| keys-delegates | ✓ | 13 | 1,789,965 | 1 |
+| lifecycle-history | ✓ | 15 | 2,032,026 | 0 |
+| offchain-creation | ✓ | 11 | 1,854,269 | 0 |
+| revocation | ✓ | 15 | 2,483,413 | 0 |
+| vin-linkage | ✓ | 10 | 2,165,917 | 0 |
+
+**Reading** *(typed).* The header's design rationale is the thesis's own hypothesis in the contract's words: events for the common path, claims for the subset a contract must read inside the EVM. D22 is the hybrid's one correctness defect, a severed resolver walk, fixed by one event. The raw-digest signature scheme it inherits from the ERC-1056 reference is why it and the claim holder do not accept each other's claims (D25b, decision D25c open).
+
+## 4.2.7 MOBI VID: the application profile
+
+### `MOBIVIDRegistry` — `1_blockchain-identity/contracts/MOBI/MOBIVIDRegistry.sol`
+
+**Header.** *MOBI VID Registry.* MOBI VID I vehicle birth certificates on a shared ERC-1056 registry: manufacturer-issued births, salted VIN-hash lookup, recorded ownership transfers, on-chain key anchoring and stored delegations.
+
+**Surface (compiled ABI).** 40 functions (14 writes, 26 reads), 9 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `authorizeManufacturer` | write | Authorize a manufacturer to register vehicle births |
+| `revokeManufacturerAuthorization` | write | Revoke manufacturer authorization |
+| `transferRegistryAuthority` | write | Transfer registry authority (e.g., to a DAO or government) |
+| `registerVehicleBirth` | write | Register the birth certificate of a new vehicle (authorized manufacturer only). |
+| `validDelegate` | view | Check whether `delegate` is a currently valid delegate of `identity`. |
+| `anchorVehicleKey` | write | Publish the vehicle's secp256k1 verification key with vehicle-lifetime validity. |
+| `changeOwner` | write | Plain ERC-1056 owner change, disabled for vehicles with a birth certificate. |
+| `transferVehicleOwnership` | write | Transfer a registered vehicle to `newOwner` and record the transfer (owner only). |
+| `getVehicleBirth` | view | Get vehicle birth certificate |
+| `lookupByVINHash` | view | Lookup vehicle identity by VIN hash |
+| `getOwnershipHistory` | view | Get ownership history for a vehicle |
+| `getOwnershipHistoryCount` | view | Get ownership history count |
+| `vehicleExists` | view | Check if vehicle exists |
+| `getVehicleInfo` | view | Get complete vehicle information (combines birth + ERC-1056 data) |
+| `getVehicleDID` | view | Get DID string for vehicle |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleBirthRegistered` | Emitted when a vehicle birth certificate is registered |
+| `VehicleOwnershipTransferred` | Emitted when vehicle ownership is transferred |
+| `ManufacturerAuthorized` | Emitted when a manufacturer is authorized |
+| `ManufacturerAuthorizationRevoked` | Emitted when manufacturer authorization is revoked |
+| `VehicleKeyAnchored` | Emitted when a vehicle verification key is anchored. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D54 | the attester's self-signature adds no authority: any role-holder can attest any vehicle's event, and the same attester can attest twice [U-F10] | M | fixed 2026-10-17 (WM-2 C2, report 22): the attester must be the vehicle's owner or its stored `veriKey` delegate, once per event; the MOBI registry now stores delegations (`validDelegate`); 3 regressi |
+
+### `MOBIVIDRegistryV2` — `1_blockchain-identity/contracts/MOBI/MOBIVIDRegistryV2.sol`
+
+**Header.** *MOBI VID Registry V2.* MOBI VID II lifecycle events: role-gated event issuance with VC hashes and multi-party, owner-consented, EIP-191-signed attestations.
+
+**Surface (compiled ABI).** 60 functions (18 writes, 42 reads), 13 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `authorizeIssuer` | write | Authorize an issuer with a specific role |
+| `revokeIssuerAuthorization` | write | Revoke issuer authorization |
+| `isAuthorizedIssuer` | view | Check if address is authorized to issue event type. Role check only: recordLifecycleEvent also requires an OWNER-role issuer to be the vehicle's current owner (K-15). |
+| `recordLifecycleEvent` | write | Record a lifecycle event for a registered vehicle (authorized issuer only). |
+| `attestEvent` | write | Attest to an event |
+| `getVehicleEvents` | view | Get all event IDs for a vehicle |
+| `getEvent` | view | Get event details |
+| `getEventAttestations` | view | Get event attestations |
+| `getEventTypeCount` | view | Get event count by type |
+| `getCompleteHistory` | view | Get complete vehicle history (VID I + VID II) |
+| `getEventsByType` | view | Get events by type |
+| `getOdometerHistory` | view | Get odometer history (for fraud detection) |
+
+| Event | NatSpec |
+|---|---|
+| `LifecycleEventRecorded` | Emitted when a lifecycle event is recorded |
+| `EventAttested` | Emitted when an event is attested |
+| `IssuerAuthorized` | Emitted when an issuer is authorized |
+| `IssuerAuthorizationRevoked` | Emitted when an issuer authorization is revoked |
+
+**Demos (option `mobi-vid`, 11 families, 282 steps, 15 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 17 | 331,685 | 1 |
+| authorisation-roles | ✓ | 29 | 533,283 | 3 |
+| claims | ✓ | 54 | 4,493,765 | 2 |
+| controller | ✓ | 28 | 752,354 | 2 |
+| creation | ✓ | 30 | 1,067,561 | 2 |
+| did-resolution | ✓ | 10 | 0 | 1 |
+| keys-delegates | ✓ | 29 | 497,067 | 2 |
+| lifecycle-history | ✓ | 29 | 2,194,383 | 0 |
+| offchain-messaging | ✓ | 13 | 57,643 | 0 |
+| revocation | ✓ | 33 | 584,577 | 1 |
+| vin-linkage | ✓ | 10 | 643,581 | 1 |
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D54 | the attester's self-signature adds no authority: any role-holder can attest any vehicle's event, and the same attester can attest twice [U-F10] | M | fixed 2026-10-17 (WM-2 C2, report 22): the attester must be the vehicle's owner or its stored `veriKey` delegate, once per event; the MOBI registry now stores delegations (`validDelegate`); 3 regressi |
+
+**Reading** *(typed).* The profile is the largest surface in the suite and the only one whose attestation path was found broken and fixed (D54; #28's 121,110 → 192,718 → 198,694 gas). D10 (a `did:ethr` without `0x`) and D16 (repeatable revocation, ownership history bypass) were conformance and state-machine slips rather than cryptographic ones; D11/D11b, found in the Python provider rather than the contract, are the ones that bore on a security claim.
+
+⟦AUTHOR: for CVIN-Combined, the design rationale paragraph in your words: why events for the identity path and claims
+for the safety-critical subset, and which subset. The header's own rationale is reproduced above as a starting point.⟧
+
 <!-- ===== content-blocks/CB-05-1-cav-per-scenario.md (continued, extends Ch. 5 §5.4.4) ===== -->
 
 
@@ -1908,6 +2718,383 @@ the application, read off this table, not of the stack alone.
 ⟦AUTHOR: which scenarios the supervisors want foregrounded; whether C2's stopping-margin assumption (1.0 s, 4.5 m/s²)
 is the one to keep; whether the C4 traffic-cost result (1.70 s cross-street waiting without the check) is strong enough
 to lead §6.4 as the suite's headline.⟧
+
+<!-- ===== content-blocks/CB-05-2-recheck-sweep.md (continued, extends Ch. 5 §5.4.4, Ch. 6 §6.4) ===== -->
+
+
+# The re-check sweep: exposure against cost at five intervals (continued from §5.4.4 and §6.4)
+
+The suite measured a revocation re-check at three isolated points: the platoon at k = 1 and k = 30, the grid at
+k = 10. Amendment A4 of the CAV pre-registration (2026-12-11, written before the runs it concerns, after all of the
+suite's results) added one study to join the points: C1 and C6 at k = 1, 3, 10, 30 and never, seeds 1 to 20, ten
+configurations per seed run back to back in an order rotated by seed so that every ratio is paired within minutes on
+the same host. 200 runs, code `4678a78`, clean, 2026-12-11, one at a time. The report is
+`docs/cav-scenarios/RECHECK_SWEEP.md` (generated, with a `--check` in prepush); the register row is #69. Every number
+here is that report's.
+
+## The four pre-registered statements and how they fell
+
+| Id | Statement | Observed | Verdict |
+|---|---|---|---|
+| K-1 | C1, both SSI layers, every k: messages accepted after the revocation (worst receiver, worst run) are fewer than k | 0 / 1 / 8 / 25 at k = 1 / 3 / 10 / 30 (vehicle layer; role layer 0 / 0 / 6 / 24) | PASS |
+| K-2 | SSI: the median paired ratio of headroom to "never" does not fall as k grows | C1 0.604, 0.792, 0.876, 0.904; C6 0.381, 0.650, 0.789, 0.858 | PASS |
+| K-3 | C1, SSI: some swept k keeps ≥ 0.90 of platoon-control headroom **and** bounds exposure at 1.0 s on both layers | none: k = 10 bounds exposure (0.80 s) at ratio 0.876 [0.828, 0.914]; k = 30 reaches 0.904 but leaves 2.43 s on the vehicle layer | **FAIL** |
+| K-4 | C6, SSI, k = 10: the median ratio lies inside register #67's interval [0.885, 0.958] | 0.789 [0.730, 0.911] | **FAIL** |
+
+## The platoon (C1, platoon control, 10 ms budget)
+
+| k | SSI headroom | SSI ratio to never | PKI headroom | PKI ratio | Role layer: accepted after revocation, worst run (s) | Vehicle layer: same |
+|---|---|---|---|---|---|---|
+| 1 | 4.77 | 0.604 [0.550, 0.642] | 7.12 | 0.479 [0.458, 0.501] | 0 (0.00) | 0 (0.00) |
+| 3 | 6.09 | 0.792 [0.715, 0.856] | 10.26 | 0.708 [0.639, 0.746] | 0 (0.00) | 1 (0.10) |
+| 10 | 7.08 | 0.876 [0.828, 0.914] | 12.28 | 0.858 [0.779, 0.875] | 6 (0.18) | 8 (0.80) |
+| 30 | 7.45 | 0.904 [0.848, 0.935] | 13.71 | 0.910 [0.868, 0.959] | 24 (0.80) | 25 (2.43) |
+| never | 8.00 | 1.000 | 14.75 | 1.000 | 450 (15.00) | 150 (15.00) |
+
+## The grid (C6, safety message, 100 ms budget)
+
+| k | SSI headroom | SSI ratio | PKI headroom | PKI ratio |
+|---|---|---|---|---|
+| 1 | 2.94 | 0.381 [0.341, 0.432] | 4.95 | 0.417 [0.384, 0.458] |
+| 3 | 4.60 | 0.650 [0.594, 0.675] | 7.84 | 0.669 [0.619, 0.705] |
+| 10 | 5.93 | 0.789 [0.730, 0.911] | 9.52 | 0.817 [0.763, 0.908] |
+| 30 | 6.65 | 0.858 [0.798, 0.944] | 10.54 | 0.878 [0.852, 0.919] |
+| never | 7.99 | 1.000 | 12.15 | 1.000 |
+
+## What the sweep adds to §6.4
+
+**The exposure bound of §6.4 holds at every swept k.** The thesis's statement that a cache costs exactly k − 1
+messages of exposure (I3, #46; H-5, #66) was measured at three points; K-1 confirms it at five, on two layers, with the
+worst receiver never reaching k. The seconds follow the message rate: 25 messages at 30 Hz on the platoon-control
+layer is 0.80 s, the same 25 on the 10 Hz vehicle layer is 2.43 s. Exposure in seconds is a property of the slower
+layer a receiver trusts, which is why K-3 asks for the bound on both.
+
+**Most of the cost of re-checking is gone by k = 10.** Headroom kept rises from 0.604 at k = 1 to 0.876 at k = 10 and
+0.904 at k = 30 in the platoon, and from 0.381 to 0.789 to 0.858 in the grid. The grid pays more at every k because it
+has more neighbours to re-check (40 in range against 13); the re-check cost scales with how many identities a receiver
+is tracking, not with the budget.
+
+**There is no free interval for the platoon, and the sweep says so rather than choosing one.** K-3 is the thesis's own
+design question (0.90 of headroom and 1.0 s of exposure are its thresholds, not a standard's). The interval at k = 10
+includes 0.90, so the miss is narrow, and k = 30 passes the headroom test but not the exposure one. A platoon operator
+choosing k trades one against the other; §6.4's conclusion that the price of a cache is a bounded exposure now has a
+price list, and no row on it is free.
+
+**K-4: the earlier point was not reproduced, and the register keeps both.** Register #67 reported 0.936 [0.885, 0.958]
+for C6 at k = 10 from the suite's own session; the sweep's median is 0.789 [0.730, 0.911]. The intervals overlap, the
+seed counts differ (30 against 20), and the sessions differ, but the sweep's median lies outside #67's interval. #67
+keeps its value and its pass against H-9's 0.80 as history; the sweep's figure is the current estimate of the cost of a
+re-check every ten messages in the grid. H-9's verdict would still be PASS at 0.789, but the margin is narrower than
+§5.4.4 states, and that sentence should carry the sweep's figure beside #67's. This is the second time the suite has
+measured a between-session host effect (amendment A1's C1 and C6 re-runs were the first), and it is the reason the
+charter allows headroom comparisons within one session only.
+
+**Absolute headroom is not comparable with the suite's.** The "never" rows here (SSI 8.00 in the platoon, 7.99 in the
+grid) are lower than the suite's main arms (10.2 and 8.5); they were produced on the shared host in a different
+session. Only the paired ratios travel.
+
+## What the sweep cannot show
+
+A re-check here is an in-process verification. A re-check that reads a chain or a status service costs more (atlas §3:
++10 ms on the first contact takes the platoon's SSI headroom from 10.2 to 0.7), and the shape measured here would bend
+earlier. Twenty seeds, one shared host, an ideal radio.
+
+⟦AUTHOR: whether §5.4.4's H-9 sentence should now read "0.936 [0.885, 0.958] in the suite's session; 0.789
+[0.730, 0.911] in the sweep (#69)", and whether K-3's thresholds (0.90, 1.0 s) are the ones you want to defend, or
+whether the platoon's operator should be given the table and no verdict.⟧
+
+<!-- ===== content-blocks/CB-06-1-asymmetry-tables.md (continued, extends Ch. 6 §6.3) ===== -->
+
+
+# Feature asymmetry: the tables (continued from Ch. 6 §6.3)
+
+Three tables say what the nine standards, the two baselines and the application profile declare, what the L1
+mechanism tests observed with its gas, and what the compiled ABIs count. They are reproduced from the generated
+reports without change (headings demoted one level). Gas here is the L1 fixture's (a fresh deploy and create per
+record) and is not the point benchmark's; compare within the table only. The exercised surface is the demos report's
+total line: *Totals: 92 demos · 1758 steps · 60 flagged · failures: 0*
+
+## 1. Declared: the union table from the per-option manifests
+
+From `sandbox/grand/report/asymmetry.md`.
+
+M = measured in the comparison or an experiment · I = implemented but not used by the comparison · — = not applicable (reason in the manifest)
+
+| Capability family | Baseline: centralized registry | Baseline: IEEE 1609.2-style PKI | CVIN-Combined | ERC-1056 / uPort-style | ERC-1056 / vehicle profile | ERC-1155 | ERC-4337 | ERC-721 | ERC-725 | ERC-725xy | ERC-735 | LSP8 | MOBI VID I + II |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Identity creation (explicit) | M | — | — | I | M | M | I | M | I | I | I | M | M |
+| Ownership / controller change | M | — | M | I | I | I | M | I | I | I | I | I | M |
+| Key / delegate management | — | — | M | M | I | — | M | — | M | — | — | — | M |
+| Attributes / data store | — | — | I | I | I | I | I | I | — | M | — | I | I |
+| Claims / credentials | I | I | M | — | — | M | — | — | — | — | M | I | M |
+| Revocation / status | I | I | M | I | M | M | — | I | I | I | I | M | M |
+| Delegated / signed (off-chain-authorised) execution | — | — | — | I | — | — | I | — | I | I | — | — | — |
+| Lifecycle events / history | M | I | I | I | M | I | I | I | — | I | I | I | M |
+| Authorisation / roles | I | — | I | I | — | M | — | I | — | — | I | — | I |
+| Token economics (approvals, royalties, payments) | — | — | — | — | — | I | — | M | — | — | — | I | — |
+| VIN linkage | I | — | I | I | — | I | — | I | — | I | I | I | I |
+| DID / resolution helpers | — | — | I | I | M | — | — | I | — | — | — | — | M |
+| Off-chain creation (identity exists before any transaction) | I | I | I | I | — | — | — | — | — | — | — | — | — |
+| Message signing / verification (off-chain hot path) | — | M | — | — | I | — | — | — | — | — | — | — | I |
+
+Options: 13 · families: 14 · cells: 182 · empty: 0 · unreviewed: 172/182
+
+Per option — M / I / — counts:
+
+- Baseline: centralized registry (in-process): M 3 · I 5 · — 6  (surface: {'functions': 0, 'events': 0, 'provider_methods': 15})
+- Baseline: IEEE 1609.2-style PKI (in-process): M 1 · I 4 · — 9  (surface: {'functions': 0, 'events': 0, 'provider_methods': 13})
+- CVIN-Combined (ERC-1056 + ERC-735 hybrid): M 4 · I 6 · — 4  (surface: {'functions': 20, 'events': 6, 'provider_methods': 0})
+- ERC-1056 / uPort-style: M 1 · I 10 · — 3  (surface: {'functions': 50, 'events': 6, 'provider_methods': 0})
+- ERC-1056 / vehicle profile: M 4 · I 4 · — 6  (surface: {'functions': 17, 'events': 4, 'provider_methods': 15})
+- ERC-1155: M 4 · I 5 · — 5  (surface: {'functions': 34, 'events': 12, 'provider_methods': 0})
+- ERC-4337: M 2 · I 4 · — 8  (surface: {'functions': 13, 'events': 7, 'provider_methods': 0})
+- ERC-721: M 2 · I 7 · — 5  (surface: {'functions': 52, 'events': 15, 'provider_methods': 0})
+- ERC-725: M 1 · I 4 · — 9  (surface: {'functions': 9, 'events': 4, 'provider_methods': 0})
+- ERC-725xy: M 1 · I 6 · — 7  (surface: {'functions': 25, 'events': 5, 'provider_methods': 0})
+- ERC-735: M 1 · I 6 · — 7  (surface: {'functions': 19, 'events': 8, 'provider_methods': 0})
+- LSP8: M 2 · I 6 · — 6  (surface: {'functions': 21, 'events': 6, 'provider_methods': 0})
+- MOBI VID I + II (application profile): M 7 · I 4 · — 3  (surface: {'functions': 57, 'events': 13, 'provider_methods': 11})
+
+## 2. Observed: the L1 mechanism table, with the N/A reasons
+
+From `sandbox/grand/report/L1-asymmetry.md` (generated 2026-12-03T12:30:13.210Z).
+
+Generated 2026-12-03T12:30:13.210Z by `cd 1_blockchain-identity && npx hardhat test test/L1-identity-mechanisms/*.test.js` (11 options × 9 mechanisms, 99 records; each record is a fresh deploy + create).
+
+✓ gas = the adapter ran the mechanism (exact gasUsed of the measured transaction; 0 = no transaction, e.g. implicit creation or a view) · — = NotApplicable (reason below) · ✗ = adapter error or failed assertion · · = not run
+
+| Mechanism | cvin-combined | erc-1056-uport | erc-1056-vehicle | erc-1155 | erc-4337 | erc-721 | erc-725 | erc-725xy | erc-735 | lsp8 | mobi-vid |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| create | ✓ 0 | ✓ 77836 | ✓ 54655 | ✓ 107729 | ✓ 759088 | ✓ 545197 | ✓ 519384 | ✓ 1730753 | ✓ 1757893 | ✓ 152644 | ✓ 276895 |
+| controller-change | ✓ 68835 | ✓ 68842 | ✓ 53882 | ✓ 89793 | ✓ 28527 | ✓ 179562 | ✓ 28378 | ✓ 28822 | ✓ 28800 | ✓ 80568 | ✓ 180171 |
+| key-or-delegate | ✓ 72284 | ✓ 72219 | ✓ 35044 | — | ✓ 47569 | — | ✓ 137096 | — | — | — | ✓ 57655 |
+| attribute | ✓ 51622 | ✓ 52016 | ✓ 37180 | ✓ 96478 | ✓ 94471 | ✓ 120137 | — | ✓ 95166 | — | ✓ 100346 | ✓ 37529 |
+| claim | ✓ 316465 | — | — | ✓ 80131 | — | — | — | — | ✓ 322950 | ✓ 148879 | ✓ 287354 |
+| revoke | ✓ 70883 | ✓ 32868 | ✓ 75370 | ✓ 72614 | — | ✓ 27677 | ✓ 41399 | ✓ 33870 | ✓ 78143 | ✓ 42116 | ✓ 75404 |
+| transfer | — | — | — | ✓ 89793 | ✓ 28527 | ✓ 179562 | — | — | — | ✓ 80568 | ✓ 180171 |
+| signed-op | — | ✓ 96065 | — | — | ✓ 69393 | — | ✓ 28358 | ✓ 76352 | — | — | — |
+| resolve | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 |
+
+Per mechanism: create ok 11 / na 0 / fail 0 · controller-change ok 11 / na 0 / fail 0 · key-or-delegate ok 6 / na 5 / fail 0 · attribute ok 9 / na 2 / fail 0 · claim ok 5 / na 6 / fail 0 · revoke ok 10 / na 1 / fail 0 · transfer ok 5 / na 6 / fail 0 · signed-op ok 4 / na 7 / fail 0 · resolve ok 11 / na 0 / fail 0
+
+### N/A reasons
+
+#### key-or-delegate
+
+- **erc-1155**: no key/delegate model on ERC-1155: setApprovalForAll() is an operator approval for token moves, not a verification key (manifest: Key / delegate management not-applicable)
+- **erc-721**: no key/delegate model on ERC-721: approve()/setApprovalForAll() delegate transfer rights only, not a verification key (manifest: Key / delegate management not-applicable)
+- **erc-725xy**: ERC-725 X/Y has a single owner and no key/delegate model; OPERATION_DELEGATECALL is an executor opcode, not identity delegation
+- **erc-735**: no key/delegate model in ERC-735 (keys are deferred to ERC-734; a single owner plays the MANAGEMENT key)
+- **lsp8**: no key/delegate model: operator authorization (authorizeOperator/revokeOperator) is not implemented in this representative LSP8, and operators would delegate token moves, not verification keys (manifest: Key / delegate management not-applicable)
+
+#### attribute
+
+- **erc-725**: no attribute/data store in the ERC-725 basic proxy (ERC-725Y setData is the erc-725xy option)
+- **erc-735**: no attribute store in ERC-735; the closest analogue is a claim (addClaim)
+
+#### claim
+
+- **erc-1056-uport**: ERC-1056 stores no claims on-chain; the Claims family is only the SVC_CREDENTIAL_SERVICE endpoint attribute (use setAttribute); credentials live off-chain
+- **erc-1056-vehicle**: no on-chain claim function; credentials are off-chain W3C VCs handled by erc1056_provider.py (update/get/revoke_credential)
+- **erc-4337**: no on-chain claim/credential model in ERC-4337: the account validates UserOperations and stores attributes, it does not hold claims (manifest: Claims / credentials not-applicable)
+- **erc-721**: no claim/credential model on ERC-721: inspector/service-center roles write unsigned records, there is no signed claim (manifest: Claims / credentials not-applicable)
+- **erc-725**: no claim storage; claims live in the companion ERC-735 claim holder (erc-735 option)
+- **erc-725xy**: no claim model in ERC-725 X/Y; claims live in the ERC-735 claim holder
+
+#### revoke
+
+- **erc-4337**: no identity-level revocation in ERC-4337: the account contract persists; only the recovery guardian can be cleared via setGuardian(0) (manifest: Revocation / status not-applicable) _(prep: addKeyOrDelegate; sub-identity revoke(addKeyOrDelegate handle) ok gas=25429 setGuardian(0): guardian (recovery delegate) revoked)_
+
+#### transfer
+
+- **cvin-combined**: no token in the hybrid; control moves with changeOwner (changeController)
+- **erc-1056-uport**: ERC-1056 has no token to transfer; the DID is the address and control moves with changeOwner (changeController)
+- **erc-1056-vehicle**: ERC-1056 has no token to transfer; control moves with changeOwner (changeController)
+- **erc-725**: identity is a contract account, not a token; ownership moves with transferOwnership (changeController); approve() is an unimplemented stub
+- **erc-725xy**: identity is a contract account, not a token; ownership moves with transferOwnership (changeController)
+- **erc-735**: identity is a contract, not a token; ownership moves with transferOwnership (changeController)
+
+#### signed-op
+
+- **cvin-combined**: no *Signed meta-transaction entry points in CVINCombinedIdentity; issuer signatures are verified in addClaim (authorisation of a claim, not delegated execution)
+- **erc-1056-vehicle**: ERC1056Registry declares a nonce mapping but exposes no *Signed meta-transaction entry point (no changeOwnerSigned / addDelegateSigned / setAttributeSigned)
+- **erc-1155**: no off-chain-authorised execution on ERC-1155: no permit, meta-transaction or signed entry point (manifest: Delegated / signed execution not-applicable)
+- **erc-721**: no off-chain-authorised execution on ERC-721: no permit, meta-transaction or signed entry point (manifest: Delegated / signed execution not-applicable)
+- **erc-735**: no meta-transaction or execute surface in ERC-735; all mutations are owner msg.sender-gated
+- **lsp8**: no off-chain-authorised execution on LSP8: no permit, meta-transaction or signed entry point (manifest: Delegated / signed execution not-applicable)
+- **mobi-vid**: no signed (meta-transaction) execution: the ERC1056Registry base declares nonce but implements no changeOwnerSigned/addDelegateSigned/setAttributeSigned; attestEvent verifies an EIP-191 signature but is a role-gated direct call by the attester (manifest lists this family as implemented via `nonce` only)
+
+### Manifest stance vs observed outcome
+
+Family per mechanism: create → "Identity creation (explicit)" / "Off-chain creation (identity exists before any transaction)"; controller-change → "Ownership / controller change"; key-or-delegate → "Key / delegate management"; attribute → "Attributes / data store"; claim → "Claims / credentials"; revoke → "Revocation / status"; transfer → "Token economics (approvals, royalties, payments)" / "Ownership / controller change"; signed-op → "Delegated / signed (off-chain-authorised) execution". `resolve` is adapter-synthesised for every option and is not compared.
+
+Agreements: 88 of 88. Disagreements (0; manifests were not edited):
+
+- none
+
+## 3. Counted: the compiled-ABI surface and family matches
+
+From `docs/FEATURE_ASYMMETRY_MATRIX.md` §1–§2 (the name heuristics are listed in that file's §2 and the matching names in its §3).
+
+### 1. Surface size per option
+
+| Option | Contract | Functions | Writes | Reads | Events |
+|---|---|---:|---:|---:|---:|
+| ERC-1056 | `EthereumDIDRegistry` | 16 | 10 | 6 | 3 |
+| ERC-1056 | `CVINVehicleDIDRegistry` | 34 | 8 | 26 | 3 |
+| ERC-721 | `CVINVehicleNFT` | 45 | 14 | 31 | 12 |
+| ERC-721 | `CVIN_NFT_DID_ERC721` | 21 | 10 | 11 | 8 |
+| ERC-721 | `CVIN_NFT_DID_ERC721_Monolithic` | 18 | 8 | 10 | 4 |
+| ERC-725 | `CVIN_SCBasedAccOrID_DID_ERC725Basic` | 9 | 6 | 3 | 4 |
+| ERC-725xy | `CVINVehicleERC725XY` | 21 | 7 | 14 | 4 |
+| ERC-725xy | `CVINExecuteTarget` | 4 | 1 | 3 | 1 |
+| ERC-735 | `CVINVehicleClaimHolder` | 19 | 6 | 13 | 8 |
+| ERC-1155 | `CVINVehicleCredential1155` | 34 | 10 | 24 | 12 |
+| ERC-4337 | `CVINVehicleAccount` | 10 | 6 | 4 | 6 |
+| ERC-4337 | `CVINMinimalEntryPoint` | 3 | 1 | 2 | 1 |
+| LSP8 | `CVINVehicleLSP8` | 21 | 6 | 15 | 6 |
+| CVIN-Combined | `CVINCombinedIdentity` | 20 | 8 | 12 | 6 |
+| MOBI-VID (I+II) | `ERC1056Registry` | 17 | 8 | 9 | 4 |
+| MOBI-VID (I+II) | `MOBIVIDRegistry` | 40 | 14 | 26 | 9 |
+| MOBI-VID (I+II) | `MOBIVIDRegistryV2` | 60 | 18 | 42 | 13 |
+
+### 2. Capability families × option (count of matching functions/events; the names are listed in §3)
+
+| Capability family | ERC-1056 | ERC-721 | ERC-725 | ERC-725xy | ERC-735 | ERC-1155 | ERC-4337 | LSP8 | CVIN-Combined | MOBI-VID (I+II) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Identity creation (explicit) | **2** | **3** | — | **4** | **1** | **4** | **1** | **2** | — | **5** |
+| Ownership / controller change | **12** | **10** | **4** | **4** | **3** | **2** | **5** | **4** | **3** | **9** |
+| Key / delegate management | **12** | — | **4** | — | — | — | **5** | — | **5** | **5** |
+| Attributes / data store | **9** | **11** | — | **8** | — | **4** | **4** | **4** | **3** | **5** |
+| Claims / credentials | **1** | — | — | — | **18** | **12** | — | **1** | **13** | **12** |
+| Revocation / status | **5** | **3** | — | — | **4** | **4** | — | **2** | **4** | **11** |
+| Delegated / signed (off-chain-authorised) execution | **5** | — | **2** | **3** | — | — | **6** | — | — | — |
+| Lifecycle events / history | **4** | **9** | — | **1** | **1** | **1** | **2** | **2** | **5** | **25** |
+| Authorisation / roles | **3** | **15** | — | — | **6** | **12** | — | — | **1** | **14** |
+| Token economics (approvals, royalties, payments) | — | **10** | **1** | — | — | **5** | — | **2** | — | — |
+| VIN linkage | **5** | **4** | — | **2** | **3** | **4** | — | **2** | **1** | **2** |
+| DID / resolution helpers | **19** | **1** | — | — | — | — | — | — | **5** | **7** |
+
+Heuristics (name regex, case-insensitive) — auditable:
+
+- Identity creation (explicit): `(create|register|mint|registervehicle|birth)`
+- Ownership / controller change: `(changeowner|transferownership|transfervehicle|transferfrom|safetransfer|owner)`
+- Key / delegate management: `(delegate(?!call)|addkey|removekey|getkey|guardian|recover|rotat)`
+- Attributes / data store: `(attribute|setdata|getdata|uri|metadata|servicerecord|entry|value)`
+- Claims / credentials: `(claim|credential|attest|issue|inspection|certif)`
+- Revocation / status: `(revoke|revoc|isrevoked|active|decommission|burn)`
+- Delegated / signed (off-chain-authorised) execution: `(signed|signature|permit|userop|handleop|validateuserop|execute)`
+- Lifecycle events / history: `(event|history|lifecycle|odometer|record|lookup|changed|lastchanged|previouschange)`
+- Authorisation / roles: `(authori|role|grant|issuer|manufacturer|onlyowner)`
+- Token economics (approvals, royalties, payments): `(approve|approval|royalty|paytoll|price|fee|balanceof|totalsupply)`
+- VIN linkage: `(vin)`
+- DID / resolution helpers: `(did|resolve|identityowner|identityinfo)`
+
+## 4. Reading by family *(typed)*
+
+**Identity creation.** Explicit creation is measured on the token and registry options and is implicit (free, so not a transaction) on ERC-1056 and the hybrid; that difference, not cryptography, is the 33.7× creation spread of #25 (Table 5.1). The L1 table's `create` row prices it: 0 for the hybrid, 54,655–77,836 for the ERC-1056 registries, a deployment of 519,384–1,757,893 for the per-identity contracts.
+
+**Ownership and controller change.** Every option has it; it is the one family with eleven of eleven observed. The token options price it as a transfer (179,562 / 80,568), the account options as an owner swap (about 28,400), the registries as a `changeOwner` event (53,882–68,842). Identity theft in §5.6 is this family read as an attack surface.
+
+**Keys and delegates.** Five options declare it, six were observed (ERC-4337's guardian counts as a delegate). The token standards' `approve` is an operator approval for token moves, not a verification key, and the manifests say so; the N/A reasons are listed verbatim below because the thesis's claim that this family is where the stacks differ most rests on them.
+
+**Attributes and data store.** Declared on ten options, measured only on ERC-725xy in the comparison, observed on nine in L1. The spread (37,180 on the vehicle registry to 120,137 on ERC-721) is the cost of storage against the cost of an event, which is §6.3's main asymmetry.
+
+**Claims and credentials.** Measured on the four options that hold claims on chain (hybrid, ERC-1155, ERC-735, MOBI). The six N/A reasons all say the same thing in different words: credentials live off chain as W3C VCs. That is where Layer 2 of the stack begins, and why the claim family cannot be compared across all nine standards on gas alone.
+
+**Revocation and status.** Ten of eleven observed; ERC-4337 has no identity-level revocation and its row explains what was done instead (the guardian cleared, 25,429 gas). Prices range from 27,677 (ERC-721 deactivate) to 78,143 (ERC-735), and the revocation that matters for the vehicle, a revoked key no longer resolving, is a resolver property tested in §5.4, not a contract one.
+
+**Delegated and signed execution.** Four observed: the uPort registry's signed meta-transactions, ERC-4337's UserOperation, the two 725 executors (one of them a stub, D23). The seven N/A reasons are the clearest statement in the repository of which standards have no off-chain-authorised path at all; §6.3 reads them as the difference between an identity that can be operated by a relayer and one that cannot.
+
+**Lifecycle events and history.** Declared by twelve of thirteen options and measured on three (the centralized baseline, the vehicle registry, MOBI). MOBI's 25 matching names in the ABI count are the typed event model; ERC-1056's four are the `changed` pointer and the three events a resolver walks.
+
+**Authorisation and roles, token economics, VIN linkage, resolution helpers.** The remaining families are where the manifests disagree most with the thesis's purpose: ERC-721 declares fifteen role-related and ten token-economics names that a vehicle identity does not use, and that unused surface is what the exercised-surface count (92 demos, 1,758 steps) was built to make visible. VIN linkage is declared on nine of the thirteen options; the four without it (the PKI baseline, the vehicle-profile registry, ERC-725 basic and ERC-4337) identify a vehicle by its key or address alone.
+
+<!-- ===== content-blocks/CB-07-ALT-1-decision-guide.md (alternate, extends Ch. 6 §6.2, Ch. 7 §7.2 (an alternate closing: the same evidence as a decision guide for a practitioner)) ===== -->
+
+
+# If you are building this: the thesis as a decision guide (alternate to Ch. 7)
+
+Chapter 7 closes the thesis as a thesis: research questions answered, hypotheses as they fell, contributions
+restated. This block closes the same evidence the other way round, as the questions an engineer standing up a vehicle
+identity system would ask, each answered with the measured figure and its register row. Nothing here is new; it is
+Chapters 5 and 6 re-ordered by decision. It is an *alternate* block: a committee may prefer one or the other as §7.2,
+or this may become a two-page insert in Chapter 6.
+
+## Q1. Should the identity be a token, an account, or an event log?
+
+Decide by what the workload is and who must read it.
+
+| If the workload is… | Choose | Because (figure, row) | And accept |
+|---|---|---|---|
+| mostly history: attributes, endpoints, key rotation, ownership changes, read by an off-chain resolver | an event-log registry (ERC-1056) | cheapest to create (first key write 52,216 gas, #25) and cheapest over a 17-event lifetime by 2.6× to 8× (#30, Table 5.8) | Sybil resistance from admission control, not gas; attestations off chain; a read path that grows with history (112 RPC calls at 50 entries, #31), so verifiers cache, and the cache is Q4 |
+| an identity that must not move, with issuers able to re-bind it | a soulbound credential token (ERC-1155) | second cheapest over a lifetime; holder transfers closed by an `_update` override; issuer-mediated recovery demonstrated (#28) | no delegate primitive; VIN in plaintext as built |
+| recovery after key loss matters more than per-operation cost | a smart account (ERC-4337) | the only on-chain key recovery in the set; every mapped operation native (#54) | +46,830 gas on every write for the EntryPoint indirection (#25); the guardian stays after recovery (D15, open) |
+| a contract, not a verifier, must read the attestation inside the EVM | a claim holder (ERC-735) or the MOBI profile | native multi-party attestation; constant-time on-chain reads | the highest cost on every axis: a per-vehicle deployment of 1,757,893 gas, and the claim price on every lifecycle event |
+| none of the above | not a transferable NFT for the identity itself (ERC-721, LSP8) | the token moves the identity and the VIN with it (identity theft, §5.6); transfer 174,670 gas; twenty of the first twenty-six latent defects sat in the marketplace features (§6.3) | — |
+
+The hybrid (CVIN-Combined) is the first row with the fourth row's claim store bolted on under one owner gate; its
+creation is implicit and its claim write costs 316,465 gas in the L1 fixture (Appendix D of the asymmetry block). It is
+the thesis's own proposal and it is priced, not recommended, here.
+
+## Q2. Is the stack secure enough to deploy?
+
+Against the threat model as exercised: 43 of 43 applicable attacks are defended on every standard that can express the
+operation (#28), and the one real vulnerability found, an authorisation gate where an authentication gate was needed in
+the MOBI attestation path, was fixed at a cost of 77,584 execution gas (121,110 → 198,694, #28). What separates the
+standards is not whether they defend but what they cannot express: recovery (ERC-4337 only), identity theft (the
+transferable tokens), Sybil cost (zero on implicit creation) and VIN leakage (plaintext on four). Read the 60-cell
+matrix in Appendix D before choosing; the N/A cells are the decision.
+
+## Q3. Will it keep up with the traffic?
+
+Yes, for the cached path, by a wide margin on this host. Verifying a pre-issued credential against cached state costs
+0.142 ms per warm message [0.141, 0.143], 1.6× the PKI baseline (#27). On real SUMO traffic the identity cost is at most
+7.3 % of any application's latency budget (C1 platoon control, 10 ms) and the hardware headroom runs from 8.5 (a
+congested grid) to 46.7 (a highway warning) (#63). The headroom is a property of the application's load, not of the
+cryptography: warm verify is 0.139–0.180 ms everywhere. What does not keep up is a design that reads the chain per
+message: forty times the cached path (#37, §6.4).
+
+## Q4. How stale may the cache be?
+
+Exactly as stale as you let it. With a re-check every k messages a revoked identity is accepted for at most k − 1
+further messages, measured at k = 1, 5, 25 (I3, #46), k = 1, 5, 30 (H-5, #66) and k = 1, 3, 10, 30 (K-1, #69). The
+price list (CB-05-2): a re-check every message keeps 0.604 of platoon-control headroom and 0.381 of the grid's; every
+tenth message keeps 0.876 and 0.789; every thirtieth 0.904 and 0.858. In seconds the exposure is set by the slowest
+layer a receiver trusts (25 messages is 0.80 s at 30 Hz and 2.43 s at 10 Hz). There is no interval that keeps 0.90 of
+the platoon's headroom and bounds exposure to one second on both layers (K-3 FAIL); choose which to give up. With no
+re-check, a revoked platoon member is trusted to the end of the run (450 messages, 15 s) by every receiver that already
+trusted it (H-6b), and a controller that does not check grants an intruder 55 greens a run and adds 1.70 s of waiting on
+the cross streets (H-8, #67).
+
+## Q5. What about the VIN?
+
+Do not put it on chain in plaintext (four standards do as built) and do not hash it unsalted: a SHA-256 of a VIN with
+a known manufacturer and model year is reversed in 3.58 s on one core (Z-E7, #62). A Groth16 proof that a VIN belongs to
+a committed set costs 301,660 gas to verify on chain at admission (#58) and 18.42 ms off chain, so it belongs at
+registration or session start, not per message (Z-E1, Z-E2). If verifiers may ask range questions about the VIN's
+attributes, a custodian is needed: the undefended narrowing attack recovers the model year in five queries (Z-E5), the
+custodian built here holds leakage to 3.0 bits and serves too few honest requests (70 % at worst; Z-E6 FAIL). That
+trade is open.
+
+## Q6. Will it interoperate?
+
+Structurally, yes: 94.3 % on the W3C self-score and 335 of 336 external DID tests through one resolver and one issuer
+(#4). The remaining mismatches are not fixable in the contracts: RDF canonicalisation and a registered cryptosuite have
+no natural EVM-key form, and a resolver that does not read chain state cannot be scored on rotation or deactivation.
+
+## Q7. How much of this transfers off this laptop?
+
+Gas figures transfer exactly, under the conditions of §3.4 (same compiler, optimiser, inputs; 33 harness cells vary by
+12-gas calldata steps and are flagged in Appendix C). Latency figures do not transfer as absolutes: the same arm run in
+two sessions on the same host model gave SSI headroom 7.3 and 10.2 (amendment A1), and the same grid re-check gave 0.936
+and 0.789 (K-4). Ratios paired within a session are what travel. The radio is ideal throughout; every latency is a lower
+bound on the total.
+
+⟦AUTHOR: whether this block replaces §7.2 or sits in Chapter 6; and the one recommendation you are willing to sign,
+if any: the draft prices the hybrid and does not recommend it.⟧
+
+⟦AUTHOR: for Q1's last row, the sentence on the 2020 CVIN NFT design in your words, since the ERC-721 lineage is yours.⟧
 
 <!-- ===== content-blocks/CB-APP-C-gas-tables.md (appendix, extends App. A) ===== -->
 
