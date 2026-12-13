@@ -35,8 +35,8 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 | CB-APP-D-security-and-v2v | appendix | Ch. 5 §5.4, §5.6 | drafted (generated; `make_security_v2v_appendix.py --check` in prepush) | `CB-APP-D-security-and-v2v.md` |
 | CB-APP-F-preregistrations | appendix | Ch. 3 §3.9 | drafted (generated; `make_prereg_appendix.py --check` in prepush) | `CB-APP-F-preregistrations.md` |
 | CB-MN-1-twelve-gas | method-note | Ch. 3 §3.11, Ch. 6 §6.9 | drafted | `CB-MN-1-twelve-gas.md` |
-| CB-PAPER-1-nine-standards | paper-cut | Ch. 5, 6 | stub | `CB-PAPER-1-nine-standards.md` |
-| CB-PAPER-2-cav-headroom | paper-cut | Ch. 5 §5.4.4 | stub | `CB-PAPER-2-cav-headroom.md` |
+| CB-PAPER-1-nine-standards | paper-cut | Ch. 5, 6 | drafted (shape, section text and cutting notes) | `CB-PAPER-1-nine-standards.md` |
+| CB-PAPER-2-cav-headroom | paper-cut | Ch. 5 §5.4.4 | drafted (shape, section text and cutting notes) | `CB-PAPER-2-cav-headroom.md` |
 | CB-AUTH-1-contributions-in-own-words | author-input | Ch. 1 §1.4 | open | `CB-AUTH-1-contributions-in-own-words.md` |
 | CB-AUTH-2-cvin-2020-lineage | author-input | Ch. 1, Ch. 2 | open | `CB-AUTH-2-cvin-2020-lineage.md` |
 | CB-AUTH-3-attribution-statement | author-input | front matter | open | `CB-AUTH-3-attribution-statement.md` |
