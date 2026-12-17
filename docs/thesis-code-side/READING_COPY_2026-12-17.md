@@ -1,4 +1,4 @@
-# Reading copy — implementation-side thesis draft — 2026-12-13
+# Reading copy — implementation-side thesis draft — 2026-12-17
 
 Assembled by `tools/thesis_code_side/make_reading_copy.py` from `docs/thesis-code-side/` as committed; not a source file.
 Edit the parts, not this copy. Content blocks with status *drafted* are inlined after Appendix B; the rest are listed.
