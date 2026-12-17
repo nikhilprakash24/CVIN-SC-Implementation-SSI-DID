@@ -179,3 +179,13 @@ Each prompt assumes the preamble in `docs/research-expansion/PROMPT_PACK.md` §0
 - The seven content blocks are drafted.
 - The hub has imported the results with provenance.
 - `sessions/INDEX.md` covers every CVIN Code session since 2026-10-15.
+
+## 8. Progress log
+
+| Date | Item | Status | Where |
+|---|---|---|---|
+| 2026-12-17 | D-13 / 0.2 | Done by the author: PR #30 merged in full (`13f43f12`) | default branch |
+| 2026-12-17 | 1.1 narrow stamp inputs | Done. 12 contract-group exemptions removed; `security_matrix.json` moved to the VC-layer group | `docs/research-expansion/results/SP2-2.4.md` |
+| 2026-12-17 | 2.4 small findings | Three closed (stranded tokens, guardian-gated veto per the default R-4, maximum anchoring delay). The ZK ticket binding is an opt-in switch, off by default: making it the default needs new proofs | same note |
+| — | 0.1, 0.3, 0.4 | Waiting on the author's rulings in §5 | |
+| — | 1.2–1.5, 2.1–2.3, 2.5, Stages 3–6 | Not started | |
