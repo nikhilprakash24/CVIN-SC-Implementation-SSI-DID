@@ -1,0 +1,40 @@
+{
+  "_doc": [
+    "Gas inputs for the WP 4.1 (P14) cost model. Two tables, never mixed:",
+    "  v_rows       : register rows with status V in docs/MEASUREMENT_CONDITIONS.md (row number given).",
+    "  drafted_rows : research-expansion numbers, 'proposed register #69-#85', NOT V status.",
+    "gas      : total gasUsed of one item (one operation, one ticket, one rental), summed over its transactions.",
+    "n_tx     : L2 transactions per item (fractional for a batch: 1/25 of one transaction per ticket).",
+    "calldata_bytes_per_tx : ASSUMPTION (ABI estimate, not measured); used only for the L2 data fee.",
+    "Values copied by hand from the cited documents on 2026-12-11; the test checks a few against them."
+  ],
+  "v_rows": {
+    "create_erc1056_bare":   {"gas": 52594,   "n_tx": 1,  "calldata_bytes_per_tx": 68,  "register": "#6(a)/#25", "label": "ERC-1056 createIdentity (bare)", "source": "docs/MEASUREMENT_CONDITIONS.md #25; 4_comparison-framework/results/gas_comparison.csv"},
+    "create_erc1056_vin":    {"gas": 78068,   "n_tx": 1,  "calldata_bytes_per_tx": 196, "register": "#6(b)", "label": "ERC-1056 createVehicleDID (VIN bound; thesis headline)", "source": "docs/MEASUREMENT_CONDITIONS.md #6"},
+    "create_erc721":         {"gas": 545101,  "n_tx": 1,  "calldata_bytes_per_tx": 260, "register": "#6/#25", "label": "ERC-721 mintVehicle", "source": "docs/MEASUREMENT_CONDITIONS.md #25"},
+    "create_mobi_vid_v2":    {"gas": 299165,  "n_tx": 1,  "calldata_bytes_per_tx": 260, "register": "#25", "label": "MOBI-VID-V2 create", "source": "docs/MEASUREMENT_CONDITIONS.md #25"},
+    "create_erc735":         {"gas": 1757893, "n_tx": 1,  "calldata_bytes_per_tx": 260, "register": "#25", "label": "ERC-735 create (heaviest)", "source": "docs/MEASUREMENT_CONDITIONS.md #25"},
+    "transfer_erc1056":      {"gas": 51754,   "n_tx": 1,  "calldata_bytes_per_tx": 68,  "register": "#25", "label": "ERC-1056 changeOwner (ownership transfer)", "source": "docs/MEASUREMENT_CONDITIONS.md #25"},
+    "service_mobi_event":    {"gas": 307254,  "n_tx": 1,  "calldata_bytes_per_tx": 260, "register": "#25", "label": "MOBI-VID-V2 recordLifecycleEvent (one service record)", "source": "docs/MEASUREMENT_CONDITIONS.md #25"},
+    "lifecycle_erc1056":     {"gas": 1050809, "n_tx": 17, "calldata_bytes_per_tx": 200, "register": "#30/#35", "label": "17-event MOBI VID lifecycle, ERC-1056", "source": "docs/MEASUREMENT_CONDITIONS.md #30"},
+    "lifecycle_erc721":      {"gas": 2706685, "n_tx": 17, "calldata_bytes_per_tx": 200, "register": "#30/#35", "label": "17-event lifecycle, ERC-721", "source": "docs/MEASUREMENT_CONDITIONS.md #30"},
+    "lifecycle_erc725":      {"gas": 3155103, "n_tx": 17, "calldata_bytes_per_tx": 200, "register": "#30/#35", "label": "17-event lifecycle, ERC-725", "source": "docs/MEASUREMENT_CONDITIONS.md #30"},
+    "lifecycle_erc735":      {"gas": 5797561, "n_tx": 17, "calldata_bytes_per_tx": 200, "register": "#35", "label": "17-event lifecycle, ERC-735 (excl. 3 n/a)", "source": "docs/MEASUREMENT_CONDITIONS.md #35"}
+  },
+  "drafted_rows": {
+    "toll_single":       {"gas": 110560, "n_tx": 1,    "calldata_bytes_per_tx": 484,   "register": "proposed #69", "label": "X1 payToll, one ticket", "source": "docs/research-expansion/results/X1.md"},
+    "toll_batch25":      {"gas": 56164,  "n_tx": 0.04, "calldata_bytes_per_tx": 11318, "register": "proposed #69", "label": "X1 settleBatch, per ticket at 25", "source": "docs/research-expansion/results/X1.md"},
+    "toll_zk":           {"gas": 352334, "n_tx": 1,    "calldata_bytes_per_tx": 580,   "register": "proposed #78", "label": "P2.1 payTollZK (unlinkable), median", "source": "docs/research-expansion/results/P2.1.md"},
+    "sale_atomic":       {"gas": 162382, "n_tx": 1,    "calldata_bytes_per_tx": 455,   "register": "proposed #77", "label": "X3 atomic settle() (oracle reports excluded)", "source": "docs/research-expansion/results/P1.4.md"},
+    "sale_oracle_quorum":{"gas": 329738, "n_tx": 2,    "calldata_bytes_per_tx": 228,   "register": "proposed #77", "label": "X3 oracle submitReport x2 (2-of-3 quorum; infrastructure)", "source": "docs/research-expansion/results/P1.4.md"},
+    "rental_x2":         {"gas": 1684597, "n_tx": 12,  "calldata_bytes_per_tx": 300,   "register": "proposed #83", "label": "X2 one rental: addSessionKey, unlock, drive, lock, revokeSessionKey, escrow fund/approve x2/release, inspection event + 2 attests (midpoints; escrow and car-control deploys excluded)", "source": "docs/research-expansion/results/P3.2.md"},
+    "session_key_overhead": {"gas": 22636, "n_tx": 0,  "calldata_bytes_per_tx": 0,     "register": "proposed #82", "label": "P3.1 session-key validation overhead per op (midpoint)", "source": "docs/research-expansion/results/P3.1.md"},
+    "paymaster_overhead":   {"gas": 18230, "n_tx": 0,  "calldata_bytes_per_tx": 0,     "register": "proposed #82", "label": "P3.1 paymaster overhead per op (midpoint)", "source": "docs/research-expansion/results/P3.1.md"},
+    "account_hardened_deploy": {"gas": 2646520, "n_tx": 1, "calldata_bytes_per_tx": 200, "register": "proposed #82", "label": "P3.1 hardened 4337 account deploy", "source": "docs/research-expansion/results/P3.1.md"}
+  },
+  "rental_x2_parts": {
+    "addSessionKey": 210224, "unlock_userop": 126840, "drive_userop": 93428, "lock_userop": 93428,
+    "revokeSessionKey": 52711, "escrow_fund": 78308, "escrow_approve_1": 134500, "escrow_approve_2": 117442,
+    "escrow_release_renter": 43434, "inspection_event": 307236, "inspector_attest": 222076, "renter_attest": 204970
+  }
+}

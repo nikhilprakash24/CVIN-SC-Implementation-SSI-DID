@@ -68,7 +68,7 @@ Legacy cars without a wallet go through an ANPR plate lane in the same corridor.
 
 **Built.**
 - `1_blockchain-identity/contracts/Scenarios/CVINTollCorridor.sol`, `CVINTestStable.sol`
-- `test/Scenarios/TollCorridor.test.js`: 20 tests, including 14 attack cells:
+- `test/L2-identity-system/scenarios/TollCorridor.test.js`: 20 tests, including 14 attack cells:
   - replay, wrong gantry, self-endorsement, class downgrade
   - stolen endorsement, thief signer, revoked endorsement, rogue revoker
   - expired endorsement or ticket, price cap, empty escrow
@@ -382,7 +382,7 @@ Each is a query against existing MOBI V2 events (`get_events_by_type`).
 
 ## 5. Priority shortlist (what would most strengthen the thesis per hour)
 
-1. X1 polish and register rows. Done in code; needs author sign-off on register #55/#56.
+1. X1 polish and register rows. Done in code; needs author sign-off on register #70/#71.
 2. P6 on-chain resolution, P1 EIP-712 and P2 status list. Small, and they raise rigor across the board.
 3. X4 dual-stack migration curve. Reuses SUMO; the highest-impact transition evidence.
 4. X3 oracle + legacy bridge. The "old system meets new" story the conclusion needs.

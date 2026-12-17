@@ -27,9 +27,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/tdp/drawings"
 SNAP = json.loads((ROOT / "docs/figures/dashboard_snapshot.json").read_text())
 ISSUE = "2026-10-15"
-REV = "B"
+REV = "C"
 REVISIONS = [("A", "2026-10-15", "initial issue", "AAR-20"),
-             ("B", "2026-10-31", "DWG-007 added; test paths; Layer 5 on DWG-001", "AAR-39")]
+             ("B", "2026-10-31", "DWG-007 added; test paths; Layer 5 on DWG-001", "AAR-39"),
+             ("C", "2026-12-12", "P0 real SUMO (CAV suite) on DWG-001", "AAR-49")]
 SHEETS = 7
 W, H = 1400, 990
 BG, INK, ACC, WARN, DIM, GRID = "#0f2d5c", "#e3ecf9", "#7cc9ff", "#ffb454", "#93a9cb", "#1b4280"
@@ -235,7 +236,7 @@ PLANES = [
     ("P3", "CREDENTIAL", "W3C VC issue/present/verify · DID resolution (4 methods) · MOBI VID I/II · PKI certs", "2_w3c-ssi-layer/, cv2x-testbed/identity/standard/pki_identity.py"),
     ("P2", "LEDGER", "nine substrates + MOBI profile behind IdentityAdapter (JS) and IdentityProvider (Py)", "1_blockchain-identity/contracts/, benchmarks/adapters/, cv2x-testbed/identity/base.py"),
     ("P1", "MESSAGING", "BSM · SPaT signing and verification · in-process back-haul (controller, TMC)", "cv2x-testbed/sumo/sumo_identity_integration.py, infrastructure_layer.py"),
-    ("P0", "MOBILITY", "MockMobility: positions, neighbours, contact times (no SUMO run of record)", "cv2x-testbed/sumo/sumo_identity_integration.py (MockMobility)"),
+    ("P0", "MOBILITY", "MockMobility (Phase 1 rows) · real SUMO 1.28.0 via libsumo in the CAV scenario suite (#63 to #68)", "cv2x-testbed/sumo/sumo_identity_integration.py (MockMobility); cv2x-testbed/cav/engine.py"),
 ]
 INTERFACES = {"P0": "MobilitySource", "P1": "Channel", "P2": "LedgerTarget", "P3": "CredentialSuite", "P4": "RevocationPolicy", "P5": "producer manifest"}
 
@@ -279,7 +280,7 @@ def dwg_001():
     sh.text(40, (yt + yb) / 2, "DEPENDENCY: DOWNWARD ONLY (+P5)", 8.5, "middle", DIM, rotate=-90)
     notes = [
         "Planes and interfaces per docs/phase2/ARCHITECTURE.md section 1 and 2; Phase 1 code per plane as listed there.",
-        "P0 has no SUMO run of record (SC-22): every message-path result uses MockMobility (--simulate).",
+        "P0: the Phase 1 message-path rows (#27, #44 to #48) use MockMobility (--simulate, SC-22); the CAV scenario suite (#63 to #68) runs real SUMO traffic with an ideal radio.",
         "P1 has no radio, MAC or channel model; the back-haul is an in-process bus (register #44-#48 conditions).",
         "P2 gas is M1 (in-process Hardhat, chain 31337); no M2 (public testnet) run exists (N-11).",
         "Counts on P5 and P6 are read from docs/figures/dashboard_snapshot.json (the last grand run; its commit is in the snapshot).",

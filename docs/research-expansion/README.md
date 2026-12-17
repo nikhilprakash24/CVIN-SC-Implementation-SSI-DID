@@ -1,11 +1,5 @@
 # Research Expansion
 
-> **Documents only on the trunk (author decision B-4, 2026-11-22; report 44).** The X1 build in `results/X1.md`
-> (`CVINTollCorridor.sol`, `CVINTestStable.sol`, `TollCorridor.test.js`, `toll_corridor.py` and
-> `x1_toll_corridor.json`) stays on `claude/cvin-research-improvements-559o01`: new building waits for D-13 (documents
-> only until the defence). Its figures are therefore not results of record and carry no register row.
-
-
 Composed CAV scenarios, primitive upgrades and moonshots that extend the thesis beyond per-primitive measurement. Started 2026-10-15.
 
 | File | Read it for |

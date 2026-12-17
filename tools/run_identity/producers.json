@@ -32,6 +32,7 @@
     "cv2x-testbed/sumo/run_v2v_stats.py": {"inputs": ["@testbed-chain", "cv2x-testbed/sumo/sumo_identity_integration.py"], "results": ["cv2x-testbed/sumo/results/v2v_latency_stats"]},
     "cv2x-testbed/sumo/run_infra_stats.py": {"inputs": ["@testbed-chain"], "results": ["cv2x-testbed/sumo/results/infrastructure_"]},
     "cv2x-testbed/sumo/run_verify_scaling.py": {"inputs": [], "results": ["4_comparison-framework/results/scaling_verify"]},
+    "cv2x-testbed/sumo/run_dual_stack_sweep.py": {"inputs": ["@testbed-chain"], "results": ["cv2x-testbed/sumo/results/dual_stack/"]},
     "cv2x-testbed/sumo/render_trace.py": {"inputs": [], "results": ["cv2x-testbed/sumo/results/figures/"]},
     "cv2x-testbed/cav/run_cav_stats.py": {"inputs": ["cv2x-testbed/cav/networks", "cv2x-testbed/cav/run_one.py"], "results": ["cv2x-testbed/cav/results/"]},
     "cv2x-testbed/cav/h6_retest.py": {"inputs": ["cv2x-testbed/cav/networks"], "results": ["cv2x-testbed/cav/results_h6/"]},
@@ -41,7 +42,9 @@
     "cv2x-testbed/scripts/experiment_lifecycle_parity.py": {"inputs": ["@testbed-chain"], "results": ["cv2x-testbed/results/lifecycle_parity"]},
     "cv2x-testbed/scripts/w3c_compliance_checker.py": {"inputs": [], "results": ["4_comparison-framework/results/w3c_compliance"]},
     "4_comparison-framework/performance-metrics/run_verify_richness.py": {"inputs": [], "results": ["4_comparison-framework/results/scaling_verify"]},
+    "4_comparison-framework/cost-model/cost_model.py": {"inputs": ["4_comparison-framework/cost-model/gas_rows.json", "4_comparison-framework/cost-model/fee_snapshots.json"], "results": ["4_comparison-framework/cost-model/results/"]},
     "4_comparison-framework/performance-metrics/run_gas_stats.py": {"inputs": ["@hardhat", "1_blockchain-identity/scripts/benchmark_gas.js"], "results": ["4_comparison-framework/results/gas_benchmark_stats"]},
-    "4_comparison-framework/security-analysis/attack_scenarios.py": {"inputs": ["@hardhat", "1_blockchain-identity/scripts/security_scenarios.js", "1_blockchain-identity/test/L2-identity-system/security"], "results": ["4_comparison-framework/security-analysis/results/security_matrix"]}
+    "4_comparison-framework/security-analysis/attack_scenarios.py": {"inputs": ["@hardhat", "1_blockchain-identity/scripts/security_scenarios.js", "1_blockchain-identity/test/L2-identity-system/security"], "results": ["4_comparison-framework/security-analysis/results/security_matrix"]},
+    "cv2x-testbed/scenarios/toll_corridor.py": {"inputs": ["@hardhat"], "results": ["cv2x-testbed/results/x1_toll_corridor"]}
   }
 }

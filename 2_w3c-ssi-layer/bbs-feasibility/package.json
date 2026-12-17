@@ -1,0 +1,14 @@
+{
+  "name": "bbs-feasibility",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WP 2.3 (P4) BBS feasibility probe; manual run only, not in the default CI path",
+  "type": "module",
+  "scripts": {
+    "check": "python3 run_bbs_feasibility.py --n 30"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@digitalbazaar/bbs-signatures": "3.1.0"
+  }
+}
