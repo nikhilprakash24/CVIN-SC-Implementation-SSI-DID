@@ -28,8 +28,10 @@ Context, standards fidelity, usage and diagrams: [the catalog](../README.md).
 | [1_blockchain-identity/contracts/MOBI/MOBIVIDRegistry.sol](1_blockchain-identity__contracts__MOBI__MOBIVIDRegistry.md) | `MOBIVIDRegistry` |
 | [1_blockchain-identity/contracts/MOBI/MOBIVIDRegistryV2.sol](1_blockchain-identity__contracts__MOBI__MOBIVIDRegistryV2.md) | `MOBIVIDRegistryV2` |
 | [1_blockchain-identity/contracts/MOBI/MOBIVIDRegistryV2Typed.sol](1_blockchain-identity__contracts__MOBI__MOBIVIDRegistryV2Typed.md) | `MOBIVIDRegistryV2Typed` |
+| [1_blockchain-identity/contracts/Scenarios/CVINAgentRegistry.sol](1_blockchain-identity__contracts__Scenarios__CVINAgentRegistry.md) | `CVINAgentRegistry` |
 | [1_blockchain-identity/contracts/Scenarios/CVINAnchorLog.sol](1_blockchain-identity__contracts__Scenarios__CVINAnchorLog.md) | `CVINAnchorLog` |
 | [1_blockchain-identity/contracts/Scenarios/CVINCarControl.sol](1_blockchain-identity__contracts__Scenarios__CVINCarControl.md) | `CVINCarControl` |
+| [1_blockchain-identity/contracts/Scenarios/CVINFirmwareAnchor.sol](1_blockchain-identity__contracts__Scenarios__CVINFirmwareAnchor.md) | `CVINFirmwareAnchor` |
 | [1_blockchain-identity/contracts/Scenarios/CVINPaymentChannel.sol](1_blockchain-identity__contracts__Scenarios__CVINPaymentChannel.md) | `IDIDRegistry1056Channel`, `CVINPaymentChannel` |
 | [1_blockchain-identity/contracts/Scenarios/CVINRentalEscrow.sol](1_blockchain-identity__contracts__Scenarios__CVINRentalEscrow.md) | `IRentalMOBIEvents`, `CVINRentalEscrow` |
 | [1_blockchain-identity/contracts/Scenarios/CVINSaleSettlement.sol](1_blockchain-identity__contracts__Scenarios__CVINSaleSettlement.md) | `ISaleDIDRegistry`, `ISaleVINOracle`, `CVINSaleSettlement` |
@@ -40,6 +42,7 @@ Context, standards fidelity, usage and diagrams: [the catalog](../README.md).
 | [1_blockchain-identity/contracts/Scenarios/CVINTrustRegistry.sol](1_blockchain-identity__contracts__Scenarios__CVINTrustRegistry.md) | `ITrustRegistry`, `CVINTrustRegistry` |
 | [1_blockchain-identity/contracts/Scenarios/CVINVINOracle.sol](1_blockchain-identity__contracts__Scenarios__CVINVINOracle.md) | `CVINVINOracle` |
 | [1_blockchain-identity/contracts/Scenarios/TollPassageGroth16Verifier.sol](1_blockchain-identity__contracts__Scenarios__TollPassageGroth16Verifier.md) | `TollPassageGroth16Verifier` |
+| [1_blockchain-identity/contracts/Scenarios/UBIGroth16Verifier.sol](1_blockchain-identity__contracts__Scenarios__UBIGroth16Verifier.md) | `UBIGroth16Verifier` |
 | [1_blockchain-identity/contracts/test/ReentrantVinReceiver.sol](1_blockchain-identity__contracts__test__ReentrantVinReceiver.md) | `ICVINVehicleNFTMint`, `ReentrantVinReceiver` |
 | [5_zkp-agent-identity/contracts/Groth16Verifier.sol](5_zkp-agent-identity__contracts__Groth16Verifier.md) | `Groth16Verifier` |
 | [5_zkp-agent-identity/contracts/SchnorrEcrecoverVerifier.sol](5_zkp-agent-identity__contracts__SchnorrEcrecoverVerifier.md) | `SchnorrEcrecoverVerifier` |
