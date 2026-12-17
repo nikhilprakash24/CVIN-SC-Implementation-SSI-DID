@@ -314,6 +314,68 @@ Convention. "Shall" marks a requirement. The threshold values are the ones the t
 - Verification: Analysis; register #62
 - Limit: Counts V; times and error probabilities E (cited human rates, not measured on people).
 
+### 3.9 Connected-vehicle application scenarios on real SUMO traffic (pre-registered H-1 to H-10, H-6b) (CAV)
+
+**CAV-01 Identity share of each application's latency budget (H-1).** The identity path (sign plus verify, p99) shall take at most a tenth of every high-rate application's latency budget in each of the six scenarios on both stacks.
+
+- Derived from: pre-registered H-1 (docs/cav-scenarios/PREREGISTRATION.md section 3); RQ4
+- Verification: Test; register #63
+- Limit: latency share only; the budgets are the thesis's own design values, not taken from a standard. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-02 Hardware headroom against every budget (H-2).** An on-board unit ten times slower than the test host shall still meet every application budget on both stacks, measured as the median slowdown factor at which the p99 arrival-to-verified time still meets the budget.
+
+- Derived from: pre-registered H-2; RQ4
+- Verification: Test; register #63
+- Limit: FAIL as it fell: 11 of 12, SSI in the congested grid (C6) at 8.5; every other cell at or above 10. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-03 SSI against PKI under load (H-3).** SSI headroom shall be no worse than half of PKI headroom in every scenario.
+
+- Derived from: pre-registered H-3; RQ4
+- Verification: Test; register #63
+- Limit: PKI ÷ SSI headroom between 1.55 and 1.84; a ratio under load, not an absolute latency. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-04 Scenario attacks refused (H-4).** Every forged, replayed or unauthorised message injected in every arm shall be refused, with the role-layer refusal reason as pre-registered.
+
+- Derived from: pre-registered H-4; goals G1 to G4
+- Verification: Test; register #64
+- Limit: 5,438,171 of 5,438,171 refused across 27 attack rows; attacks are at the message layer, with the registered reasons. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-05 Revocation bounded by the re-check cadence in a platoon and at a signal (H-5).** With a re-check every k messages, the SSI role layer shall accept a revoked identity for fewer than k further messages at any receiver.
+
+- Derived from: pre-registered H-5; SEC-03 extended to real traffic
+- Verification: Test; register #65
+- Limit: at most 24 (k = 30), 4 (k = 5), 0 (k = 1); a message count. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-06 Revocation unbounded without a re-check (H-6, H-6b).** With no re-check, every receiver that already trusts a revoked identity shall still accept it at the end of the run, and a receiver that first hears it after revocation shall refuse it.
+
+- Derived from: pre-registered H-6 (FAIL as its test was written) and amendment A3's re-test H-6b with a per-receiver record
+- Verification: Test; register #65, #68
+- Limit: H-6 FAIL as worded (the test counted receivers that joined after the revocation); H-6b PASS on the unchanged engine with a per-receiver record: 0 of 157 role-layer and 0 of 180 vehicle-layer trusting receivers refused, all 22 late joiners refused; A3 was pre-registered before its run but after a diagnostic look at two seeds, so it confirms, it does not discover. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-07 Authenticated signal preemption shortens the emergency vehicle's trip (H-7).** With verified preemption the emergency vehicle's corridor travel time shall be shorter than without preemption, paired by seed, with the interval excluding zero.
+
+- Derived from: pre-registered H-7; RQ4 (physical effect of the identity check)
+- Verification: Test; register #66
+- Limit: the no-preemption vehicle does not finish inside the run in 30 of 30 runs (censored at 95.0 s), so the 34.9 s saving is a lower bound; mobility and signal logic are SUMO's. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-08 The identity check is what stops the intruder (H-8).** An intruder without the emergency role shall receive no green grant when the check is on and at least one in every run when it is removed, and the cross-street waiting time shall be higher without the check.
+
+- Derived from: pre-registered H-8 (three parts); goal G4
+- Verification: Test; register #66
+- Limit: 0 grants with the check, median 55 per run without; cross-street waiting 1.70 s higher; a counterfactual arm with the check removed, not an attack rate. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-09 A re-check every ten messages is affordable in the densest scenario (H-9).** A revocation re-check every ten messages shall keep at least 0.80 of SSI headroom in the densest scenario, paired by seed.
+
+- Derived from: pre-registered H-9; RTV-03 under real traffic
+- Verification: Test; register #67
+- Limit: 0.936 [0.885, 0.958]; the platoon's every-message re-check leaves about half the headroom (reported, no hypothesis). Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
+**CAV-10 A replay flood does not starve the verifier (H-10).** A replay flood of 300 messages a second per receiver shall leave at least 0.80 of headroom on each stack, paired by seed.
+
+- Derived from: pre-registered H-10; SEC-02 under load
+- Verification: Test; register #67
+- Limit: 1.065 (SSI) and 1.055 (PKI); the flood is replays the cache refuses, not a channel-level denial of service. Real SUMO 1.28.0 (libsumo) mobility with an ideal radio (no loss, no MAC, no propagation delay); one shared Intel Xeon 2.10 GHz host; hardware headroom is a single-server FIFO replay of the measured trace, not a measurement on an on-board unit; thresholds are the thesis's own design thresholds (atlas).
+
 ## 4. Verification
 
 4.1 **Methods.** T test (the measurement runs and its output is compared with a declared threshold or recorded as a verdict); A analysis (a derivation from measured data, with its inputs named); I inspection (the artefact exists in the tracked tree and, where stated, a CI step exercises it); D demonstration (a run shows the behaviour; counts, not thresholds).
@@ -332,4 +394,4 @@ The deliverable is the repository at a named commit: contracts, scripts, tests, 
 
 6.2 **Acronyms.** BSM basic safety message; SPaT signal phase and timing; RSU roadside unit; TMC traffic management centre; DID decentralised identifier; VC verifiable credential; VIN vehicle identification number; PKI public-key infrastructure; EVM Ethereum virtual machine; RPC remote procedure call; CI continuous integration.
 
-6.3 **Count.** 44 requirements in 8 groups.
+6.3 **Count.** 54 requirements in 9 groups.

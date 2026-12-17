@@ -4,9 +4,11 @@ from data import D, raw, lens1, lens2  # noqa: E402  (P2: every measured value c
 
 
 def bp301():
-    s = Sheet("BP-301", "Sequence — vehicle birth registration", "SV-10c event trace: manufacturer issues, chain anchors, owner holds, DMV verifies (use case 1)",
+    s = Sheet("BP-301", "Sequence — vehicle birth registration",
+              "SV-10c event trace: manufacturer issues, chain anchors, owner holds, DMV verifies (use case 1)",
+              rev="D", revisions=[("A", "INITIAL RELEASE", DATE), ("B", "P1 NUMBER AUDIT (AUDIT_REV_B.md)", DATE_B), ("C", "P2 DATA-BOUND VALUES (data.py)", DATE_C), ("D", "NOTE 2: NO FORGED CERT IN UC 1 (P5)", "2026-11-30")],
               notes=["Every message is numbered; solid = on-chain transaction or trusted call, dashed = off-chain / untrusted transport.",
-                     "Pass/fail in the use-case suite is computed: a forged or replayed birth certificate fails at message 12 (12/12 use cases; test_use_cases.py, no register row).",
+                     "This sheet draws the on-chain realisation (birth_certificate.py, MOBIVIDRegistryV2). Use case 1 in test_use_cases.py runs the same flow on the centralized baseline, and submits no forged or replayed certificate; the negative paths are in the MOBI and VC suites.",
                      "MOBI-VID-V2 birth: " + D("parity.mobi.birth.median") + " ms median (#33 file; the register text differs, see AUDIT_REV_C); gas " + D("gas.MOBI-VID-V2.createIdentity") + " (#25 definition; #33 measures " + D("parity.mobi.birth.gas") + " under its own definition, never mix)."],
               notes_width=1060,
               refs=["cv2x-testbed/scripts/test_use_cases.py — use case 1 (manufacturing & birth registration)", "2_w3c-ssi-layer/mobi-vid/birth_certificate.py · BP-204 (data flow) · BP-202 (verify pipeline)"])
