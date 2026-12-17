@@ -7,12 +7,16 @@
     "directories (contracts, compiled artifacts, toolchain config) whose change also changes the result;",
     "'search' are the directories the producer's process puts on sys.path (the union is used for every",
     "Python producer, because sys.path edits are process-wide); 'external' are top-level module names",
-    "that share a name with a repository file but are third-party."
+    "that share a name with a repository file but are third-party.",
+    "2026-12-17 (second pass, item 1.1): '@hardhat' lists the contracts its producers deploy, not the whole",
+    "contracts directory, so a contract no producer deploys does not stale results of record; X1's producer",
+    "has its own set. package.json is left out of both: package-lock.json pins the toolchain, and",
+    "package.json also changes when an npm script is added."
   ],
   "exclude": ["**/results/**", "**/__pycache__/**", "**/*.pyc"],
   "input_sets": {
-    "hardhat": ["1_blockchain-identity/contracts", "1_blockchain-identity/hardhat.config.js",
-                "1_blockchain-identity/package.json", "1_blockchain-identity/package-lock.json", "cv2x-testbed/contracts"],
+    "hardhat": ["1_blockchain-identity/contracts/CVINCombined/CVINCombinedIdentity.sol", "1_blockchain-identity/contracts/ERC1056", "1_blockchain-identity/contracts/ERC1155", "1_blockchain-identity/contracts/ERC4337/CVINMinimalEntryPoint.sol", "1_blockchain-identity/contracts/ERC4337/CVINVehicleAccount.sol", "1_blockchain-identity/contracts/ERC721", "1_blockchain-identity/contracts/ERC725", "1_blockchain-identity/contracts/ERC725xy", "1_blockchain-identity/contracts/ERC735/CVINVehicleClaimHolder.sol", "1_blockchain-identity/contracts/LSP8", "1_blockchain-identity/contracts/MOBI/ERC1056Registry.sol", "1_blockchain-identity/contracts/MOBI/MOBIVIDRegistry.sol", "1_blockchain-identity/contracts/MOBI/MOBIVIDRegistryV2.sol", "1_blockchain-identity/contracts/test", "1_blockchain-identity/hardhat.config.js", "1_blockchain-identity/package-lock.json", "cv2x-testbed/contracts"],
+    "hardhat-x1": ["1_blockchain-identity/contracts/ERC1056/EthereumDIDRegistry.sol", "1_blockchain-identity/contracts/Scenarios/CVINTestStable.sol", "1_blockchain-identity/contracts/Scenarios/CVINTollCorridor.sol", "1_blockchain-identity/hardhat.config.js", "1_blockchain-identity/package-lock.json"],
     "testbed-chain": ["cv2x-testbed/contracts", "cv2x-testbed/artifacts/contracts", "cv2x-testbed/hardhat.config.js",
                       "cv2x-testbed/package.json", "cv2x-testbed/package-lock.json"]
   },
@@ -45,6 +49,6 @@
     "4_comparison-framework/cost-model/cost_model.py": {"inputs": ["4_comparison-framework/cost-model/gas_rows.json", "4_comparison-framework/cost-model/fee_snapshots.json"], "results": ["4_comparison-framework/cost-model/results/"]},
     "4_comparison-framework/performance-metrics/run_gas_stats.py": {"inputs": ["@hardhat", "1_blockchain-identity/scripts/benchmark_gas.js"], "results": ["4_comparison-framework/results/gas_benchmark_stats"]},
     "4_comparison-framework/security-analysis/attack_scenarios.py": {"inputs": ["@hardhat", "1_blockchain-identity/scripts/security_scenarios.js", "1_blockchain-identity/test/L2-identity-system/security"], "results": ["4_comparison-framework/security-analysis/results/security_matrix"]},
-    "cv2x-testbed/scenarios/toll_corridor.py": {"inputs": ["@hardhat"], "results": ["cv2x-testbed/results/x1_toll_corridor"]}
+    "cv2x-testbed/scenarios/toll_corridor.py": {"inputs": ["@hardhat-x1"], "results": ["cv2x-testbed/results/x1_toll_corridor"]}
   }
 }
