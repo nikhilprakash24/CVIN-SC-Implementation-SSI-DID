@@ -62,6 +62,12 @@ class Sheet:
     parts_width: int = 540
     body: List[str] = field(default_factory=list)
     refs: List[str] = field(default_factory=list)
+    width: int = W
+    height: int = H
+
+    @property
+    def inner(self):
+        return (MARGIN + 18, MARGIN + 18, self.width - MARGIN - 18, self.height - MARGIN - 18)
 
     # ---------------------------------------------------------------- raw
     def add(self, s: str) -> None:
@@ -239,8 +245,8 @@ class Sheet:
     # ------------------------------------------------------------ frame
     def _frame(self) -> str:
         out = []
-        x0, y0, x1, y1 = INNER
-        out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
+        x0, y0, x1, y1 = self.inner
+        out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.width}" height="{self.height}" viewBox="0 0 {self.width} {self.height}">')
         out.append(f'<title>{esc(self.number)} — {esc(self.title)}</title>')
         out.append('<defs>'
                    f'<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">'
@@ -248,11 +254,11 @@ class Sheet:
                    f'<pattern id="grid2" width="200" height="200" patternUnits="userSpaceOnUse">'
                    f'<path d="M 200 0 L 0 0 0 200" fill="none" stroke="{LINE_FAINT}" stroke-width="0.7" opacity="0.6"/></pattern>'
                    '</defs>')
-        out.append(f'<rect width="{W}" height="{H}" fill="{GROUND}"/>')
+        out.append(f'<rect width="{self.width}" height="{self.height}" fill="{GROUND}"/>')
         out.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="url(#grid)"/>')
         out.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="url(#grid2)"/>')
         # outer border + inner border
-        out.append(f'<rect x="{MARGIN}" y="{MARGIN}" width="{W - 2 * MARGIN}" height="{H - 2 * MARGIN}" fill="none" stroke="{LINE}" stroke-width="2.6"/>')
+        out.append(f'<rect x="{MARGIN}" y="{MARGIN}" width="{self.width - 2 * MARGIN}" height="{self.height - 2 * MARGIN}" fill="none" stroke="{LINE}" stroke-width="2.6"/>')
         out.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="none" stroke="{LINE}" stroke-width="1.2"/>')
         # zones: numbers 1-8 horizontal, letters A-F vertical
         nz, nl = 8, 6
@@ -260,29 +266,29 @@ class Sheet:
         zh = (y1 - y0) / nl
         for i in range(nz):
             cx = x0 + zw * (i + 0.5)
-            for yy in (MARGIN + 13, H - MARGIN - 5):
+            for yy in (MARGIN + 13, self.height - MARGIN - 5):
                 out.append(f'<text x="{cx}" y="{yy}" font-family="{MONO}" font-size="11" fill="{LINE_SOFT}" text-anchor="middle">{nz - i}</text>')
             if 0 < i:
-                for (ya, yb) in ((MARGIN, y0), (y1, H - MARGIN)):
+                for (ya, yb) in ((MARGIN, y0), (y1, self.height - MARGIN)):
                     out.append(f'<line x1="{x0 + zw * i}" y1="{ya}" x2="{x0 + zw * i}" y2="{yb}" stroke="{LINE_SOFT}" stroke-width="0.8"/>')
         for j in range(nl):
             cy = y0 + zh * (j + 0.5) + 4
-            for xx in (MARGIN + 9, W - MARGIN - 9):
+            for xx in (MARGIN + 9, self.width - MARGIN - 9):
                 out.append(f'<text x="{xx}" y="{cy}" font-family="{MONO}" font-size="11" fill="{LINE_SOFT}" text-anchor="middle">{"ABCDEF"[j]}</text>')
             if 0 < j:
-                for (xa, xb) in ((MARGIN, x0), (x1, W - MARGIN)):
+                for (xa, xb) in ((MARGIN, x0), (x1, self.width - MARGIN)):
                     out.append(f'<line x1="{xa}" y1="{y0 + zh * j}" x2="{xb}" y2="{y0 + zh * j}" stroke="{LINE_SOFT}" stroke-width="0.8"/>')
         # classification band
-        for yy in (MARGIN - 8, H - MARGIN + 18):
-            out.append(f'<text x="{W / 2}" y="{yy}" font-family="{MONO}" font-size="11" fill="{ACCENT}" text-anchor="middle" letter-spacing="3">{esc(BAND)}</text>')
+        for yy in (MARGIN - 8, self.height - MARGIN + 18):
+            out.append(f'<text x="{self.width / 2}" y="{yy}" font-family="{MONO}" font-size="11" fill="{ACCENT}" text-anchor="middle" letter-spacing="3">{esc(BAND)}</text>')
         out.append(f'<text x="{MARGIN}" y="{MARGIN - 8}" font-family="{MONO}" font-size="11" fill="{LINE_SOFT}" letter-spacing="2">{esc(PROGRAMME)}</text>')
-        out.append(f'<text x="{W - MARGIN}" y="{MARGIN - 8}" font-family="{MONO}" font-size="11" fill="{LINE_SOFT}" text-anchor="end" letter-spacing="2">{esc(self.number)}  REV {esc(self.rev)}</text>')
+        out.append(f'<text x="{self.width - MARGIN}" y="{MARGIN - 8}" font-family="{MONO}" font-size="11" fill="{LINE_SOFT}" text-anchor="end" letter-spacing="2">{esc(self.number)}  REV {esc(self.rev)}</text>')
         return "\n".join(out)
 
     def _title_block(self) -> str:
         s = Sheet.__new__(Sheet)
         s.body = []
-        x1, y1 = INNER[2], INNER[3]
+        x1, y1 = self.inner[2], self.inner[3]
         w, h = 520, 118
         x, y = x1 - w, y1 - h
         s.rect(x, y, w, h, sw=2.0, fill=GROUND_DK)
@@ -311,7 +317,7 @@ class Sheet:
     def _rev_block(self) -> str:
         s = Sheet.__new__(Sheet)
         s.body = []
-        x1, y0 = INNER[2], INNER[1]
+        x1, y0 = self.inner[2], self.inner[1]
         w = 420
         rows = self.revisions
         h = 20 + 18 * (len(rows) + 1)
@@ -336,7 +342,7 @@ class Sheet:
             return ""
         s = Sheet.__new__(Sheet)
         s.body = []
-        x0, y0 = INNER[0], INNER[1]
+        x0, y0 = self.inner[0], self.inner[1]
         w = self.notes_width
         wrapped = []
         for i, n in enumerate(self.notes, 1):
@@ -355,7 +361,7 @@ class Sheet:
             return ""
         s = Sheet.__new__(Sheet)
         s.body = []
-        x0, y1 = INNER[0], INNER[3]
+        x0, y1 = self.inner[0], self.inner[3]
         w = self.parts_width
         lh = 18
         h = 24 + lh * (len(self.parts) + 1) + 6
@@ -380,7 +386,7 @@ class Sheet:
             return ""
         s = Sheet.__new__(Sheet)
         s.body = []
-        x1, y1 = INNER[2], INNER[3]
+        x1, y1 = self.inner[2], self.inner[3]
         w, lh = 520, 13
         h = 22 + lh * len(self.refs)
         x, y = x1 - w, y1 - 118 - h - 6
