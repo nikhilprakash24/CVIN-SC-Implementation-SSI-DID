@@ -37,3 +37,5 @@ below.
 
 ## 4. Execution log
 - 2026-12-17: the pre-push guard passes on the merged trunk (all three Hardhat configurations compiled first).
+
+**CI green on `ac538ca`** (five workflows, the IDTx line's own among them) and on the default branch at `9d34e59`. Report 53 is closed.
