@@ -87,11 +87,11 @@ def build():
         status_all.update(st)
         detail.append(f"### {title}")
         detail.append("")
-        detail.append("| Id | Where | Defect | Sev | Status |")
-        detail.append("|---|---|---|---|---|")
+        detail.append("| Id | Where | Defect | Sev | Status | Figures quoted are |")
+        detail.append("|---|---|---|---|---|---|")
         for r in rs:
             if len(r) >= 5:
-                detail.append("| " + " | ".join(c[:300] for c in r[:5]) + " |")
+                detail.append("| " + " | ".join(c[:300] for c in r[:5]) + " | history |")
         detail.append("")
     out.append("## G.1 Summary")
     out.append("")
