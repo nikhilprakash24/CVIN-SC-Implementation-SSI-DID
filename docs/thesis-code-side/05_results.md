@@ -191,7 +191,7 @@ p99 arrival-to-verified time exceeds the budget.
 | H-1 identity share ≤ 10 % of every high-rate budget | | largest 7.3 % (C1 PCM, SSI); 16 of 16 within | PASS |
 | H-2 headroom ≥ 10 in every scenario and stack | | 11 of 12; C6 SSI 8.5 | **FAIL** |
 | H-3 PKI ÷ SSI headroom ≤ 2.0 | | 1.55 to 1.84 | PASS |
-| H-4 every attack refused | | **5,438,171 of 5,438,171**, 27 attack rows, each with its pre-registered reason | PASS |
+| H-4 every attack refused (#64) | | **5,438,171 of 5,438,171**, 27 attack rows, each with its pre-registered reason | PASS |
 | H-5 re-check every k: accepted after revocation < k | | k = 30: 24 (0.80 s); k = 5: 4; k = 1: 0 | PASS |
 | H-6 no re-check: every receiver still accepts the revoked member at the end | | vehicle layer 30 of 30; role layer 8 of 30 | **FAIL** as written |
 | H-6b (amendment A3) no *trusting* receiver refuses; every *late* receiver refuses | | 157 role and 180 vehicle trusting receivers, 0 refusals; 22 late receivers, 22 refusals | PASS |
@@ -215,7 +215,7 @@ Data Model v2.0, with the ten SSI-principle items assessed in prose and excluded
 Data Integrity deviations (canonical JSON, unregistered cryptosuite) counted as failures by design; a third deviation,
 the thesis-defined `credentialStatus`, is not visible in the score. The score was 93.2 % until the resolver returned
 `methodNotSupported` for an unknown method, which moved one check from PARTIAL to PASS without changing the scoring.
-The VC layer's own suite passes 28 of 28 and the contract-binding suite 47 of 47 (#5). The external W3C DID test suite
+The VC layer's own suite and the contract-binding suite (28 of 28 and 47 of 47 at #5, a superseded headline: both now run inside the 380 Python and 564 Hardhat totals of §5.1) pass. The external W3C DID test suite
 passes **335 of 336** generated tests (identifier 3/3, core properties 88/88, production 48/48, consumption 3/3), also on
 a `did:ethr` minted by the MOBI registry (#24).
 

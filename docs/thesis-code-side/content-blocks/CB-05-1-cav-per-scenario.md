@@ -33,7 +33,7 @@ may sign. The leader answers only a verified, permitted request; the joiner swit
 That is a gated action. The PKI baseline has no permission model, so for PCMs its figures are authentication only.
 
 **Attacks.** A passenger car holding a platoon credential from an authority nobody trusts sends PCMs and a join
-request. `ghost_member_pcm` 5,490 of 5,490 refused, `ghost_join_request` 1,830 of 1,830, reason `credential_invalid`,
+request. `ghost_member_pcm` 5,490 of 5,490 refused (all attack counts: #64), `ghost_join_request` 1,830 of 1,830, reason `credential_invalid`,
 in each of the three arms. 0 unauthorised joins.
 
 **Main arm.** Per-class (deliveries per run; warm verify PKI / SSI; p99 sign+verify PKI / SSI; headroom PKI / SSI):

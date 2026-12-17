@@ -16,7 +16,7 @@ Paths are relative to the repository root. Every command runs from a clean check
 | PKI vs ERC-1056 through the provider interface (§5.4.2) | `cv2x-testbed/scripts/experiment_pki_vs_erc1056.py` | `cv2x-testbed/results/pki_vs_erc1056.md` | #21, #22, #23 |
 | Infrastructure I1–I5 (§5.4.3) | `cv2x-testbed/sumo/infrastructure_layer.py`, `run_infra_stats.py` | `cv2x-testbed/results/infra_*.json`; `4_comparison-framework/results/infrastructure_gas.json` | #44–#48 |
 | CAV scenario suite (§5.4.4) | `cv2x-testbed/cav/run_cav_stats.py`, `h6_retest.py`; `docs/cav-scenarios/make_atlas.py` | `cv2x-testbed/cav/results/*.json`, `results_h6/h6_retest.json`; `docs/cav-scenarios/CAV_SCENARIO_ATLAS.md` | #63–#68 |
-| W3C checker (§5.5) | `cv2x-testbed/scripts/w3c_compliance_checker.py` | `cv2x-testbed/results/w3c_compliance.json` | #4, #5 |
+| W3C checker (§5.5) | `cv2x-testbed/scripts/w3c_compliance_checker.py` | `cv2x-testbed/results/w3c_compliance.json` | #4 (#5 superseded) |
 | External DID test suite (§5.5) | `docs/conformance/W3C_DID_TEST_SUITE.md` §8 | same | #24 |
 | Security suite (§5.6.1) | `test/L2-identity-system/security/securityScenarios.test.js`, `attackHarness.js`; `scripts/security_scenarios.js` | `security-analysis/results/security_matrix.json` | #28 |
 | attestEvent fix (§5.6.3) | `test/L2-identity-system/per-option/mobi/*` | register note | #28, D54 |

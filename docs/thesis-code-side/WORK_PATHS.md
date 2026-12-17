@@ -67,6 +67,7 @@ The two paths are linked: a session document's "where to continue" names content
 | A-10 | **done 2026-12-12** `CB-06-1-asymmetry-tables` generated (`make_asymmetry_block.py`); `CB-05-2-recheck-sweep` (register #69, K-1…K-4) drafted | grand report, `RECHECK_SWEEP.md` | done |
 | A-11 | **done 2026-12-12** two *alternate* blocks: `CB-03-ALT-1-what-the-rules-caught` (methodology through defects D33–D62) and `CB-07-ALT-1-decision-guide` (Ch. 7 as a practitioner's decision guide) | `DEFECT_LOG.md`, Ch. 5–7 | done |
 | A-12 | **done 2026-12-13** `CB-06-ALT-1-decision-matrix` (generated SVG + table), `CB-TALK-1-ten-minutes` (twelve-slide talk track), `CB-APP-G-defect-log` (generated, 66 rows) | §6.2, Ch. 7, `DEFECT_LOG.md` | done |
+| A-14 | **done 2026-12-17** `CITATION_AUDIT.md` by `check_citations.py` (464 citations, 51 rows; 0 missing; S citations marked; in prepush); `hub_patch/` with the seven proposed hub CSV rows for R-1…R-5; CB-AUTH-2 pre-filled from the hub U1 draft | register, hub CSV | done |
 | A-13 | Alternates that need you first: Ch. 1 opened from the 2020 CVIN design (CB-AUTH-2); the attribution statement (CB-AUTH-3) | — | after the author blocks |
 | A-9 | **done 2026-12-12** `READING_COPY_<date>.md` by `make_reading_copy.py` (parts + drafted blocks inlined, stubs listed, word count per part; `--check` in prepush) | all | done |
 

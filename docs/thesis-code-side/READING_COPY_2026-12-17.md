@@ -12,14 +12,14 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `02_background.md` | 1,631 |
 | `03_methodology.md` | 2,166 |
 | `04_implementation.md` | 3,186 |
-| `05_results.md` | 4,631 |
+| `05_results.md` | 4,650 |
 | `06_discussion.md` | 2,294 |
 | `07_conclusion.md` | 1,311 |
-| `A_artifact_map_and_reproduction.md` | 610 |
+| `A_artifact_map_and_reproduction.md` | 611 |
 | `B_number_register.md` | 1,196 |
 | `content-blocks/CB-03-ALT-1-what-the-rules-caught.md` | 1,028 |
 | `content-blocks/CB-04-1-contracts-walkthrough.md` | 7,431 |
-| `content-blocks/CB-05-1-cav-per-scenario.md` | 2,738 |
+| `content-blocks/CB-05-1-cav-per-scenario.md` | 2,742 |
 | `content-blocks/CB-05-2-recheck-sweep.md` | 1,152 |
 | `content-blocks/CB-06-1-asymmetry-tables.md` | 3,289 |
 | `content-blocks/CB-06-ALT-1-decision-matrix.md` | 561 |
@@ -32,7 +32,7 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `content-blocks/CB-PAPER-1-nine-standards.md` | 1,625 |
 | `content-blocks/CB-PAPER-2-cav-headroom.md` | 1,424 |
 | `content-blocks/CB-TALK-1-ten-minutes.md` | 985 |
-| **Total** | **68,105** |
+| **Total** | **68,129** |
 
 ## Content blocks not inlined
 
@@ -1080,7 +1080,7 @@ p99 arrival-to-verified time exceeds the budget.
 | H-1 identity share ≤ 10 % of every high-rate budget | | largest 7.3 % (C1 PCM, SSI); 16 of 16 within | PASS |
 | H-2 headroom ≥ 10 in every scenario and stack | | 11 of 12; C6 SSI 8.5 | **FAIL** |
 | H-3 PKI ÷ SSI headroom ≤ 2.0 | | 1.55 to 1.84 | PASS |
-| H-4 every attack refused | | **5,438,171 of 5,438,171**, 27 attack rows, each with its pre-registered reason | PASS |
+| H-4 every attack refused (#64) | | **5,438,171 of 5,438,171**, 27 attack rows, each with its pre-registered reason | PASS |
 | H-5 re-check every k: accepted after revocation < k | | k = 30: 24 (0.80 s); k = 5: 4; k = 1: 0 | PASS |
 | H-6 no re-check: every receiver still accepts the revoked member at the end | | vehicle layer 30 of 30; role layer 8 of 30 | **FAIL** as written |
 | H-6b (amendment A3) no *trusting* receiver refuses; every *late* receiver refuses | | 157 role and 180 vehicle trusting receivers, 0 refusals; 22 late receivers, 22 refusals | PASS |
@@ -1104,7 +1104,7 @@ Data Model v2.0, with the ten SSI-principle items assessed in prose and excluded
 Data Integrity deviations (canonical JSON, unregistered cryptosuite) counted as failures by design; a third deviation,
 the thesis-defined `credentialStatus`, is not visible in the score. The score was 93.2 % until the resolver returned
 `methodNotSupported` for an unknown method, which moved one check from PARTIAL to PASS without changing the scoring.
-The VC layer's own suite passes 28 of 28 and the contract-binding suite 47 of 47 (#5). The external W3C DID test suite
+The VC layer's own suite and the contract-binding suite (28 of 28 and 47 of 47 at #5, a superseded headline: both now run inside the 380 Python and 564 Hardhat totals of §5.1) pass. The external W3C DID test suite
 passes **335 of 336** generated tests (identifier 3/3, core properties 88/88, production 48/48, consumption 3/3), also on
 a `did:ethr` minted by the MOBI registry (#24).
 
@@ -1540,7 +1540,7 @@ Paths are relative to the repository root. Every command runs from a clean check
 | PKI vs ERC-1056 through the provider interface (§5.4.2) | `cv2x-testbed/scripts/experiment_pki_vs_erc1056.py` | `cv2x-testbed/results/pki_vs_erc1056.md` | #21, #22, #23 |
 | Infrastructure I1–I5 (§5.4.3) | `cv2x-testbed/sumo/infrastructure_layer.py`, `run_infra_stats.py` | `cv2x-testbed/results/infra_*.json`; `4_comparison-framework/results/infrastructure_gas.json` | #44–#48 |
 | CAV scenario suite (§5.4.4) | `cv2x-testbed/cav/run_cav_stats.py`, `h6_retest.py`; `docs/cav-scenarios/make_atlas.py` | `cv2x-testbed/cav/results/*.json`, `results_h6/h6_retest.json`; `docs/cav-scenarios/CAV_SCENARIO_ATLAS.md` | #63–#68 |
-| W3C checker (§5.5) | `cv2x-testbed/scripts/w3c_compliance_checker.py` | `cv2x-testbed/results/w3c_compliance.json` | #4, #5 |
+| W3C checker (§5.5) | `cv2x-testbed/scripts/w3c_compliance_checker.py` | `cv2x-testbed/results/w3c_compliance.json` | #4 (#5 superseded) |
 | External DID test suite (§5.5) | `docs/conformance/W3C_DID_TEST_SUITE.md` §8 | same | #24 |
 | Security suite (§5.6.1) | `test/L2-identity-system/security/securityScenarios.test.js`, `attackHarness.js`; `scripts/security_scenarios.js` | `security-analysis/results/security_matrix.json` | #28 |
 | attestEvent fix (§5.6.3) | `test/L2-identity-system/per-option/mobi/*` | register note | #28, D54 |
@@ -2513,7 +2513,7 @@ may sign. The leader answers only a verified, permitted request; the joiner swit
 That is a gated action. The PKI baseline has no permission model, so for PCMs its figures are authentication only.
 
 **Attacks.** A passenger car holding a platoon credential from an authority nobody trusts sends PCMs and a join
-request. `ghost_member_pcm` 5,490 of 5,490 refused, `ghost_join_request` 1,830 of 1,830, reason `credential_invalid`,
+request. `ghost_member_pcm` 5,490 of 5,490 refused (all attack counts: #64), `ghost_join_request` 1,830 of 1,830, reason `credential_invalid`,
 in each of the three arms. 0 unauthorised joins.
 
 **Main arm.** Per-class (deliveries per run; warm verify PKI / SSI; p99 sign+verify PKI / SSI; headroom PKI / SSI):
