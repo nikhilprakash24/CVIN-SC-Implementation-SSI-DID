@@ -36,3 +36,4 @@ The default branch merged into this branch with no conflicts (581 files). Checks
 below.
 
 ## 4. Execution log
+- 2026-12-17: the pre-push guard passes on the merged trunk (all three Hardhat configurations compiled first).
