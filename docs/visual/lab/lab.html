@@ -1,0 +1,588 @@
+<title>CVIN interaction lab</title>
+<meta name="claude:search" content="Live V2V identity run in the browser: PKI and SSI vehicles sign and verify real ECDSA messages, with attacks, revocation and the results of record.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --paper:#fcfcfb; --paper2:#f1f0ec; --ink:#0b0b0b; --muted:#55544f; --line:#cfcdc6;
+  --ssi:#2a78d6; --pki:#a8760f; --spray:#e23600; --ok:#1d7a46;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111211; --paper2:#1b1c1a; --ink:#ecebe6; --muted:#a3a29b; --line:#3a3b37;
+    --ssi:#62a2ee; --pki:#dcab45; --spray:#ff6a3a; --ok:#58c58a;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111211; --paper2:#1b1c1a; --ink:#ecebe6; --muted:#a3a29b; --line:#3a3b37;
+  --ssi:#62a2ee; --pki:#dcab45; --spray:#ff6a3a; --ok:#58c58a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+h1,h2,.stencil{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+h1{font-size:clamp(22px,4.6vw,38px);margin:0 0 6px;line-height:1.1}
+h1 span{background:var(--ink);color:var(--paper);padding:0 .25em}
+h2{font-size:14px;margin:44px 0 10px;padding-top:10px;border-top:2px solid var(--ink);display:flex;gap:10px;align-items:baseline}
+h2 small{font-family:var(--sans);text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted);font-size:13px}
+p{margin:0 0 10px;max-width:68ch}
+.lede{font-size:16px}
+.note{border-left:3px solid var(--spray);padding:6px 12px;background:var(--paper2);font-size:13.5px;margin:14px 0;max-width:74ch}
+.muted{color:var(--muted)} .mono{font-family:var(--mono)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:12px 0}
+.controls label{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;gap:3px}
+.controls output{color:var(--ink)}
+input[type=range]{width:120px;accent-color:var(--ink)}
+select,button{font:13px var(--mono);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);padding:7px 11px;border-radius:0;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+button.primary{background:var(--ink);color:var(--paper)}
+button.atk{border-color:var(--spray);color:var(--spray)}
+button.atk:hover{background:var(--spray);color:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+canvas{display:block;width:100%;background:var(--paper2);border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);margin:6px 0}
+.sw{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:0;border:1px solid var(--line);margin:12px 0}
+.tile{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.tile b{display:block;font:700 22px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.tile span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-family:var(--mono)}
+.tile.alert b{color:var(--spray)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+#log{height:260px;overflow:auto;border:1px solid var(--line);font:12px/1.45 var(--mono);background:var(--paper2)}
+#log div{padding:3px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+#log div:hover,#log div.sel{outline:1.5px solid var(--ink);outline-offset:-2px}
+#log .rej{color:var(--spray)} #log .find{background:var(--spray);color:var(--paper)}
+svg text{font-family:var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tick td,.tick th{text-align:center;padding:5px 4px}
+.tick td:first-child,.tick th:first-child{text-align:left;white-space:nowrap}
+.tick th.rot{font-size:10px;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;background:var(--ink)}
+pre{background:var(--paper2);border:1px solid var(--line);padding:12px;overflow-x:auto;font:12.5px/1.5 var(--mono);margin:8px 0}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:10px;font:12px var(--mono);color:var(--muted)}
+#status{font:12.5px var(--mono);color:var(--muted);min-height:1.4em}
+</style>
+
+<div class="wrap">
+<p class="stencil muted" style="font-size:11.5px;margin:0 0 8px">CVIN · V2V identity · runnable figure</p>
+<h1><span>Interaction</span> lab</h1>
+<p class="lede">Vehicles on a loop sign and verify every safety message with real ECDSA. Half carry a certificate from a certificate authority. Half carry a decentralized identifier and a signed credential. Press run, then attack it.</p>
+<div class="note"><b>Read this first.</b> This page re-implements the thesis harness in your browser so you can watch the protocol work. The signatures are real. The credential formats are simplified and the timings are your browser's. The thesis numbers come from the Python harness and are listed under <a href="#record" style="color:inherit">Results of record</a>.</div>
+
+<h2>01 Road <small>who hears whom</small></h2>
+<div class="controls">
+  <label>Vehicles <output id="oN">12</output><input id="cN" type="range" min="4" max="24" value="12"></label>
+  <label>SSI share <output id="oS">50%</output><input id="cS" type="range" min="0" max="100" step="10" value="50"></label>
+  <label>Radio range <output id="oR">160 m</output><input id="cR" type="range" min="80" max="300" step="10" value="160"></label>
+  <label>Status re-check every<select id="cK"><option value="1">message</option><option value="3">3 messages</option><option value="10" selected>10 messages</option><option value="30">30 messages</option><option value="0">never</option></select></label>
+  <label>Certificate rotation<select id="cRot"><option value="20">20 messages</option><option value="50" selected>50 messages</option><option value="100">100 messages</option></select></label>
+</div>
+<div class="btnrow">
+  <button id="bRun" class="primary" disabled>Run</button>
+  <button id="bStep" disabled>Step</button>
+  <button id="bReset" disabled>Reset</button>
+</div>
+<div id="status">Loading cryptography…</div>
+<canvas id="road" height="260" aria-label="Loop road with vehicles and radio links"></canvas>
+<div class="legend">
+  <span><i class="sw" style="background:var(--ssi)"></i>SSI vehicle</span>
+  <span><i class="sw" style="background:var(--pki)"></i>PKI vehicle</span>
+  <span><i class="sw" style="background:var(--spray)"></i>rejected or attacker</span>
+  <span>thick link: first contact, full check</span>
+  <span>thin link: cached check</span>
+  <span>ring: range of the focus vehicle V01</span>
+</div>
+<div class="tiles">
+  <div class="tile"><b id="tT">0.0 s</b><span>simulated time</span></div>
+  <div class="tile"><b id="tV">0</b><span>verifications</span></div>
+  <div class="tile"><b id="tC">0</b><span>first contacts</span></div>
+  <div class="tile"><b id="tW">0</b><span>cached checks</span></div>
+  <div class="tile alert"><b id="tX">0</b><span>rejected</span></div>
+  <div class="tile alert"><b id="tE">–</b><span>accepted after revoke</span></div>
+</div>
+
+<h2>02 Attack it <small>each button fires once near V01</small></h2>
+<div class="btnrow">
+  <button class="atk" data-atk="uncred" disabled>No credential</button>
+  <button class="atk" data-atk="tamper" disabled>Tamper</button>
+  <button class="atk" data-atk="replay" disabled>Replay</button>
+  <button class="atk" data-atk="relay" disabled>Relay out of range</button>
+  <button class="atk" data-atk="revoke" disabled>Revoke V01</button>
+</div>
+<p class="muted" style="font-size:13.5px">No credential: an outsider signs with a key nobody issued. Tamper: a real message with one field changed. Replay: a real message sent again to the same listeners. Relay: a fresh real message carried to vehicles that never heard it. Revoke: V01 is put on the status list, and listeners that cached it keep accepting until their next re-check.</p>
+
+<div class="grid2">
+  <div>
+    <h2>03 One message, step by step <small>click a log row</small></h2>
+    <div class="scroll"><svg id="lane" viewBox="0 0 640 300" width="100%" style="min-width:560px" role="img" aria-label="Sequence of checks for the selected message"></svg></div>
+  </div>
+  <div>
+    <h2>04 Event log <small>first contacts, rejections</small></h2>
+    <div id="log"></div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div>
+    <h2>05 Verify time <small>this browser, log scale</small></h2>
+    <canvas id="lat" height="200" aria-label="Verification time per class"></canvas>
+    <p class="muted" style="font-size:13px;margin-top:6px">Each dot is one verification. The bar is the median. The line on the right is the 100 ms gap between messages at 10 Hz. JavaScript elliptic-curve code is far slower than the native library the thesis measured.</p>
+  </div>
+  <div>
+    <h2>06 Contact matrix <small>row sends, column receives</small></h2>
+    <canvas id="mat" height="260" aria-label="Sender by receiver matrix"></canvas>
+    <p class="muted" style="font-size:13px;margin-top:6px">Pale: met once. Solid: on cached checks. Orange: last message rejected.</p>
+  </div>
+</div>
+
+<h2 id="record">07 Results of record <small>Python harness, register rows in docs/MEASUREMENT_CONDITIONS.md</small></h2>
+<div class="scroll"><table>
+<tr><th>Row</th><th>Claim</th><th class="num">Value</th></tr>
+<tr><td class="num">#27</td><td>SSI cached verification, per message</td><td class="num">0.142 ms</td></tr>
+<tr><td class="num">#44</td><td>Roadside unit signal message against vehicle message, verify cost ratio</td><td class="num">1.197</td></tr>
+<tr><td class="num">#48</td><td>Controller to roadside unit to vehicle, cryptography cost</td><td class="num">0.805 ms</td></tr>
+<tr><td class="num">#63</td><td>Identity share of the latency budget across six driving scenarios</td><td class="num">≤ 7.3 %</td></tr>
+<tr><td class="num">#64</td><td>Attack messages refused</td><td class="num">5,438,171 of 5,438,171</td></tr>
+<tr><td class="num">#65</td><td>Messages accepted from a revoked sender, re-check every 30</td><td class="num">≤ 24</td></tr>
+<tr><td class="num">#66</td><td>Emergency vehicle crossing with verified signal priority</td><td class="num">60.1 s, saves ≥ 34.9 s</td></tr>
+<tr><td class="num">#67</td><td>Headroom kept in the grid load case, re-check every 10</td><td class="num">0.936</td></tr>
+<tr><td class="num">trace</td><td>Attacker with no credential, seed 6</td><td class="num">617 of 617 rejected</td></tr>
+<tr><td class="num">trace</td><td>Attacker tampering, seed 6</td><td class="num">517 of 517 rejected</td></tr>
+<tr><td class="num">trace</td><td>Attacker replaying, seed 6. The 17 accepted were relays to vehicles that had not heard the original</td><td class="num">500 rejected, 17 accepted</td></tr>
+</table></div>
+
+<h2>08 A vehicle's life <small>who may attest which event, from MOBIVIDRegistryV2.sol</small></h2>
+<p class="muted" style="font-size:13.5px">The registry accepts a lifecycle event only from a role allowed for that event. The road above is the fast path. This is the slow path, where the ledger is written.</p>
+<div class="scroll"><table class="tick" id="life"></table></div>
+
+<h2>09 Run the real one <small>from the repository root</small></h2>
+<pre>bash docs/visual/run_visual.sh            # harness with trace, figures, replay page
+bash docs/visual/run_visual.sh --rogue replay   # same, with an attacker
+
+# or by hand
+cd cv2x-testbed/sumo
+python3 sumo_identity_integration.py --simulate --duration 30 --vehicles 30 --seed 6 \
+    --results /tmp/v2v.json --trace /tmp/run.jsonl.gz
+python3 viz/thesis_figures.py /tmp/run.jsonl.gz --t 0 15 --focus veh_001</pre>
+
+<footer>Browser re-implementation of cv2x-testbed/sumo/sumo_identity_integration.py. PKI: ECDSA P-256 through WebCrypto. SSI: secp256k1 with Ethereum signed-message hashing. Not a result of record.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/elliptic/6.5.4/elliptic.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha3/0.8.0/sha3.min.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const enc = new TextEncoder();
+const now = () => performance.now();
+const hex = a => Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const nm = i => 'V' + String(i + 1).padStart(2, '0');
+
+/* ---------- crypto ---------- */
+let EC;
+const ethHash = str => {
+  const m = enc.encode(str), p = enc.encode('\x19Ethereum Signed Message:\n' + m.length);
+  const all = new Uint8Array(p.length + m.length); all.set(p); all.set(m, p.length);
+  return keccak256.array(all);
+};
+const addrOf = pubArr => '0x' + hex(keccak256.array(pubArr.slice(1)).slice(-20));
+const ssiKey = () => { const k = EC.genKeyPair(); return { k, addr: addrOf(k.getPublic(false, 'array')) }; };
+const ssiSign = (key, str) => key.k.sign(ethHash(str), { canonical: true });
+const ssiRecover = (str, sig) => {
+  try { return addrOf(EC.recoverPubKey(ethHash(str), sig, sig.recoveryParam).encode('array', false)); }
+  catch (e) { return null; }
+};
+const P = { name: 'ECDSA', namedCurve: 'P-256' }, PS = { name: 'ECDSA', hash: 'SHA-256' };
+const pkiKey = () => crypto.subtle.generateKey(P, true, ['sign', 'verify']);
+const pkiSign = (priv, str) => crypto.subtle.sign(PS, priv, enc.encode(str));
+const pkiVerify = (pub, sig, str) => crypto.subtle.verify(PS, pub, sig, enc.encode(str));
+
+/* ---------- world ---------- */
+const A = 300, R = 110, L = 2 * A + 2 * Math.PI * R, WINDOW = 1.0, DT = 0.1, BSM_EVERY = 5;
+const pos = s => {
+  s = ((s % L) + L) % L;
+  if (s < A) return [s, -R, 0];
+  if (s < A + Math.PI * R) { const th = (s - A) / R; return [A + R * Math.sin(th), -R * Math.cos(th), th]; }
+  if (s < 2 * A + Math.PI * R) return [A - (s - A - Math.PI * R), R, Math.PI];
+  const th = (s - 2 * A - Math.PI * R) / R; return [-R * Math.sin(th), R * Math.cos(th), Math.PI + th];
+};
+let W = null, running = false, busy = false, gen = 0, selected = null;
+const cfg = () => ({ n: +$('cN').value, share: +$('cS').value / 100, range: +$('cR').value, k: +$('cK').value, rot: +$('cRot').value });
+
+async function issuePki(v) {
+  const kp = await pkiKey();
+  const raw = await crypto.subtle.exportKey('raw', kp.publicKey);
+  v.pseudo = (v.pseudo || 0) + 1;
+  const body = JSON.stringify({ pid: 'ps-' + nm(v.i) + '-' + v.pseudo, pub: b64(raw) });
+  v.priv = kp.privateKey;
+  v.cred = { id: JSON.parse(body).pid, body, sig: await pkiSign(W.ca.privateKey, body) };
+  v.id = v.cred.id; v.sent = 0;
+}
+async function build() {
+  const c = cfg(), my = ++gen;
+  running = false; $('bRun').textContent = 'Run';
+  $('status').textContent = 'Generating keys and credentials…';
+  const w = { t: 0, tick: 0, vs: [], links: [], flashes: [], status: new Set(), stats: { v: 0, c: 0, w: 0, x: 0 },
+    lat: { 'SSI first': [], 'SSI cached': [], 'PKI first': [], 'PKI cached': [] }, pair: [], revokedAt: null, dedupe: new Set(), exposure: 0, last: null, attacks: [] };
+  w.ca = await pkiKey();
+  w.issuer = ssiKey(); w.issuerDid = 'did:ethr:' + w.issuer.addr;
+  W = w;
+  const nSsi = Math.round(c.n * c.share);
+  for (let i = 0; i < c.n; i++) {
+    const v = { i, s: (i / c.n) * L + (i % 3) * 9, sp: 20 + ((i * 7) % 5) * 3.2, stack: i < nSsi ? 'ssi' : 'pki',
+      cache: new Map(), seen: new Map(), seq: 0, sent: 0 };
+    if (i % 2) { v.sp = -v.sp; }
+    if (v.stack === 'ssi') {
+      v.key = ssiKey(); v.id = 'did:ethr:' + v.key.addr;
+      const body = JSON.stringify({ id: 'vc-' + nm(i), issuer: w.issuerDid, subject: v.id, type: 'VehicleCredential' });
+      v.cred = { id: 'vc-' + nm(i), body, sig: ssiSign(w.issuer, body) };
+    } else await issuePki(v);
+    w.vs.push(v);
+  }
+  // interleave stacks around the loop so both kinds meet
+  w.vs.forEach((v, j) => { v.slot = (j * 5) % c.n; });
+  w.pair = w.vs.map(() => w.vs.map(() => null));
+  if (my !== gen) return;
+  $('log').textContent = ''; selected = null; drawLane(null);
+  document.querySelectorAll('button').forEach(b => b.disabled = false);
+  $('status').textContent = 'Ready. ' + nSsi + ' SSI and ' + (c.n - nSsi) + ' PKI vehicles. Timer resolution ' + timerRes() + ' ms.';
+  render();
+}
+function timerRes() { let a = now(), b = a, n = 0; while (b === a && n++ < 1e6) b = now(); return (b - a).toFixed(3); }
+
+/* ---------- send and verify ---------- */
+async function makeMsg(v) {
+  const [x, y] = pos(v.s);
+  const payload = JSON.stringify({ from: v.id, seq: ++v.seq, t: +W.t.toFixed(2), x: +x.toFixed(1), y: +y.toFixed(1), v: Math.abs(v.sp) });
+  const sig = v.stack === 'ssi' ? ssiSign(v.key, payload) : await pkiSign(v.priv, payload);
+  return { stack: v.stack, from: v.id, vi: v.i, seq: v.seq, t: W.t, payload, sig, cred: v.cred };
+}
+async function verify(rx, m) {
+  const st = [], k = cfg().k, t0 = now();
+  let mode = 'first', why = null;
+  const step = (a, b, label, ms, dash) => st.push({ a, b, label, ms, dash });
+  const fail = r => { why = r; st[st.length - 1].fail = true; };
+  step('tx', 'rx', (m.stack === 'ssi' ? 'message + signature + credential' : 'message + signature + certificate'));
+  const e = rx.cache.get(m.from);
+  if (e) {
+    mode = 'cached';
+    step('rx', 'cache', 'look up sender: hit', null, true);
+    let t = now(), ok;
+    if (m.stack === 'ssi') ok = ssiRecover(m.payload, m.sig) === e.addr;
+    else ok = await pkiVerify(e.pub, m.sig, m.payload);
+    step('rx', 'rx', m.stack === 'ssi' ? 'recover signer, compare with cached address' : 'verify with cached public key', now() - t);
+    if (!ok) fail('signature does not match sender');
+    else {
+      e.n++;
+      if (k && e.n % k === 0) {
+        step('rx', 'status', 're-check status list (message ' + e.n + ')', null, true);
+        if (W.status.has(e.credId)) { rx.cache.delete(m.from); fail('credential revoked'); }
+      }
+    }
+  } else {
+    step('rx', 'cache', 'look up sender: miss', null, true);
+    let t = now(), pub = null, addr = null;
+    if (m.stack === 'ssi') {
+      const body = JSON.parse(m.cred.body), iss = ssiRecover(m.cred.body, m.cred.sig);
+      step('rx', 'rx', 'recover issuer from credential signature', now() - t);
+      if ('did:ethr:' + iss !== W.issuerDid || body.issuer !== W.issuerDid) fail('issuer is not trusted');
+      else if (body.subject !== m.from) fail('credential is for another subject');
+    } else {
+      const okc = await pkiVerify(W.ca.publicKey, m.cred.sig, m.cred.body);
+      step('rx', 'rx', 'verify certificate against authority key', now() - t);
+      if (!okc) fail('certificate chain invalid');
+    }
+    if (!why) {
+      step('rx', 'status', 'check status list', null, true);
+      if (W.status.has(m.cred.id)) fail('credential revoked');
+    }
+    if (!why) {
+      t = now(); let ok;
+      if (m.stack === 'ssi') { addr = ssiRecover(m.payload, m.sig); ok = 'did:ethr:' + addr === m.from; }
+      else { pub = await crypto.subtle.importKey('raw', unb64(JSON.parse(m.cred.body).pub), P, false, ['verify']); ok = await pkiVerify(pub, m.sig, m.payload); }
+      step('rx', 'rx', m.stack === 'ssi' ? 'recover signer, match credential subject' : 'verify message with certificate key', now() - t);
+      if (!ok) fail('signature does not match sender');
+    }
+    if (!why) { rx.cache.set(m.from, { addr, pub, n: 0, credId: m.cred.id }); step('rx', 'cache', 'store sender', null, true); }
+  }
+  if (!why) {
+    step('rx', 'rx', 'freshness and replay check');
+    const key = m.from + ':' + m.seq;
+    if (Math.abs(W.t - m.t) > WINDOW) fail('stale: outside the ' + WINDOW + ' s window');
+    else if (rx.seen.has(key)) fail('replay: already seen by this receiver');
+    else { rx.seen.set(key, W.t); if (rx.seen.size > 4000) rx.seen.clear(); }
+  }
+  return { ok: !why, why, mode, stages: st, ms: now() - t0 };
+}
+async function deliver(m, rx, tag, fromXY) {
+  const r = await verify(rx, m), S = W.stats;
+  S.v++; if (!r.ok) S.x++; else if (r.mode === 'first') S.c++; else S.w++;
+  if (r.ok && !tag) W.lat[(m.stack === 'ssi' ? 'SSI ' : 'PKI ') + r.mode].push(r.ms);
+  if (m.vi >= 0 && !tag) W.pair[m.vi][rx.i] = { ok: r.ok, mode: r.mode, n: ((W.pair[m.vi][rx.i] || {}).n || 0) + 1 };
+  if (r.ok && m.vi === 0 && W.revokedAt !== null && m.t >= W.revokedAt) W.exposure++;
+  W.links.push({ a: fromXY || pos(W.vs[m.vi].s), b: pos(rx.s), stack: m.stack, ok: r.ok, first: r.mode === 'first', tag });
+  const ev = Object.assign(r, { t: W.t, from: tag ? tag.who : nm(m.vi), to: nm(rx.i), stack: m.stack, tag });
+  const dk = m.from + '>' + rx.i + r.why;
+  if (tag || r.mode === 'first' && r.ok) logEv(ev);
+  else if (!r.ok && !W.dedupe.has(dk)) { W.dedupe.add(dk); logEv(ev); }
+  return ev;
+}
+const inRange = (v, range) => {
+  const [x, y] = pos(v.s);
+  return W.vs.filter(o => o !== v).map(o => { const [ox, oy] = pos(o.s); return [Math.hypot(ox - x, oy - y), o]; })
+    .filter(d => d[0] <= range).sort((a, b) => a[0] - b[0]).slice(0, 8).map(d => d[1]);
+};
+
+async function attack(kind) {
+  const f = W.vs[0], c = cfg(), near = inRange(f, c.range), [fx, fy] = pos(f.s), at = [fx + 14, fy - 26];
+  const note = (text, cls) => logEv({ t: W.t, note: text, cls });
+  W.flashes.push({ xy: at, until: W.tick + 12 });
+  if (kind === 'revoke') {
+    if (W.revokedAt !== null) return note('V01 is already revoked', 'rej');
+    W.status.add(f.cred.id); W.revokedAt = W.t; W.exposure = 0;
+    return note('REVOKE: ' + f.cred.id + ' added to the status list', 'rej');
+  }
+  if (!near.length) return note('No vehicle in range of V01 right now. Try again in a moment.', 'rej');
+  if (kind === 'uncred') {
+    let m;
+    if (f.stack === 'ssi') {
+      const key = ssiKey(), rogueIss = ssiKey(), id = 'did:ethr:' + key.addr;
+      const body = JSON.stringify({ id: 'vc-rogue', issuer: 'did:ethr:' + rogueIss.addr, subject: id, type: 'VehicleCredential' });
+      const payload = JSON.stringify({ from: id, seq: 1, t: +W.t.toFixed(2), x: at[0], y: at[1], v: 30 });
+      m = { stack: 'ssi', from: id, vi: -1, seq: 1, t: W.t, payload, sig: ssiSign(key, payload), cred: { id: 'vc-rogue', body, sig: ssiSign(rogueIss, body) } };
+    } else {
+      const kp = await pkiKey(), ca = await pkiKey(), raw = await crypto.subtle.exportKey('raw', kp.publicKey);
+      const body = JSON.stringify({ pid: 'ps-rogue', pub: b64(raw) });
+      const payload = JSON.stringify({ from: 'ps-rogue', seq: 1, t: +W.t.toFixed(2), x: at[0], y: at[1], v: 30 });
+      m = { stack: 'pki', from: 'ps-rogue', vi: -1, seq: 1, t: W.t, payload, sig: await pkiSign(kp.privateKey, payload), cred: { id: 'ps-rogue', body, sig: await pkiSign(ca.privateKey, body) } };
+    }
+    for (const rx of near) await deliver(m, rx, { who: 'ROGUE', kind: 'no credential' }, at);
+    return;
+  }
+  const cap = W.last;
+  if (!cap) return note('Nothing captured from V01 yet. Run a few steps first.', 'rej');
+  if (kind === 'tamper') {
+    const p = JSON.parse(cap.m.payload); p.v = 0; p.seq = cap.m.seq + 1000;
+    const m = Object.assign({}, cap.m, { payload: JSON.stringify(p), seq: p.seq });
+    for (const rx of near) await deliver(m, rx, { who: 'ROGUE', kind: 'tamper' }, at);
+  } else if (kind === 'replay') {
+    const tg = cap.rx.filter(r => near.includes(r));
+    if (!tg.length) return note('The original listeners have moved out of range.', 'rej');
+    for (const rx of tg) await deliver(cap.m, rx, { who: 'ROGUE', kind: 'replay' }, at);
+  } else if (kind === 'relay') {
+    const tg = W.vs.filter(o => o !== f && !cap.rx.includes(o)).slice(0, 4);
+    if (!tg.length) return note('Every vehicle heard the original. Lower the radio range and try again.', 'rej');
+    for (const rx of tg) {
+      const ev = await deliver(cap.m, rx, { who: 'ROGUE', kind: 'relay' }, at);
+      if (ev.ok) ev.finding = true;
+    }
+    refreshLogClasses();
+  }
+}
+
+async function tick() {
+  const c = cfg();
+  W.t += DT; W.tick++;
+  for (const v of W.vs) v.s += v.sp * DT;
+  while (W.attacks.length) { W.links = []; await attack(W.attacks.shift()); }
+  if (W.tick % BSM_EVERY) return;
+  W.links = [];
+  let slice = now();
+  for (const v of W.vs) {
+    if (v.stack === 'pki' && v.sent >= c.rot && !W.status.has(v.cred.id)) await issuePki(v);
+    const rxs = inRange(v, c.range);
+    if (!rxs.length) continue;
+    const m = await makeMsg(v); v.sent++;
+    if (v.i === 0) W.last = { m, rx: rxs };
+    for (const rx of rxs) await deliver(m, rx);
+    if (now() - slice > 14) { render(); await new Promise(requestAnimationFrame); slice = now(); }
+  }
+}
+async function loop() {
+  const my = gen;
+  while (running && my === gen) {
+    if (!busy) { busy = true; try { await tick(); } finally { busy = false; } render(); }
+    await new Promise(requestAnimationFrame);
+  }
+}
+
+/* ---------- log and sequence ---------- */
+const rows = [];
+function logEv(ev) {
+  const d = document.createElement('div');
+  d.textContent = ev.note ? ev.t.toFixed(1).padStart(6) + 's  ' + ev.note
+    : ev.t.toFixed(1).padStart(6) + 's  ' + ev.from + ' > ' + ev.to + '  ' + ev.stack.toUpperCase() + '  ' +
+      (ev.tag ? '[' + ev.tag.kind + '] ' : '') + (ev.ok ? (ev.mode === 'first' ? 'first contact ok' : 'accepted') : 'REJECT ' + ev.why) + '  ' + ev.ms.toFixed(2) + ' ms';
+  d._ev = ev;
+  if (!ev.note) d.onclick = () => { selected = ev; [...$('log').children].forEach(x => x.classList.toggle('sel', x === d)); drawLane(ev); };
+  $('log').prepend(d); rows.push(d);
+  while ($('log').children.length > 120) $('log').lastChild.remove();
+  refreshLogClasses();
+  if (!ev.note && (!selected || ev.tag)) { selected = ev; drawLane(ev); }
+}
+function refreshLogClasses() {
+  for (const d of $('log').children) {
+    const e = d._ev;
+    d.className = (e.cls || '') + (e.note ? '' : e.finding || (e.tag && e.ok) ? ' find' : !e.ok ? ' rej' : '') + (e === selected ? ' sel' : '');
+  }
+}
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+function drawLane(ev) {
+  const svg = $('lane'); svg.textContent = '';
+  const lanes = [['tx', 'SENDER'], ['rx', 'RECEIVER'], ['cache', 'RX CACHE'], ['status', 'STATUS LIST'], ['ledger', 'LEDGER']];
+  const X = {}; lanes.forEach((l, i) => X[l[0]] = 60 + i * 130);
+  const n = ev ? ev.stages.length : 4, H = 78 + n * 34 + 30;
+  svg.setAttribute('viewBox', '0 0 640 ' + H);
+  const ink = css('--ink'), muted = css('--muted'), spray = css('--spray'), line = css('--line');
+  lanes.forEach(l => {
+    svg.append(el('text', { x: X[l[0]], y: 16, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, 'letter-spacing': 1 }, l[1]));
+    svg.append(el('line', { x1: X[l[0]], x2: X[l[0]], y1: 46, y2: H - 26, stroke: l[0] === 'ledger' ? line : muted, 'stroke-width': 1, 'stroke-dasharray': l[0] === 'ledger' ? '2 5' : '' }));
+  });
+  svg.append(el('text', { x: 636, y: H - 8, 'text-anchor': 'end', 'font-size': 9.5, style: 'fill:' + muted }, 'not contacted per message'));
+  if (!ev) { svg.append(el('text', { x: 320, y: 110, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:' + muted }, 'Run the simulation to see a message here.')); return; }
+  svg.append(el('text', { x: X.tx, y: 32, 'text-anchor': 'middle', 'font-size': 11, style: 'fill:' + (ev.tag ? spray : ink) }, ev.from));
+  svg.append(el('text', { x: X.rx, y: 32, 'text-anchor': 'middle', 'font-size': 11 }, ev.to));
+  svg.append(el('text', { x: X.status, y: 32, 'text-anchor': 'middle', 'font-size': 9.5, style: 'fill:' + muted }, 'local copy'));
+  ev.stages.forEach((s, i) => {
+    const y = 66 + i * 34, col = s.fail ? spray : ink;
+    if (s.a === s.b) {
+      svg.append(el('rect', { x: X[s.a] - 5, y: y - 9, width: 10, height: 18, fill: col }));
+      svg.append(el('text', { x: X[s.a] + 12, y: y - 1, 'font-size': 10.5, style: 'fill:' + col }, (i + 1) + '  ' + s.label));
+      if (s.ms != null) svg.append(el('text', { x: X[s.a] + 12, y: y + 12, 'font-size': 10, style: 'fill:' + muted }, s.ms.toFixed(2) + ' ms'));
+    } else {
+      const x1 = X[s.a], x2 = X[s.b], dir = x2 > x1 ? 1 : -1;
+      svg.append(el('line', { x1, x2: x2 - dir * 7, y1: y, y2: y, stroke: col, 'stroke-width': s.dash ? 1.2 : 2, 'stroke-dasharray': s.dash ? '5 4' : '' }));
+      svg.append(el('path', { d: `M${x2} ${y} l${-dir * 8} -4.5 v9 z`, fill: col }));
+      svg.append(el('text', { x: Math.min(x1, x2) + 6, y: y - 6, 'font-size': 10.5, style: 'fill:' + col }, (i + 1) + '  ' + s.label));
+    }
+    if (s.fail) svg.append(el('text', { x: 634, y: y + 12, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, style: 'fill:' + spray }, 'REJECT: ' + ev.why));
+  });
+  const verdict = ev.ok ? (ev.tag ? 'ACCEPTED. ' + (ev.tag.kind === 'relay' ? 'A relayed fresh message passes every check.' : '') : 'ACCEPTED, ' + (ev.mode === 'first' ? 'first contact' : 'cached')) : '';
+  if (verdict) svg.append(el('text', { x: 634, y: H - 30, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, style: 'fill:' + (ev.tag ? spray : css('--ok')) }, verdict + '  total ' + ev.ms.toFixed(2) + ' ms'));
+}
+
+/* ---------- drawing ---------- */
+function fit(cv) {
+  const r = devicePixelRatio || 1, w = cv.clientWidth, h = +cv.getAttribute('height');
+  if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + 'px'; }
+  const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h];
+}
+function drawRoad() {
+  const [g, w, h] = fit($('road')), pad = 26;
+  const sc = Math.min((w - 2 * pad) / (A + 2 * R), (h - 2 * pad) / (2 * R));
+  const ox = (w - sc * A) / 2, oy = h / 2, T = p => [ox + p[0] * sc, oy + p[1] * sc];
+  const ink = css('--ink'), line = css('--line'), col = { ssi: css('--ssi'), pki: css('--pki') }, spray = css('--spray');
+  g.lineWidth = 16 * Math.max(sc, .5); g.strokeStyle = line; g.beginPath();
+  g.moveTo(...T([0, -R])); g.lineTo(...T([A, -R])); g.arc(ox + A * sc, oy, R * sc, -Math.PI / 2, Math.PI / 2);
+  g.lineTo(...T([0, R])); g.arc(ox, oy, R * sc, Math.PI / 2, -Math.PI / 2); g.stroke();
+  if (!W) return;
+  const f = pos(W.vs[0].s), F = T(f);
+  g.lineWidth = 1; g.setLineDash([4, 4]); g.strokeStyle = ink; g.beginPath(); g.arc(F[0], F[1], cfg().range * sc, 0, 7); g.stroke(); g.setLineDash([]);
+  for (const l of W.links) {
+    const a = T(l.a), b = T(l.b);
+    g.strokeStyle = !l.ok || l.tag ? spray : col[l.stack]; g.lineWidth = l.first || l.tag ? 2.6 : .8; g.globalAlpha = l.first || l.tag || !l.ok ? .95 : .45;
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  g.globalAlpha = 1;
+  for (const v of W.vs) {
+    const p = pos(v.s), [x, y] = T(p), a = p[2] + (v.sp < 0 ? Math.PI : 0);
+    g.save(); g.translate(x, y); g.rotate(a);
+    g.fillStyle = W.status.has(v.cred.id) ? spray : col[v.stack]; g.fillRect(-8, -4.5, 16, 9);
+    g.fillStyle = css('--paper'); g.fillRect(3, -3, 3, 6); g.restore();
+    g.fillStyle = ink; g.font = '10px ' + css('--mono'); g.textAlign = 'center'; g.fillText(nm(v.i), x, y - 9);
+  }
+  W.flashes = W.flashes.filter(fl => fl.until > W.tick);
+  for (const fl of W.flashes) {
+    const [x, y] = T(fl.xy); g.strokeStyle = spray; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke();
+    g.fillStyle = spray; g.font = '700 10px ' + css('--mono'); g.fillText('ROGUE', x, y - 12);
+  }
+}
+const med = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
+function drawLat() {
+  const [g, w, h] = fit($('lat')), keys = ['SSI first', 'SSI cached', 'PKI first', 'PKI cached'];
+  const x0 = 92, x1 = w - 62, lo = -2, hi = 2.3, X = ms => x0 + (Math.log10(Math.max(ms, .011)) - lo) / (hi - lo) * (x1 - x0);
+  const ink = css('--ink'), muted = css('--muted'), line = css('--line');
+  g.font = '10px ' + css('--mono'); g.textAlign = 'center';
+  for (let e = -2; e <= 2; e++) { const x = X(10 ** e); g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(x, 8); g.lineTo(x, h - 22); g.stroke(); g.fillStyle = muted; g.fillText(10 ** e + ' ms', x, h - 8); }
+  g.strokeStyle = css('--spray'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(100), 8); g.lineTo(X(100), h - 22); g.stroke();
+  keys.forEach((k, i) => {
+    const y = 26 + i * ((h - 52) / 3.4), a = W ? W.lat[k] : [], c = css(k[0] === 'S' ? '--ssi' : '--pki');
+    g.textAlign = 'left'; g.fillStyle = ink; g.fillText(k, 4, y + 3);
+    g.fillStyle = c; g.globalAlpha = .35;
+    a.slice(-250).forEach((ms, j) => g.fillRect(X(ms) - 1.5, y - 7 + (j * 7 % 14), 3, 3));
+    g.globalAlpha = 1; const m = med(a);
+    if (m != null) { g.fillStyle = ink; g.fillRect(X(m) - 1, y - 11, 2.5, 22); g.textAlign = 'left'; g.fillText(m.toFixed(2), x1 + 6, y + 3); }
+  });
+}
+function drawMat() {
+  const [g, w, h] = fit($('mat')); if (!W) return;
+  const n = W.vs.length, pad = 26, cs = Math.floor(Math.min(w - pad - 4, h - pad - 4) / n);
+  const line = css('--line'), spray = css('--spray'), ink = css('--ink');
+  g.font = '8.5px ' + css('--mono'); g.fillStyle = ink;
+  for (let i = 0; i < n; i++) {
+    g.textAlign = 'right'; g.fillText(i + 1, pad - 4, pad + i * cs + cs / 2 + 3);
+    g.textAlign = 'center'; g.fillText(i + 1, pad + i * cs + cs / 2, pad - 5);
+    for (let j = 0; j < n; j++) {
+      const p = W.pair[i][j], x = pad + j * cs, y = pad + i * cs;
+      g.globalAlpha = 1; g.strokeStyle = line; g.lineWidth = .5; g.strokeRect(x + .5, y + .5, cs - 1, cs - 1);
+      if (i === j) { g.fillStyle = line; g.fillRect(x + 1, y + 1, cs - 2, cs - 2); g.fillStyle = ink; continue; }
+      if (!p) continue;
+      g.fillStyle = !p.ok ? spray : css(W.vs[i].stack === 'ssi' ? '--ssi' : '--pki');
+      g.globalAlpha = !p.ok ? 1 : p.mode === 'first' ? .3 : Math.min(1, .55 + p.n / 80);
+      g.fillRect(x + 1, y + 1, cs - 2, cs - 2); g.globalAlpha = 1; g.fillStyle = ink;
+    }
+  }
+}
+function render() {
+  drawRoad(); drawLat(); drawMat(); if (!W) return;
+  const S = W.stats; $('tT').textContent = W.t.toFixed(1) + ' s'; $('tV').textContent = S.v; $('tC').textContent = S.c; $('tW').textContent = S.w; $('tX').textContent = S.x;
+  $('tE').textContent = W.revokedAt === null ? '–' : W.exposure;
+}
+
+/* ---------- lifecycle table ---------- */
+const ROLES = ['MANUFACTURER', 'DEALER', 'SERVICE_CENTER', 'INSURANCE_COMPANY', 'GOVERNMENT_DMV', 'POLICE', 'INSPECTION_STATION', 'OWNER'];
+const EVENTS = { REGISTRATION: ['GOVERNMENT_DMV'], INSPECTION: ['INSPECTION_STATION', 'GOVERNMENT_DMV'], MAINTENANCE: ['DEALER', 'SERVICE_CENTER', 'OWNER'],
+  REPAIR: ['DEALER', 'SERVICE_CENTER'], MODIFICATION: ['SERVICE_CENTER', 'OWNER'], RECALL: ['MANUFACTURER'], ACCIDENT: ['POLICE', 'INSURANCE_COMPANY', 'OWNER'],
+  INSURANCE_CLAIM: ['INSURANCE_COMPANY', 'OWNER'], THEFT_REPORT: ['POLICE', 'OWNER'], RECOVERY: ['POLICE'], DECOMMISSION: ['MANUFACTURER', 'GOVERNMENT_DMV'] };
+(function life() {
+  const t = $('life'), cell = (tag, txt, cls) => { const c = document.createElement(tag); if (txt) c.textContent = txt; if (cls) c.className = cls; return c; };
+  const hr = document.createElement('tr'); hr.append(cell('th', 'Event'));
+  ROLES.forEach(r => hr.append(cell('th', r.replace(/_/g, ' ').toLowerCase(), 'rot'))); t.append(hr);
+  for (const e in EVENTS) {
+    const tr = document.createElement('tr'); tr.append(cell('td', e.replace(/_/g, ' ').toLowerCase(), 'mono'));
+    ROLES.forEach(r => { const td = cell('td'); if (EVENTS[e].includes(r)) { const d = cell('i', null, 'dot'); d.title = r + ' may attest ' + e; td.append(d); } tr.append(td); });
+    t.append(tr);
+  }
+})();
+
+/* ---------- wiring ---------- */
+const bind = (id, out, fmt, rebuild) => $(id).addEventListener('input', () => { $(out).textContent = fmt($(id).value); if (rebuild) build(); });
+bind('cN', 'oN', v => v, true); bind('cS', 'oS', v => v + '%', true); bind('cR', 'oR', v => v + ' m', false);
+$('bRun').onclick = () => { running = !running; $('bRun').textContent = running ? 'Pause' : 'Run'; if (running) loop(); };
+$('bStep').onclick = async () => { if (running || busy) return; busy = true; try { for (let i = 0; i < BSM_EVERY; i++) await tick(); } finally { busy = false; } render(); };
+$('bReset').onclick = build;
+document.querySelectorAll('[data-atk]').forEach(b => b.onclick = async () => {
+  if (!W) return; W.attacks.push(b.dataset.atk);
+  if (!running && !busy) { busy = true; try { await tick(); } finally { busy = false; } render(); }
+});
+addEventListener('resize', render);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { render(); drawLane(selected); });
+
+if (!window.elliptic || !window.keccak256 || !crypto.subtle) {
+  $('status').textContent = 'The cryptography libraries did not load. Check the network and reload.';
+  drawLane(null); render();
+} else { EC = new elliptic.ec('secp256k1'); drawLane(null); build(); }
+})();
+</script>

@@ -10,6 +10,8 @@
 | Reference traces (mock mobility 30 v / 30 s; real SUMO 60 s) | `traces/` |
 | Figures F1–F6 per trace, replay screenshot, SUMO contact sheet | `figures/` |
 | SUMO-GUI frames captured headless (1600×900, every 5 s) | `sumo_frames/` |
+| Live in-browser run with real signatures and attacks (plan: `LAB_PLAN.md`) | `lab/lab.html` |
+| One command: harness, figures, replay | `run_visual.sh` |
 | Interactive replay viewer (open, pick a trace from `traces/`) | `replay/replay.html` |
 
 Regenerate everything:
