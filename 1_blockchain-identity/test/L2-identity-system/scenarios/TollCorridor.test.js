@@ -267,6 +267,68 @@ describe("X1 toll corridor: endorsed DID passage + stablecoin toll", function ()
     });
   });
 
+  describe("stranded-token recovery (P5.3 finding)", function () {
+    const sumOwed = async () =>
+      (await corridor.escrowOf(vehicle.address)) + (await corridor.escrowOf(vehicle2.address)) + (await corridor.treasury());
+
+    it("liabilities tracks escrow + treasury across deposit, permit top-up, toll, withdraw and sweep", async function () {
+      const cAddr = await corridor.getAddress();
+      expect(await corridor.liabilities()).to.equal(100_000_000n);
+      const endo = await endorse(vehicle.address, CLASS.CAR);
+      const tk = await ticket(vehicle.address, endo, { signer: vehicle });
+      await corridor.connect(gantry).payToll(endo.e, endo.sig, tk.t, tk.sig);
+      expect(await corridor.liabilities()).to.equal(100_000_000n); // escrow -> treasury: unchanged
+      await corridor.connect(vehicle).withdraw(vehicle.address, 1_000_000n, vehicle.address);
+      expect(await corridor.liabilities()).to.equal(99_000_000n);
+      await corridor.sweep(authority.address);
+      expect(await corridor.liabilities()).to.equal(99_000_000n - FEE[CLASS.CAR]);
+      expect(await corridor.liabilities()).to.equal(await sumOwed());
+      expect(await stable.balanceOf(cAddr)).to.equal(await corridor.liabilities());
+      expect(await corridor.strandedBalance()).to.equal(0n);
+    });
+
+    it("the authority recovers exactly the surplus; escrow and treasury stay whole and withdrawable", async function () {
+      const cAddr = await corridor.getAddress();
+      const endo = await endorse(vehicle.address, CLASS.CAR);
+      const tk = await ticket(vehicle.address, endo, { signer: vehicle });
+      await corridor.connect(gantry).payToll(endo.e, endo.sig, tk.t, tk.sig);
+      // a plain transfer: no escrow entry owns these tokens
+      await stable.connect(vehicle2).transfer(cAddr, 7_000_000n);
+      expect(await corridor.strandedBalance()).to.equal(7_000_000n);
+      const owed = await sumOwed();
+      await expect(corridor.connect(vehicle2).recoverStranded(vehicle2.address))
+        .to.be.revertedWithCustomError(corridor, "NotAuthority");
+      const before = await stable.balanceOf(relayer.address);
+      await expect(corridor.recoverStranded(relayer.address))
+        .to.emit(corridor, "StrandedRecovered").withArgs(relayer.address, 7_000_000n);
+      expect((await stable.balanceOf(relayer.address)) - before).to.equal(7_000_000n);
+      expect(await stable.balanceOf(cAddr)).to.equal(owed);
+      expect(await sumOwed()).to.equal(owed);
+      expect(await corridor.liabilities()).to.equal(owed);
+      // every owed token can still leave by its own path
+      await corridor.connect(vehicle).withdraw(vehicle.address, await corridor.escrowOf(vehicle.address), vehicle.address);
+      await corridor.connect(vehicle2).withdraw(vehicle2.address, await corridor.escrowOf(vehicle2.address), vehicle2.address);
+      await corridor.sweep(authority.address);
+      expect(await stable.balanceOf(cAddr)).to.equal(0n);
+    });
+
+    it("with no surplus the operator can take nothing, however often it calls", async function () {
+      const cAddr = await corridor.getAddress();
+      const bal = await stable.balanceOf(cAddr);
+      for (let i = 0; i < 2; i++) {
+        await expect(corridor.recoverStranded(authority.address))
+          .to.emit(corridor, "StrandedRecovered").withArgs(authority.address, 0n);
+      }
+      expect(await stable.balanceOf(cAddr)).to.equal(bal);
+      // recovery after a donation cannot be repeated to reach into escrow
+      await stable.connect(vehicle).transfer(cAddr, 5n);
+      await corridor.recoverStranded(authority.address);
+      await corridor.recoverStranded(authority.address);
+      expect(await stable.balanceOf(cAddr)).to.equal(bal);
+      expect(await corridor.strandedBalance()).to.equal(0n);
+    });
+  });
+
   describe("gas profile (recorded, not pinned: no register row yet)", function () {
     it("single payToll and per-ticket cost in batches of 1, 10, 25", async function () {
       const rows = [];

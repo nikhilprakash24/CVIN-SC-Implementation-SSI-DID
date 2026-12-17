@@ -107,6 +107,32 @@ describe("P15 anchor log: per-minute Merkle roots at the RSU", function () {
     await log.connect(rsu).anchor(b32("r"), await log.currentMinute(), 1);
   });
 
+  it("maximum anchoring delay: disabled by default, governor-set, rejects minutes older than K (P4.2 decision 3)", async function () {
+    expect(await log.maxAnchorDelay()).to.equal(0n);
+    // disabled (0): an old minute is accepted, as before
+    const cur0 = await nowMinute();
+    await log.connect(rsu).anchor(b32("old"), cur0 - 10_000n, 1);
+    // only the governor sets the bound
+    await expect(log.connect(rsu).setMaxAnchorDelay(5)).to.be.revertedWithCustomError(log, "NotGovernor");
+    await expect(log.setMaxAnchorDelay(5)).to.emit(log, "MaxAnchorDelaySet").withArgs(5);
+    expect(await log.maxAnchorDelay()).to.equal(5n);
+    // pin the block time to the start of a minute so the boundary is exact
+    const m = (await nowMinute()) + 2n;
+    await time.setNextBlockTimestamp(m * 60n);
+    await expect(log.connect(rsu).anchor(b32("r"), m - 6n, 1))
+      .to.be.revertedWithCustomError(log, "StaleMinute").withArgs(m - 6n, m - 5n);
+    // a staged late anchor (the X8 staged-crash case) is refused; the boundary minute and the current one pass
+    await expect(log.connect(rsu).anchor(b32("r"), m - 5_000n, 1)).to.be.revertedWithCustomError(log, "StaleMinute");
+    await log.connect(rsu).anchor(b32("edge"), m - 5n, 1);
+    await log.connect(rsu).anchor(b32("now"), await log.currentMinute(), 1);
+    await expect(log.connect(rsu).anchor(b32("r"), (await log.currentMinute()) + 1n, 1))
+      .to.be.revertedWithCustomError(log, "FutureMinute");
+    // the root anchored before the bound was set still verifies; 0 disables the bound again
+    expect(await log.rootOf(rsu.address, cur0 - 10_000n)).to.equal(b32("old"));
+    await log.setMaxAnchorDelay(0);
+    await log.connect(rsu).anchor(b32("old2"), cur0 - 9_999n, 1);
+  });
+
   it("second-preimage attack: an inner node offered as a record fails (double-hashed leaves)", async function () {
     const recs = Array.from({ length: 4 }, (_, i) => record("sp", i));
     const t = buildTree(recs);

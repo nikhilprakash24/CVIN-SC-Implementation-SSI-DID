@@ -260,6 +260,21 @@ describe("P7 trust registry: TRQP-shaped isAuthorized, scoped federation, corrid
       expect((await ctr.checkTicket(...b, gantry.address))[0]).to.equal(CODE.OK);
     });
 
+    it("corridor-TR recovers stranded tokens only: the surplus above escrow + treasury (P5.3 finding)", async function () {
+      const b = await bundle(domTR);
+      await ctr.connect(gantry).payToll(...b);
+      const owed = (await ctr.escrowOf(vehicle.address)) + (await ctr.treasury());
+      expect(await ctr.liabilities()).to.equal(owed);
+      await stable.connect(vehicle).transfer(await ctr.getAddress(), 3_000_000n);
+      expect(await ctr.strandedBalance()).to.equal(3_000_000n);
+      await expect(ctr.connect(outsider).recoverStranded(outsider.address)).to.be.revertedWithCustomError(ctr, "NotAuthority");
+      await expect(ctr.recoverStranded(outsider.address)).to.emit(ctr, "StrandedRecovered").withArgs(outsider.address, 3_000_000n);
+      expect(await stable.balanceOf(outsider.address)).to.equal(3_000_000n);
+      expect(await stable.balanceOf(await ctr.getAddress())).to.equal(owed);
+      await expect(ctr.recoverStranded(outsider.address)).to.emit(ctr, "StrandedRecovered").withArgs(outsider.address, 0n);
+      expect(await stable.balanceOf(await ctr.getAddress())).to.equal(owed);
+    });
+
     it("gas profile: isAuthorized (local hit, federated hit, miss) and payToll TR vs X1", async function () {
       await wa.connect(waGov).recognise(await bc.getAddress(), FW_WA, TITLE);
       await wa.connect(waGov).grant(issuer.address, TITLE, VIN_RES, FW_WA, await until());

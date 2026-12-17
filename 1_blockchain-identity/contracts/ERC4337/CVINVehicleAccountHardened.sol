@@ -7,7 +7,7 @@ import {PackedUserOperation, IAccount} from "./CVINVehicleAccount.sol";
  * @title CVINVehicleAccountHardened
  * @author CVIN research project
  * @notice Representative implementation (WP 3.1, idea P8): the CVINVehicleAccount identity account with
- *         (1) m-of-n guardian recovery behind a timelock with an owner veto, and (2) policy-bound session keys
+ *         (1) m-of-n guardian recovery behind a timelock with a guardian-gated owner veto, and (2) policy-bound session keys
  *         enforced in validateUserOp. Built as a NEW contract: CVINVehicleAccount and its pinned gas numbers are
  *         unchanged.
  * @dev Recovery. A guardian proposes a new owner. The proposal id is
@@ -18,6 +18,16 @@ import {PackedUserOperation, IAccount} from "./CVINVehicleAccount.sol";
  *      action that bumps `recoveryNonce` (veto, key rotation, guardian-set change, and a completed recovery) voids all
  *      pending proposals at once, because their ids no longer match the live nonce.
  *
+ *      Guardian-gated veto (ruling R-4, P3.1 author decision 1). A recovery is "pending" from its proposal until its
+ *      expiry or the next nonce bump ({recoveryPending}). While one is pending, the owner key alone cannot void it:
+ *      the three nonce-bumping owner actions ({cancelRecovery}, {transferOwnership}, {setGuardians}) revert with
+ *      "Hardened: veto needs guardian" unless a current guardian has called {backVeto} for the live nonce. All three
+ *      are gated, not only cancelRecovery, because each of them voids proposals and would otherwise be an ungated
+ *      veto. One guardian is enough to back a veto; with no pending recovery the owner acts alone, as before.
+ *      Consequences: a thief holding the owner key cannot block recovery without a colluding guardian; an owner
+ *      facing a hostile proposal needs one honest guardian; one guardian can hold up key rotation and guardian
+ *      changes for up to proposalTtl by proposing, until another guardian backs the veto.
+ *
  *      Session keys. A UserOperation signature of 85 bytes is key(20) || sig(65); 65 bytes is the owner path. A
  *      session-key op must call execute(target, value, data) on this account. validateUserOp decodes it and enforces:
  *      key active and not past validUntil; target in the allow-list and not this account; the 4-byte selector of
@@ -27,8 +37,10 @@ import {PackedUserOperation, IAccount} from "./CVINVehicleAccount.sol";
  *      revert with a reason; a bad signature returns SIG_VALIDATION_FAILED (ERC-4337 convention).
  * @custom:standard ERC-4337 (Account Abstraction, v0.7 shapes) https://eips.ethereum.org/EIPS/eip-4337
  * @custom:standard EIP-191 (signed data) https://eips.ethereum.org/EIPS/eip-191
- * @custom:security The owner can veto any recovery and change the guardian set instantly. A thief holding the owner key
- *                  can therefore block recovery; the timelock defends against a guardian minority, not a stolen key.
+ * @custom:security While a recovery is pending the owner cannot veto, rotate the key or change guardians without one
+ *                  guardian's backing, so a stolen owner key alone no longer blocks recovery. It still does with one
+ *                  colluding guardian, and before any proposal exists the owner can replace the guardian set at once.
+ *                  The stolen key can also still call {execute} until recovery completes (timelock).
  * @custom:security Spend is recorded in validation. The minimal EntryPoints revert the whole transaction on any failure,
  *                  so a failed execution never consumes cap; a canonical EntryPoint would keep the validation write.
  * @custom:security No EIP-2 low-s check and no v normalisation; replay protection is the EntryPoint nonce.
@@ -75,11 +87,14 @@ contract CVINVehicleAccountHardened is IAccount {
     address public immutable entryPoint;
     /// @notice Guardian approvals needed to arm a recovery.
     uint16 public threshold;
+    /// @notice Expiry of the newest proposal under the live nonce (0 after a nonce bump). While
+    ///         block.timestamp is below it, owner actions that void proposals need a guardian-backed veto.
+    uint48 public recoveryPendingUntil;
     /// @notice Delay between reaching the threshold and execution.
     uint48 public immutable timelock;
     /// @notice Lifetime of a proposal from proposal time.
     uint48 public immutable proposalTtl;
-    /// @notice Bumped by every owner action and every completed recovery; voids all pending proposals.
+    /// @notice Bumped by every veto, key rotation, guardian-set change and completed recovery; voids all pending proposals.
     uint256 public recoveryNonce;
 
     address[] private _guardians;
@@ -89,6 +104,8 @@ contract CVINVehicleAccountHardened is IAccount {
     mapping(bytes32 => Proposal) public proposals;
     /// @notice proposal id => guardian => approved.
     mapping(bytes32 => mapping(address => bool)) public approvedBy;
+    /// @notice Recovery nonce => guardian that backed an owner veto under that nonce (zero = none).
+    mapping(uint256 => address) public vetoBackedBy;
 
     mapping(address => SessionPolicy) private _sessions;
     /// @notice Session key => UTC day => amount spent.
@@ -129,6 +146,10 @@ contract CVINVehicleAccountHardened is IAccount {
     /// @notice Emitted when the owner vetoes (and all pending proposals are voided).
     /// @param id The vetoed proposal id.
     event RecoveryCancelled(bytes32 indexed id);
+    /// @notice Emitted when a guardian backs an owner veto for the live recovery nonce.
+    /// @param nonce Recovery nonce the backing applies to.
+    /// @param guardian Backing guardian.
+    event VetoBacked(uint256 indexed nonce, address indexed guardian);
     /// @notice Emitted when a session key is installed or replaced.
     /// @param key Session key.
     /// @param validUntil Expiry.
@@ -310,23 +331,25 @@ contract CVINVehicleAccountHardened is IAccount {
     // ============ Owner actions ============
 
     /// @notice Rotate the signing key; voids pending recoveries.
-    /// @dev Owner / EntryPoint / self. Emits {OwnershipTransferred}.
+    /// @dev Owner / EntryPoint / self. While a recovery is pending it needs a guardian-backed veto ({backVeto}),
+    ///      else it reverts "Hardened: veto needs guardian". Emits {OwnershipTransferred}.
     /// @param newOwner The new key.
     function transferOwnership(address newOwner) external onlyOwnerOrEntryPoint {
         require(newOwner != address(0), "Hardened: zero owner");
-        recoveryNonce++;
+        _voidPending();
         emit OwnershipTransferred(owner, newOwner);
         owner = newOwner;
     }
 
     /// @notice Replace the guardian set and threshold; voids pending recoveries.
-    /// @dev Owner / EntryPoint / self. Emits {GuardiansChanged}.
+    /// @dev Owner / EntryPoint / self. While a recovery is pending it needs a guardian-backed veto ({backVeto}),
+    ///      else it reverts "Hardened: veto needs guardian". Emits {GuardiansChanged}.
     /// @param guardians_ New guardians.
     /// @param threshold_ New threshold.
     function setGuardians(address[] calldata guardians_, uint16 threshold_) external onlyOwnerOrEntryPoint {
+        _voidPending();
         for (uint256 i = 0; i < _guardians.length; i++) isGuardian[_guardians[i]] = false;
         delete _guardians;
-        recoveryNonce++;
         _setGuardians(guardians_, threshold_);
     }
 
@@ -373,6 +396,7 @@ contract CVINVehicleAccountHardened is IAccount {
             readyAt: 0,
             expiresAt: uint48(block.timestamp) + proposalTtl
         });
+        recoveryPendingUntil = uint48(block.timestamp) + proposalTtl;
         emit RecoveryProposed(id, newOwner, recoveryNonce);
         _approve(id);
     }
@@ -411,17 +435,50 @@ contract CVINVehicleAccountHardened is IAccount {
         address previous = owner;
         address next = p.newOwner;
         recoveryNonce++;
+        recoveryPendingUntil = 0;
         owner = next;
         emit RecoveryExecuted(id, previous, next);
         emit OwnershipTransferred(previous, next);
     }
 
-    /// @notice Owner veto: cancel a recovery and void every pending proposal.
-    /// @dev Owner / EntryPoint / self. Emits {RecoveryCancelled}.
+    /// @notice Owner veto: cancel a recovery and void every pending proposal. Guardian-gated: while a recovery is
+    ///         pending, a guardian must have backed the veto with {backVeto} first.
+    /// @dev Owner / EntryPoint / self. Reverts "Hardened: veto needs guardian" if a recovery is pending and no
+    ///      guardian backed a veto under the live nonce. Emits {RecoveryCancelled}.
     /// @param id The vetoed proposal id (for the event; the nonce bump voids all).
     function cancelRecovery(bytes32 id) external onlyOwnerOrEntryPoint {
-        recoveryNonce++;
+        _voidPending();
         emit RecoveryCancelled(id);
+    }
+
+    /// @notice True while a proposal made under the live recovery nonce has not expired.
+    /// @return Whether owner actions that void proposals currently need a guardian-backed veto.
+    function recoveryPending() public view returns (bool) {
+        return block.timestamp < recoveryPendingUntil;
+    }
+
+    /// @notice A guardian backs an owner veto of the pending recovery (ruling R-4, guardian-gated veto).
+    /// @dev Guardian only ("Hardened: not guardian"); needs a pending recovery ("Hardened: no pending recovery").
+    ///      The backing is bound to the live recovery nonce, so it is spent by the next nonce bump and cannot be
+    ///      banked for a later proposal round. It lets the owner call {cancelRecovery}, {transferOwnership} or
+    ///      {setGuardians} once; it does not cancel anything by itself. Any guardian may back, including one that
+    ///      approved the proposal. Emits {VetoBacked}.
+    function backVeto() external {
+        require(isGuardian[msg.sender], "Hardened: not guardian");
+        require(recoveryPending(), "Hardened: no pending recovery");
+        vetoBackedBy[recoveryNonce] = msg.sender;
+        emit VetoBacked(recoveryNonce, msg.sender);
+    }
+
+    /// @dev Gate and effect shared by the owner actions that void proposals: require a guardian-backed veto while
+    ///      a recovery is pending, then bump the nonce and clear the pending window.
+    function _voidPending() private {
+        require(
+            !recoveryPending() || vetoBackedBy[recoveryNonce] != address(0),
+            "Hardened: veto needs guardian"
+        );
+        recoveryNonce++;
+        recoveryPendingUntil = 0;
     }
 
     // ============ Session keys ============

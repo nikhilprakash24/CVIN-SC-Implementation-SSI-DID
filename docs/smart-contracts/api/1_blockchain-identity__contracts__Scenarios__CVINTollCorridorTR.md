@@ -129,6 +129,30 @@ Transfer the whole treasury out. Authority only.
 |---|---|---|
 | `to` | `address` | Recipient. |
 
+#### `strandedBalance`
+
+```solidity
+function strandedBalance() public view returns (uint256)
+```
+
+Tokens held above {liabilities}: sent to this contract by a plain transfer, so no escrow entry and no treasury entry owns them (P5.3 finding "stranded donations").
+
+**Returns:** Surplus in token base units (0 when the balance does not exceed the liabilities).
+
+#### `recoverStranded`
+
+```solidity
+function recoverStranded(address to) external onlyAuthority returns (uint256 amount)
+```
+
+Transfer the stranded surplus out. Authority only (reverts NotAuthority). It moves only {strandedBalance}, i.e. balance minus (all escrow + treasury); escrow, the treasury and {liabilities} are not touched, so no deposited or collected token can leave through this path. Emits {StrandedRecovered} (also for a zero surplus).
+
+| Parameter | Type | Description |
+|---|---|---|
+| `to` | `address` | Recipient. |
+
+**Returns:** amount Surplus transferred, in token base units.
+
 #### `deposit`
 
 ```solidity
@@ -361,6 +385,19 @@ Emitted when the authority sweeps the treasury.
 | `to` | `address` | Recipient. |
 | `amount` | `uint256` | Amount in token base units. |
 
+#### `StrandedRecovered`
+
+```solidity
+event StrandedRecovered(address indexed to, uint256 amount)
+```
+
+Emitted when the authority recovers stranded tokens (balance above {liabilities}).
+
+| Parameter | Type | Description |
+|---|---|---|
+| `to` | `address` | Recipient. |
+| `amount` | `uint256` | Surplus transferred, in token base units. |
+
 ### Errors
 
 #### `NotAuthority`
@@ -429,3 +466,4 @@ Restricts to the authority. Reverts NotAuthority.
 | `escrowOf` | `mapping(address => uint256)` | identity => escrowed balance in token base units. |
 | `nonceUsed` | `mapping(address => mapping(uint64 => bool))` | identity => ticket nonce => used. |
 | `treasury` | `uint256` | Tolls collected and not yet swept, in token base units. |
+| `liabilities` | `uint256` | Tokens this contract owes: the sum of every escrowOf balance plus the treasury, in token base units. Raised by deposits, lowered by withdrawals and sweeps; a settled toll moves value from escrow to the treasury and leaves it unchanged. Any token balance above it is owned by no one. |

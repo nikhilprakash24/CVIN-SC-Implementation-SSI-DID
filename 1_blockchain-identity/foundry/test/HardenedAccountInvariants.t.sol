@@ -42,6 +42,8 @@ contract RecoveryHandler is Test {
     bool public voidedUsed;     // a proposal from an older epoch was approved or executed
     bool public nonGuardianOk;  // a non-guardian proposed/approved
     bool public strangerOwner;  // a non-owner performed an owner action
+    bool public unbackedVoid;   // the owner voided a pending recovery without a guardian-backed veto (R-4)
+    uint256 public okBackedVoid; // owner voids that went through on a guardian-backed veto
     uint256 public okExec;
     uint256 public okApprove;
 
@@ -100,19 +102,46 @@ contract RecoveryHandler is Test {
         } catch {}
     }
 
+    /// @dev True when the guardian gate must refuse an owner void: a recovery is pending and no veto is backed.
+    function _gated() internal view returns (bool) {
+        return account.recoveryPending() && account.vetoBackedBy(account.recoveryNonce()) == address(0);
+    }
+
+    /// @dev Record the outcome of an owner void against the gate state read before the call.
+    function _voided(bool gated, bool pending) internal {
+        if (gated) unbackedVoid = true;
+        if (pending && !gated) okBackedVoid++;
+    }
+
+    /// @dev A guardian (or, for odd seeds, a non-guardian candidate) backs a veto of the pending recovery.
+    function backVeto(uint256 gSeed) external {
+        uint256 gi = gSeed % 5;
+        bool isG = gMask & (uint8(1 << gi)) != 0;
+        vm.prank(G[gi]);
+        try account.backVeto() { if (!isG) nonGuardianOk = true; } catch {}
+    }
+
     /// @dev Epoch-bumping owner actions fire on 1 in 6 calls so that some proposals live long enough to execute.
+    ///      While a recovery is pending and unbacked the account reverts and the handler call reverts with it,
+    ///      so the model is left unchanged.
     function cancel(uint256 idSeed) external {
         if (idSeed % 6 != 0) return;
+        bool gated = _gated();
+        bool pending = account.recoveryPending();
         vm.prank(modelOwner);
         account.cancelRecovery(bytes32(idSeed));
+        _voided(gated, pending);
         epoch++;
     }
 
     function rotate(uint256 nSeed) external {
         if (nSeed % 6 != 0) return;
         address no = N[nSeed % 4];
+        bool gated = _gated();
+        bool pending = account.recoveryPending();
         vm.prank(modelOwner);
         account.transferOwnership(no);
+        _voided(gated, pending);
         modelOwner = no;
         epoch++;
     }
@@ -125,8 +154,11 @@ contract RecoveryHandler is Test {
         address[] memory g = new address[](n);
         uint256 k;
         for (uint256 i = 0; i < 5; i++) if (mask & (uint8(1 << i)) != 0) g[k++] = G[i];
+        bool gated = _gated();
+        bool pending = account.recoveryPending();
         vm.prank(modelOwner);
         account.setGuardians(g, t);
+        _voided(gated, pending);
         gMask = mask;
         modelThreshold = t;
         epoch++;
@@ -337,6 +369,8 @@ contract RecoveryInvariants is Test {
         assertFalse(r.voidedUsed());
         assertEq(r.account().recoveryNonce(), r.epoch());
     }
+    /// R5 (ruling R-4) the owner never voids a pending recovery without a guardian-backed veto.
+    function invariant_R5_vetoIsGuardianGated() public view { assertFalse(r.unbackedVoid()); }
     /// R4 only guardians approve; only the owner acts as owner; owner matches the model.
     function invariant_R4_onlyGuardiansOnlyOwner() public view {
         assertFalse(r.nonGuardianOk());

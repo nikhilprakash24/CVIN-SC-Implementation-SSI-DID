@@ -121,6 +121,10 @@ contract CVINTollCorridor is EIP712 {
     mapping(address => mapping(uint64 => bool)) public nonceUsed;
     /// @notice Tolls collected and not yet swept, in token base units.
     uint256 public treasury;
+    /// @notice Tokens this contract owes: the sum of every escrowOf balance plus the treasury, in token
+    /// base units. Raised by deposits, lowered by withdrawals and sweeps; a settled toll moves value from
+    /// escrow to the treasury and leaves it unchanged. Any token balance above it is owned by no one.
+    uint256 public liabilities;
 
     /// @notice Emitted when an issuer is trusted or untrusted.
     /// @param issuer Issuer address.
@@ -158,6 +162,10 @@ contract CVINTollCorridor is EIP712 {
     /// @param to Recipient.
     /// @param amount Amount in token base units.
     event TreasurySwept(address indexed to, uint256 amount);
+    /// @notice Emitted when the authority recovers stranded tokens (balance above {liabilities}).
+    /// @param to Recipient.
+    /// @param amount Surplus transferred, in token base units.
+    event StrandedRecovered(address indexed to, uint256 amount);
 
     error NotAuthority();
     error NotIdentityOwner();
@@ -223,8 +231,30 @@ contract CVINTollCorridor is EIP712 {
     function sweep(address to) external onlyAuthority {
         uint256 amount = treasury;
         treasury = 0;
+        liabilities -= amount;
         token.safeTransfer(to, amount);
         emit TreasurySwept(to, amount);
+    }
+
+    /// @notice Tokens held above {liabilities}: sent to this contract by a plain transfer, so no escrow
+    /// entry and no treasury entry owns them (P5.3 finding "stranded donations").
+    /// @return Surplus in token base units (0 when the balance does not exceed the liabilities).
+    function strandedBalance() public view returns (uint256) {
+        uint256 bal = token.balanceOf(address(this));
+        uint256 owed = liabilities;
+        return bal > owed ? bal - owed : 0;
+    }
+
+    /// @notice Transfer the stranded surplus out. Authority only (reverts NotAuthority). It moves only
+    /// {strandedBalance}, i.e. balance minus (all escrow + treasury); escrow, the treasury and
+    /// {liabilities} are not touched, so no deposited or collected token can leave through this path.
+    /// Emits {StrandedRecovered} (also for a zero surplus).
+    /// @param to Recipient.
+    /// @return amount Surplus transferred, in token base units.
+    function recoverStranded(address to) external onlyAuthority returns (uint256 amount) {
+        amount = strandedBalance();
+        if (amount != 0) token.safeTransfer(to, amount);
+        emit StrandedRecovered(to, amount);
     }
 
     // --------------------------------------------------------------- escrow
@@ -235,6 +265,7 @@ contract CVINTollCorridor is EIP712 {
     function deposit(address identity, uint256 amount) external {
         token.safeTransferFrom(msg.sender, address(this), amount);
         escrowOf[identity] += amount;
+        liabilities += amount;
         emit Deposited(identity, msg.sender, amount);
     }
 
@@ -254,6 +285,7 @@ contract CVINTollCorridor is EIP712 {
         try IERC20Permit(address(token)).permit(payer, address(this), amount, deadline, v, r, s) {} catch {}
         token.safeTransferFrom(payer, address(this), amount);
         escrowOf[identity] += amount;
+        liabilities += amount;
         emit Deposited(identity, payer, amount);
     }
 
@@ -265,6 +297,7 @@ contract CVINTollCorridor is EIP712 {
     function withdraw(address identity, uint256 amount, address to) external {
         if (msg.sender != registry.identityOwner(identity)) revert NotIdentityOwner();
         escrowOf[identity] -= amount;
+        liabilities -= amount;
         token.safeTransfer(to, amount);
         emit Withdrawn(identity, to, amount);
     }

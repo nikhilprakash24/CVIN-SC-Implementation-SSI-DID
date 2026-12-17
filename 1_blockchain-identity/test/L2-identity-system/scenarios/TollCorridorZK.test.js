@@ -212,6 +212,63 @@ describe("P5 unlinkable toll corridor (ZK): group membership + nullifier + prepa
     expect(r2.from).to.equal(env.gantryB.address);
   });
 
+  it("cross-deployment replay: an unbound proof settles on a twin deployment; bindDeployment rejects the proof (P2.1 caveat)", async function () {
+    const A = await deploy();
+    const B = await deploy();   // same gantries, corridors, epoch and roots at another address
+    const C = await deploy();
+    expect(await B.zk.getAddress()).to.not.equal(await A.zk.getAddress());
+    const t = FX.trips.trip1;
+    await pay(A, t);
+    // the defect: with the default (unbound) ticketHash the proof made for A is also valid on B
+    expect(await B.zk.deploymentBound()).to.equal(false);
+    expect(await check(B, t)).to.equal(CODE.OK);
+    // the fix: only the authority binds, once
+    await expect(C.zk.connect(C.outsider).bindDeployment()).to.be.revertedWithCustomError(C.zk, "NotAuthority");
+    const { chainId } = await ethers.provider.getNetwork();
+    await expect(C.zk.bindDeployment()).to.emit(C.zk, "DeploymentBound").withArgs(chainId, await C.zk.getAddress());
+    await expect(C.zk.bindDeployment()).to.be.revertedWithCustomError(C.zk, "AlreadyBound");
+    expect(await C.zk.deploymentBound()).to.equal(true);
+    // bound ticketHash = keccak256(chainid, address(this), gantry, corridorId, epoch, class, tripSalt) >> 8
+    const p = toPassage(t);
+    const bound = (zkAddr) => BigInt(ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(
+      ["uint256", "address", "address", "uint256", "uint256", "uint8", "uint256"],
+      [chainId, zkAddr, t.gantry, p.corridorId, p.epoch, p.vehicleClass, p.tripSalt]))) >> 8n;
+    const thC = await C.zk.ticketHash(t.gantry, p);
+    expect(thC).to.equal(bound(await C.zk.getAddress()));
+    expect(thC).to.be.lessThan(R);
+    expect(thC.toString()).to.not.equal(t.publicSignals[6]);
+    expect(thC).to.not.equal(bound(await A.zk.getAddress())); // two bound deployments never share a ticketHash
+    // the proof that settled on A is rejected on the bound deployment, on the read and on the write path
+    expect(await check(C, t)).to.equal(CODE.BAD_PROOF);
+    await expect(pay(C, t)).to.be.revertedWithCustomError(C.zk, "PassageRejected").withArgs(CODE.BAD_PROOF);
+    expect(await C.zk.nullifierUsed(t.publicSignals[0])).to.equal(false);
+    expect(await C.zk.noteSpent(t.publicSignals[1])).to.equal(false);
+    expect(await C.zk.treasury()).to.equal(0n);
+  });
+
+  it("stranded tokens: the authority recovers only the surplus above creditPool + treasury (P5.3 finding)", async function () {
+    const env = await loadFixture(deploy);
+    const zkAddr = await env.zk.getAddress();
+    await pay(env, FX.trips.trip1);
+    const owed = (await env.zk.creditPool()) + (await env.zk.treasury());
+    expect(await env.stable.balanceOf(zkAddr)).to.equal(owed);
+    expect(await env.zk.strandedBalance()).to.equal(0n);
+    await env.stable.connect(env.payer).transfer(zkAddr, 4_000_000n);
+    expect(await env.zk.strandedBalance()).to.equal(4_000_000n);
+    await expect(env.zk.connect(env.outsider).recoverStranded(env.outsider.address))
+      .to.be.revertedWithCustomError(env.zk, "NotAuthority");
+    await expect(env.zk.recoverStranded(env.outsider.address))
+      .to.emit(env.zk, "StrandedRecovered").withArgs(env.outsider.address, 4_000_000n);
+    expect(await env.stable.balanceOf(env.outsider.address)).to.equal(4_000_000n);
+    await expect(env.zk.recoverStranded(env.outsider.address))
+      .to.emit(env.zk, "StrandedRecovered").withArgs(env.outsider.address, 0n);
+    expect(await env.stable.balanceOf(zkAddr)).to.equal(owed);
+    expect((await env.zk.creditPool()) + (await env.zk.treasury())).to.equal(owed);
+    // the treasury still sweeps in full afterwards
+    await env.zk.sweep(env.authority.address);
+    expect(await env.stable.balanceOf(zkAddr)).to.equal(await env.zk.creditPool());
+  });
+
   it("gas profile (N = 10 settlements): verifier, payTollZK and proof size; H8-gas computed", async function () {
     const trips = ["trip1", "corridor2", "ev", "trip1", "corridor2", "ev", "trip1", "corridor2", "ev", "trip1"];
     const settle = [];

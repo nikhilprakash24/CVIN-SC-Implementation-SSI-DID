@@ -31,9 +31,13 @@ import "./CVINTrustRegistry.sol";
  *              defence). Callers therefore pass the RECORD to verifyInclusion, never
  *              a leaf; there is deliberately no raw-leaf verification entry point.
  *
- * Research scaffolding: no root revocation, no retention window, no lower bound on
- * how old a minute may be (an RSU may anchor a late minute once; WP 4.4 compares
- * anchor block time with the incident time).
+ *   Delay      maxAnchorDelay (in minutes, governor-set, 0 = disabled, the default)
+ *              bounds how old an anchored minute may be: with K > 0, anchor rejects a
+ *              minute more than K minutes before the current block's minute. With 0
+ *              an RSU may anchor a late minute once, and WP 4.4 compares the anchor
+ *              block time with the incident time off chain.
+ *
+ * Research scaffolding: no root revocation, no retention window.
  */
 contract CVINAnchorLog {
     /// @notice Deployer; the only address that may add or remove listed anchorers.
@@ -50,6 +54,8 @@ contract CVINAnchorLog {
     /// @notice anchorer => enabled by the governor (independent of the registry).
     mapping(address => bool) public isListedAnchorer;
     mapping(address => mapping(uint64 => bytes32)) private _roots; // anchorer => minute => root
+    /// @notice Maximum age, in minutes, of a minute at anchoring time; 0 disables the bound (default).
+    uint64 public maxAnchorDelay;
 
     /// @notice Emitted when the governor adds or removes a listed anchorer.
     /// @param anchorer The anchorer address.
@@ -61,6 +67,9 @@ contract CVINAnchorLog {
     /// @param root Merkle root of the batch.
     /// @param count Number of records in the batch (emitted only, not stored).
     event Anchored(address indexed anchorer, uint64 indexed minute, bytes32 root, uint32 count);
+    /// @notice Emitted when the governor sets the maximum anchoring delay.
+    /// @param maxDelayMinutes New bound in minutes (0 = disabled).
+    event MaxAnchorDelaySet(uint64 maxDelayMinutes);
 
     error NotGovernor();
     error NotAnchorer(address who);
@@ -68,6 +77,7 @@ contract CVINAnchorLog {
     error ZeroCount();
     error FutureMinute(uint64 minute, uint64 currentMinute);
     error AlreadyAnchored(address anchorer, uint64 minute);
+    error StaleMinute(uint64 minute, uint64 oldestAllowed);
 
     /// @param trustRegistry Optional CVINTrustRegistry (zero = governor list only).
     /// @param action Registry action that makes an address an anchorer.
@@ -88,6 +98,15 @@ contract CVINAnchorLog {
         if (msg.sender != governor) revert NotGovernor();
         isListedAnchorer[anchorer] = enabled;
         emit AnchorerSet(anchorer, enabled);
+    }
+
+    /// @notice Set the maximum anchoring delay. Reverts NotGovernor unless called by the governor.
+    /// Applies to later {anchor} calls only; roots already anchored stay valid. Emits {MaxAnchorDelaySet}.
+    /// @param maxDelayMinutes Oldest accepted minute is currentMinute - maxDelayMinutes; 0 disables the bound.
+    function setMaxAnchorDelay(uint64 maxDelayMinutes) external {
+        if (msg.sender != governor) revert NotGovernor();
+        maxAnchorDelay = maxDelayMinutes;
+        emit MaxAnchorDelaySet(maxDelayMinutes);
     }
 
     /// @notice Whether `who` may anchor: listed by the governor, or authorised in the registry for
@@ -111,10 +130,12 @@ contract CVINAnchorLog {
     }
 
     /// @notice Anchor the Merkle root of the records the caller handled in `minute`. Reverts
-    /// NotAnchorer, ZeroRoot, ZeroCount, FutureMinute (minute after the current minute) or
+    /// NotAnchorer, ZeroRoot, ZeroCount, FutureMinute (minute after the current minute), StaleMinute
+    /// (only when {maxAnchorDelay} > 0: minute older than currentMinute - maxAnchorDelay) or
     /// AlreadyAnchored (one root per (anchorer, minute)).
     /// @param root Merkle root (OZ sorted-pair tree over {leafOf} leaves).
-    /// @param minute Unix minute (timestamp / 60) the batch covers; not in the future.
+    /// @param minute Unix minute (timestamp / 60) the batch covers; not in the future, and not older than
+    /// {maxAnchorDelay} minutes when that bound is set.
     /// @param count Number of records in the batch (> 0; emitted, not stored).
     function anchor(bytes32 root, uint64 minute, uint32 count) external {
         if (!isAnchorer(msg.sender)) revert NotAnchorer(msg.sender);
@@ -122,6 +143,10 @@ contract CVINAnchorLog {
         if (count == 0) revert ZeroCount();
         uint64 nowMin = currentMinute();
         if (minute > nowMin) revert FutureMinute(minute, nowMin);
+        uint64 maxDelay = maxAnchorDelay;
+        if (maxDelay != 0 && nowMin > maxDelay && minute < nowMin - maxDelay) {
+            revert StaleMinute(minute, nowMin - maxDelay);
+        }
         if (_roots[msg.sender][minute] != bytes32(0)) revert AlreadyAnchored(msg.sender, minute);
         _roots[msg.sender][minute] = root;
         emit Anchored(msg.sender, minute, root, count);

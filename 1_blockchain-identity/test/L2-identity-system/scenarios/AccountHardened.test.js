@@ -118,6 +118,8 @@ describe("CVINVehicleAccountHardened (WP 3.1, P8)", function () {
       await account.connect(g1).proposeRecovery(outsider.address);
       const id = await account.proposalId(outsider.address);
       await account.connect(g2).approveRecovery(id);
+      // guardian-gated veto (R-4): one guardian backs it, then the owner cancels
+      await account.connect(g3).backVeto();
       // veto through the 4337 path (owner-signed UserOp calling cancelRecovery on self)
       const op = await buildOp(epPM, account, iface.encodeFunctionData("cancelRecovery", [id]));
       await expect(epPM.handleOp(op)).to.emit(account, "RecoveryCancelled").withArgs(id);
@@ -130,6 +132,7 @@ describe("CVINVehicleAccountHardened (WP 3.1, P8)", function () {
     it("other owner actions (key rotation, guardian change) also void pending proposals", async function () {
       await account.connect(g1).proposeRecovery(outsider.address);
       const id = await account.proposalId(outsider.address);
+      await account.connect(g3).backVeto();
       await account.connect(ownerWallet).setGuardians([g1.address, g2.address, g3.address], 2);
       await expect(account.connect(g2).approveRecovery(id)).to.be.revertedWith("Hardened: no live proposal");
     });
@@ -155,6 +158,7 @@ describe("CVINVehicleAccountHardened (WP 3.1, P8)", function () {
       await expect(account.connect(g1).approveRecovery(id)).to.be.revertedWith("Hardened: already approved");
       await expect(account.connect(g1).proposeRecovery(outsider.address)).to.be.revertedWith("Hardened: proposal exists");
       expect((await account.proposals(id)).approvals).to.equal(1n);
+      await account.connect(g3).backVeto();
       await account.connect(ownerWallet).cancelRecovery(id);
       // a fresh proposal for the same key has a new id; g1's old approval does not carry over
       await account.connect(g2).proposeRecovery(outsider.address);
@@ -162,6 +166,68 @@ describe("CVINVehicleAccountHardened (WP 3.1, P8)", function () {
       expect(id2).to.not.equal(id);
       expect(await account.approvedBy(id2, g1.address)).to.equal(false);
       expect((await account.proposals(id2)).approvals).to.equal(1n);
+    });
+  });
+
+  describe("guardian-gated owner veto (P3.1 decision 1, ruling R-4)", function () {
+    const GATE = "Hardened: veto needs guardian";
+
+    it("a stolen owner key alone cannot veto, rotate or change guardians while a recovery is pending", async function () {
+      await account.connect(g1).proposeRecovery(newOwner.address);
+      const id = await account.proposalId(newOwner.address);
+      expect(await account.recoveryPending()).to.equal(true);
+      // direct calls with the owner key
+      await expect(account.connect(ownerWallet).cancelRecovery(id)).to.be.revertedWith(GATE);
+      await expect(account.connect(ownerWallet).transferOwnership(outsider.address)).to.be.revertedWith(GATE);
+      await expect(account.connect(ownerWallet).setGuardians([], 0)).to.be.revertedWith(GATE);
+      await expect(account.connect(ownerWallet).setGuardians([outsider.address], 1)).to.be.revertedWith(GATE);
+      // the same through an owner-signed UserOp, and through execute on self
+      const op = await buildOp(epPM, account, iface.encodeFunctionData("cancelRecovery", [id]));
+      await expect(epPM.handleOp(op)).to.be.reverted;
+      const self = execData(await account.getAddress(), 0n, iface.encodeFunctionData("cancelRecovery", [id]));
+      await expect(account.connect(ownerWallet).execute(await account.getAddress(), 0n,
+        iface.encodeFunctionData("cancelRecovery", [id]))).to.be.revertedWith(GATE);
+      await expect(epPM.handleOp(await buildOp(epPM, account, self))).to.be.reverted;
+      // nothing was voided: the recovery arms, waits out the timelock and replaces the stolen key
+      expect(await account.proposalId(newOwner.address)).to.equal(id);
+      await account.connect(g2).approveRecovery(id);
+      await time.increase(TIMELOCK + 1);
+      await expect(account.connect(ownerWallet).cancelRecovery(id)).to.be.revertedWith(GATE);
+      await account.executeRecovery(id);
+      expect(await account.owner()).to.equal(newOwner.address);
+      expect(await account.recoveryPending()).to.equal(false);
+    });
+
+    it("backVeto is guardian-only, needs a pending recovery, and is spent by the veto it backs", async function () {
+      await expect(account.connect(g1).backVeto()).to.be.revertedWith("Hardened: no pending recovery");
+      await account.connect(g1).proposeRecovery(outsider.address);
+      const id = await account.proposalId(outsider.address);
+      await expect(account.connect(outsider).backVeto()).to.be.revertedWith("Hardened: not guardian");
+      await expect(account.connect(ownerWallet).backVeto()).to.be.revertedWith("Hardened: not guardian");
+      const nonce = await account.recoveryNonce();
+      await expect(account.connect(g3).backVeto()).to.emit(account, "VetoBacked").withArgs(nonce, g3.address);
+      expect(await account.vetoBackedBy(nonce)).to.equal(g3.address);
+      await account.connect(ownerWallet).cancelRecovery(id);
+      expect(await account.recoveryNonce()).to.equal(nonce + 1n);
+      expect(await account.recoveryPending()).to.equal(false);
+      // a new proposal round is gated again: the old backing does not carry over
+      await account.connect(g2).proposeRecovery(outsider.address);
+      const id2 = await account.proposalId(outsider.address);
+      expect(await account.vetoBackedBy(nonce + 1n)).to.equal(ethers.ZeroAddress);
+      await expect(account.connect(ownerWallet).cancelRecovery(id2)).to.be.revertedWith(GATE);
+    });
+
+    it("with no pending recovery the owner acts alone, and the gate lifts when the proposal expires", async function () {
+      expect(await account.recoveryPending()).to.equal(false);
+      await account.connect(ownerWallet).cancelRecovery(ethers.ZeroHash);
+      await account.connect(ownerWallet).setGuardians([g1.address, g2.address, g3.address], 2);
+      await account.connect(g1).proposeRecovery(outsider.address);
+      await expect(account.connect(ownerWallet).transferOwnership(payee.address)).to.be.revertedWith(GATE);
+      await time.increase(TTL + 1);
+      expect(await account.recoveryPending()).to.equal(false);
+      await expect(account.connect(g2).backVeto()).to.be.revertedWith("Hardened: no pending recovery");
+      await account.connect(ownerWallet).transferOwnership(payee.address);
+      expect(await account.owner()).to.equal(payee.address);
     });
   });
 

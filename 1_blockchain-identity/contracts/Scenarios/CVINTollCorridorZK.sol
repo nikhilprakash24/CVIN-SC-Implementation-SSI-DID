@@ -36,6 +36,8 @@ interface ITollPassageVerifier {
  *           class tree and in the (class, epoch) credit tree, a passage nullifier
  *           Poseidon(secret, corridorId, epoch) and a note nullifier Poseidon(noteSecret, 2),
  *           bound to ticketHash (gantry, corridor, epoch, class, trip salt) as the external signal.
+ *           After bindDeployment() the ticketHash also commits to this contract's address, which
+ *           closes cross-deployment replay; before it (the default) it does not.
  *
  * The epoch is an authority-set counter (not block time), so committed test proofs stay valid.
  *
@@ -124,6 +126,9 @@ contract CVINTollCorridorZK {
     uint256 public creditPool;                         // prepaid, not yet spent
     /// @notice Spent credit not yet swept, in token base units.
     uint256 public treasury;                           // spent
+    /// @notice True once the authority called {bindDeployment}: {ticketHash} then also commits to this
+    /// contract's address, so a proof made for another deployment does not verify here. One-way.
+    bool public deploymentBound;
 
     /// @notice Emitted when a gantry is enabled or disabled.
     /// @param gantry Gantry address.
@@ -174,10 +179,19 @@ contract CVINTollCorridorZK {
     /// @param to Recipient.
     /// @param amount Amount in token base units.
     event TreasurySwept(address indexed to, uint256 amount);
+    /// @notice Emitted when the authority recovers stranded tokens (balance above creditPool + treasury).
+    /// @param to Recipient.
+    /// @param amount Surplus transferred, in token base units.
+    event StrandedRecovered(address indexed to, uint256 amount);
+    /// @notice Emitted once, when {ticketHash} becomes bound to this deployment.
+    /// @param chainId The chain id committed to.
+    /// @param corridor This contract's address, now part of every ticketHash.
+    event DeploymentBound(uint256 chainId, address indexed corridor);
 
     error NotAuthority();
     error PassageRejected(uint8 code);
     error BadDeposit();
+    error AlreadyBound();
 
     /// @notice Restricts to the authority. Reverts NotAuthority.
     modifier onlyAuthority() {
@@ -257,6 +271,38 @@ contract CVINTollCorridorZK {
         emit TreasurySwept(to, amount);
     }
 
+    /// @notice Tokens held above creditPool + treasury: sent here by a plain transfer, so neither the
+    /// prepaid credit nor the treasury owns them (the P5.3 "stranded donations" finding applies here too).
+    /// @return Surplus in token base units (0 when the balance does not exceed creditPool + treasury).
+    function strandedBalance() public view returns (uint256) {
+        uint256 bal = token.balanceOf(address(this));
+        uint256 owed = creditPool + treasury;
+        return bal > owed ? bal - owed : 0;
+    }
+
+    /// @notice Transfer the stranded surplus out. Authority only (reverts NotAuthority). It moves only
+    /// {strandedBalance}; creditPool and treasury are not touched, so prepaid credit and collected tolls
+    /// cannot leave through this path. Emits {StrandedRecovered} (also for a zero surplus).
+    /// @param to Recipient.
+    /// @return amount Surplus transferred, in token base units.
+    function recoverStranded(address to) external onlyAuthority returns (uint256 amount) {
+        amount = strandedBalance();
+        if (amount != 0) token.safeTransfer(to, amount);
+        emit StrandedRecovered(to, amount);
+    }
+
+    /// @notice Bind {ticketHash} to this deployment (P2.1 caveat: cross-deployment replay). Authority only
+    /// (reverts NotAuthority); one-way (a second call reverts AlreadyBound). Emits {DeploymentBound}.
+    /// @dev ticketHash is a public input of the Groth16 proof, so the binding is a change of the value the
+    /// prover commits to, not of the circuit. It is a switch and not the default because the committed
+    /// test proofs were made over the unbound value; a proof made before the switch stops verifying after
+    /// it, so call this before the first deposit window. Wallets must then compute the bound formula.
+    function bindDeployment() external onlyAuthority {
+        if (deploymentBound) revert AlreadyBound();
+        deploymentBound = true;
+        emit DeploymentBound(block.chainid, address(this));
+    }
+
     // --------------------------------------------------------------- credit
 
     /// @notice Buy k toll units for (class, epoch). Anyone may pay; the payer is visible, the notes are not
@@ -286,8 +332,17 @@ contract CVINTollCorridorZK {
     /// @notice External signal of the proof: binds it to one gantry, corridor, epoch, class and trip.
     /// @param gantry Submitting gantry.
     /// @param p The passage.
-    /// @return keccak256(chainid, gantry, corridorId, epoch, class, tripSalt) >> 8 (fits the field).
+    /// @dev Unbound (default): the value does not include this contract's address, so a proof accepted by
+    /// one deployment also verifies on another deployment on the same chain that has the same gantry,
+    /// corridor id, epoch and roots. After {bindDeployment} the address is included and such a proof fails
+    /// with E_BAD_PROOF.
+    /// @return Unbound: keccak256(chainid, gantry, corridorId, epoch, class, tripSalt) >> 8. Bound:
+    /// keccak256(chainid, address(this), gantry, corridorId, epoch, class, tripSalt) >> 8. Both fit the field.
     function ticketHash(address gantry, Passage calldata p) public view returns (uint256) {
+        if (deploymentBound) {
+            return uint256(keccak256(abi.encode(
+                block.chainid, address(this), gantry, p.corridorId, p.epoch, p.vehicleClass, p.tripSalt))) >> 8;
+        }
         return uint256(keccak256(abi.encode(
             block.chainid, gantry, p.corridorId, p.epoch, p.vehicleClass, p.tripSalt))) >> 8;
     }

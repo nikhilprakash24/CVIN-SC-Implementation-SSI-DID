@@ -5,12 +5,12 @@ counts:
   L1:G:measured: 60
   L2:A:DEFENDED: 43
   L2:A:N/A: 11
-  L2u:A:asserted: 75
+  L2u:A:asserted: 77
   L2u:D:asserted: 2
-  L2u:F:asserted: 163
+  L2u:F:asserted: 170
   L2u:G:asserted: 50
   L2u:L:asserted: 2
-  L2u:N:asserted: 198
+  L2u:N:asserted: 199
   L2u:W:asserted: 16
   L3:F:pass: 78
   L4:F:pass: 19
@@ -4147,7 +4147,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:197
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:263
   title: a forged session signature is rejected
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
   source: docs/testing/unit_rules.yaml
@@ -4158,7 +4158,7 @@ tests:
   class: G
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:267
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:333
   title: 'happy path: a sponsored UserOp executes and is charged to the budget'
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
   source: docs/testing/unit_rules.yaml
@@ -4169,7 +4169,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:204
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:270
   title: over the daily cap fails; the next UTC day passes
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op describe:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
@@ -4181,10 +4181,22 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:181
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:247
   title: session key outside the target or selector policy fails
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op describe:setAttributeSigned|meta-?tx|UserOp|handleOp|relay
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U6-A-2284fb3d
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U6
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:175
+  title: a stolen owner key alone cannot veto, rotate or change guardians while a recovery is pending
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:recover(y)? (the )?(owner|controller|account|identity)|guardian|social
+    recovery|recoverOwner
   source: docs/testing/unit_rules.yaml
 - id: TC-erc-4337-hardened-U6-A-d85aa34f
   layer: L2u
@@ -4193,7 +4205,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:152
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:155
   title: 'replayed approvals fail: same guardian twice, and old approvals after a veto'
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:recover(y)? (the )?(owner|controller|account|identity)|guardian|social
     recovery|recoverOwner
@@ -4216,8 +4228,30 @@ tests:
   class: F
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:130
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:132
   title: other owner actions (key rotation, guardian change) also void pending proposals
+  mapped_by: class default; op title:recover(y)? (the )?(owner|controller|account|identity)|guardian|social recovery|recoverOwner
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U6-F-bb1d122a
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U6
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:220
+  title: with no pending recovery the owner acts alone, and the gate lifts when the proposal expires
+  mapped_by: class default; op title:recover(y)? (the )?(owner|controller|account|identity)|guardian|social recovery|recoverOwner
+  source: docs/testing/unit_rules.yaml
+- id: TC-erc-4337-hardened-U6-F-ea0c366f
+  layer: L2u
+  sut: erc-4337-hardened
+  op: U6
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:201
+  title: backVeto is guardian-only, needs a pending recovery, and is spent by the veto it backs
   mapped_by: class default; op title:recover(y)? (the )?(owner|controller|account|identity)|guardian|social recovery|recoverOwner
   source: docs/testing/unit_rules.yaml
 - id: TC-erc-4337-hardened-U6-N-bf044cf6
@@ -4239,7 +4273,7 @@ tests:
   class: G
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:287
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:353
   title: 'paymaster drain attempts fail: non-allow-listed account, over budget, direct calls'
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
   source: docs/testing/unit_rules.yaml
@@ -4250,7 +4284,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:238
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:304
   title: expired and revoked session keys fail
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
@@ -4262,7 +4296,7 @@ tests:
   class: F
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:221
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:287
   title: token-denominated cap counts approve amounts (toll top-up shape)
   mapped_by: class default; op title:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml
@@ -4273,7 +4307,7 @@ tests:
   class: G
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:249
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:315
   title: 'measures execute gas: legacy vs hardened owner vs hardened session key'
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:toll|royalt|interface|name and symbol|changed block|execute|payment
   source: docs/testing/unit_rules.yaml
@@ -4284,7 +4318,7 @@ tests:
   class: N
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:137
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AccountHardened.test.js:140
   title: an expired proposal cannot be approved or executed
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:toll|royalt|interface|name and symbol|changed block|execute|payment
@@ -13749,7 +13783,7 @@ tests:
   class: A
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:110
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:136
   title: 'second-preimage attack: an inner node offered as a record fails (double-hashed leaves)'
   mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op describe:addClaim|add claim|issueCredential|issue
     credential|anchor|attest|claim
@@ -13794,7 +13828,7 @@ tests:
   class: G
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:137
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:163
   title: gas per anchored item for N = 1, 10, 100, 1000; proof size and verifyInclusion gas vs log2 N
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
   source: docs/testing/unit_rules.yaml
@@ -13807,6 +13841,18 @@ tests:
   verdict: asserted
   location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:84
   title: rejects a non-authorised anchorer, and the governor alone manages anchorers
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-anchor-log-V3-N-b20aca7c
+  layer: L2u
+  sut: scenario-anchor-log
+  op: V3
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:110
+  title: 'maximum anchoring delay: disabled by default, governor-set, rejects minutes older than K (P4.2 decision 3)'
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:addClaim|add claim|issueCredential|issue credential|anchor|attest|claim
   source: docs/testing/unit_rules.yaml
@@ -13841,9 +13887,20 @@ tests:
   class: F
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:123
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/AnchorLog.test.js:149
   title: anchorer authority can come from the P7 trust registry, and a revoked grant stops anchoring
   mapped_by: class default; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-trust-registry-K1-F-650cbbd2
+  layer: L2u
+  sut: scenario-trust-registry
+  op: K1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:263
+  title: 'corridor-TR recovers stranded tokens only: the surplus above escrow + treasury (P5.3 finding)'
+  mapped_by: class default; op describe:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-trust-registry-K1-N-12d4aa3c
   layer: L2u
@@ -13986,7 +14043,7 @@ tests:
   class: G
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:263
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TrustRegistry.test.js:278
   title: 'gas profile: isAuthorized (local hit, federated hit, miss) and payToll TR vs X1'
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml
@@ -14906,6 +14963,17 @@ tests:
   title: 'owner-signed ticket: read says OK, write debits the class fee and emits no PII'
   mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-1bfd5cac
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:315
+  title: with no surplus the operator can take nothing, however often it calls
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x1-misc-F-2513c5cf
   layer: py
   sut: scenario-x1
@@ -14926,6 +14994,28 @@ tests:
   verdict: asserted
   location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:144
   title: batch settlement across vehicles from one gantry
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-847510a0
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:274
+  title: liabilities tracks escrow + treasury across deposit, permit top-up, toll, withdraw and sweep
+  mapped_by: class default; op title:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-misc-F-b10b3639
+  layer: L2u
+  sut: scenario-x1
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:290
+  title: the authority recovers exactly the surplus; escrow and treasury stay whole and withdrawable
   mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x1-misc-F-b9ee2421
@@ -14957,7 +15047,7 @@ tests:
   class: G
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:271
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridor.test.js:333
   title: single payToll and per-ticket cost in batches of 1, 10, 25
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml
@@ -14972,6 +15062,17 @@ tests:
   title: 'gate checks: unregistered gantry, disabled corridor, wrong epoch, unknown class'
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:create|mint|register|deploy|constructor|new identity
+  source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-K1-A-dc55d585
+  layer: L2u
+  sut: scenario-x1-zk
+  op: K1
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:215
+  title: 'cross-deployment replay: an unbound proof settles on a twin deployment; bindDeployment rejects the proof (P2.1 caveat)'
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op title:issue|issuance|sign_document|proof
   source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x1-zk-K1-F-c4323155
   layer: L2u
@@ -15052,6 +15153,17 @@ tests:
   title: 'unlinkability: no on-chain field is equal across two trips of the same vehicle in different epochs'
   mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml
+- id: TC-scenario-x1-zk-misc-F-cade96df
+  layer: L2u
+  sut: scenario-x1-zk
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:249
+  title: 'stranded tokens: the authority recovers only the surplus above creditPool + treasury (P5.3 finding)'
+  mapped_by: class default; op describe:royalt|toll|payment|ERC-2981
+  source: docs/testing/unit_rules.yaml
 - id: TC-scenario-x1-zk-misc-G-28ec96da
   layer: L2u
   sut: scenario-x1-zk
@@ -15059,7 +15171,7 @@ tests:
   class: G
   evidence: E3
   verdict: asserted
-  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:215
+  location: 1_blockchain-identity/test/L2-identity-system/scenarios/TollCorridorZK.test.js:272
   title: 'gas profile (N = 10 settlements): verifier, payTollZK and proof size; H8-gas computed'
   mapped_by: class title:\bgas\b|gasUsed|pinned; op title:royalt|toll|payment|ERC-2981
   source: docs/testing/unit_rules.yaml

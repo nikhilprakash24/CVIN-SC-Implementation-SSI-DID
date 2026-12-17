@@ -6,7 +6,7 @@ Source: `1_blockchain-identity/contracts/Scenarios/CVINAnchorLog.sol` · generat
 
 **CVINAnchorLog**
 
-Work package 4.2 (idea P15): Merkle batch anchoring at the RSU. An authorised anchorer (an RSU) aggregates the N records it handled in one minute (verifications, attestations, telemetry samples) into one Merkle root and anchors that root once. The on-chain cost is one storage slot per (anchorer, minute), whatever N is. Anchorers  The governor (deployer) adds and removes anchorers. Optionally, the constructor names a CVINTrustRegistry and an (action, resource, framework) triple; an address authorised there for that triple is an anchorer too. A reverting registry counts as "no". Anchors    anchor(root, minute, count) stores root at (msg.sender, minute). minute is a Unix minute (timestamp / 60). It rejects: a non-anchorer, a zero root, count == 0, a minute after the current block's minute, and a second root for the same (anchorer, minute). count is emitted, not stored. Leaves     A tree leaf is the double hash of a 32-byte record digest: leaf = keccak256(bytes.concat(keccak256(abi.encode(record)))) This is the OpenZeppelin StandardMerkleTree leaf for the encoding ["bytes32"]. Inner nodes are keccak256 of a sorted 64-byte pair (OZ MerkleProof, commutative). A leaf preimage is 32 bytes and an inner-node preimage is 64 bytes, and the leaf is hashed twice, so an inner node offered as a record cannot verify (second-preimage defence). Callers therefore pass the RECORD to verifyInclusion, never a leaf; there is deliberately no raw-leaf verification entry point. Research scaffolding: no root revocation, no retention window, no lower bound on how old a minute may be (an RSU may anchor a late minute once; WP 4.4 compares anchor block time with the incident time).
+Work package 4.2 (idea P15): Merkle batch anchoring at the RSU. An authorised anchorer (an RSU) aggregates the N records it handled in one minute (verifications, attestations, telemetry samples) into one Merkle root and anchors that root once. The on-chain cost is one storage slot per (anchorer, minute), whatever N is. Anchorers  The governor (deployer) adds and removes anchorers. Optionally, the constructor names a CVINTrustRegistry and an (action, resource, framework) triple; an address authorised there for that triple is an anchorer too. A reverting registry counts as "no". Anchors    anchor(root, minute, count) stores root at (msg.sender, minute). minute is a Unix minute (timestamp / 60). It rejects: a non-anchorer, a zero root, count == 0, a minute after the current block's minute, and a second root for the same (anchorer, minute). count is emitted, not stored. Leaves     A tree leaf is the double hash of a 32-byte record digest: leaf = keccak256(bytes.concat(keccak256(abi.encode(record)))) This is the OpenZeppelin StandardMerkleTree leaf for the encoding ["bytes32"]. Inner nodes are keccak256 of a sorted 64-byte pair (OZ MerkleProof, commutative). A leaf preimage is 32 bytes and an inner-node preimage is 64 bytes, and the leaf is hashed twice, so an inner node offered as a record cannot verify (second-preimage defence). Callers therefore pass the RECORD to verifyInclusion, never a leaf; there is deliberately no raw-leaf verification entry point. Delay      maxAnchorDelay (in minutes, governor-set, 0 = disabled, the default) bounds how old an anchored minute may be: with K > 0, anchor rejects a minute more than K minutes before the current block's minute. With 0 an RSU may anchor a late minute once, and WP 4.4 compares the anchor block time with the incident time off chain. Research scaffolding: no root revocation, no retention window.
 
 ### Constructor
 
@@ -38,6 +38,18 @@ Add or remove a listed anchorer. Reverts NotGovernor unless called by the govern
 | `anchorer` | `address` | The anchorer address. |
 | `enabled` | `bool` | True to add, false to remove. |
 
+#### `setMaxAnchorDelay`
+
+```solidity
+function setMaxAnchorDelay(uint64 maxDelayMinutes) external
+```
+
+Set the maximum anchoring delay. Reverts NotGovernor unless called by the governor. Applies to later {anchor} calls only; roots already anchored stay valid. Emits {MaxAnchorDelaySet}.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `maxDelayMinutes` | `uint64` | Oldest accepted minute is currentMinute - maxDelayMinutes; 0 disables the bound. |
+
 #### `isAnchorer`
 
 ```solidity
@@ -68,12 +80,12 @@ The current block's Unix minute.
 function anchor(bytes32 root, uint64 minute, uint32 count) external
 ```
 
-Anchor the Merkle root of the records the caller handled in `minute`. Reverts NotAnchorer, ZeroRoot, ZeroCount, FutureMinute (minute after the current minute) or AlreadyAnchored (one root per (anchorer, minute)).
+Anchor the Merkle root of the records the caller handled in `minute`. Reverts NotAnchorer, ZeroRoot, ZeroCount, FutureMinute (minute after the current minute), StaleMinute (only when {maxAnchorDelay} > 0: minute older than currentMinute - maxAnchorDelay) or AlreadyAnchored (one root per (anchorer, minute)).
 
 | Parameter | Type | Description |
 |---|---|---|
 | `root` | `bytes32` | Merkle root (OZ sorted-pair tree over {leafOf} leaves). |
-| `minute` | `uint64` | Unix minute (timestamp / 60) the batch covers; not in the future. |
+| `minute` | `uint64` | Unix minute (timestamp / 60) the batch covers; not in the future, and not older than {maxAnchorDelay} minutes when that bound is set. |
 | `count` | `uint32` | Number of records in the batch (> 0; emitted, not stored). |
 
 #### `rootOf`
@@ -152,6 +164,18 @@ Emitted when an anchorer anchors a Merkle root for a minute.
 | `root` | `bytes32` | Merkle root of the batch. |
 | `count` | `uint32` | Number of records in the batch (emitted only, not stored). |
 
+#### `MaxAnchorDelaySet`
+
+```solidity
+event MaxAnchorDelaySet(uint64 maxDelayMinutes)
+```
+
+Emitted when the governor sets the maximum anchoring delay.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `maxDelayMinutes` | `uint64` | New bound in minutes (0 = disabled). |
+
 ### Errors
 
 #### `NotGovernor`
@@ -204,6 +228,17 @@ error AlreadyAnchored(address anchorer, uint64 minute)
 | `anchorer` | `address` |  |
 | `minute` | `uint64` |  |
 
+#### `StaleMinute`
+
+```solidity
+error StaleMinute(uint64 minute, uint64 oldestAllowed)
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| `minute` | `uint64` |  |
+| `oldestAllowed` | `uint64` |  |
+
 ### Public state variables
 
 | Name | Type | Description |
@@ -214,3 +249,4 @@ error AlreadyAnchored(address anchorer, uint64 minute)
 | `regResource` (immutable) | `bytes32` | Registry resource an address must be authorised for to count as an anchorer. |
 | `regFramework` (immutable) | `bytes32` | Registry framework an address must be authorised under to count as an anchorer. |
 | `isListedAnchorer` | `mapping(address => bool)` | anchorer => enabled by the governor (independent of the registry). |
+| `maxAnchorDelay` | `uint64` | Maximum age, in minutes, of a minute at anchoring time; 0 disables the bound (default). |

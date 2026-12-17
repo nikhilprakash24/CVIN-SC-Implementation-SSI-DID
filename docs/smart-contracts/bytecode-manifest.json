@@ -60,9 +60,9 @@
   "abi": "90667747eebd9e3b04a69d526c231fb64383e99b844009400cf57b434369e3bc"
  },
  "contracts/ERC4337/CVINVehicleAccountHardened.sol:CVINVehicleAccountHardened": {
-  "creation": "c570a32831920b10e9c2d748b294ebda57b0611d9ce5f585b9a12ff7f2ef4d6e",
-  "runtime": "b47ff5b2d408f10eb8578b20dc92b999c80cc8c6f9f01da625195266a8e8232c",
-  "abi": "db979b98ba4c6fc8b7fd963dc1bdb8fd612ac1799008795cc1287f813ddd0a10"
+  "creation": "dc3e915c70f16dfd56378613c7a243fa2f7c2fe05c2f4df37d82779d4ccaa29a",
+  "runtime": "0f24a4d263fd80b8f171955ceffb571d1d642623dffa8bef93b44b46b2160c6c",
+  "abi": "1f0b53be1a129c4ce474d3be752a2b65424de62f854aa072c735a190c681dc6c"
  },
  "contracts/ERC721/CVIN_NFT_DID_ERC721_Monolithic.sol:CVIN_NFT_DID_ERC721_Monolithic": {
   "creation": "ecbb4fab6e407fbd7a2b3a45e6ec11088390e196cc586004cfeddf6b55f6ac47",
@@ -135,9 +135,9 @@
   "abi": "e7b66c2106a306846caefbd059fa276e16383e05c05e7c0ac44050eeec9ac5e0"
  },
  "contracts/Scenarios/CVINAnchorLog.sol:CVINAnchorLog": {
-  "creation": "1e0c13222d4af10587b099d6897e72792cff8f94f7163b646cbd027821b907ab",
-  "runtime": "bf5410d9e0a58f8e8fe645698649018d4d9a13a4865196e53dfc5020e588c349",
-  "abi": "cb1c9b4766ca1f1d8248eca32bfd29370da5ea1756d3c20cd4fb883622359862"
+  "creation": "6e6d5f58cebfd7e0533ebd5e42a5c1e97712bdb4a9c620dd43a3c12bb483ec53",
+  "runtime": "d6d80472f7342ab60fc6703a185f1d6ed25055f8b69bcb46d602b128d1a2f572",
+  "abi": "a82e02aedf06f0d6dda464223fb6fc18719bf08eefdcee77f16cef3820c4a70c"
  },
  "contracts/Scenarios/CVINCarControl.sol:CVINCarControl": {
   "creation": "6b876eb786f9aaa61974eaf4196dae9c3c1a89406eb7278ad6b9aa32833bfba4",
@@ -170,19 +170,19 @@
   "abi": "5a977ae3260754cdb9192fcd44398ba00e4407929de210be5212248b6f793dff"
  },
  "contracts/Scenarios/CVINTollCorridor.sol:CVINTollCorridor": {
-  "creation": "a30ef51e18134d1997da80c5c339a8128b3559b0ec55ea0f23e36be9086d893b",
-  "runtime": "1148dc87eb8618fefa73154205eb1e3e1e66e396011873eccb5220fa3198a2e8",
-  "abi": "69111dd1ab5f2b711202f5ca0a8343e7de64bc9d71912efec961946c8022a5fb"
+  "creation": "6af04ca0ebf21066e1c322328ae9c762ce8abec8f689c97abcbbf9997829a966",
+  "runtime": "423dd7a8e04191cad64c98ca1226b51cd10828063fa7f9db4eb1db897dfbbeb0",
+  "abi": "bde2c6b22b3440cd82fdcb5dea60e68c9f67c3c795355efc205c1890a3d99c8a"
  },
  "contracts/Scenarios/CVINTollCorridorTR.sol:CVINTollCorridorTR": {
-  "creation": "7e668aa97451659fd9c026b5c8d9493375379afab9f7de0e083ac6986e341c6b",
-  "runtime": "80e245ce277b9a715d652c36b8a0926fc7691aa7708665846ff80209eb14bba0",
-  "abi": "f11065187e1b81a9b252be7294bd05c8c03eb64c1dc50bdf6c60f13a96fd0d41"
+  "creation": "e1d4d9ed4752ad156ea1b58389d648fe11f0b52e369a84586aa23f2ff13732d8",
+  "runtime": "54da907481de582e068a8b4768b55e4fe0f60234266f8f092bbba214204ebb2b",
+  "abi": "4c38848a199f66376d936eb923d1170559c2b33f746cfcc4866b0dd02529792e"
  },
  "contracts/Scenarios/CVINTollCorridorZK.sol:CVINTollCorridorZK": {
-  "creation": "54f88f7cdf1c036aa57336b4bdb8713c43d32aecacee5c8890b4f0e195320a76",
-  "runtime": "4848f070a3604633fecb83197b5461df64535980882e3a5724a078234c4dc385",
-  "abi": "ad5b1a91a66636a30b274546b8a7ba05e2c4d678512a1f4b267366831e08b282"
+  "creation": "9bb555680bca44564d6b7c712a78d48bceec9df6f09167cc7b7a1e9b69cb2a8a",
+  "runtime": "9d3afe71b89eecbd7c536628d5da000798861c95714ca96afa403ac6ad64c5d6",
+  "abi": "2c15f05fb1dfb9322cd6118024f34f8a7e77480536b29f7b3513efbcbf712332"
  },
  "contracts/Scenarios/CVINTrustRegistry.sol:CVINTrustRegistry": {
   "creation": "f217bf06e2822e17368791d3833d4bc8646dfc673f5e88e81ab275083316a161",

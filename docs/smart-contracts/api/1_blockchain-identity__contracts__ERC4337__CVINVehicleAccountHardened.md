@@ -6,13 +6,13 @@ Source: `1_blockchain-identity/contracts/ERC4337/CVINVehicleAccountHardened.sol`
 
 **CVINVehicleAccountHardened** · CVIN research project
 
-Representative implementation (WP 3.1, idea P8): the CVINVehicleAccount identity account with (1) m-of-n guardian recovery behind a timelock with an owner veto, and (2) policy-bound session keys enforced in validateUserOp. Built as a NEW contract: CVINVehicleAccount and its pinned gas numbers are unchanged.
+Representative implementation (WP 3.1, idea P8): the CVINVehicleAccount identity account with (1) m-of-n guardian recovery behind a timelock with a guardian-gated owner veto, and (2) policy-bound session keys enforced in validateUserOp. Built as a NEW contract: CVINVehicleAccount and its pinned gas numbers are unchanged.
 
-*Dev:* Recovery. A guardian proposes a new owner. The proposal id is keccak256(abi.encode(newOwner, recoveryNonce, address(this), block.chainid)), so it binds the new owner and the current recovery nonce. Each guardian approves at most once per id. When approvals reach `threshold` the timelock starts (readyAt = now + timelock). Anyone may execute in [readyAt, expiresAt), with expiresAt = proposedAt + proposalTtl fixed at proposal time. The owner vetoes with {cancelRecovery}. Every owner action that bumps `recoveryNonce` (veto, key rotation, guardian-set change, and a completed recovery) voids all pending proposals at once, because their ids no longer match the live nonce. Session keys. A UserOperation signature of 85 bytes is key(20) || sig(65); 65 bytes is the owner path. A session-key op must call execute(target, value, data) on this account. validateUserOp decodes it and enforces: key active and not past validUntil; target in the allow-list and not this account; the 4-byte selector of `data` in the allow-list (bytes4(0) stands for empty data); and a per-UTC-day spend cap (day = timestamp / 1 days). With `spendToken == address(0)` the cap counts native `value`. With a token set, `value` must be 0 and the cap counts the amount of ERC-20 transfer(to,amt) / approve(spender,amt) calls on that token. Policy breaches revert with a reason; a bad signature returns SIG_VALIDATION_FAILED (ERC-4337 convention).
+*Dev:* Recovery. A guardian proposes a new owner. The proposal id is keccak256(abi.encode(newOwner, recoveryNonce, address(this), block.chainid)), so it binds the new owner and the current recovery nonce. Each guardian approves at most once per id. When approvals reach `threshold` the timelock starts (readyAt = now + timelock). Anyone may execute in [readyAt, expiresAt), with expiresAt = proposedAt + proposalTtl fixed at proposal time. The owner vetoes with {cancelRecovery}. Every owner action that bumps `recoveryNonce` (veto, key rotation, guardian-set change, and a completed recovery) voids all pending proposals at once, because their ids no longer match the live nonce. Guardian-gated veto (ruling R-4, P3.1 author decision 1). A recovery is "pending" from its proposal until its expiry or the next nonce bump ({recoveryPending}). While one is pending, the owner key alone cannot void it: the three nonce-bumping owner actions ({cancelRecovery}, {transferOwnership}, {setGuardians}) revert with "Hardened: veto needs guardian" unless a current guardian has called {backVeto} for the live nonce. All three are gated, not only cancelRecovery, because each of them voids proposals and would otherwise be an ungated veto. One guardian is enough to back a veto; with no pending recovery the owner acts alone, as before. Consequences: a thief holding the owner key cannot block recovery without a colluding guardian; an owner facing a hostile proposal needs one honest guardian; one guardian can hold up key rotation and guardian changes for up to proposalTtl by proposing, until another guardian backs the veto. Session keys. A UserOperation signature of 85 bytes is key(20) || sig(65); 65 bytes is the owner path. A session-key op must call execute(target, value, data) on this account. validateUserOp decodes it and enforces: key active and not past validUntil; target in the allow-list and not this account; the 4-byte selector of `data` in the allow-list (bytes4(0) stands for empty data); and a per-UTC-day spend cap (day = timestamp / 1 days). With `spendToken == address(0)` the cap counts native `value`. With a token set, `value` must be 0 and the cap counts the amount of ERC-20 transfer(to,amt) / approve(spender,amt) calls on that token. Policy breaches revert with a reason; a bad signature returns SIG_VALIDATION_FAILED (ERC-4337 convention).
 
 - **standard:** ERC-4337 (Account Abstraction, v0.7 shapes) https://eips.ethereum.org/EIPS/eip-4337
 - **standard:** EIP-191 (signed data) https://eips.ethereum.org/EIPS/eip-191
-- **security:** The owner can veto any recovery and change the guardian set instantly. A thief holding the owner key can therefore block recovery; the timelock defends against a guardian minority, not a stolen key.
+- **security:** While a recovery is pending the owner cannot veto, rotate the key or change guardians without one guardian's backing, so a stolen owner key alone no longer blocks recovery. It still does with one colluding guardian, and before any proposal exists the owner can replace the guardian set at once. The stolen key can also still call {execute} until recovery completes (timelock).
 - **security:** Spend is recorded in validation. The minimal EntryPoints revert the whole transaction on any failure, so a failed execution never consumes cap; a canonical EntryPoint would keep the validation write.
 - **security:** No EIP-2 low-s check and no v normalisation; replay protection is the EntryPoint nonce.
 - **see:** docs/research-expansion/results/P3.1.md
@@ -84,7 +84,7 @@ function transferOwnership(address newOwner) external onlyOwnerOrEntryPoint
 
 Rotate the signing key; voids pending recoveries.
 
-*Dev:* Owner / EntryPoint / self. Emits {OwnershipTransferred}.
+*Dev:* Owner / EntryPoint / self. While a recovery is pending it needs a guardian-backed veto ({backVeto}), else it reverts "Hardened: veto needs guardian". Emits {OwnershipTransferred}.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -98,7 +98,7 @@ function setGuardians(address[] guardians_, uint16 threshold_) external onlyOwne
 
 Replace the guardian set and threshold; voids pending recoveries.
 
-*Dev:* Owner / EntryPoint / self. Emits {GuardiansChanged}.
+*Dev:* Owner / EntryPoint / self. While a recovery is pending it needs a guardian-backed veto ({backVeto}), else it reverts "Hardened: veto needs guardian". Emits {GuardiansChanged}.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -179,13 +179,33 @@ Install the proposed owner once armed and the timelock has passed.
 function cancelRecovery(bytes32 id) external onlyOwnerOrEntryPoint
 ```
 
-Owner veto: cancel a recovery and void every pending proposal.
+Owner veto: cancel a recovery and void every pending proposal. Guardian-gated: while a recovery is pending, a guardian must have backed the veto with {backVeto} first.
 
-*Dev:* Owner / EntryPoint / self. Emits {RecoveryCancelled}.
+*Dev:* Owner / EntryPoint / self. Reverts "Hardened: veto needs guardian" if a recovery is pending and no guardian backed a veto under the live nonce. Emits {RecoveryCancelled}.
 
 | Parameter | Type | Description |
 |---|---|---|
 | `id` | `bytes32` | The vetoed proposal id (for the event; the nonce bump voids all). |
+
+#### `recoveryPending`
+
+```solidity
+function recoveryPending() public view returns (bool)
+```
+
+True while a proposal made under the live recovery nonce has not expired.
+
+**Returns:** Whether owner actions that void proposals currently need a guardian-backed veto.
+
+#### `backVeto`
+
+```solidity
+function backVeto() external
+```
+
+A guardian backs an owner veto of the pending recovery (ruling R-4, guardian-gated veto).
+
+*Dev:* Guardian only ("Hardened: not guardian"); needs a pending recovery ("Hardened: no pending recovery"). The backing is bound to the live recovery nonce, so it is spent by the next nonce bump and cannot be banked for a later proposal round. It lets the owner call {cancelRecovery}, {transferOwnership} or {setGuardians} once; it does not cancel anything by itself. Any guardian may back, including one that approved the proposal. Emits {VetoBacked}.
 
 #### `addSessionKey`
 
@@ -353,6 +373,19 @@ Emitted when the owner vetoes (and all pending proposals are voided).
 |---|---|---|
 | `id` | `bytes32` | The vetoed proposal id. |
 
+#### `VetoBacked`
+
+```solidity
+event VetoBacked(uint256 indexed nonce, address indexed guardian)
+```
+
+Emitted when a guardian backs an owner veto for the live recovery nonce.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `nonce` | `uint256` | Recovery nonce the backing applies to. |
+| `guardian` | `address` | Backing guardian. |
+
 #### `SessionKeyAdded`
 
 ```solidity
@@ -426,10 +459,12 @@ modifier onlyOwnerOrEntryPoint()
 | `owner` | `address` | Current signing key controlling this vehicle identity. |
 | `entryPoint` (immutable) | `address` | Trusted entry point. |
 | `threshold` | `uint16` | Guardian approvals needed to arm a recovery. |
+| `recoveryPendingUntil` | `uint48` | Expiry of the newest proposal under the live nonce (0 after a nonce bump). While block.timestamp is below it, owner actions that void proposals need a guardian-backed veto. |
 | `timelock` (immutable) | `uint48` | Delay between reaching the threshold and execution. |
 | `proposalTtl` (immutable) | `uint48` | Lifetime of a proposal from proposal time. |
-| `recoveryNonce` | `uint256` | Bumped by every owner action and every completed recovery; voids all pending proposals. |
+| `recoveryNonce` | `uint256` | Bumped by every veto, key rotation, guardian-set change and completed recovery; voids all pending proposals. |
 | `isGuardian` | `mapping(address => bool)` | True for a current guardian. |
 | `proposals` | `mapping(bytes32 => struct CVINVehicleAccountHardened.Proposal)` | Recovery proposals by id. |
 | `approvedBy` | `mapping(bytes32 => mapping(address => bool))` | proposal id => guardian => approved. |
+| `vetoBackedBy` | `mapping(uint256 => address)` | Recovery nonce => guardian that backed an owner veto under that nonce (zero = none). |
 | `spentOn` | `mapping(address => mapping(uint256 => uint256))` | Session key => UTC day => amount spent. |
