@@ -12,6 +12,8 @@
 | Citation audit | `tools/thesis_code_side/check_citations.py` lists citations to drafted rows separately (a line must say drafted, drafts, proposed or planned); it still fails on a citation to a missing row that carries no such word, and on an unmarked superseded row. |
 | Testbed re-run upstream | Two family sums in CB-04-1 and one cell in CB-06-1 moved by 12–36 gas (calldata zero bytes, `CB-MN-1`); regenerated. |
 | Added since 2026-12-12 | CB-05-1, CB-05-2, CB-03-ALT-1, CB-06-ALT-1 (+SVG), CB-07-ALT-1, CB-TALK-1, CB-PAPER-1/2 text, CB-APP-G, CB-AUTH-2 pre-fill, `CITATION_AUDIT.md`, `hub_patch/`. |
+| Decisions sheet | `DECISIONS.md` gathers every open decision (branch, W-1…W-4, R-1…R-7, drafted rows, slots, placement of alternates) with the default in effect. |
+| Three more alternates (2026-12-21) | CB-02-ALT-1 (state placement), CB-04-ALT-1 (what the tests prove), CB-05-ALT-1 (verdict ledger). |
 | Still open for the author | CB-AUTH-1/2/3 (+ CB-AUTH-4-re from the other path); 16 slots in this path's blocks; hub rulings R-1…R-7 (rows prepared in `hub_patch/`); approval of drafted rows #70–#97. |
 
 ## 1. Where this stands (2026-12-12)

@@ -17,10 +17,13 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `07_conclusion.md` | 1,311 |
 | `A_artifact_map_and_reproduction.md` | 611 |
 | `B_number_register.md` | 1,196 |
+| `content-blocks/CB-02-ALT-1-where-the-state-lives.md` | 780 |
 | `content-blocks/CB-03-ALT-1-what-the-rules-caught.md` | 1,028 |
 | `content-blocks/CB-04-1-contracts-walkthrough.md` | 7,431 |
+| `content-blocks/CB-04-ALT-1-what-the-tests-prove.md` | 824 |
 | `content-blocks/CB-05-1-cav-per-scenario.md` | 2,742 |
 | `content-blocks/CB-05-2-recheck-sweep.md` | 1,152 |
+| `content-blocks/CB-05-ALT-1-verdict-ledger.md` | 1,008 |
 | `content-blocks/CB-06-1-asymmetry-tables.md` | 3,289 |
 | `content-blocks/CB-06-ALT-1-decision-matrix.md` | 561 |
 | `content-blocks/CB-07-ALT-1-decision-guide.md` | 1,246 |
@@ -32,7 +35,7 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `content-blocks/CB-PAPER-1-nine-standards.md` | 1,625 |
 | `content-blocks/CB-PAPER-2-cav-headroom.md` | 1,424 |
 | `content-blocks/CB-TALK-1-ten-minutes.md` | 985 |
-| **Total** | **68,277** |
+| **Total** | **70,889** |
 
 ## Content blocks not inlined
 
@@ -1685,6 +1688,69 @@ The full comparison, row by row with proposed rulings, is `HUB_RECONCILIATION_20
   modelled 11,692,104, which agrees with this draft.
 - The CAV suite (#63–#68) is not in the hub drafts; it reached the hub only as PR #1's source import.
 
+<!-- ===== content-blocks/CB-02-ALT-1-where-the-state-lives.md (alternate, extends Ch. 2 §2.2, Ch. 4 §4.2, Ch. 6 §6.1) ===== -->
+
+
+# The nine substrates, sorted by one question: where does the identity state live?
+
+§2.2 introduces the nine standards by their design and what "create an identity" means in each. This alternate
+asks one question of each standard, where the state that a verifier must trust actually sits, and lets that
+question order the chapter. The order it produces is the cost order Chapter 5 measures, and the feature order
+Chapter 6 argues from, which is the reason to try it.
+
+## 2A.1 The question
+
+A verifier that receives a vehicle's signed message must decide whether the signing key belongs to the claimed
+identity now. Whatever the standard, that decision reads some state. The state can be:
+
+1. **in the log** (events emitted by a registry; nothing in contract storage names the identity);
+2. **in a token's storage slot** (a mapping keyed by token id or by a `bytes32` derived from the VIN);
+3. **in a contract that is the identity** (one deployed account per vehicle, with its own key set);
+4. **in a smart account validated by a third party** (an EntryPoint that runs the account's validation code);
+5. **split** (keys in the log, claims in storage, under one owner gate).
+
+Each placement fixes what a write costs before any measurement, because each fixes how many storage slots change,
+and fixes what a verifier must do to read, because each fixes how many calls or log scans rebuild the identity.
+
+## 2A.2 The five placements and the nine standards
+
+| Placement | Standards | A write touches | A verifier reads | Measured in |
+|---|---|---|---|---|
+| Log | ERC-1056 | zero or one slot (the `changed` pointer) plus an event | the event history, or a resolver's cache of it | #25 create and update columns; #26 lifetime |
+| Token storage | ERC-721, LSP8, ERC-1155 | the owner slot, a balance slot, and for LSP8 a data slot keyed by the VIN hash | one or two `view` calls | #25 mint rows; #49 footprint |
+| Identity-as-contract | ERC-725, ERC-725xy, ERC-735 | a new contract at creation, then key or claim slots in it | a call to the vehicle's own contract | #25 deploy column; #35 lifetime (ERC-735 highest) |
+| Smart account | ERC-4337 | a new account plus EntryPoint bookkeeping per UserOperation | the account's validation path, through the EntryPoint | #25, #35 |
+| Split | CVIN-Combined | as the log for keys; as storage for claims | the log for keys, storage for claims | #25, #35 |
+
+Two consequences follow without a measurement. Creation is cheapest where it writes least, so the log placement
+creates for the cost of an event and the identity-as-contract placement creates for the cost of a deployment, and
+nothing in between can change that order. Lifetime cost depends on the mix of operations, because a placement that
+is cheap to create can be expensive to read back if the verifier must scan a log, which is why Chapter 5 measures a
+17-event lifecycle (#35) and a 15-year projection (#26) rather than a single operation.
+
+## 2A.3 What the placement decides besides cost
+
+- **Revocation.** In the log placement, revoking is another event; a verifier that cached the log is stale until
+  it re-reads (§2.4.3, §6.4, register #32 and #37). In token and contract placements, revocation is a slot write
+  that the next `view` call sees.
+- **Portability.** A token moves by `transferFrom`; an identity-as-contract moves by changing its key set; a log
+  identity moves by `changeOwner`. The MOBI VID profile (§2.3, §4.2.7) needs the second: a vehicle changes owner
+  without changing VIN.
+- **Claims and attestations.** Only the contract and split placements hold third-party claims on-chain (ERC-735,
+  CVIN-Combined). The others carry claims off-chain as verifiable credentials (§2.1.2) and anchor at most a hash.
+- **Delegation.** The log and smart-account placements have delegation in the standard (`addDelegate`, session
+  keys); the token placements add it as an approval; the contract placements add it as a key purpose.
+
+These four rows are the feature-asymmetry matrix of §6.3 read along one axis.
+
+## 2A.4 Why this ordering is not the one the draft uses
+
+§2.2 orders by standard number because readers arrive knowing the standards by name. The placement ordering is
+better for a reader who wants to predict Chapter 5 from Chapter 2, and worse for a reader looking up ERC-735. The
+two can coexist: §2.2's table stays, and this block's table 2A.2 becomes a second table or a figure beside it, with
+the column "Measured in" as the chapter's forward reference. No new number is introduced; every cell points at a
+register row the draft already cites.
+
 <!-- ===== content-blocks/CB-03-ALT-1-what-the-rules-caught.md (alternate, extends Ch. 3 §3.2, §3.11 (an alternate telling of the methodology through the defects its rules caught)) ===== -->
 
 
@@ -2492,6 +2558,60 @@ Across the 17 source files: 186 documented functions and 65 events.
 ⟦AUTHOR: for CVIN-Combined, the design rationale paragraph in your words: why events for the identity path and claims
 for the safety-critical subset, and which subset. The header's own rationale is reproduced above as a starting point.⟧
 
+<!-- ===== content-blocks/CB-04-ALT-1-what-the-tests-prove.md (alternate, extends Ch. 4 §4.8, §4.9; Ch. 5 §5.10) ===== -->
+
+
+# Chapter 4, told by what each test suite proves
+
+The implementation chapter is written layer by layer (§4.1 to §4.7), with the tests at the end (§4.8). This
+alternate inverts it: it takes each test suite of record and says what claim in the thesis would be unsupported if
+that suite were removed. It suits a reader who trusts code only as far as it is exercised, and it makes the
+"nothing skipped" rule (§4.8) load-bearing rather than decorative. Counts are those of the grand report of record
+regenerated 2026-12-11 on the default branch (§4.8, §5.10).
+
+## 4A.1 The suites, and the claim each one carries
+
+| Suite (count of record) | What it exercises | Thesis claim it carries | If removed |
+|---|---|---|---|
+| L1 identity mechanisms, Hardhat (99 passing) | each of the nine contracts' create, update, delegate, revoke, transfer paths in isolation | that the nine implementations do what §4.2 says, so that the gas table (#25) compares like with like | the gas table would compare nine contracts whose operations are only asserted equivalent |
+| L1 + L2 per-option, regression and security, Hardhat (564 passing) | option-by-option behaviour of every contract, the regression tests for each defect fixed, the 43 security scenarios (#28) | that every high-severity defect in the log is closed by a test, and that "43/43 defended" means reverted with the documented reason | the defect log would be a list of promises; the security result would be a one-off run |
+| L3 + L4 Python (380 passed) | the testbed's providers and use cases, the W3C checker, the comparison framework's readers | that the latency campaign (#27) measured the code path described in §4.4.2, and that the 94.3 % score (#4) is computed by code that is itself tested | the V2V and conformance results would rest on scripts with no test of their own |
+| Demos (92, 1,758 steps, 597 transactions, 0 failures) | every documented operation of every contract run against a live local chain, with the expected revert reasons | that the contracts walk-through (`CB-04-1`) describes executable behaviour, including the flagged steps that are expected reverts | the walkthrough's typed "Reading" lines would be unverified prose |
+| Lifecycle use cases (12 of 12) | the MOBI VID I and II lifecycles end to end across backends | that H4 (§5.3) compares full lifecycles, not single calls | the backend comparison would be a per-operation table only |
+
+## 4A.2 The guards
+
+Three workflows run on every push (§4.8), and the local pre-push script runs the same gates. Each is a guard on a
+thesis number, not on code style.
+
+| Guard | Protects | How it fails |
+|---|---|---|
+| `test-contracts.yml` | the "nothing skipped" totals (§5.10) | a skipped or pending test fails the job |
+| `benchmark.yml` | the point benchmark (#25) and the blueprint data lock | any gas value that differs from the committed `gas_benchmark.json` fails |
+| `w3c-compliance.yml` | the conformance score (#4) | a score below 94.0 % fails |
+| `tools/prepush_check.sh` | every generated document, the register's internal consistency, the stale-figure scan, the content-block generators of this directory | any `--check` that finds its emitted file stale, any register row whose source disagrees, any superseded figure quoted without a history marker |
+
+Rule 1.3.11 of the style guide requires that every guard be shown to fire on a broken version before it counts as
+evidence; §4.8 states that this holds for the three workflows. For the content-block generators added in 2026-12
+the probe was the same each time: the generator's `--check` run against the committed copy after an upstream
+re-run of the testbed, which it reported stale (the 2026-12-21 refresh of `CB-04-1` and `CB-06-1` after a 12 to 36
+gas movement is the most recent instance, recorded in `WORK_PATHS.md` §0).
+
+## 4A.3 The defect log as the sixth suite
+
+§4.9 reads the defect log as a result. In this ordering it is the suite that exercised the *writing*: 81 entries
+found by the verification passes, the demos, the audits and the pre-registered re-runs. Every high-severity entry
+is closed by a regression test in the layer that owns the path, so each is also a row of the second suite above.
+The six that remain open at low or medium severity are named where they narrow a claim. Appendix G
+(`CB-APP-G-defect-log.md`) lists all 81 with the figure each one changed, marked as history.
+
+## 4A.4 What the ordering costs
+
+The layer ordering of §4.1 to §4.7 explains how the system is built; this ordering explains why its numbers can be
+believed. A thesis needs both, and the second is shorter. The recommended placement is as §4.8 expanded into a
+section of its own with tables 4A.1 and 4A.2, leaving §4.1 to §4.7 as they are; the alternative, leading Chapter 4
+with this block, suits the paper cuts more than the thesis.
+
 <!-- ===== content-blocks/CB-05-1-cav-per-scenario.md (continued, extends Ch. 5 §5.4.4) ===== -->
 
 
@@ -2812,6 +2932,80 @@ earlier. Twenty seeds, one shared host, an ideal radio.
 ⟦AUTHOR: whether §5.4.4's H-9 sentence should now read "0.936 [0.885, 0.958] in the suite's session; 0.789
 [0.730, 0.911] in the sweep (#69)", and whether K-3's thresholds (0.90, 1.0 s) are the ones you want to defend, or
 whether the platoon's operator should be given the table and no verdict.⟧
+
+<!-- ===== content-blocks/CB-05-ALT-1-verdict-ledger.md (alternate, extends Ch. 5 (whole chapter, alternate order), Ch. 3 §3.9) ===== -->
+
+
+# Chapter 5, told as a ledger: every question asked in advance, and what the run said
+
+Chapter 5 as drafted is ordered by research question (RQ1 gas, RQ4 latency, RQ3 conformance, RQ2 security, RQ5 the
+ZK tier). This alternate keeps every number where it is and changes only the order of telling: it walks the
+pre-registered items in the order they were registered, states each threshold, and then the verdict. It suits a
+reader (an examiner, a reviewer of the paper cut) who wants to know first whether the thesis kept its promises and
+only then what the numbers are. The full verdict table with observed values and source files is Appendix F.0
+(`CB-APP-F-preregistrations.md`); this block does not repeat the observed values, it points to them.
+
+## 5A.1 What was promised
+
+Twenty-six items carry a pre-registered threshold or a pre-registered "reported, no verdict" status. They come from
+five documents (Appendix F.1 to F.5): the MOBI and SUMO plan (M4, M5), the infrastructure pre-registration (I1 to
+I5), the ZK tier plan (Z-E1 to Z-E7) and the CAV scenario suite (H-1 to H-10). Four amendments (A1 to A4) and two
+post-hoc markers are recorded inside those documents, each dated.
+
+## 5A.2 The ledger
+
+| Group | Items | Threshold kind | Outcome | Where the number is |
+|---|---|---|---|---|
+| ZK tier, bench | Z-E1, Z-E2, Z-E4 | latency and size ceilings | three PASS | F.0; `zkvin_bench.json` |
+| ZK tier, chain | Z-E3 | exact `gasUsed` ceiling | PASS | #58 |
+| ZK tier, attacks | Z-E5, Z-E7 | attack must succeed within a budget (an *undefended* baseline) | two PASS | #61, #60 |
+| ZK tier, Steward | Z-E6 | leakage ceiling **and** service floor on every seed | FAIL on the service floor; leakage held | #61; §5.9 Table 5.9 |
+| CAV headroom | H-1, H-2, H-3 | share and headroom floors per scenario and stack | H-1 PASS, H-2 FAIL (one row of twelve), H-3 PASS | #63; §5.4.4 |
+| CAV security | H-4, H-5, H-6 | every attack rejected; bounded staleness; no re-check | H-4 PASS, H-5 PASS, H-6 FAIL (test design fault, verdict kept; H-6b re-test #68) | #64, #65, #68; `CB-05-2-recheck-sweep.md` |
+| CAV applications | H-7, H-8, H-9, H-10 | paired differences with intervals excluding zero or ratio floors | four PASS | #66 (H-7, H-8), #67 (H-9, H-10); §5.4.4 |
+| Infrastructure | I1 | ratio band [0.80, 1.20], falsified above 2.0 | at the edge of the band, not falsified | #44 |
+| Infrastructure | I2, I3 | every attack rejected; staleness ≤ k − 1 | two PASS | #45, #46 |
+| Infrastructure | I4, I5 | reported, no verdict | reported | #47, #48 |
+| MOBI parity | M4 writes; M4 history | ≥ 10× on three writes; equal on cached read | PASS ×3; FAIL on the cached read | #33; §5.3 |
+| Pseudonym pool | M5 gas; M5 linkability | ≈ 1.44 M gas ± 10 %; linkable yes/no | FAIL on gas (cheaper than predicted); PASS, fully linkable | #38; §5.6.4 |
+
+Counted over the 26 rows of F.0: 18 PASS (counting M4's three writes as one row), 5 FAIL, 2 reported without a
+verdict, 1 at the edge of its band. Every FAIL is reported with the pre-registered threshold beside it, and none was
+re-thresholded after the run (rule 1.3.9).
+
+## 5A.3 Reading the five failures
+
+The failures are the part of this ordering that the research-question ordering spreads across four sections.
+
+- **H-2 (one scenario of six, one stack).** The C6 SSI arm's median headroom is below the floor of 10. The
+  other eleven (scenario, stack) rows clear it. §5.4.4 reads this as the suite finding the one case where the
+  verifier budget is tight, not as a general shortfall; the paper cut (`CB-PAPER-2-cav-headroom.md`) makes the
+  same point in one sentence.
+- **H-6 (no re-check).** The pre-registered statement was "every receiver still accepts the revoked identity at
+  the end, every run". It failed because the test's own traffic ended before some receivers met the revoked
+  identity again, not because any receiver refused it; the A2 post-hoc breakdown shows this. The verdict was kept
+  as FAIL and the re-check sweep (register #69) was run as a separate, later item rather than as a repair.
+- **M4 history query.** The cached read on the centralized baseline is faster, by a ratio set by the baseline's
+  serialisation, where the plan expected parity. It is a measurement of the two Python paths, not of the chain.
+- **M5 gas.** The pool is cheaper than the ≈ 1.44 M prediction by about a quarter. A prediction that errs in the
+  cheap direction is still a missed threshold and is listed as one.
+- **Z-E6 Steward.** Leakage stayed under the ceiling on every run; honest service fell under the 90 % floor on a
+  sizeable minority of runs. §6.8 reads the two together: the agent protects the secret at the price of refusing
+  honest requests more often than specified.
+
+## 5A.4 What this ordering buys
+
+Three things. First, the thesis's promise-keeping is auditable in one table rather than across a chapter. Second,
+the failures sit together, so a reader cannot miss them. Third, the edge case (I1) is visible as what it is: a
+number inside the band by 0.003 with the verdict worded by the register as "not falsified" and by the hub as "PASS"
+(hub ruling R-7, `HUB_RECONCILIATION_2026-12-12.md`). The cost is that the gas ranking (RQ1), which has no
+pre-registered threshold because it was the thesis's first and exploratory measurement, appears only by
+reference. If this alternate replaces §5.2 to §5.9 the gas ranking needs its own short lead section, which the
+current §5.2.1 already is.
+
+⟦AUTHOR: say in two sentences whether the thesis should lead with the ledger (promise-keeping first) or with the
+gas ranking (the result most readers come for). The default in the draft is the gas ranking first; this block is
+the alternative.⟧
 
 <!-- ===== content-blocks/CB-06-1-asymmetry-tables.md (continued, extends Ch. 6 §6.3) ===== -->
 

@@ -99,4 +99,5 @@ Start each new session on `claude/blissful-maxwell-hnhmb2` (or a branch from it)
 ## 8. Continuation log
 - **2026-12-17.** PR #36 found merged; branch restarted from the default branch as `claude/thesis-code-side-continued-179747311532740`. Citation audit, hub patch rows, CB-AUTH-2 pre-fill, defect-log history markers.
 - **2026-12-21.** Default branch merged in (research-expansion blocks and session document from another Code session; re-run testbed registry; scenario contracts under `contracts/Scenarios/`). Generated blocks refreshed. Citation audit now classifies citations to drafted rows #70–#97 separately. Full `tools/prepush_check.sh` passes on a full-depth clone after `hardhat compile`. **PR #39 opened.**
-- **Where to continue.** `WORK_PATHS.md` §0; the author items in §5 above are unchanged.
+- **2026-12-21, later.** Three alternates (CB-02-ALT-1, CB-04-ALT-1, CB-05-ALT-1) and `DECISIONS.md`, the single sheet of everything that waits on the author.
+- **Where to continue.** `DECISIONS.md`, then `WORK_PATHS.md` §0; the author items in §5 above are unchanged.

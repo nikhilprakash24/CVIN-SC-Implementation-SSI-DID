@@ -33,6 +33,9 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 | CB-07-ALT-1-decision-guide | alternate | Ch. 6 §6.2, Ch. 7 §7.2 | drafted | `CB-07-ALT-1-decision-guide.md` |
 | CB-06-ALT-1-decision-matrix | alternate | Ch. 6 §6.2 | drafted (generated figure + table; `make_decision_matrix.py --check`) | `CB-06-ALT-1-decision-matrix.md`, `figures/decision_matrix.svg` |
 | CB-TALK-1-ten-minutes | alternate | Ch. 7 | drafted | `CB-TALK-1-ten-minutes.md` |
+| CB-02-ALT-1-where-the-state-lives | alternate | Ch. 2 §2.2, Ch. 4 §4.2, Ch. 6 §6.1 | drafted | `CB-02-ALT-1-where-the-state-lives.md` |
+| CB-04-ALT-1-what-the-tests-prove | alternate | Ch. 4 §4.8–4.9, Ch. 5 §5.10 | drafted | `CB-04-ALT-1-what-the-tests-prove.md` |
+| CB-05-ALT-1-verdict-ledger | alternate | Ch. 5 (order), Ch. 3 §3.9 | drafted | `CB-05-ALT-1-verdict-ledger.md` |
 | CB-APP-C-gas-tables | appendix | App. A | drafted (generated; `tools/thesis_code_side/make_gas_appendix.py --check` in prepush) | `CB-APP-C-gas-tables.md` |
 | CB-APP-D-security-and-v2v | appendix | Ch. 5 §5.4, §5.6 | drafted (generated; `make_security_v2v_appendix.py --check` in prepush) | `CB-APP-D-security-and-v2v.md` |
 | CB-APP-G-defect-log | appendix | Ch. 4 §4.5, Ch. 6 §6.3 | drafted (generated; `make_defects_appendix.py --check`) | `CB-APP-G-defect-log.md` |
@@ -59,6 +62,7 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 | The 2020 CVIN paper | CB-AUTH-2 | The paragraph on what the 2020 architecture assumed about identity, with the paper's own wording and figure reference; AURORA testbed status |
 | Attribution and AI-use | CB-AUTH-3 | The statement in the author's words, consistent with the supervisors' agreed disclosure |
 | Rulings W-1 to W-4 | `WORK_PATHS.md` §4 | A line each |
+| Every open decision, gathered | `../DECISIONS.md` | Rule in the sheet or in the file it names |
 | I1 verdict wording | `B_number_register.md` §B.2 | "At the edge, not falsified" (register) or "PASS" (hub) |
 | Paper venues | CB-PAPER-1, CB-PAPER-2 | Target venue and page limit, so the cut can be sized |
 
