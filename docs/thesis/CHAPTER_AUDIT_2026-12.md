@@ -78,7 +78,7 @@ as history in the sentence. Grouped by target value.
 | `ZkVinGate.admit` 301,660 gas (#58) | thesis README 82; ch. 5 763, 769, 837; ch. 6 521; ch. 7 115 |
 | attestEvent execution gas 198,694 (#28) | ch. 4 267; ch. 6 84 |
 | ERC-735 lifetime 11,692,104, band 6,724,999 to 16,659,210 (#26 / report 38) | ch. 5 628 |
-| registerVehicle 54,868; mint gas 107,729 / 152,644 / 545,101; ERC-721 deploy 2,787,276 (the chapter quotes the pre-re-run value), MOBI-VID-V2 4,370,866 (#34, #35) | `section-feature-asymmetry.md` 39, 40, 87 |
+| registerVehicle 54,868; mint gas 107,729 / 152,644 / 545,101; ERC-721 deploy 2,787,288 (current again after the PR #24 mintVehicle fix; 2,787,276 was the report-38 value), MOBI-VID-V2 4,370,866 (#34, #35) | `section-feature-asymmetry.md` 39, 40, 87 |
 
 ## 4. October findings, status on 2026-12-12
 
