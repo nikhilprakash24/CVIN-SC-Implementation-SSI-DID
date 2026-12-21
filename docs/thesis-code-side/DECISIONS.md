@@ -58,9 +58,11 @@ is the conservative one (change nothing frozen, push nothing to the hub, add no 
 | CB-07-ALT-1 | whether it replaces §7.2; the sentence on the 2020 CVIN NFT design in your words | 2 slots |
 | CB-PAPER-1 | target venue and page limit; author list and priority sentence | 2 slots |
 | CB-PAPER-2 | venue (ITS, VNC, VTC); whether the PKI baseline needs a permission model before submission | 1 slot |
+| CB-06-ALT-2 | which examiner §6 is written for: transportation (road inward) or distributed systems (frontier first) | 1 slot |
+| CB-07-ALT-2 | Position 8 in your words, marked as opinion; where the page goes (replaces §7.2/§7.7, prefaces Ch. 7, or defence abstract) | 2 slots |
 | CB-TALK-1 | slide 12's closing sentence; whether slide 5 leads with the two-axis plane; the one-sentence origin story | 2 slots |
 
-Thirteen slots in this path's drafted blocks, six in the three author blocks, plus CB-AUTH-4-re from the other path.
+Sixteen slots in this path's drafted blocks, six in the three author blocks, plus CB-AUTH-4-re from the other path.
 
 ## 6. Alternates that need a decision to be placed
 
@@ -70,9 +72,13 @@ Thirteen slots in this path's drafted blocks, six in the three author blocks, pl
 | CB-03-ALT-1 what the rules caught | §3.2, §3.11 | a section of Ch. 3 or an appendix |
 | CB-04-ALT-1 what the tests prove | §4.8 | expand §4.8 (default) or lead Ch. 4 with it |
 | CB-05-ALT-1 verdict ledger | Ch. 5 order | gas ranking first (default) or ledger first |
+| CB-06-ALT-2 from the road inward | Ch. 6 order | frontier first (default) or road first |
+| CB-07-ALT-2 position statement | §7.2, §7.3, §7.7 | sectioned conclusion (default), one-page replacement, or preface |
 | CB-06-ALT-1 decision matrix | §6.2 | figure in §6.2 (default) or appendix |
 | CB-07-ALT-1 decision guide | §6.2, §7.2 | a §7.2 rewrite or a standalone one-pager |
 | CB-TALK-1 ten minutes | — | defence opening or a separate talk |
+
+The generated `SLOT_INDEX.md` lists every slot with its line, both work paths included, and fails pre-push if a block's header count disagrees with its body.
 
 ## 7. How to rule
 

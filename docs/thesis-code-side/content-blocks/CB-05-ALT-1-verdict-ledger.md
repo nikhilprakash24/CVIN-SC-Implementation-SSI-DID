@@ -55,9 +55,10 @@ The failures are the part of this ordering that the research-question ordering s
   verifier budget is tight, not as a general shortfall; the paper cut (`CB-PAPER-2-cav-headroom.md`) makes the
   same point in one sentence.
 - **H-6 (no re-check).** The pre-registered statement was "every receiver still accepts the revoked identity at
-  the end, every run". It failed because the test's own traffic ended before some receivers met the revoked
-  identity again, not because any receiver refused it; the A2 post-hoc breakdown shows this. The verdict was kept
-  as FAIL and the re-check sweep (register #69) was run as a separate, later item rather than as a repair.
+  the end, every run". It failed on the role layer because a truck that joined the platoon *after* the revocation
+  refused the revoked member on first contact, which is the first-contact check working, not a receiver changing
+  its mind. The verdict was kept as FAIL, the pattern was labelled, and the statement as meant (no *trusting*
+  receiver refuses; every *late* receiver refuses) was pre-registered as H-6b and passed on all 30 seeds (#68).
 - **M4 history query.** The cached read on the centralized baseline is faster, by a ratio set by the baseline's
   serialisation, where the plan expected parity. It is a measurement of the two Python paths, not of the chain.
 - **M5 gas.** The pool is cheaper than the ≈ 1.44 M prediction by about a quarter. A prediction that errs in the

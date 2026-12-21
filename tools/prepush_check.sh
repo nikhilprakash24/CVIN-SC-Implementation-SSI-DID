@@ -61,6 +61,7 @@ CHECKS=(
   "tools/thesis_code_side/make_defects_appendix.py --check"
   "tools/thesis_code_side/make_decision_matrix.py --check"
   "tools/thesis_code_side/make_sessions_index.py --check"
+  "tools/thesis_code_side/make_slot_index.py --check"
   "tools/thesis_code_side/check_citations.py --check"
   "tools/thesis_code_side/make_reading_copy.py --check"
 )

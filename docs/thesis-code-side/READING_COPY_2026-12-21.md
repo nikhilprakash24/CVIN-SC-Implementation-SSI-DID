@@ -23,10 +23,12 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `content-blocks/CB-04-ALT-1-what-the-tests-prove.md` | 824 |
 | `content-blocks/CB-05-1-cav-per-scenario.md` | 2,742 |
 | `content-blocks/CB-05-2-recheck-sweep.md` | 1,152 |
-| `content-blocks/CB-05-ALT-1-verdict-ledger.md` | 1,008 |
+| `content-blocks/CB-05-ALT-1-verdict-ledger.md` | 1,025 |
 | `content-blocks/CB-06-1-asymmetry-tables.md` | 3,289 |
 | `content-blocks/CB-06-ALT-1-decision-matrix.md` | 561 |
+| `content-blocks/CB-06-ALT-2-from-the-road-inward.md` | 936 |
 | `content-blocks/CB-07-ALT-1-decision-guide.md` | 1,246 |
+| `content-blocks/CB-07-ALT-2-position-statement.md` | 761 |
 | `content-blocks/CB-APP-C-gas-tables.md` | 1,755 |
 | `content-blocks/CB-APP-D-security-and-v2v.md` | 7,533 |
 | `content-blocks/CB-APP-F-preregistrations.md` | 12,427 |
@@ -35,7 +37,7 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `content-blocks/CB-PAPER-1-nine-standards.md` | 1,625 |
 | `content-blocks/CB-PAPER-2-cav-headroom.md` | 1,424 |
 | `content-blocks/CB-TALK-1-ten-minutes.md` | 985 |
-| **Total** | **70,889** |
+| **Total** | **72,603** |
 
 ## Content blocks not inlined
 
@@ -2982,9 +2984,10 @@ The failures are the part of this ordering that the research-question ordering s
   verifier budget is tight, not as a general shortfall; the paper cut (`CB-PAPER-2-cav-headroom.md`) makes the
   same point in one sentence.
 - **H-6 (no re-check).** The pre-registered statement was "every receiver still accepts the revoked identity at
-  the end, every run". It failed because the test's own traffic ended before some receivers met the revoked
-  identity again, not because any receiver refused it; the A2 post-hoc breakdown shows this. The verdict was kept
-  as FAIL and the re-check sweep (register #69) was run as a separate, later item rather than as a repair.
+  the end, every run". It failed on the role layer because a truck that joined the platoon *after* the revocation
+  refused the revoked member on first contact, which is the first-contact check working, not a receiver changing
+  its mind. The verdict was kept as FAIL, the pattern was labelled, and the statement as meant (no *trusting*
+  receiver refuses; every *late* receiver refuses) was pre-registered as H-6b and passed on all 30 seeds (#68).
 - **M4 history query.** The cached read on the centralized baseline is faster, by a ratio set by the baseline's
   serialisation, where the plan expected parity. It is a measurement of the two Python paths, not of the chain.
 - **M5 gas.** The pool is cheaper than the ≈ 1.44 M prediction by about a quarter. A prediction that errs in the
@@ -3251,6 +3254,81 @@ six-criterion analysis (#36) sees and the two-axis plane does not.
 ⟦AUTHOR: whether the shading is the reading you want to defend, cell by cell; in particular whether a token that the
 holder can move should be red (identity theft) or neutral (a sale is a legitimate transfer).⟧
 
+<!-- ===== content-blocks/CB-06-ALT-2-from-the-road-inward.md (alternate, extends Ch. 6 (whole chapter, alternate order), Ch. 5 §5.4.4, §5.4.2) ===== -->
+
+
+# Chapter 6, told from the road inward
+
+The discussion as drafted starts at the frontier (§6.1, the dominance analysis), moves through the decision procedure
+(§6.2) and the feature asymmetry (§6.3), and reaches the road in §6.4 to §6.6. This alternate starts on the road,
+where the thesis's last and only real-traffic measurements were taken, and works inward: from what a vehicle in
+traffic needs of its identity, to what that costs on the message path, to what it costs on the chain, to which
+standard can carry it. It suits a reader whose question is "would this work in a corridor?" before "which ERC?".
+Every number is one the draft already cites; the order is the only change.
+
+## 6B.1 On the road: what six applications asked of identity
+
+Six connected-vehicle applications on real SUMO traffic (§5.4.4, #63) asked the identity layer two things: verify
+every high-rate message within the application's budget, and refuse every forged, replayed or unauthorised one.
+The second it did completely (5,438,171 of 5,438,171 refused, #64). The first it did with a headroom of 8.5 to 46.7
+(Table 5.5): in five scenarios of six an on-board unit ten times slower than the host still meets every budget, and
+in the densest grid, with a median 40 neighbours in range, the factor is 8.5 for SSI and 13.2 for PKI. The identity
+share of any high-rate budget never exceeds 7.3 %. That is the whole demand the road makes, and the layer meets it
+with room to spare except in the one place the suite was designed to find (H-2).
+
+Two applications showed what the check is for. Verified preemption shortened the emergency vehicle's trip by at
+least 34.9 s against runs that did not finish without it (H-7, #66). The intruder who claims the emergency role
+gets zero grants with the check and a median of 55 without, at a cost to cross-street traffic of 1.70 s of waiting
+(H-8, #66). These are the thesis's two traffic-outcome results, and they belong first because they are the only
+results a traffic engineer can read without knowing what a gas unit is.
+
+## 6B.2 The price of trusting: revocation on the message path
+
+Meeting the budget rests on a cache, and §6.4's four agreeing measurements of what the cache costs follow directly.
+A re-check every k messages bounds the exposure at k − 1 (I3 #46; H-5 #65: 24 messages, 0.80 s, at k = 30) and the
+re-check sweep (#69, `CB-05-2-recheck-sweep.md`) prices each k. A receiver that never re-checks trusts a revoked
+member to the end of the run (H-6b, #68); one that meets it for the first time refuses it. A re-check every ten
+messages keeps 93.6 % of headroom in the densest scenario (H-9, #67); a status check that adds 10 ms to every first
+contact leaves the platoon none (§5.4.4). The deployment chooses k. The thesis's contribution is the price list, in
+messages, seconds, headroom and traffic outcome.
+
+## 6B.3 Inward to the message: what verification costs and against what
+
+The cached verify costs 0.142 ms warm (#27), 1.6× the PKI baseline, and reading the chain on every message costs
+forty times that (14.284 against 0.346 ms, #32); a one-call probe cuts the chain part to 5.85 ms (#55). §6.6's
+boundaries apply unchanged: identity cost only, one host, no radio, no transfer of headroom across hosts (up to 40 %
+between sessions). The road results of 6B.1 were produced by this verify path and no other; nothing on the message
+path reads a chain.
+
+## 6B.4 Inward to the chain: what the identity costs to exist
+
+Only now does gas enter. The identity the road verified had to be created, keyed, attested, perhaps recovered and
+eventually revoked on a chain, and the nine standards price that from a 52,216-gas first key write to a
+1,757,893-gas deployment at creation (#25) and from 1,050,809 to the claim-based standards' multiples over a 17-event
+lifecycle (#35), with the creation ranking reversing over fifteen years (#26). A roadside unit's identity on the
+event-log standard costs tens of thousands of gas per station to administer (#47) and 0.805 ms of cryptography on
+its back-haul hot path (#48). The knowledge gate, ZK-VIN `admit`, costs 301,660 gas once at registration (#58) and
+nothing per message (§6.5).
+
+## 6B.5 Which standard can carry the road
+
+§6.2's decision procedure is the destination of this ordering rather than its start, and it reads differently from
+here. The road asked for a cached verify, a bounded re-check and a refusal on first contact; every standard in the
+set can supply those, because they are properties of the verifier and the credential, not of the registry. What the
+registry decides is what the fleet pays to exist and recover (6B.4) and what it exposes (§6.3: Sybil cost, VIN in
+plaintext, transferable identity). So the choice the road leaves open is the choice §6.1 frames: no total order, a
+procedure rather than a winner, and the hybrid as a tunable lever rather than a frontier point (#36).
+
+## 6B.6 What this ordering costs
+
+The dominance analysis (#36) and the feature asymmetry (§6.3) lose their position as the chapter's opening argument
+and become its conclusion. For an examiner in distributed systems that is a loss; for one in transportation it is the
+order they would have chosen. The two orderings share every section body; only §6.1's first paragraph and this
+block's 6B.1 are written for their position.
+
+⟦AUTHOR: which examiner you are writing §6 for. If the committee is weighted toward transportation, this ordering;
+if toward distributed systems or security, the draft's. Two sentences.⟧
+
 <!-- ===== content-blocks/CB-07-ALT-1-decision-guide.md (alternate, extends Ch. 6 §6.2, Ch. 7 §7.2 (an alternate closing: the same evidence as a decision guide for a practitioner)) ===== -->
 
 
@@ -3336,6 +3414,73 @@ bound on the total.
 if any: the draft prices the hybrid and does not recommend it.⟧
 
 ⟦AUTHOR: for Q1's last row, the sentence on the 2020 CVIN NFT design in your words, since the ERC-721 lineage is yours.⟧
+
+<!-- ===== content-blocks/CB-07-ALT-2-position-statement.md (alternate, extends Ch. 7 §7.2, §7.3, §7.7 (one-page replacement or preface)) ===== -->
+
+
+# The conclusion as a one-page position statement
+
+§7.1 to §7.7 close the thesis in the order the chapters came. This alternate is the same conclusion as a single
+page of positions: what the author now holds to be true about blockchain identity for vehicles, each position with
+the evidence that earned it and the limit that bounds it. It can replace §7.2 and §7.7, or sit before §7.1 as the
+page a committee member reads first. Every figure is one the draft cites; the form is the only addition.
+
+## Position 1. The question "which standard?" has no answer, and that is the result.
+
+Nine standards and a profile ran one set of vehicle-identity operations. On no pair of axes is there a total order
+(#36): the cheapest to create are the cheapest to attack by enrolment, the only one that recovers a key on-chain pays
+46,830 gas on every operation for the privilege, and the richest on-chain record is the dearest to live with. The
+thesis expected a hybrid on the frontier and found it dominated on all six declared criteria; its property is
+tunability, not dominance. The honest deliverable is a decision procedure (§6.2), and the thesis stands behind the
+procedure rather than any row of the table.
+
+## Position 2. Cost is decided before the first transaction, and it reverses over a lifetime.
+
+Where the identity's state lives fixes its cost class (implicit, minted, deployed), a 33.7× span at creation (#25).
+Over fifteen years the event-log standard is cheapest by 2.6× to 8× and the claim-based standards pay the claim
+price for every event (#26, #35). A fleet should choose by what it can afford over twenty years, not at birth.
+Limit: the lifetime is a model over an assumed event profile; the gas is from a local EVM, exact but unwitnessed on
+a public chain.
+
+## Position 3. The ledger belongs nowhere near the message path, and identity verification belongs on it.
+
+A cached verify costs 0.142 ms per message, 1.6× PKI (#27); a chain read per message costs forty times that (#32).
+On real SUMO traffic the identity path took at most 7.3 % of any application's budget and left a hardware headroom
+of 8.5 to 46.7 (#63), while refusing every one of 5,438,171 forged, replayed or unauthorised messages (#64). Limit:
+identity cost alone, one host, no radio; headroom does not transfer across hosts.
+
+## Position 4. Caching is a parameter with a price, and the price is now known.
+
+A verifier that re-checks every k messages accepts at most k − 1 after a revocation; the thesis measured that bound
+in messages, seconds, headroom and traffic outcome, and found the same answer four ways (§6.4). The deployment, not
+the identity layer, chooses k; the thesis's contribution is the price list.
+
+## Position 5. Standards compliance is structural, and the structure is the finding.
+
+A 94.3 % self-score and 335 of 336 external DID tests (#4, #24) through one resolver and one issuer. What remains
+unmet is not effort: RDF canonicalisation and a registered cryptosuite have no natural EVM-key form, and a resolver
+that does not read chain state cannot be scored on rotation. The score describes the fit between two standards
+families, not a defect in either.
+
+## Position 6. Privacy on-chain is affordable once and never per message, and it needs a custodian.
+
+ZK-VIN admits a vehicle for 301,660 gas at registration and verifies off-chain in 18.42 ms (#58); nothing is proved
+per message. Verifiers can still learn by asking: an undefended narrowing attack recovers the model year in five
+queries (#61). The custodian built to stop that holds leakage to 3.0 bits and misses its honest-service level, a
+trade it makes visibly rather than silently.
+
+## Position 7. The method is a contribution, and the failures are part of it.
+
+Every number is in a committed file with a register row and a status; every pre-registered threshold was kept and
+five of twenty-six items failed as registered (`CB-05-ALT-1-verdict-ledger.md`); 81 defects were logged and every
+high-severity one closed by a test (#28, Appendix G). The frozen chapter 1's "all five hypotheses supported" is
+withdrawn by §7.3. A thesis that cannot be wrong in public has not measured anything.
+
+⟦AUTHOR: Position 8, yours. The one thing you now believe about vehicle identity that the evidence did not force
+on you but the five years of CVIN did. One paragraph, marked as opinion.⟧
+
+⟦AUTHOR: whether this page replaces §7.2 and §7.7, prefaces Chapter 7, or is the abstract's long form for the
+defence. One line.⟧
 
 <!-- ===== content-blocks/CB-APP-C-gas-tables.md (appendix, extends App. A) ===== -->
 
