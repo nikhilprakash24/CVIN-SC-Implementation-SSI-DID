@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1300" viewBox="0 0 2400 1300" role="img" aria-label="Two verification paths (illustration)">
+<title>Two verification paths (illustration)</title>
+<rect width="2400" height="1300" fill="#fcfcfb"/>
+<text x="80" y="110" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="56" fill="#0b0b0b" font-weight="bold" text-anchor="start">TWO VERIFICATION PATHS</text>
+<text x="80" y="160" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" fill="#52514e" font-weight="normal" text-anchor="start">Illustration for chapter 3: the receiver-side steps the harness runs. Order as in the code; no timings.</text>
+<text x="420" y="230" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="30" fill="#0b0b0b" font-weight="bold" text-anchor="start">COLD: first contact</text>
+<text x="1820" y="230" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="30" fill="#0b0b0b" font-weight="bold" text-anchor="start">WARM: every later message</text>
+<line x1="1760" y1="200" x2="1760" y2="1180" stroke="#e1e0d9" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="80" y="270" width="2240" height="400" rx="10" fill="#f1f0eb" stroke="#e1e0d9"/>
+<rect x="100" y="290" width="260" height="70" rx="8" fill="#c99228" stroke="#0b0b0b" stroke-width="2"/>
+<text x="230" y="337" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="34" fill="#fcfcfb" font-weight="bold" text-anchor="middle">PKI</text>
+<rect x="420" y="300" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="438" y="334" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">1</text>
+<text x="475" y="336" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">check freshness and replay</text>
+<rect x="865" y="300" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="883" y="334" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">2</text>
+<text x="920" y="336" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">verify certificate against</text>
+<text x="920" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">the CA</text>
+<rect x="1310" y="300" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="1328" y="334" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">3</text>
+<text x="1365" y="336" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">validity window and</text>
+<text x="1365" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">revocation list</text>
+<rect x="420" y="470" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="438" y="504" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">4</text>
+<text x="475" y="506" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">verify ECDSA P-256 message</text>
+<text x="475" y="536" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">signature</text>
+<rect x="865" y="470" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="883" y="504" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">5</text>
+<text x="920" y="506" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">cache the certificate key</text>
+<rect x="1820" y="300" width="480" height="130" rx="8" fill="#fcfcfb" stroke="#9a9890" stroke-width="2"/>
+<text x="1838" y="334" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">1</text>
+<text x="1875" y="336" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">check freshness and replay</text>
+<rect x="1820" y="470" width="480" height="130" rx="8" fill="#fcfcfb" stroke="#9a9890" stroke-width="2"/>
+<text x="1838" y="504" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">2</text>
+<text x="1875" y="506" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">verify ECDSA signature with</text>
+<text x="1875" y="536" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">cached key</text>
+<rect x="80" y="730" width="2240" height="400" rx="10" fill="#f1f0eb" stroke="#e1e0d9"/>
+<rect x="100" y="750" width="260" height="70" rx="8" fill="#2a78d6" stroke="#0b0b0b" stroke-width="2"/>
+<text x="230" y="797" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="34" fill="#fcfcfb" font-weight="bold" text-anchor="middle">SSI</text>
+<rect x="420" y="760" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="438" y="794" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">1</text>
+<text x="475" y="796" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">check freshness and replay</text>
+<rect x="865" y="760" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="883" y="794" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">2</text>
+<text x="920" y="796" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">recover the message signer</text>
+<text x="920" y="826" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">(secp256k1)</text>
+<rect x="1310" y="760" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="1328" y="794" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">3</text>
+<text x="1365" y="796" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">verify the W3C credential:</text>
+<text x="1365" y="826" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">issuer, trust, validity,</text>
+<text x="1365" y="856" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">revocation</text>
+<rect x="420" y="930" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="438" y="964" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">4</text>
+<text x="475" y="966" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">bind credential subject</text>
+<text x="475" y="996" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">and signer to the sender</text>
+<text x="475" y="1026" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">DID</text>
+<rect x="865" y="930" width="410" height="130" rx="8" fill="#fcfcfb" stroke="#0b0b0b" stroke-width="2"/>
+<text x="883" y="964" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">5</text>
+<text x="920" y="966" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">cache the signer address</text>
+<rect x="1820" y="760" width="480" height="130" rx="8" fill="#fcfcfb" stroke="#9a9890" stroke-width="2"/>
+<text x="1838" y="794" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">1</text>
+<text x="1875" y="796" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">check freshness and replay</text>
+<rect x="1820" y="930" width="480" height="130" rx="8" fill="#fcfcfb" stroke="#9a9890" stroke-width="2"/>
+<text x="1838" y="964" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="22" fill="#898781" font-weight="bold" text-anchor="start">2</text>
+<text x="1875" y="966" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">recover signer, compare with</text>
+<text x="1875" y="996" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#0b0b0b" font-weight="normal" text-anchor="start">cached address</text>
+<text x="2320" y="1260" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#898781" font-weight="normal" text-anchor="end">(illustration)</text>
+</svg>

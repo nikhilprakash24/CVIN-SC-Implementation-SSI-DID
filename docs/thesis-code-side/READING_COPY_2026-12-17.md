@@ -38,9 +38,16 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 
 | Block | Kind | Status | Author slots | Extends |
 |---|---|---|---|---|
+| `CB-05-2-re-composed-scenarios.md` | continued | stub | 2 | Ch. 5 (new section after §5.4) |
+| `CB-06-2-re-composition-findings.md` | continued | stub | 1 | Ch. 6 (new section: what composition reveals) |
+| `CB-APP-G-re-results-index.md` | appendix | stub | 0 | App. A |
 | `CB-AUTH-1-contributions-in-own-words.md` | author-input | open | 3 | Ch. 1 §1.3–1.4 |
 | `CB-AUTH-2-cvin-2020-lineage.md` | author-input | open | 2 | Ch. 1 §1.1, Ch. 2 §2.3 |
 | `CB-AUTH-3-attribution-statement.md` | author-input | open | 1 | 00_front_matter.md |
+| `CB-AUTH-4-re-scope-and-hypotheses.md` | author-input | open | 3 | Ch. 1 §1.3 (research questions), Ch. 3 (pre-registrations) |
+| `CB-PAPER-3-re-unlinkable-tolling.md` | paper-cut | stub | 1 | Ch. 5, Ch. 6 |
+| `CB-PAPER-4-re-zk-ubi.md` | paper-cut | stub | 1 | Ch. 7 future work |
+| `CB-PAPER-5-re-split-brain-revocation.md` | paper-cut | stub | 1 | Ch. 6 |
 
 
 <!-- ===== 00_front_matter.md ===== -->
