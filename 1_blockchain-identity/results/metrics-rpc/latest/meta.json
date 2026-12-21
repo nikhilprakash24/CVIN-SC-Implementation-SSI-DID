@@ -1,18 +1,18 @@
 {
-  "runId": "2026-10-24T13-13-44Z_963439a",
-  "commit": "963439a23b916a7ab4091e736c7c14f30854db9a",
-  "commitShort": "963439a",
-  "branch": "claude/cv2x-testbed-setup-011CUz5ay5VfEAsZzv5cexDy",
+  "runId": "2026-11-30T00-12-51Z_db9e00a",
+  "commit": "db9e00a75f86e2777bc8e732c2bfedfbb48f401c",
+  "commitShort": "db9e00a",
+  "branch": "claude/upbeat-hawking-9v0s2i",
   "measured": {
     "benchmarksTree": "d91134ea8124565c1f93fef96937267fb31826e9",
-    "contractsTree": "81089cb562bfdf6e83e0cfef10d9aa262270d374",
+    "contractsTree": "ca0c8cc4f6ed370a1240d6fc45dab11597949c18",
     "hardhatConfigBlob": "3c665d67e00f3d3290584dd0addf2e4e98470937",
     "lockfileBlob": "a2965fbad20dc0259041461e4fa6c5d19a9c08d0"
   },
   "dirty": true,
   "dirtyMeasured": false,
-  "date": "2026-10-24T13:13:45.061Z",
-  "node": "v22.22.0",
+  "date": "2026-11-30T00:12:52.065Z",
+  "node": "v22.23.5",
   "hardhat": "2.28.6",
   "ethers": "6.17.0",
   "solc": "0.8.24",
@@ -31,7 +31,8 @@
     "warmup": 5,
     "scaleN": [
       0,
-      100
+      100,
+      1000
     ],
     "scaleH": [
       1,
@@ -81,11 +82,11 @@
     "ethUSD": 3000
   },
   "scenarioSeconds": {
-    "crud": 453.157,
-    "lifecycle": 7.666,
-    "scale": 84.993,
-    "batch": 55.348,
-    "throughput": 60.395,
-    "resolve": 13.916
+    "crud": 395.188,
+    "lifecycle": 5.91,
+    "scale": 344.634,
+    "batch": 44.4,
+    "throughput": 46.642,
+    "resolve": 12.769
   }
 }

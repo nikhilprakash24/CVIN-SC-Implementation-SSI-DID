@@ -20,7 +20,7 @@ single-party setup, and `zkid` is not constant time.
 | `bench/` | sigma timings, VIN brute force, manual-burden inventory, `run_all.sh` (runs of record) |
 | `figures/` | 12 figures from committed results; `make_figures.py --check` |
 | `demos/full_circle_demo.py` | the whole story in one terminal session (transcript in `results/demo_transcript.txt`) |
-| `tests/`, `test-contracts/`, `mutate_zkid.sh` | 49 Python tests, 8 contract tests, 5 mutants that must be caught |
+| `tests/`, `test-contracts/`, `mutate_zkid.sh`, `mutate_zkvin_gate.sh` | 49 Python tests, 11 contract tests, 5 Python mutants and 14 ZkVinGate mutants that must be caught |
 
 ```bash
 pip install pytest eth-account coincurve matplotlib && npm ci
@@ -34,7 +34,7 @@ bash bench/run_all.sh                      # runs of record, from a clean tree
 | Headline (commit of record in each results file) | Value | Condition |
 |---|---|---|
 | ZK-VIN prove / verify (median) | 398.6 ms / 18.42 ms | M0 |
-| `ZkVinGate.admit` with Groth16 verification | 301,163 gas | M1 |
+| `ZkVinGate.admit` with Groth16 verification | 301,660 gas | M1 |
 | Unsalted VIN hash reversed (serial unknown) | 3.58 s for 10⁶ | M0 |
 | Undefended twenty-questions attack | exact on 30/30 seeds | Sim |
 | Steward under single, Sybil and insider attacks | ≤ 3.0 bits on 90/90 runs | Sim |

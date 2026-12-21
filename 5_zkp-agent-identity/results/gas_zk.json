@@ -1,29 +1,29 @@
 {
   "condition": "M1 (Hardhat in-process EVM, chain 31337, solc 0.8.24, optimizer 200 + viaIR, evm cancun); exact receipt.gasUsed; view figures are eth_estimateGas and include the 21,000 base",
   "run": {
-    "commit": "978988e",
+    "commit": "6f5f18c",
     "code_clean": true,
-    "tree_clean": false,
+    "tree_clean": true,
     "host": {
       "platform": "linux",
       "arch": "x64",
       "cpus": 4,
-      "cpu_model": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
       "mem_gb": 16
     },
-    "node": "v22.22.0",
+    "node": "v22.23.5",
     "snarkjs": "0.7.6",
-    "at": "2026-10-15T05:15:13.814Z"
+    "at": "2026-11-30T11:56:48.088Z"
   },
   "hardhat": "2.28.6",
   "gas": {
     "deploy_groth16_verifier": 500396,
-    "deploy_zkvin_gate": 529395,
+    "deploy_zkvin_gate": 580616,
     "anchor_commitment": 51558,
-    "set_service": 138474,
-    "verify_proof_view_estimate": 256038,
-    "admit_with_groth16": 301163,
-    "deploy_schnorr_verifier": 211332,
+    "set_service": 138496,
+    "verify_proof_view_estimate": 256026,
+    "admit_with_groth16": 301660,
+    "deploy_schnorr_verifier": 211320,
     "schnorr_prove_tx": 28775,
     "schnorr_verify_view_estimate": 27388
   },

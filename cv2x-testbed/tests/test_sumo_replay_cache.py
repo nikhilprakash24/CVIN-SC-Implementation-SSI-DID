@@ -59,7 +59,13 @@ def test_rejected_message_does_not_poison_cache(sumo, kind):
     now = [10.0]
     layer = _layer(sumo, kind, now)
     signed, _ = layer.sign("v", _bsm(10.0))
-    forged = dict(signed, signature=signed["signature"][:-4] + ("0000" if not signed["signature"].endswith("0000") else "1111"))
+    # Tamper with a hex digit in the middle of the signature, which always changes r or s. (The earlier forgery
+    # rewrote the last four digits to "0000"; for an Ethereum signature that is s's last byte plus v, and when s's
+    # last byte was already 00, about 1 run in 256, it changed only v 27 -> 0, the same recovery id, so the
+    # "forgery" was the original signature and verified: CI failure on PR #24, 2026-12-04.)
+    sig = signed["signature"]
+    mid = len(sig) // 2
+    forged = dict(signed, signature=sig[:mid] + ("1" if sig[mid] != "1" else "2") + sig[mid + 1:])
     assert layer.verify("rx", forged)[0] is False
     assert layer.verify("rx", signed)[0] is True
 

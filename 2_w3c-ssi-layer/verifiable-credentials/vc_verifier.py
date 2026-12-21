@@ -37,7 +37,10 @@ Check pipeline for a credential:
   3. temporal    — validFrom/issuanceDate reached, validUntil/expirationDate
                    not passed; all parsed as time-zone-aware instants
   4. revocation  — credentialStatus checked against the status registry it
-                   names, which must be bound to the issuer (fail closed)
+                   names, which must be bound to the issuer (fail closed);
+                   or, for a W3C BitstringStatusListEntry, against the
+                   signed status-list credential it names (same issuer,
+                   resolved from an in-memory map, fail closed)
   5. proof       — proof type, cryptosuite, proofPurpose=assertionMethod and
                    a verificationMethod belonging to the issuer
   6. signature   — canonical (low-s, v∈{27,28}) signature; recovered signer
@@ -76,6 +79,11 @@ from vc_schemas import validate_claims, get_schema
 from vc_issuer import (
     CRYPTOSUITE, PROOF_TYPE, STATUS_TYPE, RevocationRegistry, claim_digest,
     parse_datetime, recover_signer, utc_now_iso,
+)
+from bitstring_status_list import (
+    ENTRY_TYPE as BSL_ENTRY_TYPE, LIST_CREDENTIAL_TYPE as BSL_LIST_TYPE,
+    LIST_SUBJECT_TYPE as BSL_SUBJECT_TYPE, MIN_BITS as BSL_MIN_BITS,
+    SUPPORTED_PURPOSES as BSL_PURPOSES, decode_bitstring, get_bit,
 )
 
 
@@ -327,6 +335,12 @@ class CredentialVerifier:
             the resolved DID document under the proof's relationship. When
             None (default) the key binding is the OFFLINE, NON-ROTATING
             "address in the DID" rule described in the module docstring.
+        status_list_credentials: optional mapping
+            ``{statusListCredential URL: BitstringStatusListCredential}``
+            (or an iterable of such credentials) used to resolve W3C
+            Bitstring Status List entries WITHOUT network access. A
+            missing, unsigned, foreign-issuer or malformed list makes the
+            credential INVALID (fail closed, as for the registry).
     """
 
     REQUIRED_VC_PROPERTIES = ("@context", "type", "issuer",
@@ -346,7 +360,15 @@ class CredentialVerifier:
                  nonce_store: Optional[NonceStore] = None,
                  max_proof_age_s: Optional[float] = None,
                  chain_id: Optional[int] = None,
-                 did_resolver: Any = None):
+                 did_resolver: Any = None,
+                 status_list_credentials: Union[
+                     Mapping, Iterable[Dict[str, Any]], None] = None):
+        self._status_list_credentials: Dict[str, Dict[str, Any]] = {}
+        if isinstance(status_list_credentials, Mapping):
+            self._status_list_credentials.update(status_list_credentials)
+        else:
+            for cred in status_list_credentials or []:
+                self.add_status_list_credential(cred)
         self._status_registries: Dict[str, RevocationRegistry] = {}
         if isinstance(revocation_registry, RevocationRegistry):
             revocation_registry = [revocation_registry]
@@ -391,6 +413,18 @@ class CredentialVerifier:
             raise ValueError(f"a different status registry with id "
                              f"{registry.registry_id!r} is already configured")
         self._status_registries[registry.registry_id] = registry
+
+    def add_status_list_credential(self, credential: Dict[str, Any],
+                                   url: Optional[str] = None) -> None:
+        """Make a BitstringStatusListCredential resolvable (by its id).
+
+        Replaces any earlier copy under the same URL (a republished list).
+        The credential is verified at use, not here."""
+        key = url or (credential.get("id")
+                      if isinstance(credential, dict) else None)
+        if not isinstance(key, str):
+            raise ValueError("status list credential has no string 'id'")
+        self._status_list_credentials[key] = credential
 
     @property
     def revocation_registry(self) -> Optional[RevocationRegistry]:
@@ -571,6 +605,9 @@ class CredentialVerifier:
             result.fail("revocation", "credentialStatus entry is not an "
                                       "object")
             return
+        if status.get("type") == BSL_ENTRY_TYPE:
+            self._check_bitstring_entry(status, issuer_did, result)
+            return
         if status.get("type") != STATUS_TYPE:
             result.fail("revocation",
                         f"unsupported credentialStatus type "
@@ -602,6 +639,79 @@ class CredentialVerifier:
             result.fail("revocation",
                         f"credential revoked at {info.get('revokedAt')} "
                         f"(reason: {info.get('reason')})")
+
+    def _check_bitstring_entry(self, status: Dict[str, Any],
+                               issuer_did: Optional[str],
+                               result: VerificationResult) -> None:
+        """W3C Bitstring Status List v1.0 check; every gap fails closed."""
+        def fail(message: str) -> None:
+            result.fail("revocation", f"[BitstringStatusList] {message}")
+
+        purpose = status.get("statusPurpose")
+        if purpose not in BSL_PURPOSES:
+            fail(f"unsupported statusPurpose {purpose!r}")
+            return
+        if status.get("statusSize", 1) not in (1, "1"):
+            fail(f"unsupported statusSize {status.get('statusSize')!r}")
+            return
+        raw_index = status.get("statusListIndex")
+        if not isinstance(raw_index, str) or not raw_index.isdigit():
+            fail(f"statusListIndex {raw_index!r} is not a decimal string")
+            return
+        index = int(raw_index)
+        list_ref = status.get("statusListCredential")
+        list_vc = self._status_list_credentials.get(list_ref) \
+            if isinstance(list_ref, str) else None
+        if not isinstance(list_vc, dict):
+            fail(f"no status list credential resolvable for {list_ref!r} "
+                 f"(fail closed)")
+            return
+        if list_vc.get("id") != list_ref:
+            fail(f"status list credential id {list_vc.get('id')!r} is not "
+                 f"{list_ref!r}")
+            return
+        types = list_vc.get("type")
+        if not isinstance(types, list) or BSL_LIST_TYPE not in types:
+            fail(f"{list_ref} is not a {BSL_LIST_TYPE}")
+            return
+        if self._issuer_did(list_vc) != issuer_did:
+            fail(f"status list issuer {self._issuer_did(list_vc)!r} is not "
+                 f"the credential issuer {issuer_did!r}")
+            return
+        sub = VerificationResult()
+        self._check_structure(list_vc, sub)
+        if sub.valid:
+            self._check_temporal(list_vc, sub)
+            self._check_signature(list_vc, sub)
+        if not sub.valid:
+            fail(f"status list credential does not verify: "
+                 f"{'; '.join(sub.errors)}")
+            return
+        subject = list_vc.get("credentialSubject")
+        if not isinstance(subject, dict) or \
+                subject.get("type") != BSL_SUBJECT_TYPE:
+            fail(f"credentialSubject is not a {BSL_SUBJECT_TYPE}")
+            return
+        if subject.get("statusPurpose") != purpose:
+            fail(f"purpose mismatch: entry {purpose!r}, list "
+                 f"{subject.get('statusPurpose')!r}")
+            return
+        try:
+            bits = decode_bitstring(subject.get("encodedList"))
+        except ValueError as exc:
+            fail(str(exc))
+            return
+        if len(bits) * 8 < BSL_MIN_BITS:
+            fail(f"list has {len(bits) * 8} bits, below the "
+                 f"{BSL_MIN_BITS}-bit minimum")
+            return
+        if index >= len(bits) * 8:
+            fail(f"statusListIndex {index} out of range "
+                 f"(list has {len(bits) * 8} entries)")
+            return
+        if get_bit(bits, index):
+            word = "revoked" if purpose == "revocation" else "suspended"
+            fail(f"credential {word} (bit {index} set in {list_ref})")
 
     def _check_proof_metadata(self, proof: Dict[str, Any],
                               expected_purpose: str,

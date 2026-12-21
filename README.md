@@ -47,7 +47,7 @@ Overarching hypothesis: lightweight blockchain identity standards can provide su
 **Identity for machines; machines for identity.** A vehicle proves that its manufacturer is authorised, its model year
 meets a threshold and its region matches, against a commitment anchored on chain, **without revealing its VIN**
 (ZK-VIN, Groth16: prove 399 ms, verify 18.4 ms off chain, M0; verified on chain inside an identity-dependent
-transaction for **301,163 gas**, M1). Operating such proofs by hand is not tedious but infeasible (one ZK-VIN proof
+transaction for **301,660 gas**, M1). Operating such proofs by hand is not tedious but infeasible (one ZK-VIN proof
 ≈ 124,500 working years of hand computation, status E), so an agent, **the Steward**, wraps the identity: it turns the
 owner's plain-English rules into a signed policy, computes the proofs, refuses everything else, survives prompt
 injection, holds a twenty-questions attack (single, Sybil and accredited-insider variants) to **≤ 3.0 bits on 90/90

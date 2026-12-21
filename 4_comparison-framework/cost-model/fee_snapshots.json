@@ -1,0 +1,110 @@
+{
+  "_doc": [
+    "Fee snapshot for the WP 4.1 (P14) cost model, read by cost_model.py (no network at run time).",
+    "Every value carries `source`, `retrieved_at` and `status`. Status values:",
+    "  live-fragment  : read from a public endpoint in this session, but only the first part of the",
+    "                   response was captured (one probe; a fuller fetch was then refused by the session's",
+    "                   permission policy). Exact retrieval second not recorded; the probe ran on",
+    "                   2026-12-11 before 10:44:04Z.",
+    "  documented     : a protocol constant or a published chain parameter, read from the cited page",
+    "                   on 2026-12-11.",
+    "  historical     : a past market value, cited, not current.",
+    "  assumption     : not observed; chosen by the model author and stated so.",
+    "gas `samples` are wei per gas. cost_model.py computes p10/p50/p90 from them."
+  ],
+  "snapshot_id": "2026-12-11-probe",
+  "retrieved_on": "2026-12-11",
+  "chains": {
+    "ethereum": {
+      "layer": "L1",
+      "gas_price_wei": {
+        "samples": [56388099, 57716154, 57673425, 57706713, 58569988, 56841715, 59384738, 61093630, 55609093, 55807790,
+                    52906305, 56366551, 55654995, 55609985, 55714646, 56739235, 53328556, 54812410, 52061274, 49507170],
+        "definition": "baseFeePerGas of 20 consecutive blocks (the first 20 of an eth_feeHistory(1024, latest) response)",
+        "status": "live-fragment",
+        "source": "https://ethereum-rpc.publicnode.com (JSON-RPC eth_feeHistory)",
+        "retrieved_at": "2026-12-11T10:4x (before 10:44:04Z)"
+      },
+      "priority_tip_wei": {
+        "value": 10000000,
+        "status": "assumption",
+        "source": "model assumption: 0.01 gwei tip added to the L1 base fee (the probe's reward column was not captured)",
+        "retrieved_at": "n/a"
+      }
+    },
+    "arbitrum-one": {
+      "layer": "L2",
+      "gas_price_wei": {
+        "samples": [20000000],
+        "definition": "minimum L2 base fee on Arbitrum One (0.02 gwei since ArbOS 51 Dia, 2026-01-08); priority tips are ignored by Arbitrum (the probe's reward column read 0x0 for every block)",
+        "status": "documented",
+        "source": "https://docs.arbitrum.io/run-a-node/arbos-releases/arbos61 ; https://docs.arbitrum.io/run-a-node/arbos-releases/arbos51",
+        "retrieved_at": "2026-12-11"
+      },
+      "probe_note": {
+        "value": "eth_feeHistory oldestBlock 0x1fbab4b9 (532,329,657); rewards all 0x0",
+        "status": "live-fragment",
+        "source": "https://arbitrum-one-rpc.publicnode.com (JSON-RPC eth_feeHistory)",
+        "retrieved_at": "2026-12-11T10:4x (before 10:44:04Z)"
+      }
+    },
+    "op-mainnet": {
+      "layer": "L2",
+      "gas_price_wei": {
+        "samples": [71191, 71088, 70973, 70873, 70823, 70771, 70730, 70776, 70743, 70706, 70664, 70570, 70524,
+                    70402, 70334, 70322, 70300, 70243, 70187, 70133, 70027, 69966, 69887, 69823, 69774],
+        "definition": "baseFeePerGas of 25 consecutive blocks (the first 25 of an eth_feeHistory(1024, latest) response); tip not captured, taken as 0",
+        "status": "live-fragment",
+        "source": "https://optimism-rpc.publicnode.com (JSON-RPC eth_feeHistory)",
+        "retrieved_at": "2026-12-11T10:4x (before 10:44:04Z)"
+      }
+    },
+    "base": {
+      "layer": "L2",
+      "gas_price_wei": {
+        "samples": [5000000],
+        "definition": "baseFeePerGas, constant 0x4c4b40 (0.005 gwei) in every block of the captured part of an eth_feeHistory(1024, latest) response; tip not captured, taken as 0",
+        "status": "live-fragment",
+        "source": "https://base-rpc.publicnode.com (JSON-RPC eth_feeHistory)",
+        "retrieved_at": "2026-12-11T10:4x (before 10:44:04Z)"
+      }
+    }
+  },
+  "eth_usd": {
+    "p10": {
+      "value": 1401.40,
+      "status": "live-fragment",
+      "definition": "lowest daily low among the 4 most recent Coinbase daily candles captured",
+      "source": "https://api.exchange.coinbase.com/products/ETH-USD/candles?granularity=86400",
+      "retrieved_at": "2026-12-11T10:4x (before 10:44:04Z)"
+    },
+    "p50": {
+      "value": 1454.435,
+      "status": "live-fragment",
+      "definition": "Coinbase ETH-USD spot (CoinGecko simple price read 1,453.61 at the same time)",
+      "source": "https://api.coinbase.com/v2/prices/ETH-USD/spot",
+      "retrieved_at": "2026-12-11T10:4x (before 10:44:04Z)"
+    },
+    "p90": {
+      "value": 3238.41,
+      "status": "historical",
+      "definition": "CoinGecko daily price on 2025-12-12 (the first point of a 365-day series; the rest of the series was not captured)",
+      "source": "https://api.coingecko.com/api/v3/coins/ethereum/market_chart?vs_currency=usd&days=365&interval=daily",
+      "retrieved_at": "2026-12-11T10:4x (before 10:44:04Z)"
+    },
+    "note": "These are BRACKETING values (recent low, spot, price one year earlier), not percentiles of a full distribution; the keys p10/p50/p90 name the sensitivity levels."
+  },
+  "l1_data_model": {
+    "bytes_per_blob": {"value": 131072, "status": "documented", "source": "https://eips.ethereum.org/EIPS/eip-4844 (FIELD_ELEMENTS_PER_BLOB 4096 x 32 bytes)", "retrieved_at": "2026-12-11"},
+    "gas_per_blob": {"value": 131072, "status": "documented", "source": "https://eips.ethereum.org/EIPS/eip-4844 (GAS_PER_BLOB = 2**17)", "retrieved_at": "2026-12-11"},
+    "blob_base_cost": {"value": 8192, "status": "documented", "source": "https://eips.ethereum.org/EIPS/eip-7918 (BLOB_BASE_COST = 2**13; reserve: BLOB_BASE_COST*base_fee_per_gas <= GAS_PER_BLOB*base_fee_per_blob_gas)", "retrieved_at": "2026-12-11"},
+    "blob_fee_multiple_of_reserve": {"p10": 1.0, "p50": 1.0, "p90": 10.0, "status": "assumption", "source": "model assumption: the blob base fee sits at the EIP-7918 reserve (base_fee/16 per blob gas) at p10/p50 and 10x the reserve at p90; the blob base fee itself was not captured", "retrieved_at": "n/a"},
+    "blob_fill": {"value": 0.8, "status": "assumption", "source": "model assumption: batches fill 80% of each blob they buy", "retrieved_at": "n/a"},
+    "calldata_gas_per_byte": {"value": 16, "status": "documented", "source": "https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees (parent chain charges 16 gas per byte); EIP-2028", "retrieved_at": "2026-12-11"},
+    "fjord_min_tx_size": {"value": 100, "status": "documented", "source": "https://specs.optimism.io/protocol/fjord/exec-engine.html", "retrieved_at": "2026-12-11"},
+    "fjord_intercept": {"value": -42.5856, "status": "documented", "source": "https://specs.optimism.io/protocol/fjord/exec-engine.html (-42_585_600 scaled by 1e6)", "retrieved_at": "2026-12-11"},
+    "fjord_fastlz_coef": {"value": 0.8365, "status": "documented", "source": "https://specs.optimism.io/protocol/fjord/exec-engine.html (836_500 scaled by 1e6)", "retrieved_at": "2026-12-11"},
+    "tx_envelope_bytes": {"value": 110, "status": "assumption", "source": "model assumption: RLP-encoded signed EIP-1559 transaction without calldata (nonce, fees, gas, to, value, chain id, access list, v/r/s)", "retrieved_at": "n/a"},
+    "compression_ratio": {"value": 1.0, "status": "assumption", "source": "model assumption: FastLZ size = raw size (signatures, hashes and random keys barely compress); conservative", "retrieved_at": "n/a"}
+  }
+}

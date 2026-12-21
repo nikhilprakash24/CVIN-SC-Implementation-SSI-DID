@@ -1,0 +1,13 @@
+**P5 — Defence title slide.**
+"Poster-style composition, paper background, a three-lane road drawn as three
+long grey bands crossing the slide diagonally, small blue and ochre rectangles
+scattered along them as vehicles, thin black lines joining neighbours. Large
+stencil monospace title 'SELF-SOVEREIGN IDENTITY FOR CONNECTED VEHICLES',
+smaller subtitle 'a comparative analysis of blockchain-based identity
+standards'. One spray-orange dashed circle around one vehicle. No photos, no
+gradients, no 3D."
+
+Sent to Gamma generate_image (type illustration, slide) on 2026-11-29, asking for the composition without text:
+Poster-style flat vector composition on an off-white paper background (#fcfcfb). Three long dark-grey road bands cross the image diagonally from lower left to upper right. Small flat rectangles sit along the bands as vehicles: most are blue (#2a78d6), some are ochre (#c99228). Thin black lines join neighbouring vehicles. One vehicle has a dashed safety-orange (#ff3d00) circle around it. Large empty space at the top for a title. No text, no letters, no numbers, no logos, no photos, no gradients, no 3D, no shadows.
+
+REJECTED: the roads break with notches and two vehicles float off the road between bands. Not committed. The deck title slide and the poster already carry a drawn road motif (deck/build_deck.js road(), poster/build_poster.py) that serves this purpose.

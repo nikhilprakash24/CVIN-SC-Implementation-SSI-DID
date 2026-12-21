@@ -166,7 +166,7 @@ That is item Q-B7 in §6 and task T-12 in §7.
 ## 4. Where things stand today
 | Measure | Value | Source |
 |---|---|---|
-| Claim register | 68 rows, 51 verified (2026-12-04; 62 and 45 on 2026-10-24) | `docs/MEASUREMENT_CONDITIONS.md` |
+| Claim register | 69 rows, 52 verified (2026-12-11; 68 and 51 on 2026-12-04; 62 and 45 on 2026-10-24) | `docs/MEASUREMENT_CONDITIONS.md` |
 | Hardhat tests | 563 | grand run at `cea9cf0`, AAR 36 |
 | Python layer tests | 376 | the same run |
 | Demos | 92, with 1,758 logged steps | the same run |

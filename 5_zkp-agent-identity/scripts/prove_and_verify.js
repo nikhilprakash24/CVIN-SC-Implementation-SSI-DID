@@ -11,6 +11,18 @@ const path = require("path");
 const snarkjs = require("snarkjs");
 const { ROOT, toField, context, runIdentity } = require("./zkvin_lib");
 
+// The gate binds each proof to one call (ZkVinGate.bindingChallenge, PR #24): the public `challenge` must equal
+// keccak256(abi.encode(gate, chainId, serviceId, serviceNonce, identity, action, submitter)) mod r. The contract tests
+// and scripts/measure_gas.js deploy registry, verifier, gate from Hardhat's account #0 in that order on chain 31337,
+// so the gate's address is deterministic and the fixture proofs can be made for it.
+const FIELD_R = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
+function bindingChallenge(ethers, { gate, chainId, serviceId, serviceNonce, identity, action, submitter }) {
+  const enc = ethers.AbiCoder.defaultAbiCoder().encode(
+    ["address", "uint256", "bytes32", "uint256", "address", "bytes32", "address"],
+    [gate, chainId, serviceId, serviceNonce, identity, action, submitter]);
+  return BigInt(ethers.keccak256(enc)) % FIELD_R;
+}
+
 const WASM = path.join(ROOT, "artifacts/zkvin.wasm");
 const ZKEY = path.join(ROOT, "artifacts/zkvin_final.zkey");
 const VKEY = JSON.parse(fs.readFileSync(path.join(ROOT, "artifacts/verification_key.json")));
@@ -61,13 +73,23 @@ async function main() {
   const proofBytes = 8 * 32; // a, b (2x2), c: eight 32-byte field elements in the Solidity ABI
 
   if (args.has("--fixture")) {
-    const argv = JSON.parse("[" + calldata + "]");
-    const wrongScope = ctx.input({ ...VEHICLE, ...REQUEST, scope: toField("scope|toll:A") });
-    const p2 = await prove(wrongScope);
-    const argv2 = JSON.parse("[" + (await snarkjs.groth16.exportSolidityCallData(p2.proof, p2.publicSignals)) + "]");
+    const { ethers } = require("module").createRequire(path.resolve(ROOT, "../1_blockchain-identity/package.json"))("ethers");
+    const OWNER = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266";  // Hardhat account #0: deployer, identity, governor
+    const AGENT = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8";  // Hardhat account #1: the submitting agent
+    const binding = { gate: ethers.getCreateAddress({ from: OWNER, nonce: 2 }), chainId: 31337, identity: OWNER,
+      action: ethers.id("issue-policy-quote"), submitter: AGENT, serviceNonce: REQUEST.challenge.toString() };
+    const forService = async (serviceId, scope) => {
+      const challenge = bindingChallenge(ethers, { ...binding, serviceId, serviceNonce: REQUEST.challenge });
+      const p = await prove(ctx.input({ ...VEHICLE, ...REQUEST, scope, challenge }));
+      if (!(await snarkjs.groth16.verify(VKEY, p.publicSignals, p.proof))) throw new Error("fixture proof does not verify");
+      return JSON.parse("[" + (await snarkjs.groth16.exportSolidityCallData(p.proof, p.publicSignals)) + "]");
+    };
+    const argv = await forService(ethers.id("insurer:acme"), REQUEST.scope);
+    const argv2 = await forService(ethers.id("toll:A"), toField("scope|toll:A"));
     fs.mkdirSync(path.join(ROOT, "fixtures"), { recursive: true });
     fs.writeFileSync(path.join(ROOT, "fixtures/zkvin_proof.json"), JSON.stringify({
-      note: "Groth16 ZK-VIN proofs against the INSECURE dev keys in artifacts/; regenerate with --fixture",
+      note: "Groth16 ZK-VIN proofs against the INSECURE dev keys in artifacts/; regenerate with --fixture. Each proof's challenge is ZkVinGate.bindingChallenge for `binding` (gate = Hardhat account #0's third deployment on chain 31337), so it is valid only from `binding.submitter` for `binding.action`.",
+      binding,
       vehicle: { region: VEHICLE.region, commitment: honest.commitment }, request: { minModelYear: 2020,
         scope: REQUEST.scope.toString(), challenge: REQUEST.challenge.toString() },
       mfrRoot: honest.mfrRoot, insurer: { a: argv[0], b: argv[1], c: argv[2], pub: argv[3] },

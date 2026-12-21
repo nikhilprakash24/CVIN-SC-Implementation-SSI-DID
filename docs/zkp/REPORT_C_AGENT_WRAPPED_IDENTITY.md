@@ -381,7 +381,7 @@ chain and a rollup as substrates for exactly this reason.
 |---|---|---|---|---|
 | V2V safety broadcast (BSM, 10 Hz) | nothing per message | short-lived pseudonymous credential; signature per message | minimisation, unlinkability across pseudonym changes | consent (safety cannot wait); ZK per message (proving is 399 ms against a 100 ms budget) |
 | RSU session or service access | optional gate decision | ZK-VIN at session start; session credential | minimisation, consent, scoped nullifier | none material |
-| Insurance quote | optional `ZkVinGate.admit` record (301,163 gas) | ZK-VIN or threshold proof by the Steward | minimisation, consent, unlinkability from tolls | the insurer may require identification to bind a policy (law, not design) |
+| Insurance quote | optional `ZkVinGate.admit` record (301,660 gas) | ZK-VIN or threshold proof by the Steward | minimisation, consent, unlinkability from tolls | the insurer may require identification to bind a policy (law, not design) |
 | Toll | nullifier record per scope, optional | ZK-VIN with the toll scope | one-use per scope, unlinkability across operators | the toll operator must be able to bill; settlement identity is revealed to the payment provider |
 | Sale and ownership transfer | ERC-1056 owner change; MOBI VID II event | new owner's agent receives the salt | control, persistence, portability | the transfer itself is public by design (provenance) |
 | Recall or regulator inquiry | lifecycle events | lawful access to the opening, by policy | accountability | protection yields to a lawful order; the agent logs the disclosure |

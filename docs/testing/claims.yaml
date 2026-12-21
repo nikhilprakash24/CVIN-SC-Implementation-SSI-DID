@@ -358,6 +358,10 @@ claims:
   row: 68
   sources:
   - cv2x-testbed/cav/results_h6/h6_retest.json
+- id: c69-cav-recheck-sweep
+  row: 69
+  sources:
+  - cv2x-testbed/cav/results_k/recheck_sweep.json
 - id: c23-signed-bsm-like-message
   row: 23
   sources:

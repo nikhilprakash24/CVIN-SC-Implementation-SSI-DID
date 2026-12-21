@@ -43,7 +43,7 @@ chapter plan in prose.
 |---|---|---|---|---|
 | Z1 | ZK-VIN Groth16 circuit: 3,498 constraints (1,667 non-linear, 1,831 linear), 3,505 wires | — | `5_zkp-agent-identity/artifacts/circuit_info.txt` | V |
 | Z2 | ZK-VIN prove median 398.6 ms (N=10, min 360.2, max 431.5); verify median 18.42 ms (N=30, min 15.45, max 26.59) | M0 | `results/zkvin_bench.json` @ `978988e` | V |
-| Z3 | `ZkVinGate.admit` with on-chain Groth16 verification 301,163 gas; anchor 51,558; `verifyProof` estimate 256,038; Schnorr PoK transaction 28,775 | M1 | `results/gas_zk.json` @ `978988e` | V |
+| Z3 | `ZkVinGate.admit` with on-chain Groth16 verification 301,660 gas; anchor 51,558; `verifyProof` estimate 256,026; Schnorr PoK transaction 28,775 | M1 | `results/gas_zk.json` @ `978988e` | V |
 | Z4 | zkid sigma timings and exact operation counts (Table A-3) | M0 | `results/sigma_bench.json` @ `978988e` | V |
 | Z5 | Unsalted SHA-256 of a VIN with only the serial unknown reversed in 3.58 s (10⁶ candidates, 279,587/s, one core) | M0 | `results/vin_bruteforce.json` @ `978988e` | V; extrapolations E |
 | Z6 | Narrowing attack and defences over seeds 1–30 (Table A-5); Z-E5 PASS; Z-E6 FAIL | Sim | `results/attacks.json` @ `978988e` | V (simulation) |

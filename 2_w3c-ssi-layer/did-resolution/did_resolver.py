@@ -398,6 +398,29 @@ def _base58(data: bytes) -> str:
     return "1" * pad + out
 
 
+# CVIN contracts that key ERC-1056 names by keccak256 instead of the padded ASCII the did:ethr method expects
+# (docs/smart-contracts/01-erc1056-did-registry.md, 02-mobi-vid.md). A stock did:ethr resolver drops their
+# delegates, keys and services. With ``decode_cvin_hashed_names`` the resolver maps these hashes back to the
+# spec names below (opt-in; the default stays spec-faithful). The MOBI key name is written with a lower-case
+# algorithm; it is mapped to the canonical ``Secp256k1`` spelling so the key gets the standard
+# EcdsaSecp256k1VerificationKey2019 type. ``did/vehicle/*`` and ``mobi/vid/birth/attributes`` are not did:ethr
+# names (a stock resolver would ignore them even as ASCII), so they are not mapped.
+CVIN_HASHED_NAMES_SOURCE = {
+    "veriKey": "veriKey",                                    # CVINVehicleDIDRegistry.DELEGATE_VERIKEY
+    "sigAuth": "sigAuth",                                    # CVINVehicleDIDRegistry.DELEGATE_SIGAUTH
+    "did/svc/CredentialService": "did/svc/CredentialService",  # SVC_CREDENTIAL
+    "did/svc/MessagingService": "did/svc/MessagingService",    # SVC_MESSAGING
+    "did/svc/TelemetryService": "did/svc/TelemetryService",    # SVC_TELEMETRY
+    # MOBIVIDRegistry.VEHICLE_KEY_ATTRIBUTE, ERC1056Registry.registerVehicle / updateVehicleKey
+    "did/pub/secp256k1/veriKey/base64": "did/pub/Secp256k1/veriKey/base64",
+}
+
+
+def _cvin_hashed_names() -> Dict[bytes, str]:
+    from web3 import Web3
+    return {bytes(Web3.keccak(text=src)): name for src, name in CVIN_HASHED_NAMES_SOURCE.items()}
+
+
 def _bytes32_to_str(value: bytes) -> Optional[str]:
     try:
         return bytes(value).rstrip(b"\0").decode("ascii")
@@ -429,15 +452,20 @@ class ERC1056Reader:
     the replay). All calls are pinned to one head block.
     """
 
-    def __init__(self, w3, registry: str):
+    def __init__(self, w3, registry: str, decode_cvin_hashed_names: bool = False):
         from web3 import Web3
         self.w3 = w3
+        self.hashed_names = _cvin_hashed_names() if decode_cvin_hashed_names else {}
         self.address = Web3.to_checksum_address(registry)
         self.contract = w3.eth.contract(address=self.address,
                                         abi=_ERC1056_ABI)
         self.topics = {name: "0x" + Web3.keccak(text=sig).hex().removeprefix("0x")
                        for name, sig in _ERC1056_EVENT_SIGS.items()}
         self._by_topic = {t: n for n, t in self.topics.items()}
+
+    def _name(self, raw: bytes) -> Optional[str]:
+        """A bytes32 name: a known CVIN hash (when enabled), else padded ASCII."""
+        return self.hashed_names.get(bytes(raw)) or _bytes32_to_str(raw)
 
     def _decode(self, log) -> Tuple[str, Dict[str, Any]]:
         topic0 = log["topics"][0]
@@ -512,7 +540,7 @@ class ERC1056Reader:
                 if int(owner, 16) == 0:
                     deactivated = True
             elif name == "DIDDelegateChanged":
-                dtype = _bytes32_to_str(a["delegateType"])
+                dtype = self._name(a["delegateType"])
                 key = f"{dtype}-{a['delegate'].lower()}"
                 if int(a["validTo"]) <= now:
                     delegates.pop(key, None)
@@ -522,7 +550,7 @@ class ERC1056Reader:
                     delegates[key] = {"type": dtype, "address": a["delegate"],
                                       "n": delegate_count}
             elif name == "DIDAttributeChanged":
-                attr = _bytes32_to_str(a["name"]) or ""
+                attr = self._name(a["name"]) or ""
                 value = bytes(a["value"])
                 key = f"{attr}-{value.hex()}"
                 match = _ATTR_NAME_RE.match(attr)
@@ -670,7 +698,8 @@ class DIDResolver:
                  mobi_registry: Optional[str] = None,
                  chain_id: Optional[int] = None,
                  rpc_timeout_s: float = 10.0,
-                 registries: Optional[Dict[int, str]] = None):
+                 registries: Optional[Dict[int, str]] = None,
+                 decode_cvin_hashed_names: bool = False):
         """
         Initialize DID Resolver
 
@@ -693,7 +722,11 @@ class DIDResolver:
                 (the cv2x workspace's WM-2 C1 form, merged 2026-10-22). A DID
                 on a chain with no entry resolves as notFound. It may also be
                 assigned after construction (``resolver.registries = {...}``).
+            decode_cvin_hashed_names: also read the keccak256-keyed names the
+                CVIN wrapper and MOBI contracts write (``CVIN_HASHED_NAMES_SOURCE``);
+                off by default, which matches a stock did:ethr resolver
         """
+        self.decode_cvin_hashed_names = decode_cvin_hashed_names
         self.blockchain_provider = blockchain_provider
         self.cache_ttl_s = cache_ttl_s
         # did -> (stored_at_monotonic, private copy of the result). Callers
@@ -771,7 +804,8 @@ class DIDResolver:
     def _read_erc1056(self, registry: str, identity: str,
                       head: Dict[str, Any]) -> ERC1056State:
         try:
-            return ERC1056Reader(self.w3, registry).read(identity, head)
+            return ERC1056Reader(self.w3, registry,
+                                 self.decode_cvin_hashed_names).read(identity, head)
         except DIDResolutionError:
             raise
         except Exception as e:
