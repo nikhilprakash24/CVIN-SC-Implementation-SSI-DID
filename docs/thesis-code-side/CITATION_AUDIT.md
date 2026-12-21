@@ -5,7 +5,7 @@ against `docs/MEASUREMENT_CONDITIONS.md`. A citation is `#n` not preceded by PR,
 pre-registration appendix (CB-APP-F) is not scanned because its text is other documents' text. Status is the
 register's: V verified on the trunk, S superseded, E estimated, U unverified, B blocked.
 
-**428 citations to 48 distinct rows; register has 69 rows, 50 of them V.** Missing rows cited: 0. Drafted (not yet registered) rows cited: 2. Unmarked citations to S rows: 0. Citations to E rows: 0. V rows never cited: 6.
+**434 citations to 48 distinct rows; register has 69 rows, 50 of them V.** Missing rows cited: 0. Drafted (not yet registered) rows cited: 2. Unmarked citations to S rows: 0. Citations to E rows: 0. V rows never cited: 6.
 
 ## Rows cited
 
@@ -64,8 +64,8 @@ register's: V verified on the trunk, S superseded, E estimated, U unverified, B 
 
 ## Citations to drafted rows (marked drafted/proposed/planned on the line; not in the register yet)
 
-- #70: `content-blocks/CB-05-2-re-composed-scenarios.md`:5, `content-blocks/CB-05-2-re-composed-scenarios.md`:32, `content-blocks/CB-AUTH-4-re-scope-and-hypotheses.md`:15, `sessions/2026-10-15_research-improvements_research-expansion.md`:19, `sessions/2026-10-15_research-improvements_research-expansion.md`:38, `sessions/2026-10-15_research-improvements_research-expansion.md`:55, `sessions/2026-10-15_research-improvements_research-expansion.md`:76, `sessions/2026-10-15_research-improvements_research-expansion.md`:81
-- #97: `content-blocks/CB-05-2-re-composed-scenarios.md`:5, `content-blocks/CB-05-2-re-composed-scenarios.md`:32, `content-blocks/CB-AUTH-4-re-scope-and-hypotheses.md`:15, `sessions/2026-10-15_research-improvements_research-expansion.md`:19, `sessions/2026-10-15_research-improvements_research-expansion.md`:38, `sessions/2026-10-15_research-improvements_research-expansion.md`:55, `sessions/2026-10-15_research-improvements_research-expansion.md`:76, `sessions/2026-10-15_research-improvements_research-expansion.md`:81
+- #70: `WORK_PATHS.md`:11, `WORK_PATHS.md`:15, `content-blocks/CB-05-2-re-composed-scenarios.md`:5, `content-blocks/CB-05-2-re-composed-scenarios.md`:32, `content-blocks/CB-AUTH-4-re-scope-and-hypotheses.md`:15, `sessions/2026-10-15_research-improvements_research-expansion.md`:19, `sessions/2026-10-15_research-improvements_research-expansion.md`:38, `sessions/2026-10-15_research-improvements_research-expansion.md`:55, `sessions/2026-10-15_research-improvements_research-expansion.md`:76, `sessions/2026-10-15_research-improvements_research-expansion.md`:81, `sessions/2026-12-11_blissful-maxwell_thesis-code-side.md`:101
+- #97: `WORK_PATHS.md`:11, `WORK_PATHS.md`:15, `content-blocks/CB-05-2-re-composed-scenarios.md`:5, `content-blocks/CB-05-2-re-composed-scenarios.md`:32, `content-blocks/CB-AUTH-4-re-scope-and-hypotheses.md`:15, `sessions/2026-10-15_research-improvements_research-expansion.md`:19, `sessions/2026-10-15_research-improvements_research-expansion.md`:38, `sessions/2026-10-15_research-improvements_research-expansion.md`:55, `sessions/2026-10-15_research-improvements_research-expansion.md`:76, `sessions/2026-10-15_research-improvements_research-expansion.md`:81, `sessions/2026-12-11_blissful-maxwell_thesis-code-side.md`:101
 
 ## Citations to superseded rows without a history marker on the line
 

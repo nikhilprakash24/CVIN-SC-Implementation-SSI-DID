@@ -3,6 +3,17 @@
 **Author:** Nikhil Prakash (MASc, UBC ECE). **Written:** 2026-12-12, on branch `claude/blissful-maxwell-hnhmb2`.
 **Binds:** `docs/STYLE_AND_RIGOUR_GUIDE.md`; `docs/thesis/THESIS_FREEZE.md` (nothing under `docs/thesis/**` is edited).
 
+## 0. Update (2026-12-21)
+
+| What changed | Detail |
+|---|---|
+| Branch and PR | PR #36 merged 2026-12-12. Work continued on `claude/thesis-code-side-continued-179747311532740`, restarted from the default branch; **PR #39** is open from it. |
+| Second work path merged in | The research-expansion session (`sessions/2026-10-15_research-improvements_research-expansion.md`) added seven `*-re-*` blocks (CB-05-2-re, CB-06-2-re, CB-APP-G-re, CB-PAPER-3/4/5-re, CB-AUTH-4-re), all stubs, citing **drafted** register rows #70–#97 that are not in `docs/MEASUREMENT_CONDITIONS.md` yet. The `-re-` infix keeps them apart from this path's CB-05-2 and CB-APP-G. |
+| Citation audit | `tools/thesis_code_side/check_citations.py` lists citations to drafted rows separately (a line must say drafted, drafts, proposed or planned); it still fails on a citation to a missing row that carries no such word, and on an unmarked superseded row. |
+| Testbed re-run upstream | Two family sums in CB-04-1 and one cell in CB-06-1 moved by 12–36 gas (calldata zero bytes, `CB-MN-1`); regenerated. |
+| Added since 2026-12-12 | CB-05-1, CB-05-2, CB-03-ALT-1, CB-06-ALT-1 (+SVG), CB-07-ALT-1, CB-TALK-1, CB-PAPER-1/2 text, CB-APP-G, CB-AUTH-2 pre-fill, `CITATION_AUDIT.md`, `hub_patch/`. |
+| Still open for the author | CB-AUTH-1/2/3 (+ CB-AUTH-4-re from the other path); 16 slots in this path's blocks; hub rulings R-1…R-7 (rows prepared in `hub_patch/`); approval of drafted rows #70–#97. |
+
 ## 1. Where this stands (2026-12-12)
 
 | Line of work | State | Where |
@@ -49,7 +60,7 @@ The two paths are linked: a session document's "where to continue" names content
 ## 3. Plan
 
 ### 3.1 Immediate (this branch, this PR)
-1. Open the PR for `claude/blissful-maxwell-hnhmb2` (done with this commit).
+1. Open the PR for `claude/blissful-maxwell-hnhmb2` (done; merged as PR #36). Continuation: PR #39 from `claude/thesis-code-side-continued-179747311532740`.
 2. Content-block scaffold, index, templates, and the first six blocks (stubs with sources and author slots).
 3. Session document for this session, and the template for future ones.
 
