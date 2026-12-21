@@ -24,6 +24,8 @@ history:
 - docs/idtx_core/PROGRESS.md   # the IDTx line's dated progress log (report 53)
 - docs/tdp/REVIEW_2026-10.md   # the TDP review quotes the stale values it found (report 37)
 - docs/thesis/CHAPTER_AUDIT_2026-10.md   # quotes the stale values it found, on purpose (report 37)
+- docs/thesis/CHAPTER_AUDIT_2026-12.md   # the December addendum: same purpose (records the superseded values)
+- docs/outreach/*                         # dated, sent supervisor-update documents; the register as it stood on 2026-10-31
 - docs/review02/*
 - docs/reconciliation/*
 - docs/prior-survey/*
