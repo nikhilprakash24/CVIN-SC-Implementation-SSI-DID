@@ -1,4 +1,4 @@
-# Reading copy — implementation-side thesis draft — 2026-12-17
+# Reading copy — implementation-side thesis draft — 2026-12-21
 
 Assembled by `tools/thesis_code_side/make_reading_copy.py` from `docs/thesis-code-side/` as committed; not a source file.
 Edit the parts, not this copy. Content blocks with status *drafted* are inlined after Appendix B; the rest are listed.
@@ -1954,7 +1954,7 @@ Across the 17 source files: 186 documented functions and 65 events.
 
 | Family | ok | Steps | Gas (sum) | Flagged |
 |---|---|---|---|---|
-| attributes | ✓ | 24 | 451,966 | 0 |
+| attributes | ✓ | 24 | 451,954 | 0 |
 | authorisation-roles | ✓ | 22 | 859,358 | 2 |
 | controller | ✓ | 37 | 1,103,280 | 0 |
 | creation | ✓ | 38 | 1,284,083 | 0 |
@@ -2471,7 +2471,7 @@ Across the 17 source files: 186 documented functions and 65 events.
 |---|---|---|---|---|
 | attributes | ✓ | 17 | 331,685 | 1 |
 | authorisation-roles | ✓ | 29 | 533,283 | 3 |
-| claims | ✓ | 54 | 4,493,765 | 2 |
+| claims | ✓ | 54 | 4,493,801 | 2 |
 | controller | ✓ | 28 | 752,354 | 2 |
 | creation | ✓ | 30 | 1,067,561 | 2 |
 | did-resolution | ✓ | 10 | 0 | 1 |
@@ -2867,9 +2867,9 @@ Per option — M / I / — counts:
 
 ## 2. Observed: the L1 mechanism table, with the N/A reasons
 
-From `sandbox/grand/report/L1-asymmetry.md` (generated 2026-12-03T12:30:13.210Z).
+From `sandbox/grand/report/L1-asymmetry.md` (generated 2026-12-17T02:06:41.090Z).
 
-Generated 2026-12-03T12:30:13.210Z by `cd 1_blockchain-identity && npx hardhat test test/L1-identity-mechanisms/*.test.js` (11 options × 9 mechanisms, 99 records; each record is a fresh deploy + create).
+Generated 2026-12-17T02:06:41.090Z by `cd 1_blockchain-identity && npx hardhat test test/L1-identity-mechanisms/*.test.js` (11 options × 9 mechanisms, 99 records; each record is a fresh deploy + create).
 
 ✓ gas = the adapter ran the mechanism (exact gasUsed of the measured transaction; 0 = no transaction, e.g. implicit creation or a view) · — = NotApplicable (reason below) · ✗ = adapter error or failed assertion · · = not run
 
@@ -2879,7 +2879,7 @@ Generated 2026-12-03T12:30:13.210Z by `cd 1_blockchain-identity && npx hardhat t
 | controller-change | ✓ 68835 | ✓ 68842 | ✓ 53882 | ✓ 89793 | ✓ 28527 | ✓ 179562 | ✓ 28378 | ✓ 28822 | ✓ 28800 | ✓ 80568 | ✓ 180171 |
 | key-or-delegate | ✓ 72284 | ✓ 72219 | ✓ 35044 | — | ✓ 47569 | — | ✓ 137096 | — | — | — | ✓ 57655 |
 | attribute | ✓ 51622 | ✓ 52016 | ✓ 37180 | ✓ 96478 | ✓ 94471 | ✓ 120137 | — | ✓ 95166 | — | ✓ 100346 | ✓ 37529 |
-| claim | ✓ 316465 | — | — | ✓ 80131 | — | — | — | — | ✓ 322950 | ✓ 148879 | ✓ 287354 |
+| claim | ✓ 316451 | — | — | ✓ 80131 | — | — | — | — | ✓ 322950 | ✓ 148879 | ✓ 287354 |
 | revoke | ✓ 70883 | ✓ 32868 | ✓ 75370 | ✓ 72614 | — | ✓ 27677 | ✓ 41399 | ✓ 33870 | ✓ 78143 | ✓ 42116 | ✓ 75404 |
 | transfer | — | — | — | ✓ 89793 | ✓ 28527 | ✓ 179562 | — | — | — | ✓ 80568 | ✓ 180171 |
 | signed-op | — | ✓ 96065 | — | — | ✓ 69393 | — | ✓ 28358 | ✓ 76352 | — | — | — |

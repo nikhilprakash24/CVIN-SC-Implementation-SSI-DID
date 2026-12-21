@@ -19,6 +19,9 @@ OUT = os.path.join(DIR, "CITATION_AUDIT.md")
 CITE = re.compile(r"(?<![\w#])#(\d{1,2})\b")
 EXCLUDE_BEFORE = re.compile(r"(PR|pull request|report|Report|D|issue|Issue|decision|session)\s*$")
 HISTORY = re.compile(r"(?<!\w)(superseded|history|historical|\(S\)|was|were|withdrawn|pre-merge|old)(?!\w)", re.I)
+# A row number cited as "drafted", "proposed" or "planned" names a register row that does not exist yet
+# (another work path drafts rows the author has not approved). Listed separately; not a failure.
+DRAFTED = re.compile(r"(?<!\w)(drafted|drafts?|proposed|planned|not yet in the register|not V)(?!\w)", re.I)
 
 
 def register():
@@ -53,7 +56,11 @@ def scan():
 def build():
     reg = register()
     cites = scan()
-    missing = {r: v for r, v in cites.items() if r not in reg}
+    drafted = {r: [(f, n) for f, n, _ in v if DRAFTED.search(open(os.path.join(DIR, f), encoding="utf-8").read().splitlines()[n - 1])]
+               for r, v in cites.items() if r not in reg}
+    drafted = {r: v for r, v in drafted.items() if v}
+    missing = {r: [(f, n, h) for f, n, h in v if (f, n) not in set(drafted.get(r, []))] for r, v in cites.items() if r not in reg}
+    missing = {r: v for r, v in missing.items() if v}
     bad_s = [(r, f, n) for r, v in cites.items() if r in reg and reg[r][0] == "S" for f, n, h in v if not h]
     e_rows = [(r, f, n) for r, v in cites.items() if r in reg and reg[r][0] == "E" for f, n, h in v]
     uncited_v = sorted(r for r, (s, _) in reg.items() if s == "V" and r not in cites)
@@ -64,7 +71,7 @@ def build():
            "pre-registration appendix (CB-APP-F) is not scanned because its text is other documents' text. Status is the",
            "register's: V verified on the trunk, S superseded, E estimated, U unverified, B blocked.", "",
            f"**{total} citations to {len(cites)} distinct rows; register has {len(reg)} rows, {sum(1 for s, _ in reg.values() if s == 'V')} of them V.** "
-           f"Missing rows cited: {len(missing)}. Unmarked citations to S rows: {len(bad_s)}. Citations to E rows: {len(e_rows)}. V rows never cited: {len(uncited_v)}.", "",
+           f"Missing rows cited: {len(missing)}. Drafted (not yet registered) rows cited: {len(drafted)}. Unmarked citations to S rows: {len(bad_s)}. Citations to E rows: {len(e_rows)}. V rows never cited: {len(uncited_v)}.", "",
            "## Rows cited", "", "| Row | Status | Claim (start) | Citations | Files |", "|---|---|---|---|---|"]
     for r in sorted(cites):
         if r not in reg:
@@ -73,6 +80,8 @@ def build():
         out.append(f"| #{r} | {reg[r][0]} | {reg[r][1].replace('|', '/')} | {len(cites[r])} | " + ", ".join(f"`{f}`×{c}" for f, c in sorted(files.items())) + " |")
     out += ["", "## Citations to rows that do not exist", ""]
     out += [f"- #{r}: " + ", ".join(f"`{f}`:{n}" for f, n, _ in v) for r, v in sorted(missing.items())] or ["- none"]
+    out += ["", "## Citations to drafted rows (marked drafted/proposed/planned on the line; not in the register yet)", ""]
+    out += [f"- #{r}: " + ", ".join(f"`{f}`:{n}" for f, n in v) for r, v in sorted(drafted.items())] or ["- none"]
     out += ["", "## Citations to superseded rows without a history marker on the line", ""]
     out += [f"- #{r} at `{f}`:{n}" for r, f, n in bad_s] or ["- none"]
     out += ["", "## Citations to estimated (E) rows", ""]

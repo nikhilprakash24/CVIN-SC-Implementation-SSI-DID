@@ -194,7 +194,7 @@ Across the 17 source files: 186 documented functions and 65 events.
 
 | Family | ok | Steps | Gas (sum) | Flagged |
 |---|---|---|---|---|
-| attributes | ✓ | 24 | 451,966 | 0 |
+| attributes | ✓ | 24 | 451,954 | 0 |
 | authorisation-roles | ✓ | 22 | 859,358 | 2 |
 | controller | ✓ | 37 | 1,103,280 | 0 |
 | creation | ✓ | 38 | 1,284,083 | 0 |
@@ -711,7 +711,7 @@ Across the 17 source files: 186 documented functions and 65 events.
 |---|---|---|---|---|
 | attributes | ✓ | 17 | 331,685 | 1 |
 | authorisation-roles | ✓ | 29 | 533,283 | 3 |
-| claims | ✓ | 54 | 4,493,765 | 2 |
+| claims | ✓ | 54 | 4,493,801 | 2 |
 | controller | ✓ | 28 | 752,354 | 2 |
 | creation | ✓ | 30 | 1,067,561 | 2 |
 | did-resolution | ✓ | 10 | 0 | 1 |
