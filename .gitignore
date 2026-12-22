@@ -51,3 +51,4 @@ phase2/idtx/artifacts/
 # A symlinked node_modules (as made in throwaway worktrees) is a file, not a directory; ignore it too (report 53)
 node_modules
 docs/visual/_run/
+docs/visual/lab-site/hub.js

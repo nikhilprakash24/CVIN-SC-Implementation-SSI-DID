@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CVIN interaction lab</title>
+<meta name="claude:search" content="Interactive lab for connected-vehicle identity. Run six driving scenarios with real ECDSA signatures, attack them, and try eight guided experiments that check their own results. Also has fourteen exhibits, a signature bench, recorded results with failures, gas and security comparisons across blockchain identity standards, a how-to guide, and seven switchable visual looks.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="style.css">
+</head><body data-depth="walk">
+<header id="top"><div class="wrap"><a id="brand" href="#road">CVIN lab</a><nav id="nav" aria-label="Views"></nav><button id="lookBtn" aria-expanded="false" aria-controls="looks">Look</button></div></header>
+<div id="looks" hidden><div class="wrap"><div id="lookGrid"></div></div></div>
+<main class="wrap">
+
+<section class="view" id="v-road">
+<h1>Can a car trust a message from a stranger?</h1>
+<p>Every message here is signed and checked in your browser with real cryptography. Pick a road, watch, then attack it. New here? <a href="#x-stranger">Take the first experiment</a> or <a href="#guide">read the guide</a>.</p>
+<div class="tabs" id="tabs" aria-label="Scenario"></div>
+<canvas id="road" height="260" role="img" aria-label="Road with vehicles and radio links"></canvas>
+<div class="btnrow"><button id="bRun" class="primary" disabled>Run</button><button id="bStep" disabled>Step</button><button id="bReset" disabled>Reset</button><span id="status">Loading cryptography…</span></div>
+<div id="coach" hidden><h3 id="coachName"></h3><p id="coachSay" aria-live="polite"></p><progress id="coachBar" value="0" max="1" aria-label="Experiment progress"></progress><ul class="res" id="coachRes"></ul>
+ <div class="btnrow" id="coachEnd" hidden><button id="coachAgain">Run again</button><button id="coachMore" class="primary"></button><a id="coachNext" href="#record"></a></div><div class="btnrow"><button id="coachStop">Leave the experiment</button></div></div>
+<p id="live" aria-live="off"></p>
+<div class="legend"><span><i class="sw" style="background:var(--ssi)"></i>self-sovereign (SSI) vehicle</span><span><i class="sw" style="background:var(--pki)"></i>certificate (PKI) vehicle</span><span><i class="sw" style="background:var(--spray)"></i>refused, revoked or attacker</span><span><i class="sw" style="background:var(--ink)"></i>roadside unit</span><span>thick: first contact</span><span>thin: cached check</span></div>
+
+<div class="grid2"><div><h2>Attack it</h2><div class="btnrow" id="atks"></div><p class="small" id="atkHelp"></p></div>
+<div><h2 id="scName"></h2><p id="scText"></p></div></div>
+<div class="tiles">
+ <div class="tile"><b id="tT">0.0 s</b><span>simulated time</span></div><div class="tile"><b id="tV">0</b><span>verifications</span></div><div class="tile"><b id="tC">0</b><span>first contacts</span></div>
+ <div class="tile"><b id="tW">0</b><span>cached checks</span></div><div class="tile alert"><b id="tX">0</b><span>refused</span></div><div class="tile alert"><b id="tE">–</b><span>accepted after revoke, worst receiver</span></div>
+</div>
+<details open><summary>Settings</summary><div class="controls">
+ <label class="lp">Vehicles <output id="oN">12</output><input id="cN" type="range" min="4" max="24" value="12"></label>
+ <label>SSI share <output id="oS">50%</output><input id="cS" type="range" min="0" max="100" step="10" value="50"></label>
+ <label class="lp">Radio range <output id="oR">160 m</output><input id="cR" type="range" min="80" max="300" step="10" value="160"></label>
+ <label id="lPol">Signal policy<select id="cPol"><option value="on" selected>check identity</option><option value="off">no preemption</option><option value="all">no identity check</option></select></label>
+ <label>Status re-check every<select id="cK"><option value="1">message</option><option value="3">3 messages</option><option value="10" selected>10 messages</option><option value="30">30 messages</option><option value="0">never</option></select></label>
+ <label>Certificate rotation<select id="cRot"><option value="20">20 messages</option><option value="50" selected>50 messages</option><option value="100">100 messages</option></select></label>
+ <label>Speed<select id="cSp"><option value="1">real time</option><option value="2" selected>2×</option><option value="6">6×</option></select></label>
+</div></details>
+<div class="grid2">
+ <div><h2>One message, step by step</h2><p class="small muted">Click a row in the event log to see its checks. The ledger column stays empty on purpose.</p><div class="scroll"><svg id="lane" viewBox="0 0 640 300" width="100%" style="min-width:560px" role="img" aria-label="Sequence of checks for the selected message"></svg></div></div>
+ <div><h2>Event log</h2><p class="small muted">First contacts, requests and refusals.</p><div id="log"></div></div>
+</div>
+<div class="grid2">
+ <div><h2>Verify time in this browser</h2><canvas id="lat" height="200" role="img" aria-label="Verification time per class"></canvas><p class="muted small" style="margin-top:8px">Each dot is one check, the bar is the median, log scale. The line on the right is the 100 ms gap between messages at 10 Hz. JavaScript is far slower than the native library the thesis measured.</p></div>
+ <div><h2>Who has met whom</h2><canvas id="mat" height="260" role="img" aria-label="Sender by receiver matrix"></canvas><p class="muted small" style="margin-top:8px">Row sends, column receives. Pale: met once. Solid: on cached checks. Warning colour: last message refused.</p></div>
+</div>
+<h2>What the recorded runs found</h2><p class="muted" id="recSub"></p><div id="recBody"></div>
+</section>
+
+<section class="view" id="v-experiments" hidden>
+<h1>Eight experiments that check themselves</h1>
+<p>Each one sets up the road, runs it, and then checks what actually happened in your run. If an effect did not show up, it says so.</p>
+<div class="cards" id="expCards"></div>
+<h2 id="bench">Sign a message, then break it</h2>
+<p>Two real key pairs are made in your browser. Sign the message, change a single character on the right, and see how each stack notices.</p>
+<div class="bench"><div><label for="msgOut"><b>What the car sends</b></label><textarea id="msgOut" rows="4" spellcheck="false">{"from":"V01","seq":42,"t":12.3,"x":118.4,"v":27.5,"brake":false}</textarea><div class="btnrow"><button id="bSign" class="primary">Sign with new keys</button></div></div>
+<div><label for="msgIn"><b>What the receiver hears</b></label><textarea id="msgIn" rows="4" spellcheck="false"></textarea><div class="btnrow"><button id="bFlip" class="atk">Change one digit</button><button id="bFix">Put it back</button></div></div></div>
+<div class="bench" id="benchOut" aria-live="polite"></div>
+</section>
+
+<section class="view" id="v-exhibits" hidden>
+<h1 id="x-q">Fourteen exhibits, one question each</h1>
+<p id="x-caption"></p>
+<div id="x-exNav" aria-label="Exhibits"></div>
+<div class="btnrow"><label for="x-pick" class="small">Exhibit</label><select id="x-pick"></select><button data-depth-btn="glance">Glance</button><button data-depth-btn="walk">Walkthrough</button><button data-depth-btn="bench">Full bench</button></div>
+<div class="btnrow d-walk"><button id="x-bNext" class="primary" disabled>Start tour</button><button id="x-bTour" disabled>Play whole tour</button><span id="x-tourPos" class="muted small"></span><button id="x-bStill" disabled>Make a still</button></div>
+<canvas id="x-road" height="260" role="img" aria-label="Road view of the exhibit"></canvas>
+<div class="legend" id="x-legend"></div>
+<div id="x-heroBox"><div id="x-hero">–</div><div id="x-heroLabel"></div></div>
+<div class="btnrow" id="x-runRow"><button id="x-bRun" disabled>Run</button><button id="x-bStep" class="d-walk" disabled>Step</button><button id="x-bReset" disabled>Reset</button></div>
+<p id="x-status"></p>
+<div id="x-extraWrap"><h3 id="x-extraTitle"></h3><canvas id="x-extraCv" height="10"></canvas><div id="x-extraDom"></div></div>
+<div class="d-walk"><div class="btnrow" id="x-actions"></div><p class="muted small" id="x-actHelp"></p><div class="tiles" id="x-tiles"></div><p><b>On stage.</b> <span id="x-cast"></span></p></div>
+<div class="d-bench"><div class="controls" id="x-knobs"></div>
+ <div class="grid2"><div id="x-pSeq"><h2>One message, step by step</h2><div class="scroll"><svg id="x-lane" viewBox="0 0 640 300" width="100%" style="min-width:560px" role="img" aria-label="Sequence of checks for the selected message"></svg></div></div><div id="x-pLog"><h2>Event log</h2><div id="x-log"></div></div></div>
+ <div class="grid2"><div id="x-pLat"><h2>Verify time in this browser</h2><canvas id="x-lat" height="200" role="img" aria-label="Verification time per class"></canvas></div><div id="x-pMat"><h2>Who has met whom</h2><canvas id="x-mat" height="260" role="img" aria-label="Sender by receiver matrix"></canvas></div></div></div>
+<div class="d-walk"><h2>Recorded results for this exhibit</h2><div class="scroll"><table id="x-record"></table></div><p class="muted small" id="x-recordNone"></p><p><b>What this exhibit leaves out.</b> <span id="x-limit"></span></p></div>
+<p class="muted small"><span id="x-exNo"></span>. Exhibits 1 to 13 run in your browser. Exhibit 14 plays back a trace from the thesis harness.</p>
+</section>
+
+<section class="view" id="v-record" hidden>
+<h1>One of twelve headroom tests failed, and it is on this page</h1>
+<p>These numbers come from committed result files, not from your browser. Thresholds were fixed before the runs.</p>
+<h2 id="headroom">Headroom in six scenarios</h2>
+<p>How many times slower than the test host a verifier could be and still meet the scenario's latency budget. Median of 30 runs with a 95 % interval. The line at 10 was fixed in advance. The self-sovereign stack on the congested grid misses it.</p>
+<svg id="hr" class="fig" role="img" aria-label="Headroom by scenario for PKI and SSI"></svg>
+<p class="muted small">Xeon 2.10 GHz, Python, ideal radio. Compare only within one measurement session. Register #63, <span data-src="cv2x-testbed/cav/results/verdicts.json"></span>.</p>
+<h2 id="recheck">How often to re-check</h2>
+<p>A receiver that trusts a sender keeps trusting it until it looks at the status list again. Looking more often closes that window and costs headroom. The highlighted row follows the setting on the road.</p>
+<div class="scroll"><table id="ks"></table></div>
+<p style="margin-top:14px"><b>No setting met both targets.</b> Every 10 messages holds exposure under a second but keeps 88 % of the platoon's headroom, just short of the 90 % asked. Every 30 keeps 90 % but leaves 2.43 s on the vehicle layer.</p>
+<div class="note"><b>Two sessions disagree on one figure.</b> On the grid, a re-check every 10 messages kept 0.936 of headroom in one session and 0.789 in another. Quote the range, 0.79 to 0.94 (register #67 and #69).</div>
+<h2 id="verdicts">Every verdict, failures included</h2>
+<table id="ver" class="stack"></table>
+<h2>Other quoted figures</h2>
+<div class="scroll"><table>
+<tr><th>Row</th><th>Claim</th><th class="num">Value</th></tr>
+<tr><td class="num">#27</td><td>SSI cached verification, per message. Simulated mobility, 30 runs</td><td class="num">0.142 ms</td></tr>
+<tr><td class="num">#44</td><td>Signed signal message against a vehicle message, verify cost ratio. At the edge of the band [0.80, 1.20]; an earlier run gave 1.226</td><td class="num">1.197</td></tr>
+<tr><td class="num">#48</td><td>Controller to roadside unit to vehicle, sum of the cryptographic operations. Not a path latency</td><td class="num">0.805 ms</td></tr>
+<tr><td class="num">#65</td><td>Messages accepted from a revoked platoon member, re-check every 30, worst receiver. Role layer, then vehicle layer</td><td class="num">24, 25</td></tr>
+<tr><td class="num">trace</td><td>Attacker with no credential, seed 6</td><td class="num">617 of 617 rejected</td></tr>
+<tr><td class="num">trace</td><td>Attacker tampering, seed 6</td><td class="num">517 of 517 rejected</td></tr>
+<tr><td class="num">trace</td><td>Attacker replaying, seed 6. The 17 accepted were relays to vehicles that had not heard the original</td><td class="num">500 rejected, 17 accepted</td></tr>
+</table></div>
+</section>
+
+<section class="view" id="v-transactions" hidden>
+<h1>What happens before and after the road</h1>
+<p>Each square is one recorded step. Solid squares write to the ledger, hatched squares read it, open squares never touch it.</p>
+<div class="tabs" id="txTabs"></div><p id="txText"></p>
+<div class="controls"><label>Standard<select id="cOpt"></select></label></div>
+<div class="strip" id="strip"></div><div class="btnrow"><button id="txP">Back</button><button id="txN" class="primary">Next step</button></div>
+<div class="grid2"><div class="card" id="txCard" aria-live="polite"></div><div><table id="wal"></table></div></div>
+<h2>The same script on every standard</h2><p id="gasLead"></p><div class="meter" id="gasBars"></div><p class="muted small" id="txSrc"></p>
+<h2 id="placement">Where should a driving record live?</h2>
+<p>From 19 October 2026, ICBC moves a clean-record Class 7 novice to a restricted Class 5 by assessing the driving record instead of a second road test. Choose where each piece of that would live. The decision stays with ICBC in every placement.</p>
+<div class="tabs" id="ioTabs"></div><div id="ioBody"></div><p class="muted small">A design walk. Nothing here has been run or measured.</p>
+</section>
+
+<section class="view" id="v-work" hidden>
+<h1>The wider study behind the road</h1>
+<p>The road tests one question. The project also compares ten identity designs on cost and security, builds eleven vehicle journeys, and tries zero-knowledge proofs about a VIN.</p>
+<nav class="toc" aria-label="Sections"><a href="#gas">Gas</a><a href="#security">Security</a><a href="#budget">Your own numbers</a><a href="#journeys">Journeys</a><a href="#zk">Zero knowledge</a><a href="#life">A vehicle's life</a><a href="#figures">Figures</a><a href="#register">Claim register</a></nav>
+<h2 id="gas">Cheapest to create is not cheapest to own</h2>
+<div class="controls"><label>Compare the gas to<select id="gasOp"></select></label></div><div class="meter" id="gasRows"></div><p id="gasSay" class="small"></p>
+<h2 id="security">43 attacks refused, 11 not applicable</h2>
+<p>Six attacks against nine contracts. "Refused" means the contract reverted with the reason documented in advance. Choose a cell.</p>
+<div class="scroll"><table id="sec"></table></div><div class="card" id="secCard" aria-live="polite" style="margin-top:14px"></div><p class="small muted" style="margin-top:8px">Register #28, <span data-src="4_comparison-framework/security-analysis/results/attack_results.json"></span>. These are the attacks tested, not every possible attack.</p>
+<h2 id="budget">Would it fit your vehicle?</h2>
+<p>Share of one processor core spent on signing and checking messages, from the measured medians in register #27. This is arithmetic on those medians, not a new measurement.</p>
+<div class="controls"><label for="bdN">Neighbours in range<input id="bdN" type="number" min="1" max="500" value="40"></label><label for="bdHz">Messages a second<select id="bdHz"><option>1</option><option>5</option><option selected>10</option><option>20</option></select></label><label for="bdNew">New neighbours a second<input id="bdNew" type="number" min="0" max="500" value="2"></label><label for="bdSlow">Times slower than the test host<input id="bdSlow" type="number" min="1" max="200" value="5"></label></div>
+<div class="meter" id="bdRows"></div><p id="bdSay" aria-live="polite"></p>
+<h2>What the ledger costs in time</h2>
+<p>Birth, events and transfers are thousands of times slower on the ledger than in a central registry. That is why the road never waits for it. The one test that failed expected cached history reads to be equal; the cached copy was faster.</p>
+<table id="parity"></table><p class="small muted" style="margin-top:8px">Local test network, median of 50. Register #33, <span data-src="cv2x-testbed/results/lifecycle_parity.json"></span>.</p>
+<h2 id="journeys">Eleven journeys</h2><p>Ten are built as runnable scenarios on synthetic data. One is a design only.</p><div class="cards" id="jour"></div>
+<h2 id="zk">Prove a fact about a VIN without showing it</h2>
+<div class="tiles"><div class="tile"><b>399 ms</b><span>to make one proof, median</span></div><div class="tile"><b>18.4 ms</b><span>to verify it off chain</span></div><div class="tile"><b>301,660</b><span>gas to admit a vehicle on chain</span></div><div class="tile alert"><b>3.58 s</b><span>to undo a plain VIN hash when only the serial is unknown</span></div></div>
+<p>The last number is why hashing a VIN does not make it private. When only the serial number is unknown there are a million possibilities, and a computer tries them all in seconds. The project's agent, the Steward, answers questions about a vehicle under a leakage budget. It held the attacker to three bits in 90 of 90 simulated runs, but missed its own target of serving 90 % of honest requests in 25 of 60. The proof keys come from an insecure single-party setup, so this is research code. <a href="https://github.com/nikhilprakash24/CVIN-SC-Implementation-SSI-DID/blob/9d34e59/5_zkp-agent-identity/README.md">Read more</a>.</p>
+<h2 id="life">Who may write what in a vehicle's life</h2><p>The registry contract accepts an event only from a role allowed for it.</p><div class="scroll"><table class="tick" id="life-t"></table></div>
+<h2 id="figures">Figures from the harness</h2><p>Select one to enlarge it.</p><div class="shots" id="shots"></div>
+<h2 id="register">Look up a number</h2><p>Every figure the thesis quotes has a row here with a status. Superseded rows stay visible. Long claims are cut; the <a href="https://github.com/nikhilprakash24/CVIN-SC-Implementation-SSI-DID/blob/9d34e59/docs/MEASUREMENT_CONDITIONS.md">full register</a> has the conditions and files.</p>
+<div class="controls"><label for="regQ">Search<input id="regQ" type="search" placeholder="gas, SUMO, #27"></label><label for="regS">Status<select id="regS"><option value="">any</option><option value="V">verified</option><option value="E">estimate</option><option value="S">superseded</option></select></label><span id="regN" class="muted small" aria-live="polite"></span></div>
+<div id="reg"><table id="regT"></table></div>
+</section>
+
+<section class="view" id="v-guide" hidden>
+<h1>How to use this lab</h1>
+<p>You need nothing installed and no background in cryptography. Start with the first section. The rest is for looking things up.</p>
+<nav class="toc" aria-label="Guide sections"><a href="#guide-start">Start</a><a href="#guide-read">Read the road</a><a href="#guide-examples">Worked examples</a><a href="#guide-reasons">Why it said no</a><a href="#guide-controls">Controls</a><a href="#guide-paths">Teaching with it</a><a href="#guide-quote">Quoting numbers</a><a href="#guide-limits">Limits</a><a href="#guide-words">Words</a></nav>
+<h2 id="guide-start">Your first three minutes</h2>
+<ol class="steps"><li><b>Watch.</b> Open <a href="#c1">the truck platoon</a>. It starts by itself. Lines are messages, and every line is a real signature being checked.</li><li><b>Attack.</b> Press <i>Ghost member</i> under the road. The lines turn the warning colour and the refused count goes up.</li><li><b>Ask why.</b> Click the refused row in the event log. The diagram beside it shows the exact check that failed.</li><li><b>Change one thing.</b> Set the status re-check to <i>never</i>, press <i>Revoke P3</i>, and see who keeps believing it. Or let <a href="#x-latecomer">the experiment</a> do it for you.</li></ol>
+<h2 id="guide-read">How to read the road</h2>
+<div class="scroll"><svg viewBox="0 0 900 300" style="min-width:760px;width:100%;display:block" role="img" aria-label="Annotated road: a first contact is a thick line, a cached check is a thin line, a refused message is in the warning colour">
+<rect x="0" y="120" width="900" height="70" fill="var(--road)"/><path d="M0 155H900" stroke="var(--lane)" stroke-width="2" stroke-dasharray="18 14"/>
+<path d="M190 138Q300 60 420 138" fill="none" stroke="var(--ssi)" stroke-width="4"/><path d="M420 172Q520 235 640 172" fill="none" stroke="var(--pki)" stroke-width="1.6"/><path d="M790 235L656 172" stroke="var(--spray)" stroke-width="4"/>
+<g stroke="var(--paper)"><rect x="160" y="129" width="60" height="22" rx="4" fill="var(--ssi)"/><rect x="390" y="129" width="60" height="22" rx="4" fill="var(--ssi)"/><rect x="390" y="160" width="60" height="22" rx="4" fill="var(--pki)"/><rect x="610" y="160" width="60" height="22" rx="4" fill="var(--pki)"/></g>
+<circle cx="640" cy="171" r="42" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M780 225l22 22m0-22l-22 22" stroke="var(--spray)" stroke-width="5"/>
+<g font-size="15"><text x="300" y="48" text-anchor="middle">Thick line: first contact, full check</text><text x="430" y="252" text-anchor="middle">Thin line: cached, one signature</text><text x="100" y="105">SSI vehicle</text><text x="655" y="105" text-anchor="middle">Ring: holds a verified message</text><text x="790" y="275" text-anchor="middle">Attacker, refused</text><text x="350" y="212" text-anchor="end">PKI vehicle</text></g></svg></div>
+<p style="margin-top:14px"><b>SSI</b> vehicles carry an identifier they control and a credential someone signed about them. <b>PKI</b> vehicles carry certificates from an authority and swap them on a schedule, so they become strangers again. In the loop and the grid, a dashed ring shows radio range instead.</p>
+<h2 id="guide-examples">Worked examples</h2><p>Each link plays the example on the road and then checks the result.</p>
+<table class="stack"><thead><tr><th>Example</th><th>Question</th><th>What it teaches</th></tr></thead><tbody id="guideEx"></tbody></table>
+<h2 id="guide-reasons">Why it said no</h2>
+<table class="stack"><thead><tr><th>Reason in the log</th><th>What it means</th><th>Trigger it</th></tr></thead><tbody>
+<tr><td>issuer is not trusted</td><td>The credential is well formed, but nobody on this road trusts who signed it.</td><td>Platoon, <i>Ghost member</i></td></tr>
+<tr><td>signature does not match sender</td><td>The message changed after signing, or someone else signed it.</td><td>Hard braking, <i>Tampered warning</i></td></tr>
+<tr><td>replay: already seen</td><td>A real message, heard before by this receiver.</td><td>Hard braking, <i>Replay at once</i></td></tr>
+<tr><td>stale</td><td>Older than the one-second window.</td><td>Hard braking, <i>Replay after 2 s</i></td></tr>
+<tr><td>credential does not permit</td><td>A real sender, talking about something it has no right to.</td><td>Intersection, <i>Not permitted</i></td></tr>
+<tr><td>bound to another place</td><td>A real roadside unit, at the wrong intersection.</td><td>Intersection, <i>Unit from elsewhere</i></td></tr>
+<tr><td>credential revoked</td><td>The sender is on the status list, and this receiver has looked.</td><td>Platoon, <i>Revoke P3</i>, then wait</td></tr>
+<tr><td>certificate chain invalid</td><td>The certificate was not signed by the authority.</td><td>Loop with SSI share at 0 %, <i>No credential</i></td></tr></tbody></table>
+<h2 id="guide-controls">Controls</h2>
+<div class="grid2"><div><dl><dt>Status re-check</dt><dd>How often a receiver looks a known sender up again. The most interesting dial in the lab.</dd><dt>SSI share</dt><dd>How many vehicles use each kind of identity.</dd><dt>Signal policy</dt><dd>Emergency scenario only. Turn the identity check off and see what the traffic lights do.</dd><dt>Certificate rotation</dt><dd>How soon PKI vehicles change certificate and must be met again.</dd><dt>Vehicles, radio range</dt><dd>Loop only. The other roads have fixed casts.</dd></dl></div>
+<div><dl><dt>Keyboard</dt><dd><kbd>P</kbd> run or pause, <kbd>S</kbd> step, <kbd>R</kbd> reset, <kbd>1</kbd> to <kbd>7</kbd> pick a road, <kbd>L</kbd> next look, <kbd>G</kbd> this guide.</dd><dt>Looks</dt><dd>Seven visual styles, top right. Only the style changes, never the simulation. Your choice is remembered on this device.</dd><dt>Links</dt><dd>The address follows what you open. Add <span class="mono">#c4</span> for a road, <span class="mono">#e9</span> for an exhibit, <span class="mono">#x-relay</span> for an experiment or <span class="mono">#look-blueprint</span> for a look.</dd><dt>Make a still</dt><dd>In Exhibits. Builds a captioned picture to copy into slides.</dd></dl></div></div>
+<h2 id="guide-paths">Teaching or presenting with it</h2>
+<table class="stack"><thead><tr><th>You have</th><th>Show</th><th>Ask</th></tr></thead><tbody>
+<tr><td>1 minute</td><td><a href="#x-identity-off">Turn the identity check off</a></td><td>Who should be allowed to turn a light green?</td></tr>
+<tr><td>10 minutes</td><td><a href="#x-stranger">Meet a stranger</a>, <a href="#x-forgeries">Four forged green lights</a>, <a href="#x-relay">The attack that works</a></td><td>What would you add to stop the relay?</td></tr>
+<tr><td>An hour</td><td>All eight <a href="#experiments">experiments</a>, <a href="#bench">the signature bench</a>, then <a href="#verdicts">the verdicts</a></td><td>Which failure matters most, and why report it?</td></tr>
+<tr><td>A review to write</td><td><a href="#record">On the record</a>, <a href="#security">Security</a>, <a href="#register">Claim register</a></td><td>Is each claim as narrow as its evidence?</td></tr></tbody></table>
+<h2 id="guide-quote">Quoting a number</h2>
+<p>There are two kinds of number here. Counts and timings on the road, in experiments and in exhibits 1 to 13 come from <b>your browser</b> and toy traffic. Do not cite them. Numbers under <a href="#record">On the record</a> and <a href="#work">Wider work</a> come from the <b>project's result files</b>. Cite those with their register number, for example "register #27", and keep the condition beside them.</p>
+<h2 id="guide-limits">What it does not show</h2>
+<p>The radio is ideal: no loss, no congestion, no interference. Messages are plain JSON, not the over-the-air encoding. The status list updates instantly, so distribution delay is missing. Traffic is simplified, and vehicles brake by their own rules, so this lab does not show crashes prevented. Timings depend on your device. This is a research prototype, not a security product.</p>
+<p>To run the measured version, clone the <a href="https://github.com/nikhilprakash24/CVIN-SC-Implementation-SSI-DID">repository</a> and use these from its root:</p>
+<pre id="cmd">bash docs/visual/run_visual.sh                  # harness with trace, figures, replay page
+bash docs/visual/run_visual.sh --rogue replay   # same, with an attacker
+python3 docs/cav-scenarios/make_atlas.py        # rebuild the six-scenario atlas</pre><button id="bCopy">Copy commands</button>
+<h2 id="guide-words">Words</h2>
+<dl><dt>Self-sovereign identity (SSI)</dt><dd>You hold your own identifier and keys. Others sign statements about you, and you carry them.</dd><dt>Decentralized identifier (DID)</dt><dd>A name that a key controls, not a company.</dd><dt>Verifiable credential</dt><dd>A signed statement, such as "this unit may announce the signal at junction J".</dd><dt>Public key infrastructure (PKI)</dt><dd>The usual way: a chain of authorities signs certificates.</dd><dt>Status list</dt><dd>The list of credentials that have been withdrawn. Receivers keep a copy.</dd><dt>Headroom</dt><dd>How much slower the hardware could be before checking no longer fits its time budget.</dd><dt>Gas</dt><dd>The unit of work an Ethereum-style ledger charges for.</dd><dt>Pre-registered</dt><dd>The pass mark was written down before the run.</dd></dl>
+</section>
+</main>
+<footer><div class="wrap">Research prototype. Road and exhibits: PKI is ECDSA P-256 through WebCrypto; SSI is secp256k1 with Ethereum signed-message hashing. Recorded data read from the repository at <span id="fS"></span>. <a href="https://github.com/nikhilprakash24/CVIN-SC-Implementation-SSI-DID">Source and results</a>.</div></footer>
+<dialog id="big"><img id="bigImg" alt=""><p id="bigCap" style="margin:12px 0"></p><button data-close>Close</button></dialog>
+<dialog id="x-stillBox"><img id="x-stillImg" alt=""><p class="small" style="margin:12px 0">Right-click or press and hold the picture to copy or save it.</p><button data-close>Close</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/elliptic/6.5.4/elliptic.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha3/0.8.0/sha3.min.js"></script>
+<script src="rec.js"></script>
+<script src="work.js"></script>
+<script src="road.js"></script>
+<script src="hub.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
