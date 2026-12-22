@@ -331,7 +331,7 @@
       { id: 'intr', label: 'Car asks for priority', help: 'An ordinary car with a valid credential asks the signals for green.', run: async W => { W.flags.intr = W.t + 3; } },
       { id: 'forge', label: 'Forged ambulance', help: 'An outsider claims the emergency role with a self-made credential.', run: async W => { const evs = await L.atk.uncred(W, { x: W.car.x, y: -44, stack: 'ssi' }, 'SRM', { role: 'emergency', want: 'green' }, W.sa); W.flags.grants += evs.filter(e => e.ok).length; } },
     ],
-    hero: W => [(W.flags.tA ? W.flags.tA.toFixed(1) : W.t.toFixed(1) + '…') + ' s with · ' + (W.flags.tB ? W.flags.tB.toFixed(1) : W.t.toFixed(1) + '…') + ' s without', 'ambulance crossing time on this short corridor, verified priority against none. Priority given to anyone else: ' + W.flags.grants],
+    hero: W => [(W.flags.tA ? W.flags.tA.toFixed(1) + ' s' : 'on the road') + ' with · ' + (W.flags.tB ? W.flags.tB.toFixed(1) + ' s' : 'on the road') + ' without', 'ambulance crossing time on this short corridor, verified priority against none. Priority given to anyone else: ' + W.flags.grants],
     tiles: W => [['simulated time', W.t.toFixed(1) + ' s'], ['requests verified', W.stats.c + W.stats.w], ['with priority', W.flags.tA ? W.flags.tA.toFixed(1) + ' s' : 'driving'], ['without', W.flags.tB ? W.flags.tB.toFixed(1) + ' s' : 'driving'], ['requests refused', W.stats.atkRej + ' of ' + W.stats.atk, 1], ['grants to others', W.flags.grants, 1]],
     record: ['h7_main', 'h7_none', 'h7_save', 'h8a', 'h8c', 'h4_C4'],
     script: [

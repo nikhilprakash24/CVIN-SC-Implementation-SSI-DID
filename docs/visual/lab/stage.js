@@ -176,6 +176,7 @@ window.Stage = (() => {
       g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(q[0], q[1]); g.stroke();
     }
     g.globalAlpha = 1;
+    const labels = [];
     for (const a of W.actors) {
       if (a.hidden) continue;
       const [x, y] = P([a.x, a.y]), col = a.color ? C[a.color] || a.color : Lab.isRevoked(W, a) || a.kind === 'rogue' ? C.spray : a.stack === 'pki' ? C.pki : a.stack === 'none' ? C.muted : C.ssi;
@@ -192,7 +193,14 @@ window.Stage = (() => {
         if (a.kind === 'ev') { g.fillStyle = C.paper; g.fillRect(-4, -1, 6, 2); g.fillRect(-2, -3, 2, 6); }
       }
       g.restore();
-      if (!a.small) { g.fillStyle = a.tagBad ? C.spray : C.ink; g.font = '10px ' + C.mono; g.textAlign = 'center'; g.fillText(a.name + (a.tagText ? ' ' + a.tagText : ''), x, y - 10 - (a.kind === 'rsu' || a.kind === 'gantry' ? 8 : 0)); }
+      if (!a.small) labels.push({ x, y: y - 10 - (a.kind === 'rsu' || a.kind === 'gantry' ? 8 : 0), t: a.name + (a.tagText ? ' ' + a.tagText : ''), bad: a.tagBad });
+    }
+    // labels: keep inside the frame, and lift one that would sit on another
+    g.font = '10px ' + C.mono; g.textAlign = 'center'; const placed = [], cw = g.canvas.clientWidth;
+    for (const l of labels.sort((p, q) => p.x - q.x)) {
+      const tw = g.measureText(l.t).width / 2 + 3; l.x = Math.max(tw, Math.min(cw - tw, l.x));
+      for (let n = 0; n < 5 && placed.some(p => Math.abs(p.x - l.x) < p.tw + tw && Math.abs(p.y - l.y) < 10); n++) l.y -= 11;
+      l.tw = tw; placed.push(l); g.fillStyle = l.bad ? C.spray : C.ink; g.fillText(l.t, l.x, l.y);
     }
     for (const fl of W.flashes) {
       const [x, y] = P(fl.xy); g.strokeStyle = C.spray; g.lineWidth = 3;
