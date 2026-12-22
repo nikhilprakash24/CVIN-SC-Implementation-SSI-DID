@@ -143,12 +143,126 @@ def trace():
     pops = [p for _i, p in sorted(ids.values())]
     return {"file": TRACE, "header": hdr, "pops": pops, "steps": steps, "tx": tx, "counts": counts}
 
+CAV_DIR = "cv2x-testbed/cav/traces"
+CAV = {  # key -> trace file; one traced run each, not results of record
+    "c1_k10": "c1_platoon__k10__seed1__ssi", "c1_main": "c1_platoon__main__seed1__ssi",
+    "c2": "c2_eebl__main__seed1__ssi", "c3": "c3_intersection__main__seed1__ssi",
+    "c4": "c4_preemption__main__seed1__ssi", "c5": "c5_merge__main__seed1__ssi", "c6": "c6_grid__main__seed1__ssi",
+}
+WIN = 0.5  # seconds per window of message counts
+
+
+def cav(key):
+    """One CAV trace, cut down for the browser: thinned positions, and message counts and sample links per window."""
+    rel = f"{CAV_DIR}/{CAV[key]}.jsonl.gz"
+    ids, role, rogue, stations, steps, sig, events, revoke = {}, {}, [], [], [], [], [], []
+    wins, cur, last_sig, revoked_at = {}, {}, None, {}
+    tot = {"tx": 0, "rx": 0, "ok": 0, "cold": 0, "rej": 0, "why": {}, "kinds": {}, "atk": {}, "rv": [0, 0]}
+    raw_steps = []
+
+    def idx(name):
+        if name not in ids:
+            ids[name] = len(ids)
+        return ids[name]
+
+    def win(t):
+        k = int(t / WIN + 1e-9)
+        if k not in wins:
+            wins[k] = {"k": {}, "why": {}, "links": {}, "atk": {}, "rv": [0, 0]}
+        return wins[k]
+
+    with gzip.open(ROOT / rel, "rt") as f:
+        for line in f:
+            e = json.loads(line)
+            t = e["type"]
+            if t == "header":
+                hdr = e
+            elif t == "enroll":
+                i = idx(e["id"])
+                if str(e.get("vtype", "")).startswith("role:"):
+                    role[i] = e["role"]
+                    if e.get("rogue_issuer"):
+                        rogue.append(i)
+                    if e.get("x") is not None:
+                        stations.append([i, round(e["x"], 1), round(-e["y"], 1)])
+            elif t == "step":
+                raw_steps.append([e["t"], [[idx(q["id"]), round(q["x"], 1), round(-q["y"], 1), round(q.get("heading", 90))] for q in e["vehicles"]]])
+                sg = e.get("signals")
+                if sg and sg != last_sig:
+                    sig.append([e["t"], sg])
+                    last_sig = sg
+            elif t == "tx":
+                cur[e["msg"]] = (idx(e["from"]), e["kind"])
+                w = win(e["t"])
+                w["k"].setdefault(e["kind"], [0, 0, 0, 0])[0] += 1
+                tot["kinds"].setdefault(e["kind"], [0, 0, 0])[0] += 1
+                tot["tx"] += 1
+            elif t == "rx":
+                frm, kind = cur[e["msg"]]
+                to, w = idx(e["to"]), win(e["t"])
+                c, tk = w["k"].setdefault(kind, [0, 0, 0, 0]), tot["kinds"].setdefault(kind, [0, 0, 0])
+                tot["rx"] += 1
+                after = frm in revoked_at and e["t"] >= revoked_at[frm]
+                if e["ok"]:
+                    cold = e["path"] == "cold"
+                    c[1] += 1; tk[1] += 1; tot["ok"] += 1
+                    if cold:
+                        c[2] += 1; tot["cold"] += 1
+                    flag = 1 if cold else (0 if kind == "BSM" else 2)
+                    if after:
+                        w["rv"][0] += 1; tot["rv"][0] += 1
+                else:
+                    why = e.get("why") or "rejected"
+                    c[3] += 1; tk[2] += 1; tot["rej"] += 1
+                    w["why"][why] = w["why"].get(why, 0) + 1
+                    tot["why"][why] = tot["why"].get(why, 0) + 1
+                    flag = 3
+                    if after:
+                        w["rv"][1] += 1; tot["rv"][1] += 1
+                n = sum(1 for k in w["links"] if k[2] == flag)
+                if n < (30 if flag == 0 else 80):
+                    w["links"][(frm, to, flag)] = 1
+            elif t == "attack":
+                w = win(e["t"])
+                a = w["atk"].setdefault(e["id"], [e["reason"], 0, 0, []])
+                a[1] += 1; a[2] += 1 if e["rejected"] else 0
+                to = idx(e["to"])
+                if to not in a[3]:
+                    a[3].append(to)
+                ta = tot["atk"].setdefault(e["id"], [0, 0, e["reason"], e["layer"]])
+                ta[0] += 1; ta[1] += 1 if e["rejected"] else 0
+            elif t == "scenario":
+                events.append([e["t"], e["event"], e.get("who") or e.get("to") or "", e.get("signal") or ""])
+            elif t == "revoke":
+                revoked_at[idx(e["station"])] = e["t"]
+                revoke.append([e["t"], idx(e["station"])])
+    n_entries = sum(len(s[1]) for s in raw_steps)
+    every = next(n for n in (1, 2, 5, 10, 20) if n_entries / n <= 20000)
+    steps = [s for i, s in enumerate(raw_steps) if (i + 1) % every == 0 or i == 0]
+    lanes = [[l["width"], [[round(x, 1), round(-y, 1)] for x, y in l["shape"]]] for ed in hdr["edges"] for l in ed["lanes"]]
+    names = [n for n, _ in sorted(ids.items(), key=lambda kv: kv[1])]
+    sig_pos = {}
+    for j in (sig[0][1] if sig else {}):
+        m = [r for r in hdr["rsus"] if r["id"].endswith("_" + j)] or (hdr["rsus"] if len(hdr["rsus"]) == 1 else [])
+        if m:
+            sig_pos[j] = [m[0]["x"], -m[0]["y"]]
+    out_w = [[round((k + 1) * WIN, 2), w["k"], w["why"], [list(l) for l in w["links"]], [[i] + a for i, a in w["atk"].items()], w["rv"]]
+             for k, w in sorted(wins.items())]
+    return {"file": rel, "title": hdr["title"], "scenario": hdr["scenario"], "arm": hdr["arm"], "refresh_k": hdr["refresh_k"],
+            "seed": hdr["seed"], "commit": hdr["environment"]["git_commit"], "duration": hdr["duration_s"], "radius": hdr["radius_m"],
+            "caveat": hdr["caveat"], "win": WIN, "step_every": every, "lanes": lanes, "ids": names,
+            "role": {str(k): v for k, v in role.items()}, "rogue": rogue, "stations": stations, "steps": steps,
+            "sig": sig, "sigPos": sig_pos, "wins": out_w, "events": events, "revoke": revoke, "totals": tot}
+
 
 def main():
     files = {
         "record.js": "window.LAB_RECORD = " + json.dumps(record(), indent=1, ensure_ascii=False) + ";\n",
         "trace.js": "window.LAB_TRACE = " + json.dumps(trace(), separators=(",", ":")) + ";\n",
     }
+    if (ROOT / CAV_DIR).is_dir():
+        for key in CAV:
+            files[f"cav_{key}.js"] = f"(window.LAB_CAV = window.LAB_CAV || {{}})[{key!r}] = " + json.dumps(cav(key), separators=(",", ":")) + ";\n"
     bad = 0
     for name, text in files.items():
         p = HERE / name

@@ -13,7 +13,7 @@ Layout and outcomes repeat with the seed. Timings on a still are from the machin
 | `e1_2_cached.png` | 2 of 3 | Seconds later most lines are thin. The receiver kept the sender's key and now checks one signature. |
 | `bench/e1_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
 
-End of tour: 5.20 ms then 2.40 ms · SSI verify time in this browser: first contact, then cached. Thesis values are in the record table.
+End of tour: 3.40 ms then 1.80 ms · SSI verify time in this browser: first contact, then cached. Thesis values are in the record table.
 
 Checks: pass first contacts and cached checks both happen; pass record table complete; pass no page errors.
 
@@ -58,7 +58,7 @@ Checks: pass some receiver kept trusting, but fewer than k times; pass sweep bel
 | `e4_2_disagreement.png` | 2 of 2 | One signature is good and the other is broken. A single-stack receiver would accept. This one flags the disagreement. |
 | `bench/e4_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
 
-End of tour: 1.05 × · dual verify cost against its SSI side alone, cached, this browser. Of record: 1.65 to 1.68, bound 2
+End of tour: 1.06 × · dual verify cost against its SSI side alone, cached, this browser. Of record: 1.65 to 1.68, bound 2
 
 Checks: pass disagreement flagged; pass every dual message with one bad signature refused; pass record table complete; pass no page errors.
 
@@ -87,7 +87,7 @@ Checks: pass SSI vehicles show one identifier; pass some PKI vehicle shows sever
 | `e6_4_revoked_member.png` | 4 of 4 | T5 is revoked. Members refuse it at their next re-check and it drops out. |
 | `bench/e6_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
 
-End of tour: 2.10 ms · cached check of one control message in this browser, against a 10 ms budget. Thesis share of that budget is in the record table.
+End of tour: 1.60 ms · cached check of one control message in this browser, against a 10 ms budget. Thesis share of that budget is in the record table.
 
 Checks: pass T7 joined; pass ghost refused; pass revoked member dropped; pass exposure below k; pass record table complete; pass no page errors.
 
@@ -208,3 +208,100 @@ Checks: pass four admitted; pass two denied; pass two plates read; pass record t
 End of tour: 500 rejected (500 replay) · RESULT OF RECORD. docs/visual/traces/sim_50v_20s_seed6_rogue_replay.jsonl.gz, seed 6, commit 3dddf6c, t = 20.0 s
 
 Checks: pass sent equals trace; pass deliveries equal trace; pass first, cached, rejected equal trace; pass record table complete; pass no page errors.
+
+## R1 Real run: platoon
+
+*On real SUMO, what happens to a revoked platoon member?*
+
+| Still | Tour step | What it shows |
+|---|---|---|
+| `r1_1_platoon.png` | 1 of 5 | A real SUMO run. Six trucks hold a platoon and exchange control messages thirty times a second. |
+| `r1_2_joined.png` | 2 of 5 | At 29 s the seventh truck joins. Its request carried a platoon-role credential and the leader verified it. |
+| `r1_3_ghost.png` | 3 of 5 | From 30 s a car forges join requests and control messages. Every one is refused: its credential does not hold. |
+| `r1_4_revoked.png` | 4 of 5 | At 45 s the credential of p3 is revoked. Receivers reach their next status check within ten messages and refuse it. |
+| `r1_5_totals.png` | 5 of 5 | End of the run. Without a re-check the same truck was accepted every time, to the end. |
+| `bench/r1_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
+
+End of tour: 36 accepted · 3564 refused · ONE TRACED RUN on SUMO, not a result of record. Deliveries of p3's messages, over every receiver, since its revocation at 45 s, with a re-check every 10 messages. Trace c1_platoon__k10__seed1__ssi.jsonl.gz, seed 1, code 704a4b17, t = 60.0 of 60 s.
+
+Checks: pass sent equals trace; pass deliveries equal trace; pass first contacts and refusals equal trace; pass forged messages equal trace, all refused; pass after-revocation counts equal trace; pass vehicles on screen; pass record table complete; pass no page errors.
+
+## R2 Real run: hard brake
+
+*On real SUMO, does only the genuine brake warning get through?*
+
+| Still | Tour step | What it shows |
+|---|---|---|
+| `r2_1_cruise.png` | 1 of 4 | A real SUMO run. Traffic cruises and exchanges routine safety messages. |
+| `r2_2_braking.png` | 2 of 4 | At 30 s the lead vehicle brakes hard and warns. Thick links are the warning reaching vehicles in range. |
+| `r2_3_refused.png` | 3 of 4 | A second later the warning is replayed and an altered copy is sent. Each is refused. |
+| `r2_4_totals.png` | 4 of 4 | End of the run. |
+| `bench/r2_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
+
+End of tour: warnings accepted: 562 · false copies refused: 15 of 15 · ONE TRACED RUN on SUMO, not a result of record. Brake warnings (EEBL) delivered and verified, and injected copies. Trace c2_eebl__main__seed1__ssi.jsonl.gz, seed 1, code 704a4b17, t = 45.0 of 45 s.
+
+Checks: pass sent equals trace; pass deliveries equal trace; pass first contacts and refusals equal trace; pass forged messages equal trace, all refused; pass after-revocation counts equal trace; pass vehicles on screen; pass record table complete; pass no page errors.
+
+## R3 Real run: intersection
+
+*On real SUMO, which signal messages do vehicles refuse, and why?*
+
+| Still | Tour step | What it shows |
+|---|---|---|
+| `r3_1_signals.png` | 1 of 4 | A real SUMO run. The roadside unit at the centre sends signal phase messages to every vehicle in range. |
+| `r3_2_forged.png` | 2 of 4 | From 20 s forged signal messages reach the vehicles. Each cross marks a receiver refusing one. |
+| `r3_3_phase_change.png` | 3 of 4 | The phase changes at 45 s. Vehicles follow the genuine messages only. |
+| `r3_4_totals.png` | 4 of 4 | End of the run. The table gives each forgery and the reason it was refused. |
+| `bench/r3_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
+
+End of tour: 492 of 492 forged signal messages refused · ONE TRACED RUN on SUMO, not a result of record. Four kinds: a unit with a credential from an untrusted issuer, an altered phase message, a real unit from another junction, and a unit permitted to send maps only. Trace c3_intersection__main__seed1__ssi.jsonl.gz, seed 1, code 704a4b17, t = 60.0 of 60 s.
+
+Checks: pass sent equals trace; pass deliveries equal trace; pass first contacts and refusals equal trace; pass forged messages equal trace, all refused; pass after-revocation counts equal trace; pass vehicles on screen; pass record table complete; pass no page errors.
+
+## R4 Real run: green corridor
+
+*On real SUMO, who gets signal priority?*
+
+| Still | Tour step | What it shows |
+|---|---|---|
+| `r4_1_intruder.png` | 1 of 5 | A real SUMO run. From 16 s the intruder asks the first controller for priority. Refused: its emergency credential comes from an untrusted issuer. |
+| `r4_2_grant_j1.png` | 2 of 5 | At 29 s the first controller grants priority to the real emergency vehicle. |
+| `r4_3_grant_j2.png` | 3 of 5 | At 45 s the second controller grants. |
+| `r4_4_grant_j3.png` | 4 of 5 | At 61 s the third controller grants. |
+| `r4_5_totals.png` | 5 of 5 | End of the run. No request from the intruder was granted. |
+| `bench/r4_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
+
+End of tour: granted to ev: 3 of 3 signals · intruder refused: 93 of 93 · ONE TRACED RUN on SUMO, not a result of record. Priority requests (SRM) and the controllers' answers. Trace c4_preemption__main__seed1__ssi.jsonl.gz, seed 1, code 704a4b17, t = 120.0 of 120 s.
+
+Checks: pass sent equals trace; pass deliveries equal trace; pass first contacts and refusals equal trace; pass forged messages equal trace, all refused; pass after-revocation counts equal trace; pass vehicles on screen; pass record table complete; pass no page errors.
+
+## R5 Real run: ramp merge
+
+*On real SUMO, which merge answers does the ramp vehicle refuse?*
+
+| Still | Tour step | What it shows |
+|---|---|---|
+| `r5_1_merge_zone.png` | 1 of 4 | A real SUMO run. Ramp vehicles approach the highway from the lower left. |
+| `r5_2_tampered.png` | 2 of 4 | At 22 s an altered answer reaches a ramp vehicle. Refused. |
+| `r5_3_replayed.png` | 3 of 4 | At 24 s old answers are replayed to four ramp vehicles. Refused. |
+| `r5_4_totals.png` | 4 of 4 | End of the run. |
+| `bench/r5_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
+
+End of tour: answers accepted: 9 · false answers refused: 5 of 5 · ONE TRACED RUN on SUMO, not a result of record. Merge requests (MCM_REQ) and answers (MCM_ACK). Trace c5_merge__main__seed1__ssi.jsonl.gz, seed 1, code 704a4b17, t = 90.0 of 90 s.
+
+Checks: pass sent equals trace; pass deliveries equal trace; pass first contacts and refusals equal trace; pass forged messages equal trace, all refused; pass after-revocation counts equal trace; pass vehicles on screen; pass record table complete; pass no page errors.
+
+## R6 Real run: urban grid
+
+*On real SUMO, what does identity load look like on a full grid?*
+
+| Still | Tour step | What it shows |
+|---|---|---|
+| `r6_2_first_contacts.png` | 2 of 4 | Messaging starts at 30 s. Every vehicle in range is a stranger: thick links are first contacts. |
+| `r6_3_dense.png` | 3 of 4 | Fifteen seconds later almost every check is a cached one. New first contacts appear as vehicles meet. |
+| `r6_4_totals.png` | 4 of 4 | End of the run. |
+| `bench/r6_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
+
+End of tour: 639 first contacts · 128519 cached checks · ONE TRACED RUN on SUMO, not a result of record. Every delivery in this run was verified. First contacts keep arriving as vehicles meet at corners. Trace c6_grid__main__seed1__ssi.jsonl.gz, seed 1, code 704a4b17, t = 60.0 of 60 s.
+
+Checks: pass sent equals trace; pass deliveries equal trace; pass first contacts and refusals equal trace; pass forged messages equal trace, all refused; pass after-revocation counts equal trace; pass vehicles on screen; pass record table complete; pass no page errors.

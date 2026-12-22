@@ -177,3 +177,42 @@ Findings the exhibits keep visible, on purpose:
 - E3: with no re-check a revoked vehicle is trusted indefinitely.
 - E5: a vehicle with one decentralized identifier is linkable by a listener.
 - E11: the record table includes the two grid checks that did not pass.
+
+## 10. Real runs (added 2026-12-22)
+
+The CAV scenario session handed over traces of the six CAV scenarios in the
+trace format of this layer (`docs/cav-scenarios/HANDOFF_VISUAL.md`). Six
+exhibits now play them back in plan view.
+
+| Exhibit | Scenario | Trace | What it shows |
+|---|---|---|---|
+| R1 | C1 platoon | re-check every 10, beside no re-check | join, forged platoon messages refused, revoked member refused; chart of the two arms |
+| R2 | C2 hard brake | main | the warning spreading; replayed and altered copies refused |
+| R3 | C3 intersection | main | signal heads, phase messages, four kinds of forged signal message refused |
+| R4 | C4 priority corridor | main | three grants to the emergency vehicle; the intruder refused |
+| R5 | C5 ramp merge | main | requests and answers; altered and replayed answers refused |
+| R6 | C6 grid | main | first contacts when messaging starts, then cached checks |
+
+How it works: `build_lab_data.py` cuts each trace down to `lab/cav_<key>.js`
+(lane shapes, thinned positions, signal states, and per half second the
+message counts, a sample of links and the forged messages). `lab/real.js`
+draws it. Nothing is computed in the browser. Each data file loads only when
+its exhibit is opened.
+
+Rules kept:
+
+- **Not results of record.** The traces are one run each on a shared host, as
+  their README says. Every R exhibit and still says so, quotes no timing, and
+  carries the suite's measured rows in its record table.
+- **Counts must equal the trace.** `shots.js` checks sent, delivered, first
+  contacts, refusals, forged messages and after-revocation counts against the
+  trace totals at the end of each tour.
+- **Engine untouched.** Nothing under `cv2x-testbed/cav/` is edited.
+
+Limits: links are a sample (all refusals and role messages, up to thirty
+routine ones per half second). Positions are thinned and interpolated in R4,
+R5 and R6. Signal heads are one dot per approach. Only the SSI-stack file of
+each run is committed, so there is no PKI side by side.
+
+Not done from the hand-off list: the grouped attack board in
+`viz/thesis_figures.py`, and changes to `replay/replay.html`.
