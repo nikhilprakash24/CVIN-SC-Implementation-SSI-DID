@@ -78,7 +78,7 @@ class TracedEngine(E.Engine):
     def __init__(self, *args: Any, **kwargs: Any):
         super().__init__(*args, **kwargs)
         self.trace: Dict[str, List[Dict[str, Any]]] = {s: [] for s in E.STACKS}
-        self._msg_cls: Optional[E.MsgClass] = None
+        self._pending_tx: Dict[str, Optional[Dict[str, Any]]] = {s: None for s in E.STACKS}
         self._net_path: Optional[Path] = None
 
     def _both(self, event: Dict[str, Any]) -> None:
@@ -123,16 +123,20 @@ class TracedEngine(E.Engine):
     # ---- messages
     def sign(self, sender: str, cls: E.MsgClass, message: Dict[str, Any]):
         out = super().sign(sender, cls, message)
-        self._msg_cls = cls
-        for s in E.STACKS:
-            self.trace[s].append({"type": "tx", "t": message["timestamp"], "msg": f"m{message['seq']}",
-                                  "from": sender, "kind": cls.name, "cls": cls.kind, "attack": None,
-                                  "sign_ms": round(out[s][1], 4)})
+        # A scenario also calls sign() to build a package that it then forges or replays. Only a
+        # message that reaches a receiver is a `tx`, so the event waits for its first verification.
+        self._pending_tx = {s: {"type": "tx", "t": message["timestamp"], "msg": f"m{message['seq']}",
+                                "from": sender, "kind": cls.name, "cls": cls.kind, "attack": None,
+                                "sign_ms": round(out[s][1], 4)} for s in E.STACKS}
         return out
 
     def _verify(self, stack: str, cls: E.MsgClass, receiver: str, package: Dict[str, Any], sender: str,
                 tau: float) -> Tuple[bool, float, bool, Optional[str], bool]:
         ok, ms, cold, reason, slow = super()._verify(stack, cls, receiver, package, sender, tau)
+        pending = self._pending_tx.get(stack)
+        if pending is not None and pending["msg"] == f"m{self._seq}":
+            self.trace[stack].append(pending)
+            self._pending_tx[stack] = None
         self.trace[stack].append({"type": "rx", "t": round(tau, 4), "msg": f"m{self._seq}", "to": receiver,
                                   "path": "cold" if cold else "warm", "ok": bool(ok),
                                   "reason": None if ok else "rejected", "why": None if ok else reason,
