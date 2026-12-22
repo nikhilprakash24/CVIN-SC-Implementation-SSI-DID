@@ -22,3 +22,9 @@ python3 sumo_identity_integration.py --simulate --duration 30 --vehicles 30 --se
     --results /tmp/v2v.json --trace ../../docs/visual/traces/sim_50v_20s_seed6.jsonl.gz
 python3 viz/thesis_figures.py ../../docs/visual/traces/sim_50v_20s_seed6.jsonl.gz --t 0 15 --focus veh_001
 ```
+
+## Interaction lab
+
+`lab-site/` is the source of the public interaction lab: six scenarios, eight
+self-checking experiments, fourteen exhibits, recorded results and a guide.
+See `lab-site/README.md`.
