@@ -5,7 +5,9 @@ cached checks, five attacks. This plan turns it into a stage that can present
 each part of the thesis in turn, at three depths, and hand back stills for
 the written document.
 
-Status: plan only. Nothing here is built. Built items are in `LAB_PLAN.md`.
+Status: built on 2026-12-22. All 14 exhibits, the three depths, the tour, still
+export and the record data file are in `lab/`. Section 9 says what was built,
+what changed from the plan, and how to retake the stills.
 
 ## 1. The idea
 
@@ -116,3 +118,57 @@ strongest number.
    to cite.
 4. **Trace mode priority.** It is the only way lab visuals become results of
    record. It could move ahead of the road scenarios.
+
+## 9. As built
+
+| Phase | State | Where |
+|---|---|---|
+| S1 Stage | Done | `lab/exhibits.html`, `lab/stage.js`, `lab/engine.js` |
+| S2 Engine exhibits | Done: E3, E4, E5 | `lab/exhibits.js` |
+| S3 Stills and record data | Done | `lab/shots.js`, `lab/stills/`, `lab/build_lab_data.py`, `lab/record.js` |
+| S4 Road scenarios | Done: E6 to E11 | `lab/exhibits.js` |
+| S5 Slow path | Done: E12, E13 | `lab/exhibits.js` |
+| S6 Trace mode | Done: E14 | `lab/trace.js`, built from a committed trace |
+| S7 Check | Done: 66 outcome checks across 14 tours | `node docs/visual/lab/shots.js` |
+
+Commands:
+
+```bash
+python3 docs/visual/lab/build_lab_data.py          # rebuild record.js and trace.js
+python3 docs/visual/lab/build_lab_data.py --check  # fail if either is stale
+node docs/visual/lab/shots.js                      # play every tour, check it, retake stills
+node docs/visual/lab/shots.js --no-shots e9        # checks only, one exhibit
+```
+
+Stills: `lab/stills/STILLS.md` lists the 38 tour stills and 14 whole-page
+captures with the caption for each. The page also has a "Save still" button
+that downloads the current frame with its caption and provenance line.
+
+The exhibits page is `lab/exhibits.html`, a separate file from the first lab
+page `lab/lab.html`. Another session extended `lab.html` in parallel on
+2026-12-22 (six driving scenarios and several record sections, published to
+the lab's artifact link). To avoid overwriting that work, this branch leaves
+`lab.html` untouched. Which page becomes the single lab is the author's call.
+
+Differences from the plan:
+
+1. **Paired view** is built into the exhibits that need it (E9 runs two roads
+   side by side, E3 sweeps every interval, E7 and E10 have a comparison
+   button). There is no general two-run view.
+2. **Still export** is PNG only. No SVG export.
+3. **E4** shows a cost ratio near 1 in the browser, far below the measured
+   1.65 to 1.68. The browser checks certificates in native code and
+   credentials in JavaScript. The exhibit says so.
+4. **E9** uses a 900 m corridor with no cross traffic, so its times are not
+   comparable with the thesis times. The record table carries those.
+5. **Keys are random on every load.** Layout and outcomes repeat with the
+   seed. Timings do not.
+6. **A defect found while taking stills**: on high-density screens the road
+   canvas doubled its height on every frame. Fixed in `stage.js`.
+
+Findings the exhibits keep visible, on purpose:
+
+- E2: a relayed fresh message is accepted.
+- E3: with no re-check a revoked vehicle is trusted indefinitely.
+- E5: a vehicle with one decentralized identifier is linkable by a listener.
+- E11: the record table includes the two grid checks that did not pass.

@@ -1,0 +1,177 @@
+<title>CVIN lab exhibits</title>
+<meta name="claude:search" content="Fourteen runnable exhibits of vehicle identity: first contact, attacks, revocation, platoon, signals, emergency priority, toll lane, and a replay of the thesis trace.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --paper:#fcfcfb; --paper2:#f1f0ec; --ink:#0b0b0b; --muted:#55544f; --line:#cfcdc6;
+  --ssi:#2a78d6; --pki:#a8760f; --spray:#e23600; --ok:#1d7a46;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111211; --paper2:#1b1c1a; --ink:#ecebe6; --muted:#a3a29b; --line:#3a3b37;
+    --ssi:#62a2ee; --pki:#dcab45; --spray:#ff6a3a; --ok:#58c58a;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111211; --paper2:#1b1c1a; --ink:#ecebe6; --muted:#a3a29b; --line:#3a3b37;
+  --ssi:#62a2ee; --pki:#dcab45; --spray:#ff6a3a; --ok:#58c58a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+h1,h2,h3,.stencil{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+h1{font-size:clamp(20px,4vw,30px);margin:0 0 4px;line-height:1.1}
+h1 span{background:var(--ink);color:var(--paper);padding:0 .25em}
+h2{font-size:13px;margin:30px 0 8px;padding-top:8px;border-top:2px solid var(--ink)}
+h2 small{font-family:var(--sans);text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+h3{font-size:11.5px;margin:0 0 4px;color:var(--muted)}
+p{margin:0 0 10px;max-width:72ch}
+.note{border-left:3px solid var(--spray);padding:6px 12px;background:var(--paper2);font-size:13.5px;margin:10px 0;max-width:78ch}
+.muted{color:var(--muted)} .small{font-size:13px}
+select,button{font:13px var(--mono);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);padding:7px 11px;border-radius:0;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+button.primary,button.on{background:var(--ink);color:var(--paper)}
+button.atk{border-color:var(--spray);color:var(--spray)}
+button.atk:hover{background:var(--spray);color:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:14px 0 0}
+#exNav{display:flex;flex-wrap:wrap;gap:4px}
+#exNav .exb{padding:5px 8px;font-size:12px}
+body[data-ex="e1"] .exb:nth-child(1),body[data-ex="e2"] .exb:nth-child(2),body[data-ex="e3"] .exb:nth-child(3),body[data-ex="e4"] .exb:nth-child(4),body[data-ex="e5"] .exb:nth-child(5),body[data-ex="e6"] .exb:nth-child(6),body[data-ex="e7"] .exb:nth-child(7),body[data-ex="e8"] .exb:nth-child(8),body[data-ex="e9"] .exb:nth-child(9),body[data-ex="e10"] .exb:nth-child(10),body[data-ex="e11"] .exb:nth-child(11),body[data-ex="e12"] .exb:nth-child(12),body[data-ex="e13"] .exb:nth-child(13),body[data-ex="e14"] .exb:nth-child(14){background:var(--ink);color:var(--paper)}
+#pick{display:none;max-width:100%}
+@media (max-width:640px){#exNav{display:none}#pick{display:block}}
+#stage{padding:14px 0 6px}
+#exNo{font:700 11.5px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+#q{font:700 clamp(19px,3.4vw,28px)/1.2 var(--mono);margin:4px 0 8px;max-width:30ch;text-transform:none;letter-spacing:0;border:0;padding:0}
+#caption{font-size:15.5px;min-height:3em;max-width:74ch;margin:0 0 8px}
+canvas{display:block;width:100%;background:var(--paper2);border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);margin:6px 0}
+.sw{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+#heroBox{margin:12px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#hero{font:700 clamp(20px,3.6vw,30px)/1.15 var(--mono);font-variant-numeric:tabular-nums}
+#hero.alert{color:var(--spray)}
+#heroLabel{font-size:13px;color:var(--muted);max-width:80ch}
+#hero,#heroLabel,#caption{overflow-wrap:anywhere}
+.tile{min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));border:1px solid var(--line);margin:12px 0}
+.tile{padding:9px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.tile b{display:block;font:700 19px/1.15 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile span{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tile.alert b{color:var(--spray)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:10px 0}
+.controls label{display:flex;flex-direction:column;font:11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;gap:3px}
+.controls output{color:var(--ink)}
+input[type=range]{width:120px;accent-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+#log{height:260px;overflow:auto;border:1px solid var(--line);font:12px/1.45 var(--mono);background:var(--paper2)}
+#log div{padding:3px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+#log div:hover,#log div.sel{outline:1.5px solid var(--ink);outline-offset:-2px}
+#log .rej{color:var(--spray)} #log .find{background:var(--spray);color:var(--paper)}
+svg text{font-family:var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.val{font-weight:700} td.src{font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere;min-width:150px}
+.cols3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:8px}
+@media (max-width:760px){.cols3{grid-template-columns:1fr}}
+.cols3 ol{margin:0;padding-left:22px;font:12.5px/1.5 var(--mono)} .cols3 li.rej{color:var(--spray)}
+pre{background:var(--paper2);border:1px solid var(--line);padding:12px;overflow-x:auto;font:12.5px/1.5 var(--mono);margin:8px 0}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px;font:12px var(--mono);color:var(--muted)}
+#status{font:12.5px var(--mono);color:var(--muted);min-height:1.4em}
+body[data-depth="glance"] .d-walk,body[data-depth="glance"] .d-bench,body[data-depth="walk"] .d-bench{display:none}
+body[data-proad="0"] #road,body[data-proad="0"] #legend,body[data-proad="0"] #runRow{display:none}
+body[data-pextra="0"] #extraWrap,body[data-pseq="0"] #pSeq,body[data-plog="0"] #pLog,body[data-plat="0"] #pLat,body[data-pmat="0"] #pMat{display:none}
+body[data-ex="e12"] #extraCv{display:none}
+</style>
+
+<div class="wrap">
+<p class="stencil muted" style="font-size:11.5px;margin:0 0 6px">CVIN · vehicle identity · runnable figures</p>
+<h1><span>Lab</span> exhibits</h1>
+<div class="note">Fourteen exhibits, one question each. E1 to E13 run a re-implementation in your browser: the signatures are real, the credential formats are simplified, and the timings are your browser's. E14 replays a trace from the thesis harness. Thesis numbers appear only in each exhibit's record table, read from the repository's result files.</div>
+
+<div class="bar">
+  <div id="exNav" aria-label="Exhibits"></div>
+  <select id="pick" aria-label="Exhibit"></select>
+  <div class="btnrow" style="margin:0" aria-label="Depth">
+    <button data-depth-btn="glance" title="The road, one number, one sentence">Glance</button>
+    <button data-depth-btn="walk" title="A guided tour with captions">Walkthrough</button>
+    <button data-depth-btn="bench" title="Every knob and every view">Bench</button>
+  </div>
+</div>
+
+<section id="stage">
+  <div id="exNo"></div>
+  <h2 id="q"></h2>
+  <p id="caption"></p>
+  <div class="btnrow d-walk">
+    <button id="bNext" class="primary" disabled>Start tour</button>
+    <button id="bTour" disabled>Play whole tour</button>
+    <span id="tourPos" class="muted small"></span>
+    <button id="bStill" disabled title="Download this frame as a PNG with caption and provenance line">Save still</button>
+  </div>
+  <canvas id="road" height="260" aria-label="Road view of the exhibit"></canvas>
+  <div class="legend" id="legend"></div>
+  <div id="heroBox"><div id="hero">–</div><div id="heroLabel"></div></div>
+  <div class="btnrow" id="runRow">
+    <button id="bRun" disabled>Run</button>
+    <button id="bStep" class="d-walk" disabled>Step</button>
+    <button id="bReset" disabled>Reset</button>
+    <span id="status" class="d-walk"></span>
+  </div>
+  <div id="extraWrap"><h3 id="extraTitle"></h3><canvas id="extraCv" height="10"></canvas><div id="extraDom"></div></div>
+</section>
+
+<div class="d-walk">
+  <div class="btnrow" id="actions"></div>
+  <p class="muted small" id="actHelp"></p>
+  <div class="tiles" id="tiles"></div>
+  <p class="small"><b>On stage.</b> <span id="cast"></span></p>
+</div>
+
+<div class="d-bench">
+  <div class="controls" id="knobs"></div>
+  <div class="grid2">
+    <div id="pSeq"><h2>One message, step by step <small>click a log row</small></h2>
+      <div class="scroll"><svg id="lane" viewBox="0 0 640 300" width="100%" style="min-width:560px" role="img" aria-label="Sequence of checks for the selected message"></svg></div></div>
+    <div id="pLog"><h2>Event log <small>first contacts, rejections</small></h2><div id="log"></div></div>
+  </div>
+  <div class="grid2">
+    <div id="pLat"><h2>Verify time <small>this browser, log scale</small></h2><canvas id="lat" height="200" aria-label="Verification time per class"></canvas>
+      <p class="muted small" style="margin-top:6px">Each dot is one verification, the bar is the median, and orange lines mark message budgets. JavaScript elliptic-curve code is far slower than the native library the thesis measured.</p></div>
+    <div id="pMat"><h2>Contact matrix <small>row sends, column receives</small></h2><canvas id="mat" height="260" aria-label="Sender by receiver matrix"></canvas>
+      <p class="muted small" style="margin-top:6px">Pale: met once. Solid: on cached checks. Orange: last message rejected.</p></div>
+  </div>
+</div>
+
+<div class="d-walk">
+  <h2>Results of record <small>thesis numbers for this exhibit</small></h2>
+  <div class="scroll"><table id="record"></table></div>
+  <p class="muted small" id="recordNone"></p>
+  <p class="small"><b>What this exhibit leaves out.</b> <span id="limit"></span></p>
+</div>
+
+<div class="d-bench">
+  <h2>Run the real one <small>from the repository root</small></h2>
+<pre>bash docs/visual/run_visual.sh                  # harness with trace, figures, offline replay page
+bash docs/visual/run_visual.sh --rogue replay   # same, with an attacker
+python3 docs/visual/lab/build_lab_data.py       # rebuild this page's record and trace data
+node docs/visual/lab/shots.js                   # retake every still in docs/visual/lab/stills</pre>
+</div>
+
+<footer>E1 to E13: browser re-implementation of cv2x-testbed/sumo/sumo_identity_integration.py, not a result of record. PKI: ECDSA P-256 through WebCrypto. SSI: secp256k1 with Ethereum signed-message hashing. E14: playback of a committed harness trace.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/elliptic/6.5.4/elliptic.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha3/0.8.0/sha3.min.js"></script>
+<script src="record.js"></script>
+<script src="trace.js"></script>
+<script src="engine.js"></script>
+<script src="exhibits.js"></script>
+<script src="stage.js"></script>
+<script>window.labReady = Stage.init();</script>
