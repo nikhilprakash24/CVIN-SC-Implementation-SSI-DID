@@ -110,20 +110,20 @@
 <text x="480" y="556" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">4. docs/testing/check_claims.py --check</text>
 <text x="480" y="570" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">5. docs/presentation/make_presentation.py --check</text>
 <text x="480" y="584" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">6. docs/testing/check_stamps.py --check</text>
-<text x="480" y="598" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">7. docs/phase2/build_phase2.py --check</text>
-<text x="480" y="612" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">8. docs/phase2/focus/make_focus_figures.py --check</text>
-<text x="480" y="626" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">9. docs/phase2/focus/F3_interaction_modes/classify_modes.py --check</text>
-<text x="480" y="640" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">10. docs/testing/gas_charter.py --check</text>
-<text x="480" y="654" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">11. docs/testing/latency_charter.py --check</text>
-<text x="480" y="668" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">12. docs/phase2/briefs/i05_model.py --check</text>
-<text x="480" y="682" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">13. docs/figures/make_result_cards.py --check</text>
-<text x="480" y="696" font-size="9.5" text-anchor="start" fill="#7cc9ff" font-weight="normal">14. docs/tdp/make_vcrm.py --check</text>
-<text x="480" y="710" font-size="9.5" text-anchor="start" fill="#7cc9ff" font-weight="normal">15. docs/tdp/make_fmeca.py --check</text>
-<text x="480" y="724" font-size="9.5" text-anchor="start" fill="#7cc9ff" font-weight="normal">16. docs/tdp/make_blueprints.py --check</text>
-<text x="480" y="738" font-size="9.5" text-anchor="start" fill="#7cc9ff" font-weight="normal">17. docs/tdp/check_icd.py --check</text>
-<text x="480" y="752" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">18. docs/cav-scenarios/make_atlas.py --check</text>
-<text x="480" y="766" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">19. docs/cav-scenarios/make_recheck_sweep.py --check</text>
-<text x="480" y="780" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">20. docs/cav-scenarios/make_scenario_cards.py --check</text>
+<text x="480" y="598" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">7. docs/visual/lab/build_lab_data.py --check</text>
+<text x="480" y="612" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">8. docs/phase2/build_phase2.py --check</text>
+<text x="480" y="626" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">9. docs/phase2/focus/make_focus_figures.py --check</text>
+<text x="480" y="640" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">10. docs/phase2/focus/F3_interaction_modes/classify_modes.py --check</text>
+<text x="480" y="654" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">11. docs/testing/gas_charter.py --check</text>
+<text x="480" y="668" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">12. docs/testing/latency_charter.py --check</text>
+<text x="480" y="682" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">13. docs/phase2/briefs/i05_model.py --check</text>
+<text x="480" y="696" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">14. docs/figures/make_result_cards.py --check</text>
+<text x="480" y="710" font-size="9.5" text-anchor="start" fill="#7cc9ff" font-weight="normal">15. docs/tdp/make_vcrm.py --check</text>
+<text x="480" y="724" font-size="9.5" text-anchor="start" fill="#7cc9ff" font-weight="normal">16. docs/tdp/make_fmeca.py --check</text>
+<text x="480" y="738" font-size="9.5" text-anchor="start" fill="#7cc9ff" font-weight="normal">17. docs/tdp/make_blueprints.py --check</text>
+<text x="480" y="752" font-size="9.5" text-anchor="start" fill="#7cc9ff" font-weight="normal">18. docs/tdp/check_icd.py --check</text>
+<text x="480" y="766" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">19. docs/cav-scenarios/make_atlas.py --check</text>
+<text x="480" y="780" font-size="9.5" text-anchor="start" fill="#e3ecf9" font-weight="normal">20. docs/cav-scenarios/make_recheck_sweep.py --check</text>
 <rect x="60" y="660" width="900" height="104" stroke="#e3ecf9" fill="none" stroke-width="1.2" rx="0"/>
 <text x="68" y="675" font-size="10.5" text-anchor="start" fill="#e3ecf9" font-weight="bold">RULES THAT HOLD THE LINE (docs/STYLE_AND_RIGOUR_GUIDE.md)</text>
 <line x1="60" y1="681" x2="960" y2="681" stroke="#e3ecf9" stroke-width="0.8"/>
