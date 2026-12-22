@@ -32,6 +32,7 @@ python3 4_comparison-framework/feature-matrix/make_feature_matrix.py > /dev/null
 git diff --quiet -- docs/FEATURE_ASYMMETRY_MATRIX.md || fail "docs/FEATURE_ASYMMETRY_MATRIX.md is stale: commit the regenerated file"
 
 CHECKS=(
+  "6_consortium-network/network/make_genesis.py --check"
   "docs/figures/make_dashboard_data.py --check"
   "docs/testing/build_register.py --check"
   "docs/testing/build_register.py --check-complete"

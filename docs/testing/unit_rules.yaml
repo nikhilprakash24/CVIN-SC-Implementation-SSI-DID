@@ -16,6 +16,7 @@ sources:                    # bodies the trunk's register does not yet cover (A7
     - phase2/backends
     - tools/run_identity
     - 5_zkp-agent-identity/tests
+    - 6_consortium-network/tests
 
 subject_by_path:            # substring of the path -> subject (sandbox slug for chain options)
   - [5_zkp-agent-identity/tests/test_steward, zkp-agent]
@@ -24,6 +25,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [phase2/idtx/, phase2-idtx]
   - [phase2/backends/, phase2-backends]
   - [tools/run_identity/, pipeline]
+  - [6_consortium-network/, consortium-network]    # the Besu QBFT network of docs/PLAN_CONSORTIUM_CHAIN.md
   - [per-option/CVINCombined/, cvin-combined]
   - [per-option/ERC1056/CVINVehicleDIDRegistry, erc-1056-vehicle]
   - [per-option/ERC1056/ERC1056Registry, mobi-vid]          # the MOBI layer's own ERC-1056 registry
@@ -151,6 +153,7 @@ file_op_defaults:           # applied when no op rule fires
   - [tools/run_identity, pipeline-stats]
   - [phase2/backends, L02]
   - [phase2/idtx, misc]
+  - [6_consortium-network, misc]
   - [adapters.conformance, C1]
   - [stats.test, pipeline-stats]
   - [test_lifecycle_use_cases, L01]

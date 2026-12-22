@@ -15,12 +15,14 @@ counts:
   L4:F:pass: 19
   SSI:F:pass: 283
   demo:F:pass: 92
-  py:A:asserted: 38
-  py:D:asserted: 20
-  py:F:asserted: 91
+  py:A:asserted: 39
+  py:D:asserted: 21
+  py:F:asserted: 108
+  py:G:asserted: 2
   py:I:asserted: 17
-  py:N:asserted: 43
+  py:N:asserted: 45
   py:S:asserted: 2
+  py:W:asserted: 3
 tests:
 - id: TC-baseline-centralized-C1-I-5b8cfae8
   layer: py
@@ -282,6 +284,294 @@ tests:
   title: standard rejects revoked cert
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-C1-F-635b9f64
+  layer: py
+  sut: consortium-network
+  op: C1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_ledger_target.py:12
+  title: deploy then read
+  mapped_by: class default; op title:create|mint|register|deploy|constructor|new identity
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-K12-G-852f8b00
+  layer: py
+  sut: consortium-network
+  op: K12
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_toolchain.py:22
+  title: 'verify refuses a wrong checksum — The probe for the guard: a file whose hash is not the pinned one must be refused.'
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op title:freshness|refresh|probe|staleness|chain.?time|clock
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-K8-W-ba86d3fe
+  layer: py
+  sut: consortium-network
+  op: K8
+  class: W
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_genesis.py:15
+  title: 'check fires on a changed spec — The probe for --check: any change to the validator set or the chain id changes the rendered file.'
+  mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op title:chain id|two chains|matching chain|malformed chain|chain configured
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-M3-F-c882ed02
+  layer: py
+  sut: consortium-network
+  op: M3
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:41
+  title: block timestamps are at least one period apart
+  mapped_by: class default; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-R1-F-f66b73a5
+  layer: py
+  sut: consortium-network
+  op: R1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:52
+  title: 'an unfunded account can transact and every node sees it — No fee: an account with a zero balance sends a transaction through the member node.'
+  mapped_by: class default; op title:identityOwner|ownerOf|correct owner|tokenOwnerOf|vehicleOwnerOf|owner of|balance
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-U1-F-a44b2f34
+  layer: py
+  sut: consortium-network
+  op: U1
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:33
+  title: 'all four validators propose — Proposers rotate: over eight consecutive blocks each of the four validators proposes at least once.'
+  mapped_by: class default; op title:changeOwner|change owner|rotate|rotation|transferOwnership|new owner
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-V1-N-b0b6e0b4
+  layer: py
+  sut: consortium-network
+  op: V1
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:64
+  title: 'gateway refuses a submitted transaction — The gateway''s empty account allowlist: it reads, and it does not accept writes.'
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op title:issuer key|grantRole|ISSUER_ROLE|authori[sz]e (issuer|manufacturer)|trusted issuer|allow-list|allowlist|role
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-A-21558b9d
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: A
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_toolchain.py:31
+  title: obtain deletes a tampered archive — A cached archive with the right name and the wrong bytes is refused and removed, not unpacked.
+  mapped_by: class title:attack|attacker|hijack|replay|forg|tamper|theft|thief|steal|stolen|malleab|poison|bypass|impersonat|spoof|front-?run|sybil; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-D-a962bbc2
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: D
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_ledger_target.py:21
+  title: stamp names the network
+  mapped_by: class title:determinis|byte-identical|\bseed|artifact|provenance|snapshot|\bstamp; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-3a305a4e
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_toolchain.py:16
+  title: both pins are full sha256 values
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-5cd19edb
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_genesis.py:39
+  title: four validators from four institution classes
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-693fad1a
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_z_faults.py:28
+  title: two validators stopped and blocks stop then resume
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-712a9120
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:78
+  title: gateway serves no administrative method
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-8d225600
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_genesis.py:11
+  title: committed genesis is current
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-a6f5a4d0
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:17
+  title: every node has the same genesis
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-ad09d238
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_genesis.py:49
+  title: bytecode fork floor is enforced
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-aefa0355
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:48
+  title: base fee is zero
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-ecb5c0ec
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_z_faults.py:20
+  title: one validator stopped and blocks continue
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-f4f021ac
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_genesis.py:26
+  title: extra data matches the clients own encoder
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-fabb8d5e
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:27
+  title: blocks advance on every node
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-fb1abd36
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:84
+  title: 'validators hold peers with every other node — Peers are static, so a dropped connection is redialled: each validator reaches all five others.'
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-F-fb49b07a
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: F
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_toolchain.py:42
+  title: check mode passes on the fetched toolchain
+  mapped_by: class default; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-G-3c018994
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: G
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_toolchain.py:11
+  title: running client is the pinned version
+  mapped_by: class title:\bgas\b|gasUsed|pinned; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-N-1101e25f
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: N
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_ledger_target.py:28
+  title: refuses a node on another chain
+  mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
+    not; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-W-29040405
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: W
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:22
+  title: validator set is the four in the spec
+  mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op file:6_consortium\-network
+  source: docs/testing/unit_rules.yaml
+- id: TC-consortium-network-misc-W-7349b96d
+  layer: py
+  sut: consortium-network
+  op: misc
+  class: W
+  evidence: E3
+  verdict: asserted
+  location: 6_consortium-network/tests/test_network.py:12
+  title: every node is on the spec chain
+  mapped_by: class title:conform|DID Core|contentType|metadata shape|representation|ABNF|CAIP|datetime|schema|\bspec\b|specification; op file:6_consortium\-network
   source: docs/testing/unit_rules.yaml
 - id: TC-cv2x-erc1056-K12-A-5b67d687
   layer: py

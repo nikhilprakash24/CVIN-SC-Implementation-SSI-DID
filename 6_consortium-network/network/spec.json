@@ -1,0 +1,30 @@
+{
+  "_comment": "The reference network of the CVIN consortium chain (docs/PLAN_CONSORTIUM_CHAIN.md, section 6.1). Every institution is fictional. Every key is derived from the public label in key_seed: these are TEST KEYS that anyone can recompute, and the network they run is a test network.",
+  "name": "cvin-consortium-testnet",
+  "chain_id": 1129728334,
+  "chain_id_note": "0x4356494e, the ASCII bytes of CVIN. Not in the public chain list (chainid.network, 2967 chains) on 2026-12-12.",
+  "condition_tag": "MC-L",
+  "consensus": "qbft",
+  "validator_management": "block-header",
+  "block_period_seconds": 2,
+  "request_timeout_seconds": 4,
+  "epoch_length": 30000,
+  "gas_limit": "0x1c9c380",
+  "fork_at_genesis": "osaka",
+  "genesis_timestamp": "0x675a2f00",
+  "key_seed": "cvin-consortium-testnet/v1",
+  "host": "127.0.0.1",
+  "nodes": [
+    {"name": "validator-1", "role": "validator", "institution": "Transport Regulator (fictional)", "class": "regulator", "rpc_port": 18545, "p2p_port": 30401},
+    {"name": "validator-2", "role": "validator", "institution": "Northwind Motors (fictional)", "class": "manufacturer", "rpc_port": 18546, "p2p_port": 30402},
+    {"name": "validator-3", "role": "validator", "institution": "Coastal Road Authority (fictional)", "class": "road-authority", "rpc_port": 18547, "p2p_port": 30403},
+    {"name": "validator-4", "role": "validator", "institution": "Harbour Mutual Insurance (fictional)", "class": "insurer", "rpc_port": 18548, "p2p_port": 30404},
+    {"name": "member-1", "role": "member", "institution": "Northwind Motors (fictional)", "class": "manufacturer", "rpc_port": 18549, "p2p_port": 30405},
+    {"name": "gateway", "role": "gateway", "institution": "Consortium read gateway", "class": "shared", "rpc_port": 18550, "p2p_port": 30406}
+  ],
+  "rpc_apis": {
+    "validator": "ETH,NET,WEB3,QBFT,ADMIN",
+    "member": "ETH,NET,WEB3,QBFT,ADMIN,TXPOOL",
+    "gateway": "ETH,NET,WEB3"
+  }
+}

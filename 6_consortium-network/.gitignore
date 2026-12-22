@@ -1,0 +1,6 @@
+# The client and runtime are fetched and checksum-verified, never committed (plan §12).
+.toolchain/
+# Node data, logs and process ids of a running network.
+.run/
+__pycache__/
+.pytest_cache/

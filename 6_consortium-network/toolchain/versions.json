@@ -1,0 +1,19 @@
+{
+  "_comment": "The pinned client and runtime of the consortium network. fetch.py downloads each archive and refuses it unless its SHA-256 equals the value here. Change a version only together with its checksum, read from the publisher's release page.",
+  "besu": {
+    "version": "26.11.3",
+    "url": "https://github.com/hyperledger/besu/releases/download/26.11.3/besu-26.11.3.tar.gz",
+    "sha256": "b72566db39eff87362e850bc7e51192acbfccd4b82d25134e732c02d475977ed",
+    "checksum_source": "https://github.com/hyperledger/besu/releases/download/26.11.3/besu-26.11.3.tar.gz.sha256",
+    "unpacks_to": "besu-26.11.3",
+    "requires_java": 25
+  },
+  "jre": {
+    "version": "25.0.5.1+2",
+    "platform": "linux-x64",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "sha256": "2edef9e4f81ec5ee426d023336d4cfbd7b4644e99884e7a73a6a867b70b17acf",
+    "checksum_source": "https://api.adoptium.net/v3/assets/latest/25/hotspot?os=linux&architecture=x64&image_type=jre",
+    "unpacks_to": "jdk-25.0.5.1+2-jre"
+  }
+}

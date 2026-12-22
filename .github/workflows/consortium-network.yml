@@ -1,0 +1,44 @@
+name: Consortium network (Besu QBFT)
+
+# Stages S0 and S1 of docs/PLAN_CONSORTIUM_CHAIN.md: fetch the pinned client by checksum, check the committed
+# genesis, bring up four validators, a member node and a gateway, and run the gate tests (including the fault tests).
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - '6_consortium-network/**'
+      - '.github/workflows/consortium-network.yml'
+  pull_request:
+    paths:
+      - '6_consortium-network/**'
+      - '.github/workflows/consortium-network.yml'
+  workflow_dispatch:
+
+jobs:
+  network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Python packages (the pinned versions of ci/requirements-ci.txt)
+        run: pip install $(grep -E '^(web3|eth-account|pytest)==' ci/requirements-ci.txt)
+      - name: Cache the fetched toolchain (verified by checksum on every use)
+        uses: actions/cache@v4
+        with:
+          path: 6_consortium-network/.toolchain
+          key: consortium-toolchain-${{ hashFiles('6_consortium-network/toolchain/versions.json') }}
+      - name: Fetch and verify the client and runtime
+        run: python3 6_consortium-network/toolchain/fetch.py
+      - name: Committed genesis is current
+        run: python3 6_consortium-network/network/make_genesis.py --check
+      - name: Gate tests (no skips)
+        run: |
+          python3 -m pytest 6_consortium-network/tests -q -rs | tee /tmp/consortium.out
+          ! grep -qE '[0-9]+ skipped' /tmp/consortium.out
+      - name: Node logs on failure
+        if: failure()
+        run: tail -n 60 6_consortium-network/.run/*/besu.log || true
