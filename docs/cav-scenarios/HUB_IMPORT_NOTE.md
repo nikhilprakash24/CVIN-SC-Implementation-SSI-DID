@@ -5,6 +5,10 @@
 reaches the thesis only as an import into the hub repository `nikhilprakash24/cvin-sc`. This note is the request; it
 edits no thesis text.
 
+**Ruling (2026-12-20, decision CAV-1):** admitted, as one results section and one discussion paragraph. The hub's
+PR #1 is merged and the work is the hub's work order WO-CAV, which begins with a fresh import that includes
+register #69 and `RECHECK_SWEEP.md`.
+
 ## What is offered
 
 | Item | File | Register |
