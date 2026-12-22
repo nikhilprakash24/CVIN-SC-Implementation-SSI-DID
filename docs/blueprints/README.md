@@ -15,6 +15,7 @@ Engineering-drawing views of the vehicle-identity system, from the primitives up
 | `AUDIT_REV_C.md` | P2 data binding: every value read from the results of record, CI drift check |
 | `REPORT_P5_USE_CASES.md` | P5: the ten use-case sequences and six findings from the code (BP-305…314) |
 | `sheets_atlas.py` → `BP-100` | P3: the primitive and function atlas, 2400 × 1500, the anchor figure |
+| `export/` | P8: `CVIN-SSI_blueprints.pdf` (all sheets, vector, bookmarked), `blueprints.tex` (one figure per sheet), `index.html` (viewer), `manifest.json` |
 | `data.py`, `data.lock.json` | The data layer and the accepted value of each of its 169 keys |
 
 The complementary exploratory set, which Claude initiated and the author did not direct, is kept apart in `docs/figures/x_series/`.
@@ -25,6 +26,7 @@ The complementary exploratory set, which Claude initiated and the author did not
 python3 docs/blueprints/make_blueprints.py --check    # data drift / stale SVG check (CI runs this)
 python3 docs/blueprints/make_blueprints.py            # SVG → docs/blueprints/sheets/
 NODE_PATH=/opt/node-tools/node_modules node docs/blueprints/render_png.js   # PNG via Chromium
+python3 docs/blueprints/export/make_export.py         # PDF, LaTeX, viewer (after the sheets)
 ```
 
 The `NODE_PATH` shown is the cloud container's Playwright location. Locally, `npm i playwright` and drop the prefix.

@@ -57,7 +57,7 @@ def bp101():
     # the signing / verifying chain (what every proof on every sheet does)
     bx, by = 560, 470
     s.section_label(bx, by, "DETAIL A — THE ONE MECHANISM EVERY PROOF USES")
-    steps = [("message m", "VC, BSM, claim, userOp"), ("canonical bytes", "⑥ canonical JSON / abi.encodePacked"), ("digest", "① keccak256 (chain) or ⑦ SHA-256 (VC), then ⑤ EIP-191"),
+    steps = [("message m", "VC, BSM, claim, userOp"), ("canonical bytes", "⑥ canonical JSON / abi.encodePacked"), ("digest", "⑤ EIP-191 over ① keccak (chain) / ⑦ SHA-256 (VC)"),
              ("signature (r,s,v)", "③ sign with sk, off-chain"), ("recovered addr", "④ ecrecover(digest, v, r, s)"), ("compare", "== expected signer → accept")]
     x = bx
     for i, (t, sub) in enumerate(steps):

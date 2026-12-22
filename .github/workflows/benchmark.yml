@@ -160,6 +160,9 @@ jobs:
     - name: Check data drift and stale sheets
       run: python3 docs/blueprints/make_blueprints.py --check
 
+    - name: Check the export pack (manifest, LaTeX, viewer) is up to date
+      run: python3 docs/blueprints/export/make_export.py --check
+
   metrics-harness:
     name: CRUD-and-beyond metrics harness (adapter gate + run)
     runs-on: ubuntu-latest

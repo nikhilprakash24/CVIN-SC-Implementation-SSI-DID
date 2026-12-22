@@ -51,6 +51,7 @@ CHECKS=(
   "docs/tdp/make_fmeca.py --check"
   "docs/tdp/make_blueprints.py --check"
   "docs/blueprints/make_blueprints.py --check"
+  "docs/blueprints/export/make_export.py --check"
   "docs/cav-scenarios/make_atlas.py --check"
   "tools/thesis_code_side/make_gas_appendix.py --check"
   "docs/cav-scenarios/make_recheck_sweep.py --check"
