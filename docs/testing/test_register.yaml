@@ -20,7 +20,7 @@ counts:
   py:D:asserted: 23
   py:F:asserted: 180
   py:G:asserted: 4
-  py:I:asserted: 17
+  py:I:asserted: 23
   py:L:asserted: 3
   py:N:asserted: 113
   py:S:asserted: 2
@@ -8762,6 +8762,17 @@ tests:
   mapped_by: class title:should not|not allow|cannot|can't|reject|revert|invalid|fail|disallow|refuse|wrong|missing|expired|duplicate|non-owner|unauthori[sz]ed|unknown|malformed|forbid|only (the )?owner|onlyowner|must
     not; op title:BSM|packet|stale|future|timestamp|ages out|replay cache|message
   source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-V5-I-043410b8
+  layer: py
+  sut: pipeline
+  op: V5
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_trace.py:76
+  title: the revoked member is refused in the ssi trace after the revocation
+  mapped_by: class path:test_cav_trace; op title:revoke_credential|revokeCredential|revoke credential|revocation|revoked|revoke
+  source: docs/testing/unit_rules.yaml
 - id: TC-pipeline-pipeline-stats-D-1869405d
   layer: py
   sut: pipeline
@@ -9014,6 +9025,61 @@ tests:
   location: cv2x-testbed/tests/test_cav_queue.py:70
   title: meets is monotone in the slowdown
   mapped_by: class default; op file:test_cav_queue
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-I-0b09daea
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_trace.py:62
+  title: the trace agrees with the result and every rx names a tx
+  mapped_by: class path:test_cav_trace; op file:test_cav_trace
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-I-18a0e268
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_trace.py:51
+  title: each stack file is a cvin v2v trace with the run in its header
+  mapped_by: class path:test_cav_trace; op file:test_cav_trace
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-I-a926123f
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_trace.py:86
+  title: no key material signature or credential is written
+  mapped_by: class path:test_cav_trace; op file:test_cav_trace
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-I-bab7683a
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_trace.py:44
+  title: a traced run takes the same decisions as an untraced run
+  mapped_by: class path:test_cav_trace; op file:test_cav_trace
+  source: docs/testing/unit_rules.yaml
+- id: TC-pipeline-pipeline-stats-I-f906ca9c
+  layer: py
+  sut: pipeline
+  op: pipeline-stats
+  class: I
+  evidence: E3
+  verdict: asserted
+  location: cv2x-testbed/tests/test_cav_trace.py:103
+  title: the engine and scenarios are not edited by the trace module
+  mapped_by: class path:test_cav_trace; op file:test_cav_trace
   source: docs/testing/unit_rules.yaml
 - id: TC-pipeline-pipeline-stats-L-acfc75ba
   layer: L2u

@@ -8,10 +8,10 @@ Steps are ordered by what they unblock. "Waits on" names a decision id from docu
 
 | # | Step | Produces | Waits on | Size |
 |---|---|---|---|---|
-| S-1 | Merge the hub's pull request #1, with a scope amendment to the hub's R-1 if the results enter the thesis | the suite inside the hub as source material or as evidence | **CAV-1** | minutes after the ruling |
-| S-2 | Write the CAV results section and the discussion paragraph in the hub, from the atlas and register #63 to #68 | thesis text | CAV-1; done in the hub, not here | one hub session |
+| S-1 | Merge the hub's pull request #1, with a scope amendment to the hub's R-1 if the results enter the thesis | the suite inside the hub as source material or as evidence | **done 2026-12-22**: CAV-1 answered yes on 2026-12-20; the hub's PR #1 merged with the ruling recorded and R-1 amended by work order WO-CAV | — |
+| S-2 | Write the CAV results section and the discussion paragraph in the hub, from the atlas and register #63 to #68 | thesis text | nothing: it is the hub's WO-CAV, which starts with a fresh import that includes #69 | one hub session |
 | S-3 | Repeat the ten latency arms on a dedicated machine | a headroom figure that can be compared across sessions; the platoon's H-2 reading settled | **CAV-2** and a machine | about five hours of serial runs, plus a report |
-| S-4 | Give the engine a trace export and draw the six scenarios with the simulation-visuals replay | figures and replays of C1 to C6 | **CAV-3** and **B-2** together | one session, then a re-run of all 15 arms |
+| S-4 | Give the engine a trace export and draw the six scenarios with the simulation-visuals replay | figures and replays of C1 to C6 | **the trace export is done (2026-12-22, report 54)** as a subclass of the unchanged engine, so no re-run was needed; the drawing is handed to the visual session in `docs/cav-scenarios/HANDOFF_VISUAL.md` | the visual session |
 | S-5 | Run the two absence-claim searches in IEEE Xplore, ACM DL and Google Scholar, and read the DIDCMF paper in full | the two remaining markers in chapter 2 closed or the claims narrowed | you; the edit is then a hub import | an afternoon of yours |
 | S-6 | Close pull request #29; decide #13 and #22 | a shorter open list | you | minutes |
 
