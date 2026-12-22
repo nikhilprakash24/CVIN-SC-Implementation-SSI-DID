@@ -66,6 +66,10 @@ is the conservative one (change nothing frozen, push nothing to the hub, add no 
 
 Nineteen slots in this path's drafted blocks, six in the three author blocks, plus CB-AUTH-4-re from the other path.
 
+## 5b. Tables without a number
+
+Fourteen tables in chapters 1 to 7 and the appendices carry no numbered caption (`LISTS_OF_FIGURES_AND_TABLES.md`). Default: left as in-text tables. Option: number them in the UBC style, which the list makes a one-pass job.
+
 ## 6. Alternates that need a decision to be placed
 
 | Alternate | Replaces or sits beside | Decision |

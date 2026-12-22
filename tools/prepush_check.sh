@@ -63,6 +63,7 @@ CHECKS=(
   "tools/thesis_code_side/make_sessions_index.py --check"
   "tools/thesis_code_side/make_slot_index.py --check"
   "tools/thesis_code_side/make_figure_appendix.py --check"
+  "tools/thesis_code_side/make_lists_of_figures_tables.py --check"
   "tools/thesis_code_side/check_citations.py --check"
   "tools/thesis_code_side/make_reading_copy.py --check"
 )

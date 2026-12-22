@@ -104,4 +104,5 @@ Start each new session on `claude/blissful-maxwell-hnhmb2` (or a branch from it)
 - **2026-12-22.** PR #39 CI green, no review comments. CB-01-ALT-1 and CB-03-ALT-2 drafted; neither needs an author slot.
 - **2026-12-22, later.** CB-DEF-1 examiner question bank (2 slots) and CB-APP-H glossary.
 - **2026-12-22, figures.** `make_figure_appendix.py` → CB-APP-I: the visuals being built across the repository (blueprints, TDP drawings, focus, CAV, presentation, IDTx, roots, visual traces, illustrations, deck, X-series) indexed with generator, caption, chapter home and citability.
+- **2026-12-22, lists.** `make_lists_of_figures_tables.py` → `LISTS_OF_FIGURES_AND_TABLES.md`. It shows 23 tables in the chapters, 9 with a numbered caption (5.1–5.9); the other 14 are uncaptioned and are the author's to number or leave.
 - **Where to continue.** `DECISIONS.md` and `SLOT_INDEX.md`, then `WORK_PATHS.md` §0; the author items in §5 above are unchanged.
