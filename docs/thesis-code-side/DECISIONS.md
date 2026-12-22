@@ -60,9 +60,10 @@ is the conservative one (change nothing frozen, push nothing to the hub, add no 
 | CB-PAPER-2 | venue (ITS, VNC, VTC); whether the PKI baseline needs a permission model before submission | 1 slot |
 | CB-06-ALT-2 | which examiner §6 is written for: transportation (road inward) or distributed systems (frontier first) | 1 slot |
 | CB-07-ALT-2 | Position 8 in your words, marked as opinion; where the page goes (replaces §7.2/§7.7, prefaces Ch. 7, or defence abstract) | 2 slots |
+| CB-DEF-1 | question 22 in your words; which of 14, 16, 22 to answer before the defence; the three questions you most fear | 2 slots |
 | CB-TALK-1 | slide 12's closing sentence; whether slide 5 leads with the two-axis plane; the one-sentence origin story | 2 slots |
 
-Sixteen slots in this path's drafted blocks, six in the three author blocks, plus CB-AUTH-4-re from the other path.
+Eighteen slots in this path's drafted blocks, six in the three author blocks, plus CB-AUTH-4-re from the other path.
 
 ## 6. Alternates that need a decision to be placed
 
@@ -79,6 +80,8 @@ Sixteen slots in this path's drafted blocks, six in the three author blocks, plu
 | CB-06-ALT-1 decision matrix | §6.2 | figure in §6.2 (default) or appendix |
 | CB-07-ALT-1 decision guide | §6.2, §7.2 | a §7.2 rewrite or a standalone one-pager |
 | CB-TALK-1 ten minutes | — | defence opening or a separate talk |
+| CB-DEF-1 examiner questions | — | private defence preparation (default) or an appendix |
+| CB-APP-H glossary | front or back matter | back matter (default) or front |
 
 The generated `SLOT_INDEX.md` lists every slot with its line, both work paths included, and fails pre-push if a block's header count disagrees with its body.
 
