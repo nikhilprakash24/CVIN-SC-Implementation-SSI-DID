@@ -61,7 +61,7 @@ function exhibits(id) {
   return stagePromise = (async () => { for (const f of ['record.js', 'trace.js', 'engine.js', 'exhibits.js', 'stage.js']) await one(f); await Stage.init(id); })()
     .catch(e => { stagePromise = null; $('x-status').textContent = 'The exhibits did not load. Check the network and open this view again.'; console.error(e); });
 }
-const ANCHOR = { recheck: 'record', verdicts: 'record', headroom: 'record', placement: 'transactions', gas: 'work', security: 'work', journeys: 'work', register: 'work', figures: 'work', budget: 'work', life: 'work', zk: 'work', bench: 'experiments', 'guide-start': 'guide', 'guide-read': 'guide', 'guide-examples': 'guide', 'guide-reasons': 'guide', 'guide-controls': 'guide', 'guide-quote': 'guide', 'guide-paths': 'guide', 'guide-limits': 'guide', 'guide-words': 'guide' };
+const ANCHOR = { recheck: 'record', verdicts: 'record', outcomes: 'record', headroom: 'record', placement: 'transactions', gas: 'work', security: 'work', journeys: 'work', register: 'work', figures: 'work', budget: 'work', life: 'work', zk: 'work', bench: 'experiments', 'guide-start': 'guide', 'guide-read': 'guide', 'guide-examples': 'guide', 'guide-reasons': 'guide', 'guide-controls': 'guide', 'guide-quote': 'guide', 'guide-paths': 'guide', 'guide-limits': 'guide', 'guide-words': 'guide' };
 let first = true;
 async function route() {
   let h = location.hash.slice(1);
@@ -192,6 +192,31 @@ function drawGas() {
   $('gasRows').innerHTML = bars(rows);
 }
 $('gasOp').onchange = drawGas; drawGas();
+
+/* sender, check, outcome: drawn from the counts in the committed traces */
+const FN = { ssi: 'SSI vehicles', pki: 'PKI vehicles', attacker: 'Attacker', cold: 'First contact', warm: 'Cached check', none: 'Stopped early', accepted: 'Accepted', no_credential: 'No credential', signature: 'Bad signature', binding: 'Wrong key', replay: 'Already seen' };
+function drawFlow() {
+  const svg = $('flow'), w = svg.clientWidth; if (!w) return;
+  const mode = $('flM').value; $('flV').disabled = mode === 'none';
+  const only = mode !== 'none' && $('flV').value === 'attacker', rows = D.flow[mode].filter(r => !only || r[0] === 'attacker'), tot = rows.reduce((a, r) => a + r[3], 0);
+  const slim = w < 600, h = slim ? 380 : 300, gap = slim ? 44 : 34, top = slim ? 40 : 26, bw = 12, lw = slim ? 0 : 130, X = [0, (w - lw - bw) / 2, w - lw - bw], order = Object.keys(FN);
+  const cols = [0, 1, 2].map(c => { const m = {}; rows.forEach(r => m[r[c]] = (m[r[c]] || 0) + r[3]); return order.filter(k => m[k]).map(k => ({ k, n: m[k] })); });
+  const most = Math.max(...cols.map(c => c.length)), sc = (h - top - gap * (most - 1) - 6) / tot;
+  cols.forEach(c => { let y = top; c.forEach(b => { b.y = y; b.h = Math.max(1.5, b.n * sc); b.o = [y, y]; y += b.h + gap; }); });
+  const col = r => r[0] === 'attacker' ? '--spray' : '--' + r[0], find = (c, k) => cols[c].find(b => b.k === k); let s = '';
+  const srt = rows.slice().sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]) || order.indexOf(a[1]) - order.indexOf(b[1]) || order.indexOf(a[2]) - order.indexOf(b[2]));
+  for (const c of [0, 1]) for (const r of srt) {
+    const a = find(c, r[c]), b = find(c + 1, r[c + 1]), t = Math.max(1.5, r[3] * sc), y0 = a.o[1], y1 = b.o[0]; a.o[1] += r[3] * sc; b.o[0] += r[3] * sc;
+    const x0 = X[c] + bw, x1 = X[c + 1], m = (x0 + x1) / 2;
+    s += `<path d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1 + t}C${m} ${y1 + t} ${m} ${y0 + t} ${x0} ${y0 + t}Z" fill="var(${col(r)})" fill-opacity=".45"><title>${FN[r[c]]} to ${FN[r[c + 1]]}: ${n0(r[3])}</title></path>`;
+  }
+  cols.forEach((c, i) => c.forEach(b => { const end = i === 2 && !lw;
+    s += `<rect x="${X[i]}" y="${b.y}" width="${bw}" height="${b.h}" fill="var(--ink)"/><text x="${end ? w : X[i]}" y="${b.y - (slim ? 21 : 7)}" font-size="13"${end ? ' text-anchor="end"' : ''}>${esc(FN[b.k])}${slim ? `<tspan x="${end ? w : X[i]}" dy="15">${n0(b.n)}</tspan>` : ' ' + n0(b.n)}</text>`; }));
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h); svg.innerHTML = s;
+  const at = D.flow[mode].filter(r => r[0] === 'attacker'), n = at.reduce((a, r) => a + r[3], 0), ok = at.filter(r => r[2] === 'accepted').reduce((a, r) => a + r[3], 0);
+  $('flSay').textContent = !n ? `No attacker: all ${n0(tot)} checks passed.` : `${n0(n - ok)} of ${n0(n)} attacker messages refused.` + (ok ? ` The ${ok} accepted were genuine messages relayed to vehicles that had not heard them. Identity cannot catch that.` : '') + (mode === 'none' ? '' : ' No message from an honest vehicle was refused.');
+}
+$('flM').onchange = $('flV').onchange = drawFlow; new ResizeObserver(drawFlow).observe($('flow'));
 
 const AT = { unauthorizedIssuance: 'Forged issue', unauthorizedAttributeWrite: 'Forged write', unauthorizedDelegateOrClaim: 'Forged delegate or claim', unauthorizedRevocation: 'Forged revocation', identityHijack: 'Takeover', signatureReplay: 'Signed replay' };
 $('sec').innerHTML = '<tr><th>Standard</th>' + Object.values(AT).map(a => `<th>${a}</th>`).join('') + '</tr>' + Object.entries(D.sec.m).map(([s, r]) => `<tr><td>${s}</td>` + Object.keys(AT).map(a => `<td><button data-s="${s}" data-a="${a}" class="${r[a][0] === 'N/A' ? 'na' : ''}">${r[a][0] === 'N/A' ? 'n/a' : 'Refused'}</button></td>`).join('') + '</tr>').join('');

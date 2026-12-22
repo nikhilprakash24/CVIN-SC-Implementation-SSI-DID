@@ -42,7 +42,14 @@ anything up. Sits on top of Phases 0 to 8 in `VISUAL_PLAN.md`.
 The lab is a re-implementation for demonstration. It is not a result of
 record and is in no register row.
 
-## Next (not built)
+## Status, 2026-12-22
+
+L2 to L6 are covered by `lab-site/`: scenario picker (Road), message outcomes
+from the committed traces (On the record), wallet before and after
+(Transactions), generated results data (`build_work_data.py`), dual signatures
+(exhibit E4). The table below is kept as the original plan.
+
+## Original next steps
 
 | Step | What | Why |
 |---|---|---|
