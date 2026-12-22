@@ -38,6 +38,8 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 | CB-05-ALT-1-verdict-ledger | alternate | Ch. 5 (order), Ch. 3 §3.9 | drafted | `CB-05-ALT-1-verdict-ledger.md` |
 | CB-06-ALT-2-from-the-road-inward | alternate | Ch. 6 (order) | drafted | `CB-06-ALT-2-from-the-road-inward.md` |
 | CB-07-ALT-2-position-statement | alternate | Ch. 7 §7.2, §7.3, §7.7 | drafted | `CB-07-ALT-2-position-statement.md` |
+| CB-01-ALT-1-the-thesis-as-one-table | alternate | Ch. 1 §1.3, §1.6; Ch. 7 §7.3 | drafted | `CB-01-ALT-1-the-thesis-as-one-table.md` |
+| CB-03-ALT-2-threats-as-a-matrix | alternate | Ch. 3 §3.11, Ch. 1 §1.5, Ch. 7 §7.5 | drafted | `CB-03-ALT-2-threats-as-a-matrix.md` |
 | CB-APP-C-gas-tables | appendix | App. A | drafted (generated; `tools/thesis_code_side/make_gas_appendix.py --check` in prepush) | `CB-APP-C-gas-tables.md` |
 | CB-APP-D-security-and-v2v | appendix | Ch. 5 §5.4, §5.6 | drafted (generated; `make_security_v2v_appendix.py --check` in prepush) | `CB-APP-D-security-and-v2v.md` |
 | CB-APP-G-defect-log | appendix | Ch. 4 §4.5, Ch. 6 §6.3 | drafted (generated; `make_defects_appendix.py --check`) | `CB-APP-G-defect-log.md` |

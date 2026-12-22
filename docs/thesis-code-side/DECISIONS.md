@@ -68,6 +68,8 @@ Sixteen slots in this path's drafted blocks, six in the three author blocks, plu
 
 | Alternate | Replaces or sits beside | Decision |
 |---|---|---|
+| CB-01-ALT-1 the thesis as one table | §1.6 | replaces §1.6 with the verdict column (default) or without it |
+| CB-03-ALT-2 threats as a matrix | §3.11, §1.5, §7.5 | replaces §3.11 with §1.5 and §7.5 as pointers (default) or added as an appendix table |
 | CB-02-ALT-1 where the state lives | §2.2 | second table beside §2.2 (default) or replaces its ordering |
 | CB-03-ALT-1 what the rules caught | §3.2, §3.11 | a section of Ch. 3 or an appendix |
 | CB-04-ALT-1 what the tests prove | §4.8 | expand §4.8 (default) or lead Ch. 4 with it |

@@ -101,4 +101,5 @@ Start each new session on `claude/blissful-maxwell-hnhmb2` (or a branch from it)
 - **2026-12-21.** Default branch merged in (research-expansion blocks and session document from another Code session; re-run testbed registry; scenario contracts under `contracts/Scenarios/`). Generated blocks refreshed. Citation audit now classifies citations to drafted rows #70–#97 separately. Full `tools/prepush_check.sh` passes on a full-depth clone after `hardhat compile`. **PR #39 opened.**
 - **2026-12-21, later.** Three alternates (CB-02-ALT-1, CB-04-ALT-1, CB-05-ALT-1) and `DECISIONS.md`, the single sheet of everything that waits on the author.
 - **2026-12-21, last.** CB-06-ALT-2 and CB-07-ALT-2; `make_slot_index.py` and `SLOT_INDEX.md`; CB-05-ALT-1's reading of the H-6 failure corrected against §5.4.4 (late joiner refused on first contact).
+- **2026-12-22.** PR #39 CI green, no review comments. CB-01-ALT-1 and CB-03-ALT-2 drafted; neither needs an author slot.
 - **Where to continue.** `DECISIONS.md` and `SLOT_INDEX.md`, then `WORK_PATHS.md` §0; the author items in §5 above are unchanged.
