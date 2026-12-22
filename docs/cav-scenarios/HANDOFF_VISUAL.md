@@ -123,7 +123,26 @@ Differences from your traces that a reader must allow for:
    build and the others can be regenerated on demand.
 3. Is a per-vehicle neighbour count per step wanted for C6? It can be added to `step` from the engine's state.
 
-## 9. Start here
+## 9. Relation to your lab exhibits (found 2026-12-22, when PR #41 reached the default branch)
+
+While this hand-off was being written, your session built 14 lab exhibits (`docs/visual/LAB_EXHIBITS_PLAN.md`).
+Exhibits E6 to E11 present C1 to C6. That changes what is most useful from the list in §5:
+
+- **E6 to E11 are re-enactments** in the lab's own in-browser engine, with numbers from the register through
+  `lab/record.js`. The traces here are the suite's own runs on real SUMO. The two are complementary: an exhibit
+  explains a scenario; a trace shows what one real run did.
+- **E14, "Play the record", is the natural reader for these traces.** If its trace mode can open a
+  `cv2x-testbed/cav/traces/*.jsonl.gz` file, each of E6 to E11 gains a "what the real run did" view beside its
+  re-enactment. The differences listed in §3 (continuous send times, fixed stations, role classes, two-axis roads
+  in `header.edges`) are what E14 would have to allow for. It was not tried here: the lab was not on this branch
+  when the readers were tried.
+- **A check worth making:** each exhibit's cast, message set and script against its card in
+  `SCENARIO_CARDS.md`. Where an exhibit simplifies (fewer vehicles, a shorter road), its caption should say so.
+  E3 cites #69: the platoon's policy is now k = 10 (decision CAV-4).
+- Items 1 and 3 of §5 (plan view; replay of role messages) may already be met by the lab's stage. If so, only the
+  trace reader and the grouped attack board remain.
+
+## 10. Start here
 
 ```bash
 cd cv2x-testbed
