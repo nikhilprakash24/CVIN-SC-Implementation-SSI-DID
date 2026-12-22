@@ -84,6 +84,11 @@
 <p>How many times slower than the test host a verifier could be and still meet the scenario's latency budget. Median of 30 runs with a 95 % interval. The line at 10 was fixed in advance. The self-sovereign stack on the congested grid misses it.</p>
 <svg id="hr" class="fig" role="img" aria-label="Headroom by scenario for PKI and SSI"></svg>
 <p class="muted small">Xeon 2.10 GHz, Python, ideal radio. Compare only within one measurement session. Register #63, <span data-src="cv2x-testbed/cav/results/verdicts.json"></span>.</p>
+<h2 id="outcomes">Where every message ended up</h2>
+<p>One recorded run of 50 vehicles for 20 seconds. Bands show who sent a message, how the receiver checked it, and the outcome. Add an attacker to see what is refused, and why.</p>
+<div class="controls"><label for="flM">Attacker in the run<select id="flM"><option value="none">none</option><option value="uncredentialed">no credential</option><option value="tamper">tampers</option><option value="replay" selected>replays</option></select></label><label for="flV">Show<select id="flV"><option value="attacker">attacker's messages</option><option value="all">all messages</option></select></label></div>
+<svg id="flow" class="fig" role="img" aria-label="Flow of messages from sender to check to outcome"></svg><p id="flSay" aria-live="polite" style="margin-top:12px"></p>
+<p class="muted small">Seed 6, mock highway, ideal radio. Counts of receiver checks, read from <a class="mono" href="https://github.com/nikhilprakash24/CVIN-SC-Implementation-SSI-DID/tree/be8d616/docs/visual/traces">docs/visual/traces</a>. An illustration of one run, not a result of record.</p>
 <h2 id="recheck">How often to re-check</h2>
 <p>A receiver that trusts a sender keeps trusting it until it looks at the status list again. Looking more often closes that window and costs headroom. The highlighted row follows the setting on the road.</p>
 <div class="scroll"><table id="ks"></table></div>
