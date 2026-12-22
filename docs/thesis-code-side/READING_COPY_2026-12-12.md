@@ -17,11 +17,12 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `07_conclusion.md` | 1,311 |
 | `A_artifact_map_and_reproduction.md` | 610 |
 | `B_number_register.md` | 1,196 |
+| `content-blocks/CB-05-3-contract-security-review.md` | 861 |
 | `content-blocks/CB-APP-C-gas-tables.md` | 1,755 |
 | `content-blocks/CB-APP-D-security-and-v2v.md` | 7,533 |
 | `content-blocks/CB-APP-F-preregistrations.md` | 12,427 |
 | `content-blocks/CB-MN-1-twelve-gas.md` | 251 |
-| **Total** | **41,965** |
+| **Total** | **42,826** |
 
 ## Content blocks not inlined
 
@@ -1678,6 +1679,81 @@ The full comparison, row by row with proposed rulings, is `HUB_RECONCILIATION_20
 - Lifecycle ERC-735 (#35) 5,797,561 is not in the hub tables; the hub's Table 6.6 lifetime row for ERC-735 is the
   modelled 11,692,104, which agrees with this draft.
 - The CAV suite (#63–#68) is not in the hub drafts; it reached the hub only as PR #1's source import.
+
+<!-- ===== content-blocks/CB-05-3-contract-security-review.md (continued, extends Ch. 5 §5.6 (after §5.6.3), Ch. 4 §4.8) ===== -->
+
+
+# Contract security review: two found-and-fixed defects, and the guards that keep the annotation true (continued from Ch. 5 §5.6)
+
+This block reports the review made while every contract was annotated function by function
+(`docs/smart-contracts/`, PRs #15 and #24). It is the same kind of result as §5.6.3: a defect found by reading
+and testing the artefact, reproduced by a test that fails before the fix, and fixed with the cost of the fix
+measured. Every figure cites its register row or result file.
+
+## 1. Method
+
+Each caveat written during annotation was re-checked for exploitability by tracing a path from a real caller to
+a broken invariant, and each was given one of three verdicts: fixed, open and documented, or not exploitable.
+Contract code was changed only where the path was real and the fix was in proportion, because any change to
+contract code can move results of record (see `CB-MN-1-twelve-gas`). A static analyser (Slither 0.11.6) was run
+as a second reader; its findings were triaged one by one in `docs/smart-contracts/06-security-review.md` §3.
+
+## 2. Verdicts
+
+| Finding | Contract | Verdict | Evidence |
+|---|---|---|---|
+| Re-entrancy in `mintVehicle`: a receiver holding the manufacturer role could mint one VIN twice from the ERC-721 receiver callback | `CVINVehicleNFT` | Fixed | `mintReentrancy.regression.test.js`: fails before the fix, passes after |
+| Front-running of `admit`: a proof copied from the mempool could be resubmitted with another action and spend the vehicle's nullifier | `ZkVinGate` | Fixed | binding and front-run cases in `zkvin_gate.test.js`; reproduced on the old contract |
+| Single-party Groth16 trusted setup | `Groth16Verifier` | Open, documented | research setup with fixed entropy; a deployment needs a multi-party ceremony |
+| Guardian can replace the owner at once | `CVINVehicleAccount` | Open, a design choice | the recovery path the owner configures |
+| `updateOwnershipMapping` callable by anyone | `CVINVehicleDIDRegistry` | Not exploitable | it succeeds only after the ERC-1056 owner's own `changeOwner` |
+| No low-s check on signatures | `CVINVehicleAccount`, `CVINCombinedIdentity` | Not exploitable | replay is keyed on a nonce and on (issuer, topic), never on signature bytes |
+
+## 3. The two fixes and what they cost
+
+**`mintVehicle`.** The VIN index is now written before the token is minted, so the receiver's callback already
+sees the VIN as taken. Execution gas is unchanged: `mintVehicle` stays at 545,101 gas (#25). The source edit
+changed the contract's embedded metadata hash, which moved ERC-721 deployment 2,787,276 → 2,787,288 gas
+(#25, #34; +12, the phenomenon of `CB-MN-1-twelve-gas`); the gas results of record were re-run for it.
+
+**`ZkVinGate.admit`.** The proof's public challenge was a fixed value per service. The gate now requires it to
+equal a hash of the gate, the chain, the service, the service's nonce, the identity, the action and the
+submitter, so a copied proof fails for any other submitter or action. The circuit already constrains the
+challenge as a public input, so the circuit, the trusted setup, the keys and the pinned verifier are unchanged.
+`admit` costs 301,660 gas (#58; it was 301,163 before the fix, +497), inside the pre-registered Z-E3 limit of 350,000.
+A proof is now made for one call: the prover must know the submitter and the action in advance.
+
+⟦AUTHOR: one sentence on whether binding the proof to the submitter fits the Steward's role as the party that
+submits on the owner's behalf (Ch. 6 §6.8), in your words.⟧
+
+## 4. A test-gap result
+
+A mutation probe removes or weakens each guard of `ZkVinGate` in turn and requires the test suite to fail on
+every mutant. On its first run three of twelve mutants survived: no test covered the governor-only service
+registration, the unknown-service refusal or the region signal. One added test kills them; with the two
+binding mutants added for the front-running fix, none of fourteen survives
+(`5_zkp-agent-identity/mutate_zkvin_gate.sh`).
+
+## 5. An interoperability finding (no fix in the contracts)
+
+The CVIN wrapper and the MOBI registries key ERC-1056 delegate types, services and the vehicle key by keccak256
+of the name, where the did:ethr method uses the ASCII name padded to 32 bytes. A stock did:ethr resolver
+therefore drops those entries from the DID document; only the raw events record them
+(`docs/smart-contracts/01-erc1056-did-registry.md`). The repository's resolver reads them when constructed
+with `decode_cvin_hashed_names=True`; the default stays spec-faithful, and the W3C conformance result (#4) is
+unchanged by the option. The contracts were not changed: 18 of the repository's 26 result producers read the
+contracts involved, so an in-place change would re-open most results of record for a naming convention.
+
+⟦AUTHOR: ruling on whether the thesis reports this as a limitation of the artefact (Ch. 7) or as a finding on
+ERC-1056 practice (Ch. 6 §6.3), and whether a follow-up build should adopt the ASCII names.⟧
+
+## 6. Guards in continuous integration
+
+Three checks keep the annotation and this review true as the code changes: a NatSpec coverage check over every
+project contract (`tools/check_natspec.js`), a manifest that pins each contract's executable bytecode with the
+metadata tail removed, so comment-only edits pass and any code change must be declared
+(`tools/bytecode_manifest.js`), and the mutation probe of §4. A generated API reference
+(`docs/smart-contracts/api/`) is checked against the sources in the same job.
 
 <!-- ===== content-blocks/CB-APP-C-gas-tables.md (appendix, extends App. A) ===== -->
 

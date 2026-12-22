@@ -27,6 +27,7 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 |---|---|---|---|---|
 | CB-04-1-contracts-walkthrough | continued | Ch. 4 §4.2 | stub | `CB-04-1-contracts-walkthrough.md` |
 | CB-05-1-cav-per-scenario | continued | Ch. 5 §5.4.4 | stub | `CB-05-1-cav-per-scenario.md` |
+| CB-05-3-contract-security-review | continued | Ch. 5 §5.6, Ch. 4 §4.8 | drafted | `CB-05-3-contract-security-review.md` |
 | CB-06-1-asymmetry-tables | continued | Ch. 6 §6.3 | stub | `CB-06-1-asymmetry-tables.md` |
 | CB-APP-C-gas-tables | appendix | App. A | drafted (generated; `tools/thesis_code_side/make_gas_appendix.py --check` in prepush) | `CB-APP-C-gas-tables.md` |
 | CB-APP-D-security-and-v2v | appendix | Ch. 5 §5.4, §5.6 | drafted (generated; `make_security_v2v_appendix.py --check` in prepush) | `CB-APP-D-security-and-v2v.md` |
@@ -55,6 +56,8 @@ An `⟦AUTHOR: …⟧` slot in a body is a place only the author can fill (their
 | Rulings W-1 to W-4 | `WORK_PATHS.md` §4 | A line each |
 | I1 verdict wording | `B_number_register.md` §B.2 | "At the edge, not falsified" (register) or "PASS" (hub) |
 | Paper venues | CB-PAPER-1, CB-PAPER-2 | Target venue and page limit, so the cut can be sized |
+| Proof bound to the submitter vs the Steward's role | CB-05-3 §3 | One sentence, in the author's words |
+| Hashed did:ethr names: limitation or finding | CB-05-3 §5 | A ruling, and whether a follow-up build adopts ASCII names |
 
 ## 4. How a block is produced
 

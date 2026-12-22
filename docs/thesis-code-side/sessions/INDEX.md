@@ -5,6 +5,7 @@ one row per session, newest first. Write the session document (from `TEMPLATE.md
 
 | Date | Branch | Title | Commits | PR | Outputs | Blocks opened | Open author slots in them |
 |---|---|---|---|---|---|---|---|
+| 2026-12-22 | `upbeat-hawking` | contracts phase 3 | `00e566d`, `7cfcdec`, `231e4ac`, `8db13c4` | #15 and #24, both merged to the default branch (#24 at `172a99b`); hub PR `cvin-sc#2`, open | 9 | 0 | 0 |
 | 2026-12-11 | `blissful-maxwell` | thesis code side | `11f13d2`, `2134894`, `63fe0db`, `99470b7` | #36 to the default branch | 7 | 12 | 16 |
 | 2026-10-15 | `research-improvements` | research expansion | `1133737`, `ec3f120`, `c0c9e0a`, `faefcd2`, `ed2c704`, `f03c303`, `74334de` | #30 to the default branch (open) | 12 | 7 | 15 |
 
