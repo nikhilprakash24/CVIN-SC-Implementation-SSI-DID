@@ -57,7 +57,7 @@ def _git(*args: str) -> str:
 def environment() -> Dict[str, Any]:
     scope = ["cv2x-testbed/cav", "cv2x-testbed/sumo"]
     return {"git_commit": _git("rev-parse", "--short", "HEAD"),
-            "code_dirty": bool(_git("status", "--porcelain", "--", *scope)),
+            "code_dirty": bool(_git("status", "--porcelain", "--", *scope, ":(exclude)cv2x-testbed/cav/traces")),
             "scope": " ".join(scope), "pythonhashseed": os.environ.get("PYTHONHASHSEED"), "python": platform.python_version(), "platform": platform.platform()}
 
 
