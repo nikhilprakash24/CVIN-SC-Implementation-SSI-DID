@@ -187,5 +187,7 @@ Each prompt assumes the preamble in `docs/research-expansion/PROMPT_PACK.md` §0
 | 2026-12-17 | D-13 / 0.2 | Done by the author: PR #30 merged in full (`13f43f12`) | default branch |
 | 2026-12-17 | 1.1 narrow stamp inputs | Done. 12 contract-group exemptions removed; `security_matrix.json` moved to the VC-layer group | `docs/research-expansion/results/SP2-2.4.md` |
 | 2026-12-17 | 2.4 small findings | Three closed (stranded tokens, guardian-gated veto per the default R-4, maximum anchoring delay). The ZK ticket binding is an opt-in switch, off by default: making it the default needs new proofs | same note |
+| 2026-12-22 | 2.3 schema guard | Done, in pre-push and CI | same note |
+| 2026-12-22 | 1.2 re-runs | Part: W3C compliance (94.3%, unchanged) and the security matrix (unchanged) re-run, exemptions removed. The SUMO, CAV and re-check timing campaigns wait for a quiet host and the author's go-ahead | same note |
 | — | 0.1, 0.3, 0.4 | Waiting on the author's rulings in §5 | |
-| — | 1.2–1.5, 2.1–2.3, 2.5, Stages 3–6 | Not started | |
+| — | 1.3–1.5, 2.1, 2.2, 2.5, Stages 3–6 | Not started | |

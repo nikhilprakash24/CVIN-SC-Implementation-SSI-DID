@@ -131,8 +131,6 @@ KNOWN_STALE = {
         "WM-2 C3 ran #32's and #37's configurations at their own code by design (#52)",
     "cv2x-testbed/results/freshness_k_samehost/r*_full.json": "same-host replicates at their own code (#55)",
     "cv2x-testbed/results/freshness_k_samehost/r*_probe.json": "same-host replicates at their own code (#55)",
-    "4_comparison-framework/security-analysis/results/security_matrix.json":
-        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
     "cv2x-testbed/cav/results/c1_platoon__main.json":
         "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
     "cv2x-testbed/cav/results/c1_platoon__refresh_k1.json":
@@ -168,8 +166,6 @@ KNOWN_STALE = {
     "cv2x-testbed/sumo/results/dual_stack/dual_stack_sweep.json":
         "visual branch (PR #23) added default-off flags to sumo_identity_integration.py (trace, screenshots, rogue, stage timers); full sweep re-run 2026-12-17 on the merged tree: all 706 non-timing leaves identical (161786/161786 detected, both H-7 clauses and verdict PASS), only timings and generated_at differ, cost ratios 1.64-1.70 against 1.65-1.68 of record, bound 2",
     "cv2x-testbed/cav/results_k/recheck_sweep.json":
-        "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
-    "4_comparison-framework/results/w3c_compliance.json":
         "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
     "cv2x-testbed/sumo/results/infrastructure_revocation.json":
         "research-expansion WP 0.5 (2026-11-30) added an opt-in Bitstring Status List to vc_issuer/vc_verifier: new branches fire only for BitstringStatusListEntry; default paths unchanged except one string comparison per status check on the cold verify path; W3C checker re-run 94.3% (docs/research-expansion/results/P0-stamps.md)",
