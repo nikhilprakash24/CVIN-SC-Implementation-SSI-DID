@@ -67,5 +67,5 @@ the visual session's trace format and readers and edits none of them. Nothing un
 ## 7. Checks at close
 
 `tools/prepush_check.sh`: PREPUSH OK on the final tree (TDP drawings regenerated). `tests/test_cav_trace.py`: 6 passed.
-The full `cv2x-testbed` suite and CI on the pull request are recorded in the commit that follows this one.
+Full `cv2x-testbed` suite on `863e94c`, after installing `ci/requirements-ci.txt`: 267 passed, 152 skipped.
 
