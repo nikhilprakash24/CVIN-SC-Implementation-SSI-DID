@@ -105,6 +105,8 @@ jobs:
         bash docs/testing/probe_check_claims.sh
         python3 docs/presentation/make_presentation.py --check
         python3 docs/testing/check_stamps.py --check-coverage
+        python3 tools/check_scenario_schemas.py --probe
+        python3 tools/check_scenario_schemas.py
         python3 docs/phase2/build_phase2.py --check
         python3 docs/phase2/focus/make_focus_figures.py --check
         python3 docs/phase2/focus/F3_interaction_modes/classify_modes.py --check

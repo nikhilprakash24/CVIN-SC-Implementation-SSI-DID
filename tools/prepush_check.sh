@@ -58,6 +58,8 @@ CHECKS=(
   "tools/thesis_code_side/make_prereg_appendix.py --check"
   "tools/thesis_code_side/make_sessions_index.py --check"
   "tools/thesis_code_side/make_reading_copy.py --check"
+  "tools/check_scenario_schemas.py --probe"
+  "tools/check_scenario_schemas.py"
 )
 for c in "${CHECKS[@]}"; do
   echo "== $c"

@@ -107,9 +107,9 @@ def _privilege_ok(v: Any) -> bool:
 
 # Scenario-local schema; not added to the core schema registry (same pattern as X1).
 LICENCE_SCHEMA = CredentialSchema(
-    "cvin:x2:DriverLicenceCredential", LICENCE_TYPE,
-    "Mobile driving licence; claims mirror ISO/IEC 18013-5 mDL data elements (flattened privileges).",
-    [PropertySpec("family_name", (str,)), PropertySpec("given_name", (str,)),
+    schema_id="cvin:x2:DriverLicenceCredential", credential_type=LICENCE_TYPE,
+    description="Mobile driving licence; claims mirror ISO/IEC 18013-5 mDL data elements (flattened privileges).",
+    properties=[PropertySpec("family_name", (str,)), PropertySpec("given_name", (str,)),
      PropertySpec("birth_date", (str,), True, _iso_date), PropertySpec("issue_date", (str,), True, _iso_date),
      PropertySpec("expiry_date", (str,), True, _iso_date), PropertySpec("issuing_country", (str,)),
      PropertySpec("issuing_authority", (str,)), PropertySpec("document_number", (str,)),
