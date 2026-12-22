@@ -14,6 +14,7 @@
 | Added since 2026-12-12 | CB-05-1, CB-05-2, CB-03-ALT-1, CB-06-ALT-1 (+SVG), CB-07-ALT-1, CB-TALK-1, CB-PAPER-1/2 text, CB-APP-G, CB-AUTH-2 pre-fill, `CITATION_AUDIT.md`, `hub_patch/`. |
 | Decisions sheet | `DECISIONS.md` gathers every open decision (branch, W-1…W-4, R-1…R-7, drafted rows, slots, placement of alternates) with the default in effect. |
 | Five more alternates (2026-12-21) | CB-02-ALT-1 (state placement), CB-04-ALT-1 (what the tests prove), CB-05-ALT-1 (verdict ledger), CB-06-ALT-2 (from the road inward), CB-07-ALT-2 (position statement). Every chapter 2–7 now has at least one alternate. 2026-12-22: CB-01-ALT-1 (the thesis as one table) and CB-03-ALT-2 (threats as a matrix); every chapter 1–7 now has one. Also CB-DEF-1 (examiner question bank, 23 questions with the evidence-backed answer) and CB-APP-H (glossary, no numbers). |
+| Figure atlas | `CB-APP-I-figure-atlas.md` (generated, in prepush): every committed visual under `docs/` in 14 families with generator, caption source, chapter home and citability; the blueprint set, TDP drawings, focus figures, CAV atlas, presentation figures, IDTx and roots figures, visual traces, illustrations, deck, X-series. |
 | Slot index | `SLOT_INDEX.md` (generated, in prepush): every ⟦AUTHOR⟧ and ⟦PROMPT⟧ slot across both paths with file and line. |
 | Still open for the author | CB-AUTH-1/2/3 (+ CB-AUTH-4-re from the other path); 16 slots in this path's blocks; hub rulings R-1…R-7 (rows prepared in `hub_patch/`); approval of drafted rows #70–#97. |
 

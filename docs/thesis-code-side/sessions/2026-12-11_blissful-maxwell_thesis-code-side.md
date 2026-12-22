@@ -103,4 +103,5 @@ Start each new session on `claude/blissful-maxwell-hnhmb2` (or a branch from it)
 - **2026-12-21, last.** CB-06-ALT-2 and CB-07-ALT-2; `make_slot_index.py` and `SLOT_INDEX.md`; CB-05-ALT-1's reading of the H-6 failure corrected against §5.4.4 (late joiner refused on first contact).
 - **2026-12-22.** PR #39 CI green, no review comments. CB-01-ALT-1 and CB-03-ALT-2 drafted; neither needs an author slot.
 - **2026-12-22, later.** CB-DEF-1 examiner question bank (2 slots) and CB-APP-H glossary.
+- **2026-12-22, figures.** `make_figure_appendix.py` → CB-APP-I: the visuals being built across the repository (blueprints, TDP drawings, focus, CAV, presentation, IDTx, roots, visual traces, illustrations, deck, X-series) indexed with generator, caption, chapter home and citability.
 - **Where to continue.** `DECISIONS.md` and `SLOT_INDEX.md`, then `WORK_PATHS.md` §0; the author items in §5 above are unchanged.
