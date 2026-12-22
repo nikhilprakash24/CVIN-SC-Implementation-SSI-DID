@@ -57,4 +57,5 @@ repository, and the hub's `numbers_of_record_v1-0.csv` should be re-checked agai
 
 Five scripts under `tools/thesis_code_side/` generate the gas, security/V2V and pre-registration appendices, the
 sessions index and the reading copy `READING_COPY_<date>.md`; each has a `--check` that runs in `tools/prepush_check.sh`.
-Edit the parts and the sources, never the generated files.
+Edit the parts and the sources, never the generated files. `CITATION_AUDIT.md` (generated) lists every register row the
+draft cites with its status; `hub_patch/` holds the proposed hub register rows from the reconciliation sheet.

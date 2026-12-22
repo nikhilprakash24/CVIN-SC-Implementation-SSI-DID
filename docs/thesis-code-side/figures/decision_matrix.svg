@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1192" height="386" font-family="Helvetica, Arial, sans-serif" font-size="10">
+<rect width="1192" height="386" fill="white"/>
+<text x="120" y="22" font-size="14" font-weight="bold">Which standard, when: the nine standards and the hybrid on nine criteria (Ch. 6 §6.2)</text>
+<text x="120" y="38" font-size="10" fill="#444">Shaded: a property the thesis reads as favourable for a vehicle identity (green) or as a cost or exposure (red). Gas in gas units; rows and sources in the block.</text>
+<text x="124" y="76" font-weight="bold">Creation class</text>
+<text x="242" y="76" font-weight="bold">Create gas [#25]</text>
+<text x="360" y="76" font-weight="bold">Lifetime gas, 17 events [#35]</text>
+<text x="478" y="76" font-weight="bold">Sybil cost</text>
+<text x="596" y="76" font-weight="bold">Recovery on chain</text>
+<text x="714" y="76" font-weight="bold">Identity movable by holder</text>
+<text x="832" y="76" font-weight="bold">Attestation readable in EVM</text>
+<text x="950" y="76" font-weight="bold">Relayed / signed path</text>
+<text x="1068" y="76" font-weight="bold">VIN on chain</text>
+<text x="6" y="103" font-weight="bold">ERC-1056</text>
+<rect x="120" y="86" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="124" y="103">implicit</text>
+<rect x="238" y="86" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="103">52,594</text>
+<rect x="356" y="86" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="103">1,050,809</text>
+<rect x="474" y="86" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="478" y="103">zero</text>
+<rect x="592" y="86" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="103">no</text>
+<rect x="710" y="86" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="714" y="103">no (key)</text>
+<rect x="828" y="86" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="103">no</text>
+<rect x="946" y="86" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="950" y="103">yes (+27,622)</text>
+<rect x="1064" y="86" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="1068" y="103">no</text>
+<text x="6" y="129" font-weight="bold">CVIN-Combined</text>
+<rect x="120" y="112" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="124" y="129">implicit</text>
+<rect x="238" y="112" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="129">52,216</text>
+<rect x="356" y="112" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="129">2,559,537</text>
+<rect x="474" y="112" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="478" y="129">zero</text>
+<rect x="592" y="112" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="129">no</text>
+<rect x="710" y="112" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="714" y="129">no (key)</text>
+<rect x="828" y="112" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="129">yes (claims)</text>
+<rect x="946" y="112" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="950" y="129">no</text>
+<rect x="1064" y="112" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="1068" y="129">claim data readable</text>
+<text x="6" y="155" font-weight="bold">ERC-1155</text>
+<rect x="120" y="138" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="124" y="155">minted</text>
+<rect x="238" y="138" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="155">107,729</text>
+<rect x="356" y="138" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="155">1,261,575</text>
+<rect x="474" y="138" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="478" y="155">issuer-gated</text>
+<rect x="592" y="138" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="155">issuer re-bind</text>
+<rect x="710" y="138" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="714" y="155">no (soulbound)</text>
+<rect x="828" y="138" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="155">yes (credential)</text>
+<rect x="946" y="138" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="950" y="155">no</text>
+<rect x="1064" y="138" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="1068" y="155">plaintext</text>
+<text x="6" y="181" font-weight="bold">LSP8</text>
+<rect x="120" y="164" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="124" y="181">minted</text>
+<rect x="238" y="164" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="181">152,644</text>
+<rect x="356" y="164" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="181">1,508,413</text>
+<rect x="474" y="164" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="478" y="181">authority-gated</text>
+<rect x="592" y="164" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="181">authority re-bind</text>
+<rect x="710" y="164" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="714" y="181">yes (token)</text>
+<rect x="828" y="164" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="181">no</text>
+<rect x="946" y="164" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="950" y="181">no</text>
+<rect x="1064" y="164" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="1068" y="181">plaintext (+ hashed id)</text>
+<text x="6" y="207" font-weight="bold">MOBI-VID-V2</text>
+<rect x="120" y="190" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="124" y="207">minted</text>
+<rect x="238" y="190" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="207">299,165</text>
+<rect x="356" y="190" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="207">— (the lifecycle is this</text>
+<rect x="474" y="190" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="478" y="207">manufacturer-gated</text>
+<rect x="592" y="190" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="207">no</text>
+<rect x="710" y="190" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="714" y="207">no (owner call)</text>
+<rect x="828" y="190" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="207">yes (record)</text>
+<rect x="946" y="190" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="950" y="207">no</text>
+<rect x="1064" y="190" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="1068" y="207">salted hash</text>
+<text x="6" y="233" font-weight="bold">ERC-721</text>
+<rect x="120" y="216" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="124" y="233">minted</text>
+<rect x="238" y="216" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="233">545,101</text>
+<rect x="356" y="216" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="233">2,706,685</text>
+<rect x="474" y="216" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="478" y="233">manufacturer-gated</text>
+<rect x="592" y="216" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="233">no</text>
+<rect x="710" y="216" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="714" y="233">yes (token)</text>
+<rect x="828" y="216" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="233">no</text>
+<rect x="946" y="216" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="950" y="233">no</text>
+<rect x="1064" y="216" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="1068" y="233">plaintext</text>
+<text x="6" y="259" font-weight="bold">ERC-725</text>
+<rect x="120" y="242" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="124" y="259">deployed</text>
+<rect x="238" y="242" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="259">519,384</text>
+<rect x="356" y="242" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="259">3,155,103</text>
+<rect x="474" y="242" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="478" y="259">deployment</text>
+<rect x="592" y="242" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="259">no</text>
+<rect x="710" y="242" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="714" y="259">no (owner)</text>
+<rect x="828" y="242" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="259">no</text>
+<rect x="946" y="242" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="950" y="259">stub (D23)</text>
+<rect x="1064" y="242" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="1068" y="259">no</text>
+<text x="6" y="285" font-weight="bold">ERC-4337</text>
+<rect x="120" y="268" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="124" y="285">deployed</text>
+<rect x="238" y="268" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="285">759,088</text>
+<rect x="356" y="268" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="285">2,221,290</text>
+<rect x="474" y="268" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="478" y="285">deployment</text>
+<rect x="592" y="268" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="285">guardian</text>
+<rect x="710" y="268" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="714" y="285">no (owner)</text>
+<rect x="828" y="268" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="285">no</text>
+<rect x="946" y="268" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="950" y="285">yes (+46,830)</text>
+<rect x="1064" y="268" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="1068" y="285">app-dependent</text>
+<text x="6" y="311" font-weight="bold">ERC-725xy</text>
+<rect x="120" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="124" y="311">deployed</text>
+<rect x="238" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="311">1,680,816</text>
+<rect x="356" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="311">2,956,507</text>
+<rect x="474" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="478" y="311">deployment</text>
+<rect x="592" y="294" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="311">no</text>
+<rect x="710" y="294" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="714" y="311">no (owner)</text>
+<rect x="828" y="294" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="311">no</text>
+<rect x="946" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="950" y="311">yes (execute)</text>
+<rect x="1064" y="294" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="1068" y="311">data key (D24)</text>
+<text x="6" y="337" font-weight="bold">ERC-735</text>
+<rect x="120" y="320" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="124" y="337">deployed</text>
+<rect x="238" y="320" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="242" y="337">1,757,893</text>
+<rect x="356" y="320" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="360" y="337">5,797,561</text>
+<rect x="474" y="320" width="116" height="24" fill="#f3f3f3" stroke="#bbb"/>
+<text x="478" y="337">deployment</text>
+<rect x="592" y="320" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="596" y="337">no</text>
+<rect x="710" y="320" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="714" y="337">no (owner)</text>
+<rect x="828" y="320" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="832" y="337">yes (claims)</text>
+<rect x="946" y="320" width="116" height="24" fill="#d9f2d9" stroke="#bbb"/>
+<text x="950" y="337">no</text>
+<rect x="1064" y="320" width="116" height="24" fill="#f6d5d5" stroke="#bbb"/>
+<text x="1068" y="337">plaintext</text>
+</svg>

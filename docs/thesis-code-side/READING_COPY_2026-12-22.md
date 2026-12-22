@@ -1,4 +1,4 @@
-# Reading copy — implementation-side thesis draft — 2026-12-12
+# Reading copy — implementation-side thesis draft — 2026-12-22
 
 Assembled by `tools/thesis_code_side/make_reading_copy.py` from `docs/thesis-code-side/` as committed; not a source file.
 Edit the parts, not this copy. Content blocks with status *drafted* are inlined after Appendix B; the rest are listed.
@@ -12,33 +12,49 @@ Edit the parts, not this copy. Content blocks with status *drafted* are inlined 
 | `02_background.md` | 1,631 |
 | `03_methodology.md` | 2,166 |
 | `04_implementation.md` | 3,186 |
-| `05_results.md` | 4,631 |
+| `05_results.md` | 4,650 |
 | `06_discussion.md` | 2,294 |
 | `07_conclusion.md` | 1,311 |
-| `A_artifact_map_and_reproduction.md` | 610 |
+| `A_artifact_map_and_reproduction.md` | 611 |
 | `B_number_register.md` | 1,196 |
+| `content-blocks/CB-01-ALT-1-the-thesis-as-one-table.md` | 625 |
+| `content-blocks/CB-02-ALT-1-where-the-state-lives.md` | 780 |
+| `content-blocks/CB-03-ALT-1-what-the-rules-caught.md` | 1,028 |
+| `content-blocks/CB-03-ALT-2-threats-as-a-matrix.md` | 991 |
+| `content-blocks/CB-04-1-contracts-walkthrough.md` | 7,431 |
+| `content-blocks/CB-04-ALT-1-what-the-tests-prove.md` | 824 |
+| `content-blocks/CB-05-1-cav-per-scenario.md` | 2,742 |
+| `content-blocks/CB-05-2-recheck-sweep.md` | 1,152 |
+| `content-blocks/CB-05-ALT-1-verdict-ledger.md` | 1,025 |
+| `content-blocks/CB-06-1-asymmetry-tables.md` | 3,289 |
+| `content-blocks/CB-06-ALT-1-decision-matrix.md` | 561 |
+| `content-blocks/CB-06-ALT-2-from-the-road-inward.md` | 936 |
+| `content-blocks/CB-07-ALT-1-decision-guide.md` | 1,246 |
+| `content-blocks/CB-07-ALT-2-position-statement.md` | 761 |
 | `content-blocks/CB-APP-C-gas-tables.md` | 1,755 |
 | `content-blocks/CB-APP-D-security-and-v2v.md` | 7,533 |
 | `content-blocks/CB-APP-F-preregistrations.md` | 12,427 |
+| `content-blocks/CB-APP-G-defect-log.md` | 4,809 |
+| `content-blocks/CB-APP-H-glossary.md` | 1,264 |
+| `content-blocks/CB-APP-I-figure-atlas.md` | 4,116 |
+| `content-blocks/CB-DEF-1-examiner-questions.md` | 1,525 |
 | `content-blocks/CB-MN-1-twelve-gas.md` | 251 |
-| **Total** | **41,965** |
+| `content-blocks/CB-PAPER-1-nine-standards.md` | 1,625 |
+| `content-blocks/CB-PAPER-2-cav-headroom.md` | 1,424 |
+| `content-blocks/CB-TALK-1-ten-minutes.md` | 985 |
+| **Total** | **81,124** |
 
 ## Content blocks not inlined
 
 | Block | Kind | Status | Author slots | Extends |
 |---|---|---|---|---|
-| `CB-04-1-contracts-walkthrough.md` | continued | stub | 1 | Ch. 4 §4.2 |
-| `CB-05-1-cav-per-scenario.md` | continued | stub | 1 | Ch. 5 §5.4.4 |
 | `CB-05-2-re-composed-scenarios.md` | continued | stub | 2 | Ch. 5 (new section after §5.4) |
-| `CB-06-1-asymmetry-tables.md` | continued | stub | 0 | Ch. 6 §6.3 |
 | `CB-06-2-re-composition-findings.md` | continued | stub | 1 | Ch. 6 (new section: what composition reveals) |
 | `CB-APP-G-re-results-index.md` | appendix | stub | 0 | App. A |
 | `CB-AUTH-1-contributions-in-own-words.md` | author-input | open | 3 | Ch. 1 §1.3–1.4 |
 | `CB-AUTH-2-cvin-2020-lineage.md` | author-input | open | 2 | Ch. 1 §1.1, Ch. 2 §2.3 |
 | `CB-AUTH-3-attribution-statement.md` | author-input | open | 1 | 00_front_matter.md |
 | `CB-AUTH-4-re-scope-and-hypotheses.md` | author-input | open | 3 | Ch. 1 §1.3 (research questions), Ch. 3 (pre-registrations) |
-| `CB-PAPER-1-nine-standards.md` | paper-cut | stub | 2 | Ch. 5 §5.2 §5.7, Ch. 6 §6.1–6.3 |
-| `CB-PAPER-2-cav-headroom.md` | paper-cut | stub | 1 | Ch. 5 §5.4.4, Ch. 6 §6.4 §6.6 |
 | `CB-PAPER-3-re-unlinkable-tolling.md` | paper-cut | stub | 1 | Ch. 5, Ch. 6 |
 | `CB-PAPER-4-re-zk-ubi.md` | paper-cut | stub | 1 | Ch. 7 future work |
 | `CB-PAPER-5-re-split-brain-revocation.md` | paper-cut | stub | 1 | Ch. 6 |
@@ -1081,7 +1097,7 @@ p99 arrival-to-verified time exceeds the budget.
 | H-1 identity share ≤ 10 % of every high-rate budget | | largest 7.3 % (C1 PCM, SSI); 16 of 16 within | PASS |
 | H-2 headroom ≥ 10 in every scenario and stack | | 11 of 12; C6 SSI 8.5 | **FAIL** |
 | H-3 PKI ÷ SSI headroom ≤ 2.0 | | 1.55 to 1.84 | PASS |
-| H-4 every attack refused | | **5,438,171 of 5,438,171**, 27 attack rows, each with its pre-registered reason | PASS |
+| H-4 every attack refused (#64) | | **5,438,171 of 5,438,171**, 27 attack rows, each with its pre-registered reason | PASS |
 | H-5 re-check every k: accepted after revocation < k | | k = 30: 24 (0.80 s); k = 5: 4; k = 1: 0 | PASS |
 | H-6 no re-check: every receiver still accepts the revoked member at the end | | vehicle layer 30 of 30; role layer 8 of 30 | **FAIL** as written |
 | H-6b (amendment A3) no *trusting* receiver refuses; every *late* receiver refuses | | 157 role and 180 vehicle trusting receivers, 0 refusals; 22 late receivers, 22 refusals | PASS |
@@ -1105,7 +1121,7 @@ Data Model v2.0, with the ten SSI-principle items assessed in prose and excluded
 Data Integrity deviations (canonical JSON, unregistered cryptosuite) counted as failures by design; a third deviation,
 the thesis-defined `credentialStatus`, is not visible in the score. The score was 93.2 % until the resolver returned
 `methodNotSupported` for an unknown method, which moved one check from PARTIAL to PASS without changing the scoring.
-The VC layer's own suite passes 28 of 28 and the contract-binding suite 47 of 47 (#5). The external W3C DID test suite
+The VC layer's own suite and the contract-binding suite (28 of 28 and 47 of 47 at #5, a superseded headline: both now run inside the 380 Python and 564 Hardhat totals of §5.1) pass. The external W3C DID test suite
 passes **335 of 336** generated tests (identifier 3/3, core properties 88/88, production 48/48, consumption 3/3), also on
 a `did:ethr` minted by the MOBI registry (#24).
 
@@ -1541,7 +1557,7 @@ Paths are relative to the repository root. Every command runs from a clean check
 | PKI vs ERC-1056 through the provider interface (§5.4.2) | `cv2x-testbed/scripts/experiment_pki_vs_erc1056.py` | `cv2x-testbed/results/pki_vs_erc1056.md` | #21, #22, #23 |
 | Infrastructure I1–I5 (§5.4.3) | `cv2x-testbed/sumo/infrastructure_layer.py`, `run_infra_stats.py` | `cv2x-testbed/results/infra_*.json`; `4_comparison-framework/results/infrastructure_gas.json` | #44–#48 |
 | CAV scenario suite (§5.4.4) | `cv2x-testbed/cav/run_cav_stats.py`, `h6_retest.py`; `docs/cav-scenarios/make_atlas.py` | `cv2x-testbed/cav/results/*.json`, `results_h6/h6_retest.json`; `docs/cav-scenarios/CAV_SCENARIO_ATLAS.md` | #63–#68 |
-| W3C checker (§5.5) | `cv2x-testbed/scripts/w3c_compliance_checker.py` | `cv2x-testbed/results/w3c_compliance.json` | #4, #5 |
+| W3C checker (§5.5) | `cv2x-testbed/scripts/w3c_compliance_checker.py` | `cv2x-testbed/results/w3c_compliance.json` | #4 (#5 superseded) |
 | External DID test suite (§5.5) | `docs/conformance/W3C_DID_TEST_SUITE.md` §8 | same | #24 |
 | Security suite (§5.6.1) | `test/L2-identity-system/security/securityScenarios.test.js`, `attackHarness.js`; `scripts/security_scenarios.js` | `security-analysis/results/security_matrix.json` | #28 |
 | attestEvent fix (§5.6.3) | `test/L2-identity-system/per-option/mobi/*` | register note | #28, D54 |
@@ -1678,6 +1694,1876 @@ The full comparison, row by row with proposed rulings, is `HUB_RECONCILIATION_20
 - Lifecycle ERC-735 (#35) 5,797,561 is not in the hub tables; the hub's Table 6.6 lifetime row for ERC-735 is the
   modelled 11,692,104, which agrees with this draft.
 - The CAV suite (#63–#68) is not in the hub drafts; it reached the hub only as PR #1's source import.
+
+<!-- ===== content-blocks/CB-01-ALT-1-the-thesis-as-one-table.md (alternate, extends Ch. 1 §1.3, §1.6; Ch. 7 §7.2, §7.3) ===== -->
+
+
+# Chapter 1, closed by one table: question, hypothesis, instrument, result, verdict, row
+
+§1.3 states five research questions and six hypotheses; §1.6 says where each is answered. This alternate replaces
+§1.6 with a single table that carries each question from its hypothesis through the instrument that tested it to
+the register row that holds the result and the verdict Chapter 7 reaches. A reader who finishes Chapter 1 then
+knows the whole thesis's shape and can read the chapters in any order. It depends on CB-AUTH-1 only in that the
+question and hypothesis wording in column two will follow the author's rewrite; the structure does not change.
+
+## 1A.1 The table
+
+| Question | Hypothesis | Instrument (Ch. 3) | Where measured | Result of record | Verdict (§7.3) |
+|---|---|---|---|---|---|
+| RQ1 gas and read-path cost across nine standards | H1: minimal-state ≥ 10× cheaper than rich-state for creation and update | point benchmark M1 (N = 30, σ = 0), metrics harness M1-H, footprint | §5.2 | #25, #34, #49 | creation supported (indicative, Lineage B); update **not supported** (3.4× to 3.9×) |
+| RQ-S1, RQ-S2 scaling and lifetime | (extension of H1) | population sweep, 15-year model | §5.7 | #26, #30, #31, #35 | marginal cost constant in history; lifetime ranking reverses |
+| RQ2 security against the V2X threat model | (no numeric hypothesis; H5 first half) | executable attack suite, threat matrix | §5.6 | #28, #36 | 43 of 43 defended where expressible; no architecture best on all axes; one real defect found and fixed |
+| RQ3 W3C conformance | H2: ≥ 90 % aggregate compliance reachable | internal checker, external DID test suite | §5.5 | #4, #24 | supported in the structural sense (94.3 %; 335 of 336) |
+| RQ4 real-time feasibility | H3: off-chain verification meets the V2V budget; chain-read designs do not | V2V harness (30 seeds, PKI baseline), freshness-k, I1–I5, CAV suite on SUMO | §5.4 | #27, #32, #37, #44–#48, #63–#69 | supported at the verification-step scope (0.142 ms warm; 14.3 ms with a chain read); H-2 and H-6 failed as registered |
+| H4 MOBI VID across backends | H4: realisable on every backend; cheapest on event-log, most faithful on claim-based, hybrid best on fidelity per gas | five-backend lifecycle, parity against a centralized registry | §5.3 | #33, `mobi_vid_backends.json` | supported with a fidelity gradient (5 of 5 on three backends, 3 of 5 on two) |
+| H5 the frontier | H5: no standard dominates; a hybrid sits on the frontier | six-criterion dominance analysis | §5.6.5, §6.1 | #36 | first half supported; second half **not supported** (hybrid dominated on all six) |
+| RQ5 zero-knowledge privacy and its operation | H6: feasible at registration and session time, not per message; safe operation needs a bounded custodian | ZK-VIN bench and gate, narrowing attack, Steward with pre-registered Z-E1 to Z-E7 | §5.9 | #56–#62 | partly supported: feasibility and the custodian's necessity hold; the custodian's service level **fails** |
+
+## 1A.2 What the table replaces and what it adds
+
+It replaces §1.6's organisation paragraph, which says the same by chapter, and it moves the §7.3 verdicts to the
+front of the thesis, where the frozen chapter 1's "all five hypotheses supported" used to stand. That sentence is
+withdrawn by §7.3; putting the verdict column here withdraws it in the place it was made. The cost is that a
+reader meets two "not supported" and one "fails" before any evidence; the draft's position is that this is the
+right order for a thesis whose method chapter argues for pre-registration, and the alternative is to keep the table
+without its last column and let §7.3 hold the verdicts.
+
+<!-- ===== content-blocks/CB-02-ALT-1-where-the-state-lives.md (alternate, extends Ch. 2 §2.2, Ch. 4 §4.2, Ch. 6 §6.1) ===== -->
+
+
+# The nine substrates, sorted by one question: where does the identity state live?
+
+§2.2 introduces the nine standards by their design and what "create an identity" means in each. This alternate
+asks one question of each standard, where the state that a verifier must trust actually sits, and lets that
+question order the chapter. The order it produces is the cost order Chapter 5 measures, and the feature order
+Chapter 6 argues from, which is the reason to try it.
+
+## 2A.1 The question
+
+A verifier that receives a vehicle's signed message must decide whether the signing key belongs to the claimed
+identity now. Whatever the standard, that decision reads some state. The state can be:
+
+1. **in the log** (events emitted by a registry; nothing in contract storage names the identity);
+2. **in a token's storage slot** (a mapping keyed by token id or by a `bytes32` derived from the VIN);
+3. **in a contract that is the identity** (one deployed account per vehicle, with its own key set);
+4. **in a smart account validated by a third party** (an EntryPoint that runs the account's validation code);
+5. **split** (keys in the log, claims in storage, under one owner gate).
+
+Each placement fixes what a write costs before any measurement, because each fixes how many storage slots change,
+and fixes what a verifier must do to read, because each fixes how many calls or log scans rebuild the identity.
+
+## 2A.2 The five placements and the nine standards
+
+| Placement | Standards | A write touches | A verifier reads | Measured in |
+|---|---|---|---|---|
+| Log | ERC-1056 | zero or one slot (the `changed` pointer) plus an event | the event history, or a resolver's cache of it | #25 create and update columns; #26 lifetime |
+| Token storage | ERC-721, LSP8, ERC-1155 | the owner slot, a balance slot, and for LSP8 a data slot keyed by the VIN hash | one or two `view` calls | #25 mint rows; #49 footprint |
+| Identity-as-contract | ERC-725, ERC-725xy, ERC-735 | a new contract at creation, then key or claim slots in it | a call to the vehicle's own contract | #25 deploy column; #35 lifetime (ERC-735 highest) |
+| Smart account | ERC-4337 | a new account plus EntryPoint bookkeeping per UserOperation | the account's validation path, through the EntryPoint | #25, #35 |
+| Split | CVIN-Combined | as the log for keys; as storage for claims | the log for keys, storage for claims | #25, #35 |
+
+Two consequences follow without a measurement. Creation is cheapest where it writes least, so the log placement
+creates for the cost of an event and the identity-as-contract placement creates for the cost of a deployment, and
+nothing in between can change that order. Lifetime cost depends on the mix of operations, because a placement that
+is cheap to create can be expensive to read back if the verifier must scan a log, which is why Chapter 5 measures a
+17-event lifecycle (#35) and a 15-year projection (#26) rather than a single operation.
+
+## 2A.3 What the placement decides besides cost
+
+- **Revocation.** In the log placement, revoking is another event; a verifier that cached the log is stale until
+  it re-reads (§2.4.3, §6.4, register #32 and #37). In token and contract placements, revocation is a slot write
+  that the next `view` call sees.
+- **Portability.** A token moves by `transferFrom`; an identity-as-contract moves by changing its key set; a log
+  identity moves by `changeOwner`. The MOBI VID profile (§2.3, §4.2.7) needs the second: a vehicle changes owner
+  without changing VIN.
+- **Claims and attestations.** Only the contract and split placements hold third-party claims on-chain (ERC-735,
+  CVIN-Combined). The others carry claims off-chain as verifiable credentials (§2.1.2) and anchor at most a hash.
+- **Delegation.** The log and smart-account placements have delegation in the standard (`addDelegate`, session
+  keys); the token placements add it as an approval; the contract placements add it as a key purpose.
+
+These four rows are the feature-asymmetry matrix of §6.3 read along one axis.
+
+## 2A.4 Why this ordering is not the one the draft uses
+
+§2.2 orders by standard number because readers arrive knowing the standards by name. The placement ordering is
+better for a reader who wants to predict Chapter 5 from Chapter 2, and worse for a reader looking up ERC-735. The
+two can coexist: §2.2's table stays, and this block's table 2A.2 becomes a second table or a figure beside it, with
+the column "Measured in" as the chapter's forward reference. No new number is introduced; every cell points at a
+register row the draft already cites.
+
+<!-- ===== content-blocks/CB-03-ALT-1-what-the-rules-caught.md (alternate, extends Ch. 3 §3.2, §3.11 (an alternate telling of the methodology through the defects its rules caught)) ===== -->
+
+
+# What the rules caught: the methodology told through its own failures (alternate to Ch. 3 §3.2 and §3.11)
+
+Chapter 3 states the measurement discipline as rules: condition tags, a claim register with a status per row, a run
+of record on a clean tree, a stale-figure checker, pre-registration before a run. Stated as rules they read as good
+intentions. This block tells the same methodology the other way: as the list of things the rules caught in this
+repository, taken from the defect log's sections F and G (the adversarial review of 2026-10-09 and the audit that
+closed work milestone WM-1 on 2026-10-10), with the rule each one belongs to. Every item is a defect in the thesis's
+own apparatus, not in a contract. A committee reading §3.11's threats to validity may find this the more convincing
+form.
+
+## The register kept values the harness had already moved (D43, D44, D50, D58)
+
+**Rule 1 (register status).** Six V rows (#29, #30, #34–#36, #39) still carried pre-merge harness values after the
+harness was re-run on 2026-10-09; ERC-735 creation read 1,535,776 where the run of record said 1,757,881 (D43). The
+stale-figure checker had been told to stop flagging 1,535,776 (superseded) on the strength of the stale row (D44). Seven more V rows
+rested on producing code that had changed after the stamped commit, and said nothing about it (D50). Row #31 quoted
+ERC-1056 resolution at h = 50 as "≈65–71 ms" (superseded) where its run of record read 103.177 ms (D58). What came out of it:
+status V now means re-executed on the trunk with a stamp, the stamp inventory column names the code that changed, and
+§5.D of the register lists every superseded value so that a reader meeting one in old text can place it.
+
+## The "dirty tree" flag could never be true (D33, D49)
+
+**Rule 2 (run of record on a clean tree).** The run stamp in three producers used repository-relative pathspecs from a
+subdirectory, so `git status` was asked about paths that did not exist and the flag was always clean (D33). After the
+fix, code outside the scoped paths (the security harness, the testbed scripts, post-processing) still did not mark a
+run dirty (D49). The stamp now anchors at the repository root and the scope is listed in the header of every result
+file; `check_stamps.py` reads it back, and its own inventory had the negation of `tree_clean` inverted (D34). The rule
+that every result file carries `code_clean` and `tree_clean` as two separate booleans is the residue of these three.
+
+## The stale-figure checker let live stale figures pass (D35, D48)
+
+**Rule 3 (no superseded figure in live text).** The checker scanned 7 files; a history marker matched as a substring
+("old " inside "cold "), number formatting let 1,535,776 through as 1535776, and one value it called stale was current
+(D35). In its third round, test-count phrasings ("217 tests", "369-test") were not matched and an ordinary word
+excused a whole line (D48). It now scans 310 files, with a pending list for the frozen chapters whose fix is a hub
+import (35 pending at `99bb5e7`), and its `stale_numbers.yaml` carries rounded and arrowed forms. The appendices in
+this draft are generated and checked for the same reason: a hand-copied table is a stale figure waiting to happen.
+
+## "Deterministic" without "for fixed inputs" (D45, I4 amendment A4)
+
+**Rule 4 (gas is exact for fixed inputs, and inputs include the keys).** Gas was called "deterministic, byte-identical"
+without the qualifier; I4's two-run range understated the spread because the keys were random (D45). The
+pre-registration's amendment A4 fixed the key seed before the registered re-run and I4 was reported over 30 runs; the
+12-gas calldata zero-byte phenomenon (CB-MN-1) is what the rule was missing. The gas charter (`GAS_CHARTER.md`, Appendix
+F.5) lists the 33 harness cells that vary and why.
+
+## A hypothesis called "Pareto-optimal" without its scope (D46)
+
+**Rule 5 (a verdict carries its scope).** Chapter 7 called H5 Pareto-optimal without the six-criterion scope that
+register #36 requires. The row now names the criteria and the finding is reported as "H5 first half supported, second
+half not", which is how §7.3 of this draft states it.
+
+## Tests that could not fail (D55, D47, D56)
+
+**Rule 6 (a count is a result only if a guard would notice its fall).** VC proof options were not pinned, so a mutant
+that changed the signing payload passed 358 tests; odometer rollback had no positive test; forged attestations were
+untested (D55). No guard noticed a deleted test or demo, and pull requests ran no CI (D47). `npx hardhat test` rewrote
+tracked report files as a side effect, so a test run could change a result (D56). The test counts in §5.1 (564 and
+380) are guarded by `check_test_counts.py` because of D47; the security matrix is written to an untracked run
+directory because of D56; the grand report's 92 demos exist because of D55.
+
+## The register and the chapter disagreed on the same number (D59, D60, D62)
+
+**Rule 7 (one source per number).** Chapter 6 said 90 injected attacks (3 × 30; superseded) where the result file said 150 (D59);
+row #33's headline latencies came from a first run whose bytecode was gone, with the committed files holding a second
+run (D60); a scope-change entry cited the parity result as #30 where it is #33 (D62). The convention that every number
+in this draft carries its row, and that Appendix B lists them all, is the answer to these three, and the hub
+reconciliation sheet of 2026-12-12 is the same rule applied across two repositories.
+
+## What this list is for
+
+Section 3.11 names threats to validity in the usual categories. This list is the evidence that the apparatus was
+tested against itself and found wanting fourteen times in two days, and fixed. A reader who wants to know whether a
+number in this thesis can be trusted should ask which of these rules protects it and look for the row.
+
+⟦AUTHOR: whether this replaces §3.11's prose or becomes §3.12; and whether to name the reviewer passes (after-action
+reports 11 and 12) as the methodology's own audit, in your words.⟧
+
+<!-- ===== content-blocks/CB-03-ALT-2-threats-as-a-matrix.md (alternate, extends Ch. 3 §3.11, Ch. 1 §1.5, Ch. 7 §7.5) ===== -->
+
+
+# Threats to validity as a matrix: threat, what was done about it, what remains, where it bites
+
+§3.11 names five threat classes in a paragraph each; §1.5 draws the boundaries of the evidence; §7.5 lists eleven
+limitations. The three sections say the same things from three distances. This alternate folds them into one table
+with four columns, so that an examiner can see for every threat whether it was *controlled*, *measured*, *bounded by
+a rule* or *left open*, and which result it narrows. Nothing is added; the sections are re-cut.
+
+## 3B.1 The matrix
+
+| # | Threat | Class | What was done | Residual | Result it narrows |
+|---|---|---|---|---|---|
+| T1 | The six-operation set is an intersection; it prices what every standard can do and is silent on the rest | construct | asymmetry treated as a result (§6.3, `CB-06-1-asymmetry-tables.md`); the basic digital-identity set (#53, #54) adds a second, wider set | a standard's native strengths outside both sets are described, not priced | RQ1 ranking |
+| T2 | Comment-only changes move gas through the metadata hash (12-gas class, `CB-MN-1-twelve-gas.md`) | internal | every figure names its commit; `benchmark.yml` fails on any changed value | none for reported figures; a reader comparing across commits must read the commit | every gas figure |
+| T3 | Three fixtures give three ERC-1056 creation figures (#25 point, #29 harness, #22 testbed) | internal | the text names the fixture every time; fixtures are never mixed in one table (rule, §3.4.3) | a reader quoting one figure without its fixture | RQ1 |
+| T4 | Hardhat in-process is not a public chain | external | gas is EVM-defined, so the gas claims stand; latency and inclusion claims are scoped to the local chain; the Sepolia witness (M2) is prepared | inclusion latency unmeasured; the witness run not executed | RQ4 chain-read arms (#32); nothing in gas |
+| T5 | Mobility is simulated (mock in the V2V campaign #27; SUMO in the CAV suite #63) and the radio, medium access and network stack are excluded | external | stated as a lower bound on end-to-end latency (§1.5); cryptography is real in every figure | end-to-end latency unknown; the identity share of budget is a floor | RQ4 |
+| T6 | Latency does not transfer across hosts (up to 40 % between sessions, §5.4.4) | external, statistical | the latency charter forbids cross-host comparison; headroom compared within one session only | an absolute headroom number is host-relative | H-2, H-9, H-10 |
+| T7 | Gas has no variance; latency intervals are bootstraps of a median over 30 runs | statistical | intervals reported with every latency median; N stated | intervals describe this host and these seeds | every latency figure |
+| T8 | The frozen chapters carry figures the register has since superseded | reporting | this draft uses current rows only; Appendix B lists each change; the stale-figure checker fails on a superseded value quoted without a history marker | the frozen text itself is not corrected (THESIS_FREEZE) | reading the two volumes together |
+| T9 | The ERC-4337 EntryPoint and LSP8 are feature-minimal | construct | stated; their gas is a lower bound on a full implementation | the ranking of these two columns could move with a full implementation | RQ1 columns 4337, LSP8 |
+| T10 | The W3C score is a self-score by a checker over documents the code emits | construct | second instrument: the external DID test suite, 335 of 336 (#24); deviations counted | no third-party certification | RQ3 |
+| T11 | The ZK trusted setup uses fixed entropy; nullifier anonymity set not studied | construct | no soundness claim made; figures are performance characterisation | soundness and anonymity unaddressed | RQ5 |
+| T12 | The PKI baseline has no permission model | construct | role-class attack and revocation results reported as SSI-only | PKI role results absent; H-4 and H-5 are one-sided comparisons | H-4, H-5, I2 |
+| T13 | A relayed replay to a receiver that never heard the original is not caught by a per-receiver cache (17 of 517, one seed) | internal | reported as found; not re-thresholded | one attack class with a known gap | H-4's reasons column |
+| T14 | The lifetime model assumes an event profile | construct | the profile is stated and the model re-runnable (#26) | a different fleet profile gives a different reversal point | RQ-S2, #26 |
+| T15 | Six defects remain open at low or medium severity | internal | each named where it narrows a claim (§4.9; Appendix G) | D15 guardian permanence, D53, D57, D60, D61, D64, D65 | per defect |
+| T16 | The CAV suite ran after the freeze | reporting | labelled post-freeze wherever cited (#63–#69) | the frozen volume does not contain it | the hub's Ch. 6/7, if it imports |
+
+## 3B.2 Reading the matrix
+
+Of sixteen threats, four are *controlled* by a rule a machine enforces (T2, T3, T8, T6's charter), five are
+*measured or bounded* by a second instrument or a stated bound (T1, T5, T7, T10, T14), and seven are *left open and
+named* (T4, T9, T11, T12, T13, T15, T16). None is undisclosed. The pattern is the one the method chapter argues for:
+where a threat could be turned into a check, it was; where it could not, it is named next to the result it narrows,
+so the reader meets it there and not only here.
+
+## 3B.3 Placement
+
+The matrix can replace §3.11 outright (the paragraphs survive as the "What was done" column), with §1.5 and §7.5
+reduced to pointers at it. The alternative is to keep all three and add the matrix as an appendix table; that
+costs a page and buys nothing the three sections do not already say.
+
+<!-- ===== content-blocks/CB-04-1-contracts-walkthrough.md (continued, extends Ch. 4 §4.2) ===== -->
+
+
+# Contract-by-contract walkthrough (continued from Ch. 4 §4.2)
+
+For every contract of Table 4.1, in the order of §4.2: what its header says it is; its surface as the compiled ABI
+counts it (`docs/FEATURE_ASYMMETRY_MATRIX.md` §1: functions, writes, reads, events); every public function and
+event with the first line of its NatSpec (from the generated API reference `docs/smart-contracts/api/`); the demos
+that exercised the option in the grand report (steps, gas sum of the on-chain steps, steps flagged as a potential
+defect or observation); and the defect-log rows whose *Where* names the contract. No gas figure here is a result;
+the results are Ch. 5 Tables 5.1–5.2 and Appendix C. The *Reading* paragraph under each group is the only typed text.
+Across the 17 source files: 186 documented functions and 65 events.
+
+
+## 4.2.1 ERC-1056: identity as an event log
+
+### `EthereumDIDRegistry` — `1_blockchain-identity/contracts/ERC1056/EthereumDIDRegistry.sol`
+
+**Header.** *EthereumDIDRegistry.* Single shared contract for all DIDs (did:ethr method)
+
+**Surface (compiled ABI).** 16 functions (10 writes, 6 reads), 3 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `identityOwner` | view | Get the owner of a DID |
+| `validDelegate` | view | Check if a delegate is currently valid |
+| `changeOwner` | write | Change the owner of a DID |
+| `changeOwnerSigned` | write | Change owner via signed message (meta-transaction) |
+| `addDelegate` | write | Add a delegate with specific validity period |
+| `addDelegateSigned` | write | Add delegate via signed message (meta-transaction) |
+| `revokeDelegate` | write | Revoke a delegate |
+| `revokeDelegateSigned` | write | Revoke delegate via signed message |
+| `setAttribute` | write | Set an attribute for a DID |
+| `setAttributeSigned` | write | Set attribute via signed message |
+| `revokeAttribute` | write | Revoke an attribute |
+| `revokeAttributeSigned` | write | Revoke attribute via signed message |
+
+| Event | NatSpec |
+|---|---|
+| `DIDOwnerChanged` | Emitted when DID owner changes. |
+| `DIDDelegateChanged` | Emitted when a delegate is added or revoked. |
+| `DIDAttributeChanged` | Emitted when an attribute is set or revoked. |
+
+**Demos (option `erc-1056-uport`, 11 families, 204 steps, 6 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 35 | 3,306,145 | 0 |
+| authorisation-roles | ✓ | 13 | 2,863,943 | 1 |
+| controller | ✓ | 30 | 3,221,209 | 1 |
+| creation | ✓ | 15 | 2,919,927 | 0 |
+| did-resolution | ✓ | 14 | 2,931,754 | 0 |
+| keys-delegates | ✓ | 22 | 3,179,729 | 0 |
+| lifecycle-history | ✓ | 13 | 3,016,684 | 0 |
+| offchain-creation | ✓ | 13 | 2,897,090 | 0 |
+| revocation | ✓ | 21 | 3,418,058 | 2 |
+| signed-execution | ✓ | 13 | 1,253,937 | 0 |
+| vin-linkage | ✓ | 15 | 2,902,321 | 2 |
+
+**Defect log (2 rows naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D52 | the signed digest binds the registry address and nonce but **not the chain id**: replayable on another chain where the registry has the same address and the signer the same nonce (source-based, not executed; upstream ERC-1056 behaviour) [U-F8] | M | documented (threat model G3 narrowed); a fix departs from the upstream bytecode (review-2 K-12 "keep upstream byte-faithful", N-9) — author decision |
+| D53 | for identity `0x0`, a stranger's call with v=27, r=s=0 succeeds (ecrecover returns 0 = `identityOwner(0)`), seizing `owners[address(0)]`; impact limited to DID 0x0 [U-F9, executed by the auditor] | L | open: WM-2 C2 (require a non-zero signer); also an upstream-fidelity question (N-9) |
+
+### `CVINVehicleDIDRegistry` — `1_blockchain-identity/contracts/ERC1056/CVINVehicleDIDRegistry.sol`
+
+**Header.** *CVINVehicleDIDRegistry.* Provides convenience functions for vehicle identity lifecycle
+
+**Surface (compiled ABI).** 34 functions (8 writes, 26 reads), 3 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `setAuthorizedManufacturer` | write | Grant or revoke the manufacturer role. |
+| `createVehicleDID` | write | Create a new vehicle DID with comprehensive attributes |
+| `setVehicleAttributes` | write | Publish the vehicle attribute set (VID-I data) for a DID in one transaction, as eight ERC-1056 DIDAttributeChanged events. |
+| `transferVehicleOwnership` | write | Transfer vehicle ownership in a single step via this registry |
+| `updateOwnershipMapping` | write | Transfer vehicle ownership |
+| `setServiceEndpoint` | write | Set service endpoint for vehicle |
+| `addVerificationDelegate` | write | Add verification key delegate for credential issuance |
+| `revokeVerificationDelegate` | write | Revoke verification delegate |
+| `getDIDFromVIN` | view | Get DID address from VIN |
+| `getVINFromDID` | view | Get VIN from DID address |
+| `vehicleOwnerOf` | view | Resolve the vehicle owner of a DID |
+| `getVehicleOwner` | view | Get vehicle owner |
+| `isValidDelegate` | view | Check if a delegate is valid |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleDIDCreated` | Emitted when a manufacturer registers a VIN for a DID. |
+| `VehicleOwnershipTransferred` | Emitted when vehicle ownership changes. |
+| `ManufacturerAuthorized` | Emitted when the manufacturer role is granted or revoked. |
+
+**Demos (option `erc-1056-vehicle`, 9 families, 115 steps, 4 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 10 | 949,706 | 0 |
+| claims | ✓ | 10 | 764,425 | 0 |
+| controller | ✓ | 13 | 850,065 | 1 |
+| creation | ✓ | 13 | 985,891 | 1 |
+| did-resolution | ✓ | 11 | 836,433 | 0 |
+| keys-delegates | ✓ | 11 | 909,286 | 1 |
+| lifecycle-history | ✓ | 13 | 965,015 | 0 |
+| offchain-messaging | ✓ | 10 | 839,795 | 1 |
+| revocation | ✓ | 24 | 981,757 | 0 |
+
+**Defect log (4 rows naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D1 | service-endpoint and delegate functions unreachable (owner check vs wrapper as sender) | H | fixed `708302a` (`vehicleOwnerOf`) |
+| D18 | passes `type(uint256).max` as validity; `EthereumDIDRegistry.setAttribute` computes `block.timestamp + validity` → arithmetic panic; the eight-attribute birth record is **unreachable** through the wrapper | **H** | **fixed `65a143f`**: `PERMANENT_ATTRIBUTE_VALIDITY = 100 * 365 days`; the eight-attribute birth record is reachable through the wrapper (83,290 gas in the L2 test; `erc-1056-uport/demos/attributes.js` |
+| D19 | after `transferVehicleOwnership` the wrapper stays ERC-1056 `identityOwner` with no release function; the new owner cannot act on the registry directly | M | add a release/hand-back function; document the custody model |
+| D20 | an owner that already has a VIN silently overwrites `didToVIN` (reverse map not one-to-one) | M | require no existing mapping or support many VINs explicitly |
+
+### `ERC1056Registry` — `1_blockchain-identity/contracts/MOBI/ERC1056Registry.sol`
+
+**Header.** *ERC1056 DID Registry for Connected Vehicles.* Shared ERC-1056 ("vehicle profile") DID registry: any address is a did:ethr identity, with owner, delegate and attribute changes published as events, plus a terminal identity revocation.
+
+**Surface (compiled ABI).** 17 functions (8 writes, 9 reads), 4 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `identityOwner` | view | Get the owner of an identity |
+| `isRevoked` | view | Check if identity is revoked |
+| `changeOwner` | write | Transfer ownership of `identity` to `newOwner` (caller must be the owner). |
+| `addDelegate` | write | Add a delegate of `delegateType` to `identity` for `validity` seconds (caller must be the owner). |
+| `revokeDelegate` | write | Revoke a delegate of `identity` (caller must be the owner). |
+| `setAttribute` | write | Set an attribute of `identity` for `validity` seconds (caller must be the owner). |
+| `revokeAttribute` | write | Revoke an attribute of `identity` (caller must be the owner). |
+| `revokeIdentity` | write | Permanently revoke `identity`; afterwards every mutator reverts. |
+| `lastChanged` | view | Get the block number when identity was last changed |
+| `registerVehicle` | write | Publish the vehicle's public key for a self-owned, unrevoked identity. |
+| `updateVehicleKey` | write | Publish a new public key for `vehicleIdentity` (caller must be the owner). |
+| `getIdentityInfo` | view | Get identity metadata |
+
+| Event | NatSpec |
+|---|---|
+| `DIDOwnerChanged` | Emitted when the owner (controller) of `identity` changes. |
+| `DIDDelegateChanged` | Emitted when a delegate is added to or revoked from `identity`. |
+| `DIDAttributeChanged` | Emitted when an attribute of `identity` is set or revoked. |
+| `DIDRevoked` | Emitted once when `identity` is permanently revoked. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Reading** *(typed).* The reference registry is the smallest surface in the suite that still carries a full identity model: three events and one block pointer per identity do the work that other options do with storage. The wrapper around it is where most of the found defects sit (D18–D20), because it turns an address-is-an-identity model into a VIN-keyed one, and that mapping is where the two models disagree. The MOBI-side `ERC1056Registry` is the same idea re-implemented for the application profile, and D21 shows what happens when one event (`DIDRevoked`) forgets the `previousChange` pointer every other event carries.
+
+## 4.2.2 ERC-721 and LSP8: identity as a token
+
+### `CVINVehicleNFT` — `1_blockchain-identity/contracts/ERC721/CVINVehicleNFT.sol`
+
+**Header.** *CVINVehicleNFT.* Each NFT represents a unique vehicle identity
+
+**Surface (compiled ABI).** 45 functions (14 writes, 31 reads), 12 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `mintVehicle` | write | Mint a new vehicle NFT (manufacturer only) |
+| `addServiceRecord` | write | Add service record reference |
+| `getServiceRecords` | view | Get all service records for a vehicle |
+| `getTransferHistory` | view | Get complete transfer history for a vehicle |
+| `getOwnershipChain` | view | Get ownership chain (all previous owners) |
+| `deactivateVehicle` | write | Deactivate vehicle (end-of-life, total loss, etc.) |
+| `isVehicleActive` | view | Check if vehicle is active |
+| `getVehicleDID` | view | Get DID for a vehicle |
+| `getTokenIdFromVIN` | view | Get token ID from VIN |
+| `getVINFromTokenId` | view | Get VIN from token ID |
+| `getVehiclesByOwner` | view | Get all vehicles owned by an address |
+| `getTotalVehicles` | view | Get total number of vehicles minted |
+| `grantManufacturerRole` | write | Grant MANUFACTURER_ROLE to `account`. |
+| `grantInspectorRole` | write | Grant INSPECTOR_ROLE to `account`. |
+| `grantServiceCenterRole` | write | Grant SERVICE_CENTER_ROLE to `account`. |
+| `tokenURI` | view | Metadata URI of `tokenId`. |
+| `supportsInterface` | view | ERC-165 interface detection. |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleMinted` | Emitted when a vehicle NFT is minted. |
+| `VehicleTransferred` | Emitted on every holder-to-holder transfer (not on mint or burn). |
+| `ServiceRecordAdded` | Emitted when a service record URI is appended. |
+| `VehicleDeactivated` | Emitted when a vehicle is soft-revoked. |
+
+**Demos (option `erc-721`, 9 families, 222 steps, 4 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 24 | 451,954 | 0 |
+| authorisation-roles | ✓ | 22 | 859,358 | 2 |
+| controller | ✓ | 37 | 1,103,280 | 0 |
+| creation | ✓ | 38 | 1,284,083 | 0 |
+| did-resolution | ✓ | 8 | 0 | 0 |
+| lifecycle-history | ✓ | 18 | 568,094 | 0 |
+| revocation | ✓ | 16 | 338,694 | 2 |
+| token-economics | ✓ | 44 | 943,147 | 0 |
+| vin-linkage | ✓ | 15 | 500,311 | 0 |
+
+### `CVIN_NFT_DID_ERC721` — `1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721.sol`
+
+**Header.** *CVIN_NFT_DID_ERC721.* OpenZeppelin-based ERC-721 vehicle NFT with ERC-2981 royalties and a toll scenario (the toll operator records zone entries; the token holder pays the toll).
+
+**Surface (compiled ABI).** 21 functions (10 writes, 11 reads), 8 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `tokenURI` | view | Metadata URI of `tokenId`: base URI + stored URI. |
+| `supportsInterface` | view | ERC-165 interface detection. |
+| `mint` | write | Mint `tokenId` to `to` and set its URI. |
+| `recordEntry` | write | Record the time a vehicle entered a tolled zone (operator only) |
+| `getEntryTimestamp` | view | Latest recorded entry timestamp for a vehicle (0 if none) |
+| `payToll` | write | Pay a toll for a vehicle. The caller must hold the vehicle's identity token; the amount is forwarded to the toll operator. |
+
+| Event | NatSpec |
+|---|---|
+| `EntryRecorded` | Emitted when the operator records a toll-zone entry. |
+| `TollPaid` | Emitted when a holder pays a toll. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Defect log (2 rows naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D2 | `_balances += tokenId` instead of `+= 1` | M | fixed `708302a` |
+| D9 | after `renounceOwnership`, tolls are sent to `address(0)` (burned) | M | **fixed `d941ad5`**: `payToll` reverts "no toll operator (ownership renounced)"; 2 regression tests (`payTollAfterRenounce.regression.test.js`); `erc-721/demos/token-economics.js` asserts the revert |
+
+### `CVIN_NFT_DID_ERC721_Monolithic` — `1_blockchain-identity/contracts/ERC721/CVIN_NFT_DID_ERC721_Monolithic.sol`
+
+**Header.** *CVIN_NFT_DID_ERC721_Monolithic.* Hand-written ERC-721 (core + Metadata) with ERC-2981 royalties in a single file, the same surface as CVIN_NFT_DID_ERC721 without the toll functions.
+
+**Surface (compiled ABI).** 18 functions (8 writes, 10 reads), 4 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `name` | view | ERC-721 Metadata collection name. |
+| `symbol` | view | ERC-721 Metadata collection symbol. |
+| `balanceOf` | view | ERC-721: number of tokens held by `owner`. |
+| `ownerOf` | view | ERC-721: owner of `tokenId`. |
+| `tokenURI` | view | ERC-721 Metadata URI of `tokenId`. |
+| `approve` | write | ERC-721: approve `to` to transfer `tokenId`. |
+| `getApproved` | view | ERC-721: approved address for `tokenId`. |
+| `setApprovalForAll` | write | ERC-721: (un)approve `operator` for all of the caller's tokens. |
+| `isApprovedForAll` | view | ERC-721: whether `operator` is approved for all tokens of `owner`. |
+| `transferFrom` | write | ERC-721: transfer `tokenId` from `from` to `to` (no receiver check). |
+| `safeTransferFrom` | write | ERC-721: safe transfer with empty data. |
+| `safeTransferFrom` | write | ERC-721: transfer, then require onERC721Received acceptance if `to` is a contract. |
+| `royaltyInfo` | view | ERC-2981 royalty for a sale of `_tokenId` at `_salePrice`. |
+| `supportsInterface` | view | ERC-165 interface detection. |
+| `mint` | write | Mint `tokenId` to `to` and set its URI. |
+
+| Event | NatSpec |
+|---|---|
+| `Transfer` | ERC-721 Transfer event (declared locally). |
+| `Approval` | ERC-721 Approval event (declared locally). Also emitted when approvals are cleared on transfer. |
+| `ApprovalForAll` | ERC-721 ApprovalForAll event (declared locally). |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D2 | `_balances += tokenId` instead of `+= 1` | M | fixed `708302a` |
+
+### `CVINVehicleLSP8` — `1_blockchain-identity/contracts/LSP8/CVINVehicleLSP8.sol`
+
+**Header.** *CVINVehicleLSP8.* LSP8-style vehicle identity: one bytes32 token per vehicle (keccak256 of the normalised VIN) with a per-token key/value store; the contract owner is the issuing authority.
+
+**Surface (compiled ABI).** 21 functions (6 writes, 15 reads), 6 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `totalSupply` | view | LSP8: number of existing tokens. |
+| `balanceOf` | view | LSP8: number of tokens owned by `tokenOwner`. |
+| `tokenOwnerOf` | view | LSP8: owner of `tokenId`. |
+| `tokenIdsOf` | view | LSP8: tokenIds owned by `tokenOwner` (order changes on removal, swap-and-pop). |
+| `tokenIdForVIN` | pure | Compute the tokenId for a VIN: keccak256 of the NORMALISED VIN string (upper-cased, ISO 3779 shape checked — see _normalizeVIN), so a lower-cased VIN resolves to the same tokenId as its upper-cased form. |
+| `exists` | view | Whether `tokenId` currently exists. |
+| `mintVehicle` | write | Mint a vehicle identity token to `vehicleOwner`. tokenId = keccak256(bytes(vin)). The VIN is stored in the token's data store under DATA_KEY_VIN. |
+| `transfer` | write | Transfer a vehicle identity token. LSP8 function signature. |
+| `revokeVehicle` | write | Revoke (burn) a vehicle identity token. Callable by the issuing authority (contract owner) or the current token owner. The token's data store is retired by bumping its generation (REVIEW_02 K-8): getDataForTokenId returns empty for the burned token and for any later re-mint of the same VIN. The old values stay in storage (unreachable) and in past events. |
+| `setDataForTokenId` | write | Set a data key-value pair for a specific tokenId (LSP8 signature). Only the issuing authority may write vehicle metadata. |
+| `getDataForTokenId` | view | LSP8: read a per-token data value. |
+| `setDataBatchForTokenIds` | write | Batch variant (LSP8 signature) |
+| `getDataBatchForTokenIds` | view | Batch read variant (LSP8 signature) |
+| `transferOwnership` | write | Transfer the issuing authority to `newOwner`. |
+
+| Event | NatSpec |
+|---|---|
+| `Transfer` | Emitted on mint (from = 0), transfer and revoke (to = 0). |
+| `TokenIdDataChanged` | Emitted when a per-token data value is written. |
+| `DataChanged` | Generic data-change event without tokenId. |
+| `OwnershipTransferred` | Emitted when the issuing authority changes. |
+| `VehicleMinted` | Emitted when a vehicle token is minted. |
+| `VehicleRevoked` | Emitted when a vehicle token is burned. |
+
+**Demos (option `lsp8`, 8 families, 143 steps, 5 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 18 | 324,566 | 0 |
+| claims | ✓ | 14 | 384,731 | 1 |
+| controller | ✓ | 21 | 422,847 | 1 |
+| creation | ✓ | 26 | 426,508 | 0 |
+| lifecycle-history | ✓ | 17 | 472,409 | 0 |
+| revocation | ✓ | 21 | 313,019 | 2 |
+| token-economics | ✓ | 14 | 425,288 | 0 |
+| vin-linkage | ✓ | 12 | 190,557 | 1 |
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D12 | `DATA_KEY_VIN` overwritable by the authority (VIN no longer hashes to the tokenId); a revoked VIN can be re-minted and inherits stale data keys; `force=false` to the collection itself succeeds (no LSP1 probing) | M | **second half fixed by the merge (`bd90004`, review-2 K-8)**: token records carry a generation and the data store is keyed `tokenId => generation => key`, so a revoked and re-minted VIN no longer inhe |
+
+**Reading** *(typed).* The token contracts have the widest surfaces because they inherit a marketplace (approvals, royalties, enumeration, a toll hook) that a vehicle identity does not need; Chapter 6 §6.3 counts that as declared but unmeasured capability. The two older ERC-721 variants are kept as the lineage of the 2020 design and are not in the comparison. LSP8's VIN-as-tokenId makes the VIN the primary key, which is why D12 (VIN data key overwritable, revoked VIN re-mintable) matters more here than the same slip would elsewhere.
+
+## 4.2.3 ERC-1155: a soulbound birth credential
+
+### `CVINVehicleCredential1155` — `1_blockchain-identity/contracts/ERC1155/CVINVehicleCredential1155.sol`
+
+**Header.** *CVINVehicleCredential1155.* Soulbound ERC-1155 credential registry: token IDs are credential types and a vehicle is the address holding a BIRTH_CERT. Only issuers mint, burn and move credentials.
+
+**Surface (compiled ABI).** 34 functions (10 writes, 24 reads), 12 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `registerVehicle` | write | Register a new vehicle identity: mints one BIRTH_CERT credential to the vehicle address and binds its VIN. |
+| `issueCredential` | write | Issue a credential of a given type to a registered vehicle. |
+| `revokeCredential` | write | Revoke (burn) credentials held by a vehicle. |
+| `issuerTransferCredential` | write | Move all units of ONE credential type from one vehicle address to another. Issuer only — holders cannot transfer their own credentials. A non-BIRTH type may only go to a registered vehicle (invariant i); the BIRTH_CERT may only move on its own when the vehicle holds nothing else (invariant ii) — use issuerTransferIdentity to move an identity together with its credentials. |
+| `issuerTransferIdentity` | write | Move a whole vehicle identity — the BIRTH_CERT and every credential type the vehicle holds — to a new address in one transaction, re-binding the VIN indexes (defect D7). Issuer only. The recipient must not be a registered vehicle already. |
+| `setTokenURI` | write | Set the metadata URI of a credential type (attribute update). |
+| `uri` | view | ERC-1155 Metadata URI for a credential type. |
+| `isRegistered` | view | Whether `vehicle` holds a BIRTH_CERT. |
+| `hasCredential` | view | Whether `vehicle` holds at least one unit of `credentialType`. |
+| `credentialTypesOf` | view | Every non-BIRTH credential type the vehicle currently holds (ascending). Enumerable because types are bounded to 1..255 (bitmap per vehicle). |
+| `vinHashOf` | pure | The key of the vinHashToVehicle index for a VIN, computed with the same normalisation as registerVehicle (upper-cased, ISO 3779 shape checked). |
+| `vehicleForVIN` | view | VIN -> registered vehicle address, case-insensitive (zero address if none). |
+| `safeTransferFrom` | pure | Disabled ERC-1155 transfer: always reverts (credentials are soulbound). |
+| `safeBatchTransferFrom` | pure | Disabled ERC-1155 batch transfer: always reverts (credentials are soulbound). |
+| `supportsInterface` | view | ERC-165 interface detection. |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleRegistered` | Emitted when a vehicle identity is registered. |
+| `CredentialIssued` | Emitted when credentials are minted (including the BIRTH_CERT on registration). |
+| `CredentialRevoked` | Emitted when credentials are burned. |
+| `CredentialURIUpdated` | Emitted when a credential type's URI is set. |
+| `IdentityRebound` | Emitted by issuerTransferIdentity. |
+
+**Demos (option `erc-1155`, 9 families, 185 steps, 11 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 13 | 221,810 | 1 |
+| authorisation-roles | ✓ | 19 | 637,364 | 2 |
+| claims | ✓ | 28 | 627,064 | 3 |
+| controller | ✓ | 46 | 819,716 | 1 |
+| creation | ✓ | 20 | 215,458 | 0 |
+| lifecycle-history | ✓ | 14 | 596,226 | 0 |
+| revocation | ✓ | 18 | 378,104 | 2 |
+| token-economics | ✓ | 13 | 117,555 | 2 |
+| vin-linkage | ✓ | 14 | 233,583 | 0 |
+
+**Defect log (3 rows naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D6 | `issuerTransferCredential(from == to)` deleted the VIN mapping | H | fixed `a798370` (+ regression test) |
+| D7 | an issuer that is also an approved operator can move the BIRTH_CERT with standard `safeTransferFrom`, which does **not** re-bind `vehicleVIN`/`vinHashToVehicle`; a later `issuerTransferCredential` propagates an empty VIN (`keccak256("")`) | **H** | **fixed `d941ad5`** (decision D-I): the standard `safeTransferFrom` / `safeBatchTransferFrom` entry points revert for everyone; the only inter-address moves are the issuer paths, and `issuerTransferId |
+| D8 | standard transfers reach unregistered addresses; burning the BIRTH_CERT orphans other credentials; any issuer can revoke any issuer's credentials; `URI` event never emitted | M | **first three fixed `d941ad5`** (decision D-G): a per-vehicle bitmap of held credential types (types bounded to 1..255, `credentialTypesOf`) lets the contract refuse a BIRTH_CERT burn or lone move whi |
+
+**Reading** *(typed).* One contract, many credential types, and the only option whose recovery is issuer-mediated rather than key-mediated. D7 and D8 are the price of building that on a standard whose transfer surface was designed for fungible tokens: every path a standard transfer could take had to be closed one by one.
+
+## 4.2.4 ERC-725, ERC-725xy and ERC-735: identity as an account
+
+### `CVIN_SCBasedAccOrID_DID_ERC725Basic` — `1_blockchain-identity/contracts/ERC725/CVIN_DID_ERC725.sol`
+
+**Header.** *CVIN_SCBasedAccOrID_DID_ERC725Basic.* Basic ERC-725 (v1-era, 2017 "Identity") per-vehicle proxy account. Deploying the contract creates the identity; the deployer becomes the owner.
+
+**Surface (compiled ABI).** 9 functions (6 writes, 3 reads), 4 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `owner` | view | Returns the current owner. |
+| `transferOwnership` | write | Transfers control of the identity. |
+| `renounceOwnership` | write | Permanently gives up ownership (owner becomes zero). |
+| `getKey` | view | Returns a key record. |
+| `getKeys` | view | Returns all key identifiers. |
+| `addKey` | write | Adds (or overwrites) a key. |
+| `removeKey` | write | Removes a key. |
+| `execute` | write | ERC-725 v1 `execute` STUB: emits `Executed` but performs no call. |
+| `approve` | write | ERC-725 v1 `approve` STUB: empty body, no access check, no effect. |
+
+| Event | NatSpec |
+|---|---|
+| `OwnershipTransferred` | Emitted when ownership changes (including at construction and on renounce). |
+| `KeyAdded` | Emitted when a key is added (or overwritten). |
+| `KeyRemoved` | Emitted by `removeKey` (also for keys that did not exist). |
+| `Executed` | Emitted by the `execute` stub. No call is actually performed. |
+
+**Demos (option `erc-725`, 5 families, 74 steps, 7 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| controller | ✓ | 14 | 1,250,683 | 2 |
+| creation | ✓ | 9 | 1,586,542 | 0 |
+| keys-delegates | ✓ | 19 | 1,335,239 | 3 |
+| revocation | ✓ | 19 | 1,506,219 | 1 |
+| signed-execution | ✓ | 13 | 814,929 | 1 |
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D23 | `execute` is a stub (emits `Executed`, performs no call) — the L1 signed-op figure (28,358 gas) is the cost of an event; `approve` is a public no-op; duplicate `addKey` leaves a dangling `getKeys` entry after `removeKey`; `transferOwnership(0)` unguarded | M | manifest reason corrected to "stub" (`2b38536`, reviewed flag kept). **Open**: implement or remove `execute`; fix key bookkeeping; guard `transferOwnership(0)` |
+
+### `CVINVehicleERC725XY` — `1_blockchain-identity/contracts/ERC725xy/CVINVehicleERC725XY.sol`
+
+**Header.** *CVINVehicleERC725XY.* Owner-controlled ERC-725X (executor) + ERC-725Y (key/value store) smart account acting as a vehicle identity; the account address is the stable identifier.
+
+**Surface (compiled ABI).** 21 functions (7 writes, 14 reads), 4 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `owner` | view | Returns the controlling key. |
+| `transferOwnership` | write | Rotate the controlling key of this vehicle identity to `newOwner`. |
+| `renounceOwnership` | write | Permanently removes the controlling key (owner becomes zero). |
+| `getData` | view | Reads one ERC-725Y value. |
+| `getDataBatch` | view | Reads several ERC-725Y values. |
+| `setData` | write | Writes one ERC-725Y value. |
+| `setDataBatch` | write | Writes several ERC-725Y values. |
+| `setVehicleBirthAttributes` | write | Owner-gated convenience setter writing the vehicle's birth attributes (VIN, make, model, year) into the ERC-725Y store in a single transaction. Strings are stored as their UTF-8 bytes; the year is stored abi-encoded as a uint256. |
+| `getVehicleVIN` | view | Convenience view returning the stored VIN decoded as a string. |
+| `execute` | write | Execute a generic operation from this account (owner-gated). |
+| `executeBatch` | write | Batch version of {execute}. All arrays must have equal, non-zero length. |
+| `supportsInterface` | pure | ERC-165 check: true for ERC-165, ERC-725X (0x7545acac) and ERC-725Y (0x629aa694). |
+
+| Event | NatSpec |
+|---|---|
+| `OwnershipTransferred` | Emitted when the controlling key changes (including construction and renounce). |
+| `Executed` | Emitted for CALL / STATICCALL / DELEGATECALL, before the call is made (ERC-725X). |
+| `ContractCreated` | Emitted after a successful CREATE / CREATE2 (ERC-725X). |
+| `DataChanged` | Emitted on every ERC-725Y write. |
+
+**Demos (option `erc-725xy`, 7 families, 125 steps, 2 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 22 | 2,108,814 | 0 |
+| controller | ✓ | 13 | 1,782,757 | 0 |
+| creation | ✓ | 17 | 3,841,206 | 0 |
+| lifecycle-history | ✓ | 14 | 2,118,489 | 0 |
+| revocation | ✓ | 13 | 1,958,402 | 0 |
+| signed-execution | ✓ | 34 | 3,833,449 | 1 |
+| vin-linkage | ✓ | 12 | 1,879,105 | 1 |
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D24 | unrestricted DELEGATECALL can overwrite slot 0 (`_owner`) — spec-conformant but bricks the identity; `setData` payable; VIN freely rewritable and duplicable across accounts | M | document the executor hazard; VIN immutability after creation |
+
+### `CVINExecuteTarget` — `1_blockchain-identity/contracts/ERC725xy/CVINExecuteTarget.sol`
+
+**Header.** *CVINExecuteTarget.* Test/demo call target for ERC-725X `execute` (records value and caller).
+
+**Surface (compiled ABI).** 4 functions (1 writes, 3 reads), 1 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `setValue` | write | Stores `newValue` and the caller. Open to anyone. Emits {ValueSet}. |
+| `willRevert` | pure | Always reverts with "CVINExecuteTarget: forced revert" (tests revert bubbling). |
+
+| Event | NatSpec |
+|---|---|
+| `ValueSet` | Emitted by {setValue}. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+### `CVINVehicleClaimHolder` — `1_blockchain-identity/contracts/ERC735/CVINVehicleClaimHolder.sol`
+
+**Header.** *IERC735 - Claim Holder interface (self-contained, no external deps).* Draft ERC-735 claim-holder interface (no `changeClaim`/`approve`).
+
+**Surface (compiled ABI).** 19 functions (6 writes, 13 reads), 8 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `addClaim` | write | Add (or update) a claim about this vehicle identity. |
+| `removeClaim` | write | Remove (revoke) a claim. Callable by the identity owner or the claim's issuer (issuer-side revocation). |
+| `revokeClaimContent` | write | Issuer-side revocation of signed claim CONTENT, whether or not it is currently anchored (REVIEW_02 K-2, Pass 2). |
+| `getClaim` | view | ERC-735: returns a claim by id (all-zero values if absent). |
+| `getClaimIdsByTopic` | view | ERC-735: claim ids currently anchored for a topic. |
+| `claimExists` | view | Convenience: check whether a live claim exists for (issuer, topic) |
+| `authorizeIssuer` | write | Authorize `issuer` to issue claims on `topic` for this vehicle. |
+| `revokeIssuer` | write | Withdraw `issuer`'s right to issue claims on `topic`. |
+| `isAuthorizedIssuer` | view | Whether `issuer` is currently authorized to issue claims on `topic`. The self-issuance exemption (issuer == owner) is NOT reflected here. |
+| `transferOwnership` | write | Transfer the vehicle identity to a new owner (e.g. vehicle sale). |
+
+| Event | NatSpec |
+|---|---|
+| `OwnershipTransferred` | Emitted on construction and {transferOwnership}. |
+| `VehicleIdentityCreated` | CVIN extension: emitted once at deployment (identity creation). |
+| `IssuerAuthorized` | CVIN extension (D25a): issuer whitelisted for a topic. |
+| `IssuerRevoked` | CVIN extension (D25a): issuer removed from a topic whitelist. |
+
+**Demos (option `erc-735`, 7 families, 147 steps, 0 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| authorisation-roles | ✓ | 27 | 2,727,017 | 0 |
+| claims | ✓ | 41 | 4,016,538 | 0 |
+| controller | ✓ | 16 | 2,228,834 | 0 |
+| creation | ✓ | 12 | 5,302,491 | 0 |
+| lifecycle-history | ✓ | 11 | 2,345,767 | 0 |
+| revocation | ✓ | 23 | 2,951,418 | 0 |
+| vin-linkage | ✓ | 17 | 2,392,509 | 0 |
+
+**Reading** *(typed).* Account-style identities pay a deployment per vehicle, which is what Table 5.1's creation column shows. The basic 725's `execute` stub (D23) is the reason the signed-op cell for that option is the cost of an event; the 725xy executor is complete and carries the DELEGATECALL hazard the standard itself carries (D24). The claim holder is the one place a signature is verified at write time and read in O(1) afterwards, which is the design the hybrid borrows; D25 is the issuer whitelist it lacked.
+
+## 4.2.5 ERC-4337: identity as a smart account
+
+### `CVINVehicleAccount` — `1_blockchain-identity/contracts/ERC4337/CVINVehicleAccount.sol`
+
+**Header.** *CVINVehicleAccount (ERC-4337 Account Abstraction — research implementation).* A smart-contract account representing a connected-vehicle identity. Deploying this account IS the act of creating the vehicle identity: the contract address is the vehicle's stable on-chain identifier, while the signing key (owner) can be rotated or recovered without the identity/address ever changing — the headline identity property of ERC-4337 evaluated in this thesis.
+
+**Surface (compiled ABI).** 10 functions (6 writes, 4 reads), 6 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `validateUserOp` | write | Validate a user operation's signature (called by the entry point). |
+| `execute` | write | Execute an arbitrary call from this vehicle identity. |
+| `transferOwnership` | write | Rotate the signing key. The vehicle identity (this address) is unchanged — only the controlling key moves. |
+| `setGuardian` | write | Designate (or clear, with address(0)) the recovery guardian. |
+| `recoverOwner` | write | Guardian-driven recovery: installs a new signing key when the vehicle's key is lost or compromised. |
+| `setAttribute` | write | Set a vehicle metadata attribute (VIN, make, firmware hash, ...). |
+| `getAttribute` | view | Read a vehicle metadata attribute. |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleAccountCreated` | Emitted once at construction (identity creation). |
+| `OwnershipTransferred` | Emitted on signing-key rotation via {transferOwnership}. |
+| `GuardianChanged` | Emitted when the guardian is set or cleared. |
+| `OwnerRecovered` | Emitted when the guardian installs a new owner via {recoverOwner}. |
+| `AttributeChanged` | Emitted on every attribute write. |
+| `Executed` | Emitted after a successful {execute} call. |
+
+**Demos (option `erc-4337`, 6 families, 109 steps, 1 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 15 | 302,272 | 0 |
+| controller | ✓ | 21 | 257,662 | 0 |
+| creation | ✓ | 14 | 21,062 | 0 |
+| keys-delegates | ✓ | 19 | 205,742 | 1 |
+| lifecycle-history | ✓ | 15 | 295,592 | 0 |
+| signed-execution | ✓ | 25 | 258,512 | 0 |
+
+### `CVINMinimalEntryPoint` — `1_blockchain-identity/contracts/ERC4337/CVINMinimalEntryPoint.sol`
+
+**Header.** *CVINMinimalEntryPoint.* SIMPLIFIED RESEARCH HARNESS — NOT the canonical ERC-4337 EntryPoint.
+
+**Surface (compiled ABI).** 3 functions (1 writes, 2 reads), 1 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `getUserOpHash` | view | Compute the hash the account owner must sign (v0.7-style). |
+| `handleOp` | write | Validate and execute a single user operation. |
+
+| Event | NatSpec |
+|---|---|
+| `UserOperationHandled` | Emitted after a user operation executed successfully. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Reading** *(typed).* The account is small; the indirection is the point. The minimal EntryPoint exists to measure what a UserOperation costs over a direct call (+46,830 gas, #25) with nothing else in the way: no bundler, paymaster, aggregation or `initCode`, as the header says. Guardian recovery is demonstrated and its open property, D15, is that the guardian stays.
+
+## 4.2.6 CVIN-Combined: the hybrid
+
+### `CVINCombinedIdentity` — `1_blockchain-identity/contracts/CVINCombined/CVINCombinedIdentity.sol`
+
+**Header.** *CVINCombinedIdentity — the thesis's proposed hybrid (ERC-1056 + ERC-735).* Single-contract composition of an event-based lightweight identity registry with on-chain claim storage for the safety-critical subset of vehicle credentials.
+
+**Surface (compiled ABI).** 20 functions (8 writes, 12 reads), 6 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `identityOwner` | view | Every address is an identity; it owns itself until changed. |
+| `changeOwner` | write | Transfer control of an identity (key rotation / vehicle sale). |
+| `addDelegate` | write | Add a delegate key (e.g. vehicle session/telematics key) with a TTL. |
+| `revokeDelegate` | write | Revoke a delegate immediately. |
+| `validDelegate` | view | Check whether a delegate is currently valid. |
+| `setAttribute` | write | Publish an identity attribute purely as an event — no storage write except the `changed` pointer. Off-chain resolvers rebuild the DID document by walking the event history. |
+| `revokeAttribute` | write | Revoke a previously published attribute (validTo = 0). |
+| `addClaim` | write | Add a safety-critical claim about `identity`, issued (signed) by `issuer`. The issuer signature over the raw digest keccak256(abi.encodePacked(address(this), identity, topic, data)) is verified with ecrecover before the claim is stored, so later reads are O(1) and need no re-verification. |
+| `removeClaim` | write | Remove a claim (identity owner or the claim's issuer). |
+| `revokeClaimContent` | write | Issuer-side revocation of signed claim CONTENT about `identity`, whether or not it is currently anchored (REVIEW_02 K-2, Pass 2). |
+| `getClaim` | view | O(1) claim lookup for on-chain verifiers. |
+| `getClaimIdsByTopic` | view | All claim ids of a given topic for an identity. |
+| `hasValidClaim` | view | Convenience predicate: does `identity` hold a claim on `topic` from `issuer`? |
+
+| Event | NatSpec |
+|---|---|
+| `DIDOwnerChanged` | ERC-1056: identity owner changed. |
+| `DIDDelegateChanged` | ERC-1056: delegate added or revoked. |
+| `DIDAttributeChanged` | ERC-1056: attribute published or revoked (event-only storage). |
+| `DIDClaimChanged` | CVIN extension: ERC-1056-style change marker for the ERC-735 side. |
+| `ClaimAdded` | ERC-735-style: claim added or updated (also emitted on update). |
+| `ClaimRemoved` | ERC-735-style: claim removed. |
+
+**Demos (option `cvin-combined`, 10 families, 152 steps, 5 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 13 | 2,057,519 | 1 |
+| authorisation-roles | ✓ | 13 | 2,249,681 | 2 |
+| claims | ✓ | 29 | 2,855,606 | 1 |
+| controller | ✓ | 21 | 2,382,309 | 0 |
+| did-resolution | ✓ | 12 | 2,301,232 | 0 |
+| keys-delegates | ✓ | 13 | 1,789,965 | 1 |
+| lifecycle-history | ✓ | 15 | 2,032,026 | 0 |
+| offchain-creation | ✓ | 11 | 1,854,269 | 0 |
+| revocation | ✓ | 15 | 2,483,413 | 0 |
+| vin-linkage | ✓ | 10 | 2,165,917 | 0 |
+
+**Reading** *(typed).* The header's design rationale is the thesis's own hypothesis in the contract's words: events for the common path, claims for the subset a contract must read inside the EVM. D22 is the hybrid's one correctness defect, a severed resolver walk, fixed by one event. The raw-digest signature scheme it inherits from the ERC-1056 reference is why it and the claim holder do not accept each other's claims (D25b, decision D25c open).
+
+## 4.2.7 MOBI VID: the application profile
+
+### `MOBIVIDRegistry` — `1_blockchain-identity/contracts/MOBI/MOBIVIDRegistry.sol`
+
+**Header.** *MOBI VID Registry.* MOBI VID I vehicle birth certificates on a shared ERC-1056 registry: manufacturer-issued births, salted VIN-hash lookup, recorded ownership transfers, on-chain key anchoring and stored delegations.
+
+**Surface (compiled ABI).** 40 functions (14 writes, 26 reads), 9 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `authorizeManufacturer` | write | Authorize a manufacturer to register vehicle births |
+| `revokeManufacturerAuthorization` | write | Revoke manufacturer authorization |
+| `transferRegistryAuthority` | write | Transfer registry authority (e.g., to a DAO or government) |
+| `registerVehicleBirth` | write | Register the birth certificate of a new vehicle (authorized manufacturer only). |
+| `validDelegate` | view | Check whether `delegate` is a currently valid delegate of `identity`. |
+| `anchorVehicleKey` | write | Publish the vehicle's secp256k1 verification key with vehicle-lifetime validity. |
+| `changeOwner` | write | Plain ERC-1056 owner change, disabled for vehicles with a birth certificate. |
+| `transferVehicleOwnership` | write | Transfer a registered vehicle to `newOwner` and record the transfer (owner only). |
+| `getVehicleBirth` | view | Get vehicle birth certificate |
+| `lookupByVINHash` | view | Lookup vehicle identity by VIN hash |
+| `getOwnershipHistory` | view | Get ownership history for a vehicle |
+| `getOwnershipHistoryCount` | view | Get ownership history count |
+| `vehicleExists` | view | Check if vehicle exists |
+| `getVehicleInfo` | view | Get complete vehicle information (combines birth + ERC-1056 data) |
+| `getVehicleDID` | view | Get DID string for vehicle |
+
+| Event | NatSpec |
+|---|---|
+| `VehicleBirthRegistered` | Emitted when a vehicle birth certificate is registered |
+| `VehicleOwnershipTransferred` | Emitted when vehicle ownership is transferred |
+| `ManufacturerAuthorized` | Emitted when a manufacturer is authorized |
+| `ManufacturerAuthorizationRevoked` | Emitted when manufacturer authorization is revoked |
+| `VehicleKeyAnchored` | Emitted when a vehicle verification key is anchored. |
+
+*Not a demo option of the grand report (kept as lineage or as a helper).*
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D54 | the attester's self-signature adds no authority: any role-holder can attest any vehicle's event, and the same attester can attest twice [U-F10] | M | fixed 2026-10-17 (WM-2 C2, report 22): the attester must be the vehicle's owner or its stored `veriKey` delegate, once per event; the MOBI registry now stores delegations (`validDelegate`); 3 regressi |
+
+### `MOBIVIDRegistryV2` — `1_blockchain-identity/contracts/MOBI/MOBIVIDRegistryV2.sol`
+
+**Header.** *MOBI VID Registry V2.* MOBI VID II lifecycle events: role-gated event issuance with VC hashes and multi-party, owner-consented, EIP-191-signed attestations.
+
+**Surface (compiled ABI).** 60 functions (18 writes, 42 reads), 13 events.
+
+| Function | Kind | NatSpec |
+|---|---|---|
+| `authorizeIssuer` | write | Authorize an issuer with a specific role |
+| `revokeIssuerAuthorization` | write | Revoke issuer authorization |
+| `isAuthorizedIssuer` | view | Check if address is authorized to issue event type. Role check only: recordLifecycleEvent also requires an OWNER-role issuer to be the vehicle's current owner (K-15). |
+| `recordLifecycleEvent` | write | Record a lifecycle event for a registered vehicle (authorized issuer only). |
+| `attestEvent` | write | Attest to an event |
+| `getVehicleEvents` | view | Get all event IDs for a vehicle |
+| `getEvent` | view | Get event details |
+| `getEventAttestations` | view | Get event attestations |
+| `getEventTypeCount` | view | Get event count by type |
+| `getCompleteHistory` | view | Get complete vehicle history (VID I + VID II) |
+| `getEventsByType` | view | Get events by type |
+| `getOdometerHistory` | view | Get odometer history (for fraud detection) |
+
+| Event | NatSpec |
+|---|---|
+| `LifecycleEventRecorded` | Emitted when a lifecycle event is recorded |
+| `EventAttested` | Emitted when an event is attested |
+| `IssuerAuthorized` | Emitted when an issuer is authorized |
+| `IssuerAuthorizationRevoked` | Emitted when an issuer authorization is revoked |
+
+**Demos (option `mobi-vid`, 11 families, 282 steps, 15 flagged).**
+
+| Family | ok | Steps | Gas (sum) | Flagged |
+|---|---|---|---|---|
+| attributes | ✓ | 17 | 331,685 | 1 |
+| authorisation-roles | ✓ | 29 | 533,283 | 3 |
+| claims | ✓ | 54 | 4,493,801 | 2 |
+| controller | ✓ | 28 | 752,354 | 2 |
+| creation | ✓ | 30 | 1,067,561 | 2 |
+| did-resolution | ✓ | 10 | 0 | 1 |
+| keys-delegates | ✓ | 29 | 497,067 | 2 |
+| lifecycle-history | ✓ | 29 | 2,194,383 | 0 |
+| offchain-messaging | ✓ | 13 | 57,643 | 0 |
+| revocation | ✓ | 33 | 584,577 | 1 |
+| vin-linkage | ✓ | 10 | 643,581 | 1 |
+
+**Defect log (1 row naming this contract).**
+
+| Id | Defect | Sev | Status |
+|---|---|---|---|
+| D54 | the attester's self-signature adds no authority: any role-holder can attest any vehicle's event, and the same attester can attest twice [U-F10] | M | fixed 2026-10-17 (WM-2 C2, report 22): the attester must be the vehicle's owner or its stored `veriKey` delegate, once per event; the MOBI registry now stores delegations (`validDelegate`); 3 regressi |
+
+**Reading** *(typed).* The profile is the largest surface in the suite and the only one whose attestation path was found broken and fixed (D54; #28's 121,110 → 192,718 → 198,694 gas). D10 (a `did:ethr` without `0x`) and D16 (repeatable revocation, ownership history bypass) were conformance and state-machine slips rather than cryptographic ones; D11/D11b, found in the Python provider rather than the contract, are the ones that bore on a security claim.
+
+⟦AUTHOR: for CVIN-Combined, the design rationale paragraph in your words: why events for the identity path and claims
+for the safety-critical subset, and which subset. The header's own rationale is reproduced above as a starting point.⟧
+
+<!-- ===== content-blocks/CB-04-ALT-1-what-the-tests-prove.md (alternate, extends Ch. 4 §4.8, §4.9; Ch. 5 §5.10) ===== -->
+
+
+# Chapter 4, told by what each test suite proves
+
+The implementation chapter is written layer by layer (§4.1 to §4.7), with the tests at the end (§4.8). This
+alternate inverts it: it takes each test suite of record and says what claim in the thesis would be unsupported if
+that suite were removed. It suits a reader who trusts code only as far as it is exercised, and it makes the
+"nothing skipped" rule (§4.8) load-bearing rather than decorative. Counts are those of the grand report of record
+regenerated 2026-12-11 on the default branch (§4.8, §5.10).
+
+## 4A.1 The suites, and the claim each one carries
+
+| Suite (count of record) | What it exercises | Thesis claim it carries | If removed |
+|---|---|---|---|
+| L1 identity mechanisms, Hardhat (99 passing) | each of the nine contracts' create, update, delegate, revoke, transfer paths in isolation | that the nine implementations do what §4.2 says, so that the gas table (#25) compares like with like | the gas table would compare nine contracts whose operations are only asserted equivalent |
+| L1 + L2 per-option, regression and security, Hardhat (564 passing) | option-by-option behaviour of every contract, the regression tests for each defect fixed, the 43 security scenarios (#28) | that every high-severity defect in the log is closed by a test, and that "43/43 defended" means reverted with the documented reason | the defect log would be a list of promises; the security result would be a one-off run |
+| L3 + L4 Python (380 passed) | the testbed's providers and use cases, the W3C checker, the comparison framework's readers | that the latency campaign (#27) measured the code path described in §4.4.2, and that the 94.3 % score (#4) is computed by code that is itself tested | the V2V and conformance results would rest on scripts with no test of their own |
+| Demos (92, 1,758 steps, 597 transactions, 0 failures) | every documented operation of every contract run against a live local chain, with the expected revert reasons | that the contracts walk-through (`CB-04-1`) describes executable behaviour, including the flagged steps that are expected reverts | the walkthrough's typed "Reading" lines would be unverified prose |
+| Lifecycle use cases (12 of 12) | the MOBI VID I and II lifecycles end to end across backends | that H4 (§5.3) compares full lifecycles, not single calls | the backend comparison would be a per-operation table only |
+
+## 4A.2 The guards
+
+Three workflows run on every push (§4.8), and the local pre-push script runs the same gates. Each is a guard on a
+thesis number, not on code style.
+
+| Guard | Protects | How it fails |
+|---|---|---|
+| `test-contracts.yml` | the "nothing skipped" totals (§5.10) | a skipped or pending test fails the job |
+| `benchmark.yml` | the point benchmark (#25) and the blueprint data lock | any gas value that differs from the committed `gas_benchmark.json` fails |
+| `w3c-compliance.yml` | the conformance score (#4) | a score below 94.0 % fails |
+| `tools/prepush_check.sh` | every generated document, the register's internal consistency, the stale-figure scan, the content-block generators of this directory | any `--check` that finds its emitted file stale, any register row whose source disagrees, any superseded figure quoted without a history marker |
+
+Rule 1.3.11 of the style guide requires that every guard be shown to fire on a broken version before it counts as
+evidence; §4.8 states that this holds for the three workflows. For the content-block generators added in 2026-12
+the probe was the same each time: the generator's `--check` run against the committed copy after an upstream
+re-run of the testbed, which it reported stale (the 2026-12-21 refresh of `CB-04-1` and `CB-06-1` after a 12 to 36
+gas movement is the most recent instance, recorded in `WORK_PATHS.md` §0).
+
+## 4A.3 The defect log as the sixth suite
+
+§4.9 reads the defect log as a result. In this ordering it is the suite that exercised the *writing*: 81 entries
+found by the verification passes, the demos, the audits and the pre-registered re-runs. Every high-severity entry
+is closed by a regression test in the layer that owns the path, so each is also a row of the second suite above.
+The six that remain open at low or medium severity are named where they narrow a claim. Appendix G
+(`CB-APP-G-defect-log.md`) lists all 81 with the figure each one changed, marked as history.
+
+## 4A.4 What the ordering costs
+
+The layer ordering of §4.1 to §4.7 explains how the system is built; this ordering explains why its numbers can be
+believed. A thesis needs both, and the second is shorter. The recommended placement is as §4.8 expanded into a
+section of its own with tables 4A.1 and 4A.2, leaving §4.1 to §4.7 as they are; the alternative, leading Chapter 4
+with this block, suits the paper cuts more than the thesis.
+
+<!-- ===== content-blocks/CB-05-1-cav-per-scenario.md (continued, extends Ch. 5 §5.4.4) ===== -->
+
+
+# The six CAV scenarios, one page each (continued from Ch. 5 §5.4.4)
+
+Every number below is the atlas's (`docs/cav-scenarios/CAV_SCENARIO_ATLAS.md`, generated from the runs of record):
+the median over 30 seeded runs with the 95 % bootstrap interval of the median in brackets, on one host (Xeon 2.10 GHz
+× 4, Python 3.13.18, SUMO 1.28.0 through `libsumo`). Latencies are the identity cost alone over an ideal radio, so
+they are lower bounds on the total. *Headroom* is the largest slowdown of every verification at which the p99
+arrival-to-verified time stays inside the class budget with the receiver's utilisation below 1 (`cav/vqueue.py`);
+*share* is the p99 identity cost of a class divided by its budget. Budgets and rates come from `REQUIREMENTS.md` §1–2
+and are whole end-to-end budgets, of which identity is one consumer. The atlas's own tables are not repeated where a
+pointer serves; what each page adds is the scenario read on its own.
+
+## C1 — Truck platoon under CACC, with a join
+
+**Traffic.** Six trucks hold a 0.6 s time gap under SUMO's CACC model (Milanés et al. 2014 gives 0.6 s as the shortest
+CACC gap). A seventh truck approaches the tail and asks to join. Neighbours in range: 13 (max 17).
+
+**Messages and budgets.** BSM at 10 Hz, budget 100 ms (R-BSM, 3GPP TS 22.185). Platoon control message (PCM) at
+30 Hz, budget 10 ms (R-PLATOON, TS 22.186 Table 5.2-1, highest degree of automation). Join request and
+acknowledgement, budget 10 ms, event class without a threshold.
+
+**Roles.** PCMs and the join exchange are role-class: a member holds a platoon credential listing the message types it
+may sign. The leader answers only a verified, permitted request; the joiner switches to CACC only on a verified answer.
+That is a gated action. The PKI baseline has no permission model, so for PCMs its figures are authentication only.
+
+**Attacks.** A passenger car holding a platoon credential from an authority nobody trusts sends PCMs and a join
+request. `ghost_member_pcm` 5,490 of 5,490 refused (all attack counts: #64), `ghost_join_request` 1,830 of 1,830, reason `credential_invalid`,
+in each of the three arms. 0 unauthorised joins.
+
+**Main arm.** Per-class (deliveries per run; warm verify PKI / SSI; p99 sign+verify PKI / SSI; headroom PKI / SSI):
+
+| Class | Deliveries | Warm verify ms | p99 ms | Headroom |
+|---|---|---|---|---|
+| BSM (100 ms) | 46,632 | 0.098 / 0.150 | 0.321 / 0.670 | 26.7 / 15.1 |
+| PCM (10 ms) | 52,800 | 0.099 / 0.180 | 0.318 / 0.729 | 19.0 / 10.2 |
+| PJOIN, PJOIN_ACK (10 ms) | 1 each | 0.107 / –, 0.103 / – | 0.187 / 0.672, 0.189 / 0.626 | – |
+
+Scenario headroom is the PCM's: PKI **19.0** [17.8, 19.9], SSI **10.2** [9.8, 10.9], ratio 1.84 [1.81, 1.88]. The PCM
+share is the suite's largest, 3.2 % / 7.3 % (PKI / SSI) of 10 ms. The time gap held is 0.69 [0.69, 0.70] s; the join
+is granted on a verified request in 29 of 30 runs (one run had no request).
+
+**Comparison arms.** `refresh_k30` and `refresh_k1` re-check the signer's credential every 30th or every message. At
+the revocation of member p3 (H-5): with k = 30 the worst receiver accepted 15 (max 24) further role messages, 0.80 s;
+with k = 1, none. With no re-check (`main`) the role layer kept accepting for the rest of the run: 450 messages,
+15.00 s, 5 receivers still accepting at the end (H-6, read with amendment A2 and H-6b: no *trusting* receiver refused
+and all 22 *late* receivers refused the first message). A re-check on every message costs headroom: PCM headroom falls
+to 50.9 % of its value under SSI (a registry look-up per message) and 41.2 % under PKI (full certificate validation).
+
+**Reported without a hypothesis.** The extra-cost table: a status check of +10 ms on first contact or re-check takes
+the PCM's SSI headroom from 10.2 to 0.7; +100 ms cannot be met at any hardware speed.
+
+**Limits specific to C1.** The 10 ms budget is the tightest in the suite and belongs to the highest automation degree;
+TS 22.186 allows 20–25 ms at lower degrees (`REQUIREMENTS.md` §3). The main arm was run twice (amendment A1); the
+first session's SSI headroom was 7.3 [7.1, 7.4] against 10.2 of record, which is the size of the host effect.
+
+## C2 — Hard-braking warning on a highway
+
+**Traffic.** Highway flow; one vehicle brakes hard and repeats an event warning at 10 Hz while decelerating (ETSI TS
+101 539-2 OR12 for the 10 Hz). Followers brake by SUMO's own car-following model whether or not a warning arrives, so
+the scenario gates no action. Neighbours in range: 7 (max 12).
+
+**Messages and budgets.** BSM at 10 Hz, 100 ms. EEBL warning, budget 50 ms (R-EVENT, 5GAA Day One Deployment Guide
+Table 5, event BSM with the critical flag), event class without a threshold (528 deliveries per run).
+
+**Roles.** None: both messages are vehicle-class and both stacks verify them.
+
+**Attacks.** `replay_after_2s`, `replay_in_window`, `tampered_warning`: 150 of 150 refused each, under PKI and under SSI
+(these layers give no reason string).
+
+**Main arm.**
+
+| Class | Deliveries | Warm verify ms | p99 ms | Headroom |
+|---|---|---|---|---|
+| BSM (100 ms) | 31,228 | 0.094 / 0.139 | 0.415 / 0.856 | 76.4 / 46.7 |
+| EEBL (50 ms) | 528 | 0.093 / 0.138 | 0.358 / 0.743 | 67.0 / 40.7 |
+
+Scenario headroom PKI **76.4** [70.4, 78.9], SSI **46.7** [43.0, 48.4], the suite's largest: the light traffic leaves the
+verifier nearly idle. Ratio 1.63 [1.60, 1.65].
+
+**Reported without a hypothesis.** Where the warning lands: 10 [10, 10] receivers hold a verified warning per run, 6 of
+them behind the braking vehicle, 4 of those with a positive stopping margin at a 1.0 s reaction time and 4.5 m/s²
+(both the suite's own working figures). The warning's identity cost at p99 is 0.74 ms under SSI; at 33 m/s that is
+2.5 cm of travel.
+
+**Limits specific to C2.** No action is gated, so nothing about collision outcomes follows. ETSI's 300 ms warning
+latency and 80 ms receiver share (`REQUIREMENTS.md` §3) are not used as budgets; against the 80 ms share the BSM
+headroom would be about 0.8 of the quoted value, and the atlas does not quote it for that reason.
+
+## C3 — Signalised intersection with SPaT and MAP
+
+**Traffic.** One signalised junction; every third departure is a receiver. A roadside unit at the junction broadcasts
+the signal phase and timing (SPaT, 10 Hz, CTI 4501) and the map (MAP, 1 Hz); the SPaT content is the real state of
+SUMO's signal. Neighbours in range: 19 (max 39).
+
+**Messages and budgets.** BSM 100 ms; SPaT and MAP 100 ms (R-SIGNAL, 5GAA Table 5). SPaT is high-rate (4,254
+deliveries); MAP is an event class (426).
+
+**Roles.** SPaT and MAP are role-class: an RSU credential names the intersection it may speak for and the message types
+it may send.
+
+**Attacks.** Four, each refused by the role layer for its own pre-registered reason, 3,690 of 3,690 each: `rogue_rsu`
+(authority nobody trusts) `credential_invalid`; `tampered_spat` (state changed after signing) `wrong_key`; `other_rsu`
+(a genuine RSU of another intersection) `binding`; `map_only_rsu` (permitted MAP only, sending SPaT) `not_permitted`.
+
+**Main arm.**
+
+| Class | Deliveries | Warm verify ms | First contact ms | p99 ms | Headroom |
+|---|---|---|---|---|---|
+| BSM (100 ms) | 99,978 | 0.096 / 0.142 | 0.246 / 0.430 | 0.425 / 0.862 | 19.9 / 12.7 |
+| SPAT (100 ms) | 4,254 | 0.097 / 0.171 | 0.248 / 0.450 | 0.417 / 0.886 | 20.4 / 13.1 |
+| MAP (100 ms) | 426 | 0.099 / 0.175 | 0.239 / 0.457 | 0.409 / 0.901 | – |
+
+Scenario headroom PKI **19.9** [19.3, 20.6], SSI **12.7** [12.2, 13.1], ratio 1.59 [1.55, 1.63]. The SPaT share is 0.4 % /
+0.9 %, the same as the BSM's: the infrastructure message costs what a vehicle message costs, which is what the
+testbed's I1 experiment found at a ratio of 1.197 (#44) and this suite finds again inside an application.
+
+**Reported without a hypothesis.** First contact with the signal: a receiver first holds a verified SPaT 289.1
+[289.1, 289.1] m before the stop line (the closest over all runs 288.2 m), close to the 300 m radio range; first-contact verification takes 0.43 ms (SSI) and 0.28 ms (PKI).
+
+**Limits specific to C3.** CTI 4501's own bound is on SPaT broadcast latency against the signal (≤ 300 ms), not on
+verification; the 100 ms is 5GAA's packet delay budget used as the envelope.
+
+## C4 — Emergency-vehicle signal preemption
+
+**Traffic.** An arterial with three signals. The emergency vehicle obeys the signals, so any time it gains is
+preemption's. Within range of the next signal it sends a signal request (SRM) once a second (the suite's own figure;
+no sourced rate was found). An ordinary car, the intruder, sends the same requests with an emergency credential from
+an authority nobody trusts. Neighbours in range: 18 (max 45).
+
+**Messages and budgets.** BSM 100 ms (172,804 deliveries, the suite's second-largest load). SRM and SSM 100 ms
+(R-SIGNAL), event classes of 37 deliveries each.
+
+**Roles.** The controller grants green on the requester's approach only for an SRM that verifies under the role layer
+with a credential permitting SRM, and answers with a signal status message (SSM). The green is held 6 s (own figure).
+
+**Attacks.** `unauthorised_preemption`, refused `credential_invalid` in all five arms: 2,625 (main), 2,719
+(no_preemption), 1,718 (accept_all, where the role layer still records the refusal and the controller acts regardless), 2,445
+(revocation_k5), 2,024 (revocation_kinf), each sent = refused.
+
+**Main arm.** BSM warm verify 0.093 / 0.144 ms, p99 0.298 / 0.609, headroom PKI **24.9** [24.8, 25.9], SSI **16.0**
+[15.8, 16.5], ratio 1.55 [1.55, 1.56], the suite's smallest ratio. SRM headroom 37.2 / 24.1; SSM 25.6 / 16.2.
+
+**Comparison arms: the physical effect of the check (H-7, H-8).**
+
+| Arm | EV travel time, s | EV waiting, s | Grants to the intruder per run | Cross-street mean waiting, s |
+|---|---|---|---|---|
+| main (verified preemption) | 60.1 [60.1, 60.2] | 0.0 | 0 | 6.99 [6.85, 7.32] |
+| no_preemption | ≥ 95.0 (30 of 30 unfinished; counted as 95) | 30.7 [30.7, 30.8] | 0 | 7.07 [6.99, 7.31] |
+| accept_all (no identity check) | 60.1 [60.1, 60.2] | 0.0 | 55 | 8.74 [8.54, 9.04] |
+
+Paired by seed, preemption saves at least 34.9 [34.8, 34.9] s; removing the check lets the intruder take 55 greens at
+3 signals per run and adds 1.70 [1.66, 1.83] s of mean waiting on the cross streets. The identity check is what stops
+the intruder, and its absence has a measurable traffic cost. These three arms report counts and outcomes only; their
+latency figures are not results (they ran three at a time).
+
+**Revocation.** With the EV's role revoked before the second signal: `revocation_k5` worst controller accepted 1 (max 4)
+further requests, 3.60 s (H-5 PASS); `revocation_kinf` 8 (max 12), 11.10 s, one controller still accepting at the end.
+
+**Limits specific to C4.** The no-preemption travel time is censored at the run's end, so the saving is a lower bound.
+The intruder's grant count depends on the 6 s hold and the 1 Hz request rate, both own figures.
+
+## C5 — Cooperative on-ramp merge
+
+**Traffic.** A vehicle on the ramp, a fixed distance short of the merge point, asks the mainline vehicle that will
+arrive just behind it to open a gap; that vehicle eases off only for a request that verifies and answers; the merger
+records the agreement only for a verified answer. Neighbours in range: 17 (max 26). 12 [11, 12] requests per run,
+12 [11, 12] agreed.
+
+**Messages and budgets.** BSM 100 ms (179,426 deliveries, the suite's largest). Manoeuvre request and answer
+(MCM_REQ, MCM_ACK), budget 10 ms (R-MANOEUVRE, TS 22.186 Table 5.3-1, cooperative lane change, higher automation),
+event classes of 12 deliveries each.
+
+**Roles.** None: both manoeuvre messages are vehicle-class, so both stacks verify them. The check that the answering
+identity is the vehicle addressed is an application check outside the identity layers and is stated as not covered.
+
+**Attacks.** `replayed_answer` (a genuine answer replayed 2 s later to the next merger) 120 of 120 refused;
+`tampered_answer` 30 of 30; under PKI and SSI alike.
+
+**Main arm.**
+
+| Class | Deliveries | Warm verify ms | p99 ms | Headroom |
+|---|---|---|---|---|
+| BSM (100 ms) | 179,426 | 0.097 / 0.144 | 0.447 / 0.950 | 33.1 / 20.4 |
+| MCM_REQ (10 ms) | 12 | 0.105 / 0.154 | 0.530 / 1.015 | 25.0 / 14.7 |
+| MCM_ACK (10 ms) | 12 | 0.104 / 0.159 | 0.316 / 0.674 | 25.6 / 15.7 |
+
+Scenario headroom PKI **33.1** [32.1, 35.1], SSI **20.4** [19.3, 21.8], ratio 1.64 [1.62, 1.67]. The manoeuvre p99
+under SSI, 1.015 ms, is a tenth of the 10 ms budget on a dozen samples per run, which is why the class carries no
+threshold.
+
+**Comparison arm.** `no_cooperation` (no manoeuvre messages; the merge is SUMO's own): request point to merged
+5.90 [5.85, 6.00] s with cooperation against 5.90 [5.85, 6.05] s without; the merger's lowest speed differs by 0.00
+[0.00, 0.03] m/s, paired. Cooperation as implemented changes the merge's kinematics by nothing measurable; the
+scenario's value is the identity cost of the exchange and the two refused attacks, not a traffic gain.
+
+**Limits specific to C5.** SUMO's lane-change model performs the merge in both arms; the no-cooperation comparison shows the eased gap changed its kinematics by nothing measurable, so no traffic gain is claimed.
+
+## C6 — Congested urban grid, the load case
+
+**Traffic.** A 5 × 5 grid of signals 150 m apart, filled for 30 s before any message is sent. Radio range covers most
+of the grid; ten vehicles are the receivers. Neighbours in range: 40 (max 74), the suite's peak.
+
+**Messages and budgets.** BSM only, 100 ms, 123,144 deliveries per run across the ten receivers.
+
+**Roles and attacks.** None in the main arm. Arm `flood`: an attacker re-sends to every receiver packages the receiver
+has already accepted; `replay_flood` 2,694,360 of 2,694,360 refused under each stack by the replay check, the
+refusals still occupying the verifier.
+
+**Main arm.** BSM warm verify 0.102 / 0.156 ms, p99 0.343 / 0.737, headroom PKI **13.2** [12.8, 13.8], SSI **8.5**
+[8.1, 8.8], ratio 1.56 [1.55, 1.58]. SSI's 8.5 is the one cell under H-2's threshold of 10 and the reason H-2 reads
+FAIL (11 of 12): an on-board unit 8.5 times slower than this host still meets the budget here, not 10 times.
+
+**Comparison arms.** `refresh_k10` (a registry re-check every tenth message, about once a second at 10 Hz): SSI
+headroom ratio to main 0.936 [0.885, 0.958] (H-9 PASS, ≥ 0.80). `flood`: headroom ratio to main SSI 1.065, PKI 1.055
+(H-10 PASS); the flood did not starve the verifier because the freshness and replay-cache check runs before signature verification (`cv2x-testbed/identity/freshness.py`), so a replayed package costs a digest look-up, not a signature check.
+
+**Reported without a hypothesis.** Extra-cost table: +10 ms on first contact takes SSI headroom from 8.5 to 7.4; +100 ms
+cannot be met. The main arm was run twice (amendment A1): first session SSI 7.5 [7.1, 7.6], of record 8.5 [8.1, 8.8].
+
+**Limits specific to C6.** The grid's receiver hears most of the grid under an ideal radio; a real channel would lose
+packets and lower the verifier's load, so this is the pessimistic case for identity and the optimistic one for the
+radio.
+
+## Reading across the six
+
+The ordering of SSI headroom, C2 46.7 > C5 20.4 > C4 16.0 > C3 12.7 > C1 10.2 > C6 8.5, follows load (deliveries per
+receiver per second and the budget), not cryptography: the warm verify time is within 0.139–0.180 ms under SSI in
+every scenario. The PKI ÷ SSI ratio sits in 1.55–1.84 everywhere (H-3 PASS). What varies by two orders of magnitude
+is the application's envelope. That is the finding Chapter 6 §6.4 carries forward: whether SSI fits is a property of
+the application, read off this table, not of the stack alone.
+
+⟦AUTHOR: which scenarios the supervisors want foregrounded; whether C2's stopping-margin assumption (1.0 s, 4.5 m/s²)
+is the one to keep; whether the C4 traffic-cost result (1.70 s cross-street waiting without the check) is strong enough
+to lead §6.4 as the suite's headline.⟧
+
+<!-- ===== content-blocks/CB-05-2-recheck-sweep.md (continued, extends Ch. 5 §5.4.4, Ch. 6 §6.4) ===== -->
+
+
+# The re-check sweep: exposure against cost at five intervals (continued from §5.4.4 and §6.4)
+
+The suite measured a revocation re-check at three isolated points: the platoon at k = 1 and k = 30, the grid at
+k = 10. Amendment A4 of the CAV pre-registration (2026-12-11, written before the runs it concerns, after all of the
+suite's results) added one study to join the points: C1 and C6 at k = 1, 3, 10, 30 and never, seeds 1 to 20, ten
+configurations per seed run back to back in an order rotated by seed so that every ratio is paired within minutes on
+the same host. 200 runs, code `4678a78`, clean, 2026-12-11, one at a time. The report is
+`docs/cav-scenarios/RECHECK_SWEEP.md` (generated, with a `--check` in prepush); the register row is #69. Every number
+here is that report's.
+
+## The four pre-registered statements and how they fell
+
+| Id | Statement | Observed | Verdict |
+|---|---|---|---|
+| K-1 | C1, both SSI layers, every k: messages accepted after the revocation (worst receiver, worst run) are fewer than k | 0 / 1 / 8 / 25 at k = 1 / 3 / 10 / 30 (vehicle layer; role layer 0 / 0 / 6 / 24) | PASS |
+| K-2 | SSI: the median paired ratio of headroom to "never" does not fall as k grows | C1 0.604, 0.792, 0.876, 0.904; C6 0.381, 0.650, 0.789, 0.858 | PASS |
+| K-3 | C1, SSI: some swept k keeps ≥ 0.90 of platoon-control headroom **and** bounds exposure at 1.0 s on both layers | none: k = 10 bounds exposure (0.80 s) at ratio 0.876 [0.828, 0.914]; k = 30 reaches 0.904 but leaves 2.43 s on the vehicle layer | **FAIL** |
+| K-4 | C6, SSI, k = 10: the median ratio lies inside register #67's interval [0.885, 0.958] | 0.789 [0.730, 0.911] | **FAIL** |
+
+## The platoon (C1, platoon control, 10 ms budget)
+
+| k | SSI headroom | SSI ratio to never | PKI headroom | PKI ratio | Role layer: accepted after revocation, worst run (s) | Vehicle layer: same |
+|---|---|---|---|---|---|---|
+| 1 | 4.77 | 0.604 [0.550, 0.642] | 7.12 | 0.479 [0.458, 0.501] | 0 (0.00) | 0 (0.00) |
+| 3 | 6.09 | 0.792 [0.715, 0.856] | 10.26 | 0.708 [0.639, 0.746] | 0 (0.00) | 1 (0.10) |
+| 10 | 7.08 | 0.876 [0.828, 0.914] | 12.28 | 0.858 [0.779, 0.875] | 6 (0.18) | 8 (0.80) |
+| 30 | 7.45 | 0.904 [0.848, 0.935] | 13.71 | 0.910 [0.868, 0.959] | 24 (0.80) | 25 (2.43) |
+| never | 8.00 | 1.000 | 14.75 | 1.000 | 450 (15.00) | 150 (15.00) |
+
+## The grid (C6, safety message, 100 ms budget)
+
+| k | SSI headroom | SSI ratio | PKI headroom | PKI ratio |
+|---|---|---|---|---|
+| 1 | 2.94 | 0.381 [0.341, 0.432] | 4.95 | 0.417 [0.384, 0.458] |
+| 3 | 4.60 | 0.650 [0.594, 0.675] | 7.84 | 0.669 [0.619, 0.705] |
+| 10 | 5.93 | 0.789 [0.730, 0.911] | 9.52 | 0.817 [0.763, 0.908] |
+| 30 | 6.65 | 0.858 [0.798, 0.944] | 10.54 | 0.878 [0.852, 0.919] |
+| never | 7.99 | 1.000 | 12.15 | 1.000 |
+
+## What the sweep adds to §6.4
+
+**The exposure bound of §6.4 holds at every swept k.** The thesis's statement that a cache costs exactly k − 1
+messages of exposure (I3, #46; H-5, #66) was measured at three points; K-1 confirms it at five, on two layers, with the
+worst receiver never reaching k. The seconds follow the message rate: 25 messages at 30 Hz on the platoon-control
+layer is 0.80 s, the same 25 on the 10 Hz vehicle layer is 2.43 s. Exposure in seconds is a property of the slower
+layer a receiver trusts, which is why K-3 asks for the bound on both.
+
+**Most of the cost of re-checking is gone by k = 10.** Headroom kept rises from 0.604 at k = 1 to 0.876 at k = 10 and
+0.904 at k = 30 in the platoon, and from 0.381 to 0.789 to 0.858 in the grid. The grid pays more at every k because it
+has more neighbours to re-check (40 in range against 13); the re-check cost scales with how many identities a receiver
+is tracking, not with the budget.
+
+**There is no free interval for the platoon, and the sweep says so rather than choosing one.** K-3 is the thesis's own
+design question (0.90 of headroom and 1.0 s of exposure are its thresholds, not a standard's). The interval at k = 10
+includes 0.90, so the miss is narrow, and k = 30 passes the headroom test but not the exposure one. A platoon operator
+choosing k trades one against the other; §6.4's conclusion that the price of a cache is a bounded exposure now has a
+price list, and no row on it is free.
+
+**K-4: the earlier point was not reproduced, and the register keeps both.** Register #67 reported 0.936 [0.885, 0.958]
+for C6 at k = 10 from the suite's own session; the sweep's median is 0.789 [0.730, 0.911]. The intervals overlap, the
+seed counts differ (30 against 20), and the sessions differ, but the sweep's median lies outside #67's interval. #67
+keeps its value and its pass against H-9's 0.80 as history; the sweep's figure is the current estimate of the cost of a
+re-check every ten messages in the grid. H-9's verdict would still be PASS at 0.789, but the margin is narrower than
+§5.4.4 states, and that sentence should carry the sweep's figure beside #67's. This is the second time the suite has
+measured a between-session host effect (amendment A1's C1 and C6 re-runs were the first), and it is the reason the
+charter allows headroom comparisons within one session only.
+
+**Absolute headroom is not comparable with the suite's.** The "never" rows here (SSI 8.00 in the platoon, 7.99 in the
+grid) are lower than the suite's main arms (10.2 and 8.5); they were produced on the shared host in a different
+session. Only the paired ratios travel.
+
+## What the sweep cannot show
+
+A re-check here is an in-process verification. A re-check that reads a chain or a status service costs more (atlas §3:
++10 ms on the first contact takes the platoon's SSI headroom from 10.2 to 0.7), and the shape measured here would bend
+earlier. Twenty seeds, one shared host, an ideal radio.
+
+⟦AUTHOR: whether §5.4.4's H-9 sentence should now read "0.936 [0.885, 0.958] in the suite's session; 0.789
+[0.730, 0.911] in the sweep (#69)", and whether K-3's thresholds (0.90, 1.0 s) are the ones you want to defend, or
+whether the platoon's operator should be given the table and no verdict.⟧
+
+<!-- ===== content-blocks/CB-05-ALT-1-verdict-ledger.md (alternate, extends Ch. 5 (whole chapter, alternate order), Ch. 3 §3.9) ===== -->
+
+
+# Chapter 5, told as a ledger: every question asked in advance, and what the run said
+
+Chapter 5 as drafted is ordered by research question (RQ1 gas, RQ4 latency, RQ3 conformance, RQ2 security, RQ5 the
+ZK tier). This alternate keeps every number where it is and changes only the order of telling: it walks the
+pre-registered items in the order they were registered, states each threshold, and then the verdict. It suits a
+reader (an examiner, a reviewer of the paper cut) who wants to know first whether the thesis kept its promises and
+only then what the numbers are. The full verdict table with observed values and source files is Appendix F.0
+(`CB-APP-F-preregistrations.md`); this block does not repeat the observed values, it points to them.
+
+## 5A.1 What was promised
+
+Twenty-six items carry a pre-registered threshold or a pre-registered "reported, no verdict" status. They come from
+five documents (Appendix F.1 to F.5): the MOBI and SUMO plan (M4, M5), the infrastructure pre-registration (I1 to
+I5), the ZK tier plan (Z-E1 to Z-E7) and the CAV scenario suite (H-1 to H-10). Four amendments (A1 to A4) and two
+post-hoc markers are recorded inside those documents, each dated.
+
+## 5A.2 The ledger
+
+| Group | Items | Threshold kind | Outcome | Where the number is |
+|---|---|---|---|---|
+| ZK tier, bench | Z-E1, Z-E2, Z-E4 | latency and size ceilings | three PASS | F.0; `zkvin_bench.json` |
+| ZK tier, chain | Z-E3 | exact `gasUsed` ceiling | PASS | #58 |
+| ZK tier, attacks | Z-E5, Z-E7 | attack must succeed within a budget (an *undefended* baseline) | two PASS | #61, #60 |
+| ZK tier, Steward | Z-E6 | leakage ceiling **and** service floor on every seed | FAIL on the service floor; leakage held | #61; §5.9 Table 5.9 |
+| CAV headroom | H-1, H-2, H-3 | share and headroom floors per scenario and stack | H-1 PASS, H-2 FAIL (one row of twelve), H-3 PASS | #63; §5.4.4 |
+| CAV security | H-4, H-5, H-6 | every attack rejected; bounded staleness; no re-check | H-4 PASS, H-5 PASS, H-6 FAIL (test design fault, verdict kept; H-6b re-test #68) | #64, #65, #68; `CB-05-2-recheck-sweep.md` |
+| CAV applications | H-7, H-8, H-9, H-10 | paired differences with intervals excluding zero or ratio floors | four PASS | #66 (H-7, H-8), #67 (H-9, H-10); §5.4.4 |
+| Infrastructure | I1 | ratio band [0.80, 1.20], falsified above 2.0 | at the edge of the band, not falsified | #44 |
+| Infrastructure | I2, I3 | every attack rejected; staleness ≤ k − 1 | two PASS | #45, #46 |
+| Infrastructure | I4, I5 | reported, no verdict | reported | #47, #48 |
+| MOBI parity | M4 writes; M4 history | ≥ 10× on three writes; equal on cached read | PASS ×3; FAIL on the cached read | #33; §5.3 |
+| Pseudonym pool | M5 gas; M5 linkability | ≈ 1.44 M gas ± 10 %; linkable yes/no | FAIL on gas (cheaper than predicted); PASS, fully linkable | #38; §5.6.4 |
+
+Counted over the 26 rows of F.0: 18 PASS (counting M4's three writes as one row), 5 FAIL, 2 reported without a
+verdict, 1 at the edge of its band. Every FAIL is reported with the pre-registered threshold beside it, and none was
+re-thresholded after the run (rule 1.3.9).
+
+## 5A.3 Reading the five failures
+
+The failures are the part of this ordering that the research-question ordering spreads across four sections.
+
+- **H-2 (one scenario of six, one stack).** The C6 SSI arm's median headroom is below the floor of 10. The
+  other eleven (scenario, stack) rows clear it. §5.4.4 reads this as the suite finding the one case where the
+  verifier budget is tight, not as a general shortfall; the paper cut (`CB-PAPER-2-cav-headroom.md`) makes the
+  same point in one sentence.
+- **H-6 (no re-check).** The pre-registered statement was "every receiver still accepts the revoked identity at
+  the end, every run". It failed on the role layer because a truck that joined the platoon *after* the revocation
+  refused the revoked member on first contact, which is the first-contact check working, not a receiver changing
+  its mind. The verdict was kept as FAIL, the pattern was labelled, and the statement as meant (no *trusting*
+  receiver refuses; every *late* receiver refuses) was pre-registered as H-6b and passed on all 30 seeds (#68).
+- **M4 history query.** The cached read on the centralized baseline is faster, by a ratio set by the baseline's
+  serialisation, where the plan expected parity. It is a measurement of the two Python paths, not of the chain.
+- **M5 gas.** The pool is cheaper than the ≈ 1.44 M prediction by about a quarter. A prediction that errs in the
+  cheap direction is still a missed threshold and is listed as one.
+- **Z-E6 Steward.** Leakage stayed under the ceiling on every run; honest service fell under the 90 % floor on a
+  sizeable minority of runs. §6.8 reads the two together: the agent protects the secret at the price of refusing
+  honest requests more often than specified.
+
+## 5A.4 What this ordering buys
+
+Three things. First, the thesis's promise-keeping is auditable in one table rather than across a chapter. Second,
+the failures sit together, so a reader cannot miss them. Third, the edge case (I1) is visible as what it is: a
+number inside the band by 0.003 with the verdict worded by the register as "not falsified" and by the hub as "PASS"
+(hub ruling R-7, `HUB_RECONCILIATION_2026-12-12.md`). The cost is that the gas ranking (RQ1), which has no
+pre-registered threshold because it was the thesis's first and exploratory measurement, appears only by
+reference. If this alternate replaces §5.2 to §5.9 the gas ranking needs its own short lead section, which the
+current §5.2.1 already is.
+
+⟦AUTHOR: say in two sentences whether the thesis should lead with the ledger (promise-keeping first) or with the
+gas ranking (the result most readers come for). The default in the draft is the gas ranking first; this block is
+the alternative.⟧
+
+<!-- ===== content-blocks/CB-06-1-asymmetry-tables.md (continued, extends Ch. 6 §6.3) ===== -->
+
+
+# Feature asymmetry: the tables (continued from Ch. 6 §6.3)
+
+Three tables say what the nine standards, the two baselines and the application profile declare, what the L1
+mechanism tests observed with its gas, and what the compiled ABIs count. They are reproduced from the generated
+reports without change (headings demoted one level). Gas here is the L1 fixture's (a fresh deploy and create per
+record) and is not the point benchmark's; compare within the table only. The exercised surface is the demos report's
+total line: *Totals: 92 demos · 1758 steps · 60 flagged · failures: 0*
+
+## 1. Declared: the union table from the per-option manifests
+
+From `sandbox/grand/report/asymmetry.md`.
+
+M = measured in the comparison or an experiment · I = implemented but not used by the comparison · — = not applicable (reason in the manifest)
+
+| Capability family | Baseline: centralized registry | Baseline: IEEE 1609.2-style PKI | CVIN-Combined | ERC-1056 / uPort-style | ERC-1056 / vehicle profile | ERC-1155 | ERC-4337 | ERC-721 | ERC-725 | ERC-725xy | ERC-735 | LSP8 | MOBI VID I + II |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Identity creation (explicit) | M | — | — | I | M | M | I | M | I | I | I | M | M |
+| Ownership / controller change | M | — | M | I | I | I | M | I | I | I | I | I | M |
+| Key / delegate management | — | — | M | M | I | — | M | — | M | — | — | — | M |
+| Attributes / data store | — | — | I | I | I | I | I | I | — | M | — | I | I |
+| Claims / credentials | I | I | M | — | — | M | — | — | — | — | M | I | M |
+| Revocation / status | I | I | M | I | M | M | — | I | I | I | I | M | M |
+| Delegated / signed (off-chain-authorised) execution | — | — | — | I | — | — | I | — | I | I | — | — | — |
+| Lifecycle events / history | M | I | I | I | M | I | I | I | — | I | I | I | M |
+| Authorisation / roles | I | — | I | I | — | M | — | I | — | — | I | — | I |
+| Token economics (approvals, royalties, payments) | — | — | — | — | — | I | — | M | — | — | — | I | — |
+| VIN linkage | I | — | I | I | — | I | — | I | — | I | I | I | I |
+| DID / resolution helpers | — | — | I | I | M | — | — | I | — | — | — | — | M |
+| Off-chain creation (identity exists before any transaction) | I | I | I | I | — | — | — | — | — | — | — | — | — |
+| Message signing / verification (off-chain hot path) | — | M | — | — | I | — | — | — | — | — | — | — | I |
+
+Options: 13 · families: 14 · cells: 182 · empty: 0 · unreviewed: 172/182
+
+Per option — M / I / — counts:
+
+- Baseline: centralized registry (in-process): M 3 · I 5 · — 6  (surface: {'functions': 0, 'events': 0, 'provider_methods': 15})
+- Baseline: IEEE 1609.2-style PKI (in-process): M 1 · I 4 · — 9  (surface: {'functions': 0, 'events': 0, 'provider_methods': 13})
+- CVIN-Combined (ERC-1056 + ERC-735 hybrid): M 4 · I 6 · — 4  (surface: {'functions': 20, 'events': 6, 'provider_methods': 0})
+- ERC-1056 / uPort-style: M 1 · I 10 · — 3  (surface: {'functions': 50, 'events': 6, 'provider_methods': 0})
+- ERC-1056 / vehicle profile: M 4 · I 4 · — 6  (surface: {'functions': 17, 'events': 4, 'provider_methods': 15})
+- ERC-1155: M 4 · I 5 · — 5  (surface: {'functions': 34, 'events': 12, 'provider_methods': 0})
+- ERC-4337: M 2 · I 4 · — 8  (surface: {'functions': 13, 'events': 7, 'provider_methods': 0})
+- ERC-721: M 2 · I 7 · — 5  (surface: {'functions': 52, 'events': 15, 'provider_methods': 0})
+- ERC-725: M 1 · I 4 · — 9  (surface: {'functions': 9, 'events': 4, 'provider_methods': 0})
+- ERC-725xy: M 1 · I 6 · — 7  (surface: {'functions': 25, 'events': 5, 'provider_methods': 0})
+- ERC-735: M 1 · I 6 · — 7  (surface: {'functions': 19, 'events': 8, 'provider_methods': 0})
+- LSP8: M 2 · I 6 · — 6  (surface: {'functions': 21, 'events': 6, 'provider_methods': 0})
+- MOBI VID I + II (application profile): M 7 · I 4 · — 3  (surface: {'functions': 57, 'events': 13, 'provider_methods': 11})
+
+## 2. Observed: the L1 mechanism table, with the N/A reasons
+
+From `sandbox/grand/report/L1-asymmetry.md` (generated 2026-12-17T02:06:41.090Z).
+
+Generated 2026-12-17T02:06:41.090Z by `cd 1_blockchain-identity && npx hardhat test test/L1-identity-mechanisms/*.test.js` (11 options × 9 mechanisms, 99 records; each record is a fresh deploy + create).
+
+✓ gas = the adapter ran the mechanism (exact gasUsed of the measured transaction; 0 = no transaction, e.g. implicit creation or a view) · — = NotApplicable (reason below) · ✗ = adapter error or failed assertion · · = not run
+
+| Mechanism | cvin-combined | erc-1056-uport | erc-1056-vehicle | erc-1155 | erc-4337 | erc-721 | erc-725 | erc-725xy | erc-735 | lsp8 | mobi-vid |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| create | ✓ 0 | ✓ 77836 | ✓ 54655 | ✓ 107729 | ✓ 759088 | ✓ 545197 | ✓ 519384 | ✓ 1730753 | ✓ 1757893 | ✓ 152644 | ✓ 276895 |
+| controller-change | ✓ 68835 | ✓ 68842 | ✓ 53882 | ✓ 89793 | ✓ 28527 | ✓ 179562 | ✓ 28378 | ✓ 28822 | ✓ 28800 | ✓ 80568 | ✓ 180171 |
+| key-or-delegate | ✓ 72284 | ✓ 72219 | ✓ 35044 | — | ✓ 47569 | — | ✓ 137096 | — | — | — | ✓ 57655 |
+| attribute | ✓ 51622 | ✓ 52016 | ✓ 37180 | ✓ 96478 | ✓ 94471 | ✓ 120137 | — | ✓ 95166 | — | ✓ 100346 | ✓ 37529 |
+| claim | ✓ 316451 | — | — | ✓ 80131 | — | — | — | — | ✓ 322950 | ✓ 148879 | ✓ 287354 |
+| revoke | ✓ 70883 | ✓ 32868 | ✓ 75370 | ✓ 72614 | — | ✓ 27677 | ✓ 41399 | ✓ 33870 | ✓ 78143 | ✓ 42116 | ✓ 75404 |
+| transfer | — | — | — | ✓ 89793 | ✓ 28527 | ✓ 179562 | — | — | — | ✓ 80568 | ✓ 180171 |
+| signed-op | — | ✓ 96065 | — | — | ✓ 69393 | — | ✓ 28358 | ✓ 76352 | — | — | — |
+| resolve | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 | ✓ 0 |
+
+Per mechanism: create ok 11 / na 0 / fail 0 · controller-change ok 11 / na 0 / fail 0 · key-or-delegate ok 6 / na 5 / fail 0 · attribute ok 9 / na 2 / fail 0 · claim ok 5 / na 6 / fail 0 · revoke ok 10 / na 1 / fail 0 · transfer ok 5 / na 6 / fail 0 · signed-op ok 4 / na 7 / fail 0 · resolve ok 11 / na 0 / fail 0
+
+### N/A reasons
+
+#### key-or-delegate
+
+- **erc-1155**: no key/delegate model on ERC-1155: setApprovalForAll() is an operator approval for token moves, not a verification key (manifest: Key / delegate management not-applicable)
+- **erc-721**: no key/delegate model on ERC-721: approve()/setApprovalForAll() delegate transfer rights only, not a verification key (manifest: Key / delegate management not-applicable)
+- **erc-725xy**: ERC-725 X/Y has a single owner and no key/delegate model; OPERATION_DELEGATECALL is an executor opcode, not identity delegation
+- **erc-735**: no key/delegate model in ERC-735 (keys are deferred to ERC-734; a single owner plays the MANAGEMENT key)
+- **lsp8**: no key/delegate model: operator authorization (authorizeOperator/revokeOperator) is not implemented in this representative LSP8, and operators would delegate token moves, not verification keys (manifest: Key / delegate management not-applicable)
+
+#### attribute
+
+- **erc-725**: no attribute/data store in the ERC-725 basic proxy (ERC-725Y setData is the erc-725xy option)
+- **erc-735**: no attribute store in ERC-735; the closest analogue is a claim (addClaim)
+
+#### claim
+
+- **erc-1056-uport**: ERC-1056 stores no claims on-chain; the Claims family is only the SVC_CREDENTIAL_SERVICE endpoint attribute (use setAttribute); credentials live off-chain
+- **erc-1056-vehicle**: no on-chain claim function; credentials are off-chain W3C VCs handled by erc1056_provider.py (update/get/revoke_credential)
+- **erc-4337**: no on-chain claim/credential model in ERC-4337: the account validates UserOperations and stores attributes, it does not hold claims (manifest: Claims / credentials not-applicable)
+- **erc-721**: no claim/credential model on ERC-721: inspector/service-center roles write unsigned records, there is no signed claim (manifest: Claims / credentials not-applicable)
+- **erc-725**: no claim storage; claims live in the companion ERC-735 claim holder (erc-735 option)
+- **erc-725xy**: no claim model in ERC-725 X/Y; claims live in the ERC-735 claim holder
+
+#### revoke
+
+- **erc-4337**: no identity-level revocation in ERC-4337: the account contract persists; only the recovery guardian can be cleared via setGuardian(0) (manifest: Revocation / status not-applicable) _(prep: addKeyOrDelegate; sub-identity revoke(addKeyOrDelegate handle) ok gas=25429 setGuardian(0): guardian (recovery delegate) revoked)_
+
+#### transfer
+
+- **cvin-combined**: no token in the hybrid; control moves with changeOwner (changeController)
+- **erc-1056-uport**: ERC-1056 has no token to transfer; the DID is the address and control moves with changeOwner (changeController)
+- **erc-1056-vehicle**: ERC-1056 has no token to transfer; control moves with changeOwner (changeController)
+- **erc-725**: identity is a contract account, not a token; ownership moves with transferOwnership (changeController); approve() is an unimplemented stub
+- **erc-725xy**: identity is a contract account, not a token; ownership moves with transferOwnership (changeController)
+- **erc-735**: identity is a contract, not a token; ownership moves with transferOwnership (changeController)
+
+#### signed-op
+
+- **cvin-combined**: no *Signed meta-transaction entry points in CVINCombinedIdentity; issuer signatures are verified in addClaim (authorisation of a claim, not delegated execution)
+- **erc-1056-vehicle**: ERC1056Registry declares a nonce mapping but exposes no *Signed meta-transaction entry point (no changeOwnerSigned / addDelegateSigned / setAttributeSigned)
+- **erc-1155**: no off-chain-authorised execution on ERC-1155: no permit, meta-transaction or signed entry point (manifest: Delegated / signed execution not-applicable)
+- **erc-721**: no off-chain-authorised execution on ERC-721: no permit, meta-transaction or signed entry point (manifest: Delegated / signed execution not-applicable)
+- **erc-735**: no meta-transaction or execute surface in ERC-735; all mutations are owner msg.sender-gated
+- **lsp8**: no off-chain-authorised execution on LSP8: no permit, meta-transaction or signed entry point (manifest: Delegated / signed execution not-applicable)
+- **mobi-vid**: no signed (meta-transaction) execution: the ERC1056Registry base declares nonce but implements no changeOwnerSigned/addDelegateSigned/setAttributeSigned; attestEvent verifies an EIP-191 signature but is a role-gated direct call by the attester (manifest lists this family as implemented via `nonce` only)
+
+### Manifest stance vs observed outcome
+
+Family per mechanism: create → "Identity creation (explicit)" / "Off-chain creation (identity exists before any transaction)"; controller-change → "Ownership / controller change"; key-or-delegate → "Key / delegate management"; attribute → "Attributes / data store"; claim → "Claims / credentials"; revoke → "Revocation / status"; transfer → "Token economics (approvals, royalties, payments)" / "Ownership / controller change"; signed-op → "Delegated / signed (off-chain-authorised) execution". `resolve` is adapter-synthesised for every option and is not compared.
+
+Agreements: 88 of 88. Disagreements (0; manifests were not edited):
+
+- none
+
+## 3. Counted: the compiled-ABI surface and family matches
+
+From `docs/FEATURE_ASYMMETRY_MATRIX.md` §1–§2 (the name heuristics are listed in that file's §2 and the matching names in its §3).
+
+### 1. Surface size per option
+
+| Option | Contract | Functions | Writes | Reads | Events |
+|---|---|---:|---:|---:|---:|
+| ERC-1056 | `EthereumDIDRegistry` | 16 | 10 | 6 | 3 |
+| ERC-1056 | `CVINVehicleDIDRegistry` | 34 | 8 | 26 | 3 |
+| ERC-721 | `CVINVehicleNFT` | 45 | 14 | 31 | 12 |
+| ERC-721 | `CVIN_NFT_DID_ERC721` | 21 | 10 | 11 | 8 |
+| ERC-721 | `CVIN_NFT_DID_ERC721_Monolithic` | 18 | 8 | 10 | 4 |
+| ERC-725 | `CVIN_SCBasedAccOrID_DID_ERC725Basic` | 9 | 6 | 3 | 4 |
+| ERC-725xy | `CVINVehicleERC725XY` | 21 | 7 | 14 | 4 |
+| ERC-725xy | `CVINExecuteTarget` | 4 | 1 | 3 | 1 |
+| ERC-735 | `CVINVehicleClaimHolder` | 19 | 6 | 13 | 8 |
+| ERC-1155 | `CVINVehicleCredential1155` | 34 | 10 | 24 | 12 |
+| ERC-4337 | `CVINVehicleAccount` | 10 | 6 | 4 | 6 |
+| ERC-4337 | `CVINMinimalEntryPoint` | 3 | 1 | 2 | 1 |
+| LSP8 | `CVINVehicleLSP8` | 21 | 6 | 15 | 6 |
+| CVIN-Combined | `CVINCombinedIdentity` | 20 | 8 | 12 | 6 |
+| MOBI-VID (I+II) | `ERC1056Registry` | 17 | 8 | 9 | 4 |
+| MOBI-VID (I+II) | `MOBIVIDRegistry` | 40 | 14 | 26 | 9 |
+| MOBI-VID (I+II) | `MOBIVIDRegistryV2` | 60 | 18 | 42 | 13 |
+
+### 2. Capability families × option (count of matching functions/events; the names are listed in §3)
+
+| Capability family | ERC-1056 | ERC-721 | ERC-725 | ERC-725xy | ERC-735 | ERC-1155 | ERC-4337 | LSP8 | CVIN-Combined | MOBI-VID (I+II) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Identity creation (explicit) | **2** | **3** | — | **4** | **1** | **4** | **1** | **2** | — | **5** |
+| Ownership / controller change | **12** | **10** | **4** | **4** | **3** | **2** | **5** | **4** | **3** | **9** |
+| Key / delegate management | **12** | — | **4** | — | — | — | **5** | — | **5** | **5** |
+| Attributes / data store | **9** | **11** | — | **8** | — | **4** | **4** | **4** | **3** | **5** |
+| Claims / credentials | **1** | — | — | — | **18** | **12** | — | **1** | **13** | **12** |
+| Revocation / status | **5** | **3** | — | — | **4** | **4** | — | **2** | **4** | **11** |
+| Delegated / signed (off-chain-authorised) execution | **5** | — | **2** | **3** | — | — | **6** | — | — | — |
+| Lifecycle events / history | **4** | **9** | — | **1** | **1** | **1** | **2** | **2** | **5** | **25** |
+| Authorisation / roles | **3** | **15** | — | — | **6** | **12** | — | — | **1** | **14** |
+| Token economics (approvals, royalties, payments) | — | **10** | **1** | — | — | **5** | — | **2** | — | — |
+| VIN linkage | **5** | **4** | — | **2** | **3** | **4** | — | **2** | **1** | **2** |
+| DID / resolution helpers | **19** | **1** | — | — | — | — | — | — | **5** | **7** |
+
+Heuristics (name regex, case-insensitive) — auditable:
+
+- Identity creation (explicit): `(create|register|mint|registervehicle|birth)`
+- Ownership / controller change: `(changeowner|transferownership|transfervehicle|transferfrom|safetransfer|owner)`
+- Key / delegate management: `(delegate(?!call)|addkey|removekey|getkey|guardian|recover|rotat)`
+- Attributes / data store: `(attribute|setdata|getdata|uri|metadata|servicerecord|entry|value)`
+- Claims / credentials: `(claim|credential|attest|issue|inspection|certif)`
+- Revocation / status: `(revoke|revoc|isrevoked|active|decommission|burn)`
+- Delegated / signed (off-chain-authorised) execution: `(signed|signature|permit|userop|handleop|validateuserop|execute)`
+- Lifecycle events / history: `(event|history|lifecycle|odometer|record|lookup|changed|lastchanged|previouschange)`
+- Authorisation / roles: `(authori|role|grant|issuer|manufacturer|onlyowner)`
+- Token economics (approvals, royalties, payments): `(approve|approval|royalty|paytoll|price|fee|balanceof|totalsupply)`
+- VIN linkage: `(vin)`
+- DID / resolution helpers: `(did|resolve|identityowner|identityinfo)`
+
+## 4. Reading by family *(typed)*
+
+**Identity creation.** Explicit creation is measured on the token and registry options and is implicit (free, so not a transaction) on ERC-1056 and the hybrid; that difference, not cryptography, is the 33.7× creation spread of #25 (Table 5.1). The L1 table's `create` row prices it: 0 for the hybrid, 54,655–77,836 for the ERC-1056 registries, a deployment of 519,384–1,757,893 for the per-identity contracts.
+
+**Ownership and controller change.** Every option has it; it is the one family with eleven of eleven observed. The token options price it as a transfer (179,562 / 80,568), the account options as an owner swap (about 28,400), the registries as a `changeOwner` event (53,882–68,842). Identity theft in §5.6 is this family read as an attack surface.
+
+**Keys and delegates.** Five options declare it, six were observed (ERC-4337's guardian counts as a delegate). The token standards' `approve` is an operator approval for token moves, not a verification key, and the manifests say so; the N/A reasons are listed verbatim below because the thesis's claim that this family is where the stacks differ most rests on them.
+
+**Attributes and data store.** Declared on ten options, measured only on ERC-725xy in the comparison, observed on nine in L1. The spread (37,180 on the vehicle registry to 120,137 on ERC-721) is the cost of storage against the cost of an event, which is §6.3's main asymmetry.
+
+**Claims and credentials.** Measured on the four options that hold claims on chain (hybrid, ERC-1155, ERC-735, MOBI). The six N/A reasons all say the same thing in different words: credentials live off chain as W3C VCs. That is where Layer 2 of the stack begins, and why the claim family cannot be compared across all nine standards on gas alone.
+
+**Revocation and status.** Ten of eleven observed; ERC-4337 has no identity-level revocation and its row explains what was done instead (the guardian cleared, 25,429 gas). Prices range from 27,677 (ERC-721 deactivate) to 78,143 (ERC-735), and the revocation that matters for the vehicle, a revoked key no longer resolving, is a resolver property tested in §5.4, not a contract one.
+
+**Delegated and signed execution.** Four observed: the uPort registry's signed meta-transactions, ERC-4337's UserOperation, the two 725 executors (one of them a stub, D23). The seven N/A reasons are the clearest statement in the repository of which standards have no off-chain-authorised path at all; §6.3 reads them as the difference between an identity that can be operated by a relayer and one that cannot.
+
+**Lifecycle events and history.** Declared by twelve of thirteen options and measured on three (the centralized baseline, the vehicle registry, MOBI). MOBI's 25 matching names in the ABI count are the typed event model; ERC-1056's four are the `changed` pointer and the three events a resolver walks.
+
+**Authorisation and roles, token economics, VIN linkage, resolution helpers.** The remaining families are where the manifests disagree most with the thesis's purpose: ERC-721 declares fifteen role-related and ten token-economics names that a vehicle identity does not use, and that unused surface is what the exercised-surface count (92 demos, 1,758 steps) was built to make visible. VIN linkage is declared on nine of the thirteen options; the four without it (the PKI baseline, the vehicle-profile registry, ERC-725 basic and ERC-4337) identify a vehicle by its key or address alone.
+
+<!-- ===== content-blocks/CB-06-ALT-1-decision-matrix.md (alternate, extends Ch. 6 §6.2 (the five bullets as one figure)) ===== -->
+
+
+# Which standard, when: the matrix (alternate to Ch. 6 §6.2)
+
+§6.2 gives the decision procedure as five bullets. This block gives the same procedure as one figure a reader can
+take in at a glance, with the row of each cell. Create gas is the point benchmark's (Table 5.1, #25; first key write
+for the implicit class). Lifetime gas is the harness's measured 17-event lifecycle (#35), not the modelled fifteen-year
+figure of Table 5.8. Security columns read off the 60-cell matrix (#28, Appendix D: the privacy, recovery and identity-theft cells) and §5.6. Shading is the thesis's
+reading, stated in §6.2, not a score.
+
+![Decision matrix](../figures/decision_matrix.svg)
+
+| Standard | Creation class | Create gas [#25] | Lifetime gas, 17 events [#35] | Sybil cost | Recovery on chain | Identity movable by holder | Attestation readable in EVM | Relayed / signed path | VIN on chain |
+|---|---|---|---|---|---|---|---|---|---|
+| ERC-1056 | implicit | 52,594 | 1,050,809 | zero | no | no (key) | no | yes (+27,622) | no |
+| CVIN-Combined | implicit | 52,216 | 2,559,537 | zero | no | no (key) | yes (claims) | no | claim data readable |
+| ERC-1155 | minted | 107,729 | 1,261,575 | issuer-gated | issuer re-bind | no (soulbound) | yes (credential) | no | plaintext |
+| LSP8 | minted | 152,644 | 1,508,413 | authority-gated | authority re-bind | yes (token) | no | no | plaintext (+ hashed id) |
+| MOBI-VID-V2 | minted | 299,165 | — (the lifecycle is this profile's own) | manufacturer-gated | no | no (owner call) | yes (record) | no | salted hash |
+| ERC-721 | minted | 545,101 | 2,706,685 | manufacturer-gated | no | yes (token) | no | no | plaintext |
+| ERC-725 | deployed | 519,384 | 3,155,103 | deployment | no | no (owner) | no | stub (D23) | no |
+| ERC-4337 | deployed | 759,088 | 2,221,290 | deployment | guardian | no (owner) | no | yes (+46,830) | app-dependent |
+| ERC-725xy | deployed | 1,680,816 | 2,956,507 | deployment | no | no (owner) | no | yes (execute) | data key (D24) |
+| ERC-735 | deployed | 1,757,893 | 5,797,561 | deployment | no | no (owner) | yes (claims) | no | plaintext |
+
+**How to read it.** Rows are ordered by creation class and then create gas. The first two columns are the cost
+structure of §5.2 (three classes, 33.7× spread); the third is the reversal of §5.7 (the event-log standard cheapest over a
+lifetime by 2.6× to 8×). The middle four are the differentiators §7.2 names for RQ2: Sybil cost, recovery, identity
+theft, on-chain attestation. The last two are the relayed-execution and VIN-leakage properties of §6.3 and §5.6.4. No row is
+green across; that is H5's first half. The hybrid's row is the only one green on both an implicit creation and an
+EVM-readable attestation, and red on nothing, which is the two-axis reading of §6.1; its lifetime column is what the
+six-criterion analysis (#36) sees and the two-axis plane does not.
+
+⟦AUTHOR: whether the shading is the reading you want to defend, cell by cell; in particular whether a token that the
+holder can move should be red (identity theft) or neutral (a sale is a legitimate transfer).⟧
+
+<!-- ===== content-blocks/CB-06-ALT-2-from-the-road-inward.md (alternate, extends Ch. 6 (whole chapter, alternate order), Ch. 5 §5.4.4, §5.4.2) ===== -->
+
+
+# Chapter 6, told from the road inward
+
+The discussion as drafted starts at the frontier (§6.1, the dominance analysis), moves through the decision procedure
+(§6.2) and the feature asymmetry (§6.3), and reaches the road in §6.4 to §6.6. This alternate starts on the road,
+where the thesis's last and only real-traffic measurements were taken, and works inward: from what a vehicle in
+traffic needs of its identity, to what that costs on the message path, to what it costs on the chain, to which
+standard can carry it. It suits a reader whose question is "would this work in a corridor?" before "which ERC?".
+Every number is one the draft already cites; the order is the only change.
+
+## 6B.1 On the road: what six applications asked of identity
+
+Six connected-vehicle applications on real SUMO traffic (§5.4.4, #63) asked the identity layer two things: verify
+every high-rate message within the application's budget, and refuse every forged, replayed or unauthorised one.
+The second it did completely (5,438,171 of 5,438,171 refused, #64). The first it did with a headroom of 8.5 to 46.7
+(Table 5.5): in five scenarios of six an on-board unit ten times slower than the host still meets every budget, and
+in the densest grid, with a median 40 neighbours in range, the factor is 8.5 for SSI and 13.2 for PKI. The identity
+share of any high-rate budget never exceeds 7.3 %. That is the whole demand the road makes, and the layer meets it
+with room to spare except in the one place the suite was designed to find (H-2).
+
+Two applications showed what the check is for. Verified preemption shortened the emergency vehicle's trip by at
+least 34.9 s against runs that did not finish without it (H-7, #66). The intruder who claims the emergency role
+gets zero grants with the check and a median of 55 without, at a cost to cross-street traffic of 1.70 s of waiting
+(H-8, #66). These are the thesis's two traffic-outcome results, and they belong first because they are the only
+results a traffic engineer can read without knowing what a gas unit is.
+
+## 6B.2 The price of trusting: revocation on the message path
+
+Meeting the budget rests on a cache, and §6.4's four agreeing measurements of what the cache costs follow directly.
+A re-check every k messages bounds the exposure at k − 1 (I3 #46; H-5 #65: 24 messages, 0.80 s, at k = 30) and the
+re-check sweep (#69, `CB-05-2-recheck-sweep.md`) prices each k. A receiver that never re-checks trusts a revoked
+member to the end of the run (H-6b, #68); one that meets it for the first time refuses it. A re-check every ten
+messages keeps 93.6 % of headroom in the densest scenario (H-9, #67); a status check that adds 10 ms to every first
+contact leaves the platoon none (§5.4.4). The deployment chooses k. The thesis's contribution is the price list, in
+messages, seconds, headroom and traffic outcome.
+
+## 6B.3 Inward to the message: what verification costs and against what
+
+The cached verify costs 0.142 ms warm (#27), 1.6× the PKI baseline, and reading the chain on every message costs
+forty times that (14.284 against 0.346 ms, #32); a one-call probe cuts the chain part to 5.85 ms (#55). §6.6's
+boundaries apply unchanged: identity cost only, one host, no radio, no transfer of headroom across hosts (up to 40 %
+between sessions). The road results of 6B.1 were produced by this verify path and no other; nothing on the message
+path reads a chain.
+
+## 6B.4 Inward to the chain: what the identity costs to exist
+
+Only now does gas enter. The identity the road verified had to be created, keyed, attested, perhaps recovered and
+eventually revoked on a chain, and the nine standards price that from a 52,216-gas first key write to a
+1,757,893-gas deployment at creation (#25) and from 1,050,809 to the claim-based standards' multiples over a 17-event
+lifecycle (#35), with the creation ranking reversing over fifteen years (#26). A roadside unit's identity on the
+event-log standard costs tens of thousands of gas per station to administer (#47) and 0.805 ms of cryptography on
+its back-haul hot path (#48). The knowledge gate, ZK-VIN `admit`, costs 301,660 gas once at registration (#58) and
+nothing per message (§6.5).
+
+## 6B.5 Which standard can carry the road
+
+§6.2's decision procedure is the destination of this ordering rather than its start, and it reads differently from
+here. The road asked for a cached verify, a bounded re-check and a refusal on first contact; every standard in the
+set can supply those, because they are properties of the verifier and the credential, not of the registry. What the
+registry decides is what the fleet pays to exist and recover (6B.4) and what it exposes (§6.3: Sybil cost, VIN in
+plaintext, transferable identity). So the choice the road leaves open is the choice §6.1 frames: no total order, a
+procedure rather than a winner, and the hybrid as a tunable lever rather than a frontier point (#36).
+
+## 6B.6 What this ordering costs
+
+The dominance analysis (#36) and the feature asymmetry (§6.3) lose their position as the chapter's opening argument
+and become its conclusion. For an examiner in distributed systems that is a loss; for one in transportation it is the
+order they would have chosen. The two orderings share every section body; only §6.1's first paragraph and this
+block's 6B.1 are written for their position.
+
+⟦AUTHOR: which examiner you are writing §6 for. If the committee is weighted toward transportation, this ordering;
+if toward distributed systems or security, the draft's. Two sentences.⟧
+
+<!-- ===== content-blocks/CB-07-ALT-1-decision-guide.md (alternate, extends Ch. 6 §6.2, Ch. 7 §7.2 (an alternate closing: the same evidence as a decision guide for a practitioner)) ===== -->
+
+
+# If you are building this: the thesis as a decision guide (alternate to Ch. 7)
+
+Chapter 7 closes the thesis as a thesis: research questions answered, hypotheses as they fell, contributions
+restated. This block closes the same evidence the other way round, as the questions an engineer standing up a vehicle
+identity system would ask, each answered with the measured figure and its register row. Nothing here is new; it is
+Chapters 5 and 6 re-ordered by decision. It is an *alternate* block: a committee may prefer one or the other as §7.2,
+or this may become a two-page insert in Chapter 6.
+
+## Q1. Should the identity be a token, an account, or an event log?
+
+Decide by what the workload is and who must read it.
+
+| If the workload is… | Choose | Because (figure, row) | And accept |
+|---|---|---|---|
+| mostly history: attributes, endpoints, key rotation, ownership changes, read by an off-chain resolver | an event-log registry (ERC-1056) | cheapest to create (first key write 52,216 gas, #25) and cheapest over a 17-event lifetime by 2.6× to 8× (#30, Table 5.8) | Sybil resistance from admission control, not gas; attestations off chain; a read path that grows with history (112 RPC calls at 50 entries, #31), so verifiers cache, and the cache is Q4 |
+| an identity that must not move, with issuers able to re-bind it | a soulbound credential token (ERC-1155) | second cheapest over a lifetime; holder transfers closed by an `_update` override; issuer-mediated recovery demonstrated (#28) | no delegate primitive; VIN in plaintext as built |
+| recovery after key loss matters more than per-operation cost | a smart account (ERC-4337) | the only on-chain key recovery in the set; every mapped operation native (#54) | +46,830 gas on every write for the EntryPoint indirection (#25); the guardian stays after recovery (D15, open) |
+| a contract, not a verifier, must read the attestation inside the EVM | a claim holder (ERC-735) or the MOBI profile | native multi-party attestation; constant-time on-chain reads | the highest cost on every axis: a per-vehicle deployment of 1,757,893 gas, and the claim price on every lifecycle event |
+| none of the above | not a transferable NFT for the identity itself (ERC-721, LSP8) | the token moves the identity and the VIN with it (identity theft, §5.6); transfer 174,670 gas; twenty of the first twenty-six latent defects sat in the marketplace features (§6.3) | — |
+
+The hybrid (CVIN-Combined) is the first row with the fourth row's claim store bolted on under one owner gate; its
+creation is implicit and its claim write costs 316,465 gas in the L1 fixture (Appendix D of the asymmetry block). It is
+the thesis's own proposal and it is priced, not recommended, here.
+
+## Q2. Is the stack secure enough to deploy?
+
+Against the threat model as exercised: 43 of 43 applicable attacks are defended on every standard that can express the
+operation (#28), and the one real vulnerability found, an authorisation gate where an authentication gate was needed in
+the MOBI attestation path, was fixed at a cost of 77,584 execution gas (121,110 → 198,694, #28). What separates the
+standards is not whether they defend but what they cannot express: recovery (ERC-4337 only), identity theft (the
+transferable tokens), Sybil cost (zero on implicit creation) and VIN leakage (plaintext on four). Read the 60-cell
+matrix in Appendix D before choosing; the N/A cells are the decision.
+
+## Q3. Will it keep up with the traffic?
+
+Yes, for the cached path, by a wide margin on this host. Verifying a pre-issued credential against cached state costs
+0.142 ms per warm message [0.141, 0.143], 1.6× the PKI baseline (#27). On real SUMO traffic the identity cost is at most
+7.3 % of any application's latency budget (C1 platoon control, 10 ms) and the hardware headroom runs from 8.5 (a
+congested grid) to 46.7 (a highway warning) (#63). The headroom is a property of the application's load, not of the
+cryptography: warm verify is 0.139–0.180 ms everywhere. What does not keep up is a design that reads the chain per
+message: forty times the cached path (#37, §6.4).
+
+## Q4. How stale may the cache be?
+
+Exactly as stale as you let it. With a re-check every k messages a revoked identity is accepted for at most k − 1
+further messages, measured at k = 1, 5, 25 (I3, #46), k = 1, 5, 30 (H-5, #66) and k = 1, 3, 10, 30 (K-1, #69). The
+price list (CB-05-2): a re-check every message keeps 0.604 of platoon-control headroom and 0.381 of the grid's; every
+tenth message keeps 0.876 and 0.789; every thirtieth 0.904 and 0.858. In seconds the exposure is set by the slowest
+layer a receiver trusts (25 messages is 0.80 s at 30 Hz and 2.43 s at 10 Hz). There is no interval that keeps 0.90 of
+the platoon's headroom and bounds exposure to one second on both layers (K-3 FAIL); choose which to give up. With no
+re-check, a revoked platoon member is trusted to the end of the run (450 messages, 15 s) by every receiver that already
+trusted it (H-6b), and a controller that does not check grants an intruder 55 greens a run and adds 1.70 s of waiting on
+the cross streets (H-8, #67).
+
+## Q5. What about the VIN?
+
+Do not put it on chain in plaintext (four standards do as built) and do not hash it unsalted: a SHA-256 of a VIN with
+a known manufacturer and model year is reversed in 3.58 s on one core (Z-E7, #62). A Groth16 proof that a VIN belongs to
+a committed set costs 301,660 gas to verify on chain at admission (#58) and 18.42 ms off chain, so it belongs at
+registration or session start, not per message (Z-E1, Z-E2). If verifiers may ask range questions about the VIN's
+attributes, a custodian is needed: the undefended narrowing attack recovers the model year in five queries (Z-E5), the
+custodian built here holds leakage to 3.0 bits and serves too few honest requests (70 % at worst; Z-E6 FAIL). That
+trade is open.
+
+## Q6. Will it interoperate?
+
+Structurally, yes: 94.3 % on the W3C self-score and 335 of 336 external DID tests through one resolver and one issuer
+(#4). The remaining mismatches are not fixable in the contracts: RDF canonicalisation and a registered cryptosuite have
+no natural EVM-key form, and a resolver that does not read chain state cannot be scored on rotation or deactivation.
+
+## Q7. How much of this transfers off this laptop?
+
+Gas figures transfer exactly, under the conditions of §3.4 (same compiler, optimiser, inputs; 33 harness cells vary by
+12-gas calldata steps and are flagged in Appendix C). Latency figures do not transfer as absolutes: the same arm run in
+two sessions on the same host model gave SSI headroom 7.3 and 10.2 (amendment A1), and the same grid re-check gave 0.936
+and 0.789 (K-4). Ratios paired within a session are what travel. The radio is ideal throughout; every latency is a lower
+bound on the total.
+
+⟦AUTHOR: whether this block replaces §7.2 or sits in Chapter 6; and the one recommendation you are willing to sign,
+if any: the draft prices the hybrid and does not recommend it.⟧
+
+⟦AUTHOR: for Q1's last row, the sentence on the 2020 CVIN NFT design in your words, since the ERC-721 lineage is yours.⟧
+
+<!-- ===== content-blocks/CB-07-ALT-2-position-statement.md (alternate, extends Ch. 7 §7.2, §7.3, §7.7 (one-page replacement or preface)) ===== -->
+
+
+# The conclusion as a one-page position statement
+
+§7.1 to §7.7 close the thesis in the order the chapters came. This alternate is the same conclusion as a single
+page of positions: what the author now holds to be true about blockchain identity for vehicles, each position with
+the evidence that earned it and the limit that bounds it. It can replace §7.2 and §7.7, or sit before §7.1 as the
+page a committee member reads first. Every figure is one the draft cites; the form is the only addition.
+
+## Position 1. The question "which standard?" has no answer, and that is the result.
+
+Nine standards and a profile ran one set of vehicle-identity operations. On no pair of axes is there a total order
+(#36): the cheapest to create are the cheapest to attack by enrolment, the only one that recovers a key on-chain pays
+46,830 gas on every operation for the privilege, and the richest on-chain record is the dearest to live with. The
+thesis expected a hybrid on the frontier and found it dominated on all six declared criteria; its property is
+tunability, not dominance. The honest deliverable is a decision procedure (§6.2), and the thesis stands behind the
+procedure rather than any row of the table.
+
+## Position 2. Cost is decided before the first transaction, and it reverses over a lifetime.
+
+Where the identity's state lives fixes its cost class (implicit, minted, deployed), a 33.7× span at creation (#25).
+Over fifteen years the event-log standard is cheapest by 2.6× to 8× and the claim-based standards pay the claim
+price for every event (#26, #35). A fleet should choose by what it can afford over twenty years, not at birth.
+Limit: the lifetime is a model over an assumed event profile; the gas is from a local EVM, exact but unwitnessed on
+a public chain.
+
+## Position 3. The ledger belongs nowhere near the message path, and identity verification belongs on it.
+
+A cached verify costs 0.142 ms per message, 1.6× PKI (#27); a chain read per message costs forty times that (#32).
+On real SUMO traffic the identity path took at most 7.3 % of any application's budget and left a hardware headroom
+of 8.5 to 46.7 (#63), while refusing every one of 5,438,171 forged, replayed or unauthorised messages (#64). Limit:
+identity cost alone, one host, no radio; headroom does not transfer across hosts.
+
+## Position 4. Caching is a parameter with a price, and the price is now known.
+
+A verifier that re-checks every k messages accepts at most k − 1 after a revocation; the thesis measured that bound
+in messages, seconds, headroom and traffic outcome, and found the same answer four ways (§6.4). The deployment, not
+the identity layer, chooses k; the thesis's contribution is the price list.
+
+## Position 5. Standards compliance is structural, and the structure is the finding.
+
+A 94.3 % self-score and 335 of 336 external DID tests (#4, #24) through one resolver and one issuer. What remains
+unmet is not effort: RDF canonicalisation and a registered cryptosuite have no natural EVM-key form, and a resolver
+that does not read chain state cannot be scored on rotation. The score describes the fit between two standards
+families, not a defect in either.
+
+## Position 6. Privacy on-chain is affordable once and never per message, and it needs a custodian.
+
+ZK-VIN admits a vehicle for 301,660 gas at registration and verifies off-chain in 18.42 ms (#58); nothing is proved
+per message. Verifiers can still learn by asking: an undefended narrowing attack recovers the model year in five
+queries (#61). The custodian built to stop that holds leakage to 3.0 bits and misses its honest-service level, a
+trade it makes visibly rather than silently.
+
+## Position 7. The method is a contribution, and the failures are part of it.
+
+Every number is in a committed file with a register row and a status; every pre-registered threshold was kept and
+five of twenty-six items failed as registered (`CB-05-ALT-1-verdict-ledger.md`); 81 defects were logged and every
+high-severity one closed by a test (#28, Appendix G). The frozen chapter 1's "all five hypotheses supported" is
+withdrawn by §7.3. A thesis that cannot be wrong in public has not measured anything.
+
+⟦AUTHOR: Position 8, yours. The one thing you now believe about vehicle identity that the evidence did not force
+on you but the five years of CVIN did. One paragraph, marked as opinion.⟧
+
+⟦AUTHOR: whether this page replaces §7.2 and §7.7, prefaces Chapter 7, or is the abstract's long form for the
+defence. One line.⟧
 
 <!-- ===== content-blocks/CB-APP-C-gas-tables.md (appendix, extends App. A) ===== -->
 
@@ -3097,6 +4983,635 @@ Of **119** transaction cells (36 iterations each: 1 exact + 5 warm-up + 30 sampl
 
 24 rows classified; every V row whose claim mentions gas (22) has a class.
 
+<!-- ===== content-blocks/CB-APP-G-defect-log.md (appendix, extends Ch. 4 §4.5, Ch. 6 §6.3) ===== -->
+
+
+# Appendix G — The defect log, tabulated
+
+Every row of `docs/DEFECT_LOG.md` as committed, grouped as the log groups them, with a count by severity and
+status word. The log is the evidence behind §6.3's statement that implemented surface carries risk the comparison
+never priced, and behind CB-03-ALT-1's account of what the measurement rules caught. Cells are truncated at 300
+characters; the log holds the rest.
+
+## G.1 Summary
+
+| Section | Rows | High | Medium | Low | Other | Fixed | Partly fixed | Disclosed / documented | Open | Other status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A. Found by the verification passes (2026-09-24), all fixed | 6 | 3 | 2 | 1 | 0 | 6 | 0 | 0 | 0 | 0 |
+| B. Found by the S7 feature demos (2026-10-04) — open unless marked | 22 | 9 | 10 | 3 | 0 | 14 | 0 | 4 | 1 | 3 |
+| C. What is still open after the fix pass, and what each needs | 14 | 0 | 9 | 3 | 2 | 0 | 0 | 0 | 14 | 0 |
+| F. Found by the adversarial review of 2026-10-09 (after-action report  | 9 | 2 | 4 | 3 | 0 | 8 | 1 | 0 | 0 | 0 |
+| G. Found by the audit that closed work milestone WM-1 (after-action re | 29 | 3 | 14 | 12 | 0 | 17 | 2 | 5 | 5 | 0 |
+| **Found (A, B, F, G)** | **66** | **17** | **30** | **19** | **0** | **45** | **3** | **9** | **6** | **3** |
+
+The status word is read from the first words of the log's status cell; a row the heuristic cannot place is counted under *Other* in the severity columns only when its severity is not H, M or L (for example `design`). Section C lists the items still open after the fix passes with the author decision each needs; those items also appear in B with their original rows.
+
+## G.2 The rows
+
+### A. Found by the verification passes (2026-09-24), all fixed
+
+| Id | Where | Defect | Sev | Status | Figures quoted are |
+|---|---|---|---|---|---|
+| D1 | `CVINVehicleDIDRegistry` | service-endpoint and delegate functions unreachable (owner check vs wrapper as sender) | H | fixed `708302a` (`vehicleOwnerOf`) | history |
+| D2 | `CVIN_NFT_DID_ERC721_Monolithic` | `_balances += tokenId` instead of `+= 1` | M | fixed `708302a` | history |
+| D3 | ERC-1056 test | EIP-191 signing against a raw-`ecrecover` contract | L (test) | fixed `708302a` | history |
+| D4 | `erc1056_provider.py` | key resolution returned the placeholder `"0x04..."`; blockchain verification could never succeed | H | fixed `1d4ad07` | history |
+| D5 | `erc1056_provider.py` | vehicle transactions deployer-signed, rejected by `onlyOwner` | M | fixed `1d4ad07` | history |
+| D6 | `CVINVehicleCredential1155` | `issuerTransferCredential(from == to)` deleted the VIN mapping | H | fixed `a798370` (+ regression test) | history |
+
+### B. Found by the S7 feature demos (2026-10-04) — open unless marked
+
+| Id | Where | Defect | Sev | Status | Figures quoted are |
+|---|---|---|---|---|---|
+| D7 | `CVINVehicleCredential1155` | an issuer that is also an approved operator can move the BIRTH_CERT with standard `safeTransferFrom`, which does **not** re-bind `vehicleVIN`/`vinHashToVehicle`; a later `issuerTransferCredential` propagates an empty VIN (`keccak256("")`) | **H** | **fixed `d941ad5`** (decision D-I): the standard `safeTransferFrom` / `safeBatchTransferFrom` entry points revert for everyone; the only inter-address moves are the issuer paths, and `issuerTransferIdentity(from, to)` moves the BIRTH_CERT with every held credential in one `TransferBatch`, re-binding | history |
+| D8 | `CVINVehicleCredential1155` | standard transfers reach unregistered addresses; burning the BIRTH_CERT orphans other credentials; any issuer can revoke any issuer's credentials; `URI` event never emitted | M | **first three fixed `d941ad5`** (decision D-G): a per-vehicle bitmap of held credential types (types bounded to 1..255, `credentialTypesOf`) lets the contract refuse a BIRTH_CERT burn or lone move while other credentials are held, refuse non-BIRTH credentials to unregistered addresses, and move the  | history |
+| D9 | `CVIN_NFT_DID_ERC721.payToll` | after `renounceOwnership`, tolls are sent to `address(0)` (burned) | M | **fixed `d941ad5`**: `payToll` reverts "no toll operator (ownership renounced)"; 2 regression tests (`payTollAfterRenounce.regression.test.js`); `erc-721/demos/token-economics.js` asserts the revert | history |
+| D10 | `MOBIVIDRegistry.getVehicleDID` | returns `did:ethr:0x7a69:<40 hex>` **without `0x`** on the address — non-conformant `did:ethr`; the adapter's `resolve()` copies it | **H** (conformance claim) | **fixed `65a143f`**: string builder emits `0x`; L2 MOBIVID regression test checks the did:ethr ABNF; `mobi-vid/demos/did-resolution.js` asserts the full shape. Follow-up done 2026-10-04: external DID suite re-run on `did:ethr:0x7a69:0x2244c598f83916430028a1b3c438c640ca0e0375` minted by `getVehicleDI | history |
+| D11 | `mobi_vid_provider.verify_message` | verified against the public key **embedded in the message**, so an impostor signing with its own key under the vehicle's DID passed | **H** (security claim) | **fixed 2026-10-04 (registration-record binding)**: the key is resolved from the vehicle's registration record by `vehicle_did`; an embedded key must match it; unknown and revoked vehicles rejected (on-chain `isRevoked` consulted when a contract is attached); 6 regression tests in `sandbox/py-suites | history |
+| D11b | `mobi_vid_provider` registration | the vehicle's key is generated *after* the on-chain birth and never anchored on-chain, so a verifier without the registration record has no authoritative key to bind to | **H** (completes D11) | **fixed `d941ad5`** (decision D-H): `MOBIVIDRegistry.anchorVehicleKey` publishes the key as the ERC-1056 attribute `did/pub/secp256k1/veriKey/base64` (100-year validity) — the registering manufacturer once and only before the first sale, the owner at any time; the provider generates the key before t | history |
+| D12 | `CVINVehicleLSP8` | `DATA_KEY_VIN` overwritable by the authority (VIN no longer hashes to the tokenId); a revoked VIN can be re-minted and inherits stale data keys; `force=false` to the collection itself succeeds (no LSP1 probing) | M | **second half fixed by the merge (`bd90004`, review-2 K-8)**: token records carry a generation and the data store is keyed `tokenId => generation => key`, so a revoked and re-minted VIN no longer inherits stale data keys (`lsp8/demos/revocation.js` asserts it). **Open**: `DATA_KEY_VIN` overwritable  | history |
+| D13 | ERC-721, ERC-1155, LSP8 | VINs are case-sensitive: the lower-cased VIN mints a second identity (no normalisation; ISO 3779 checks only on length, ERC-721 only) | **H** (Sybil-adjacent) | **fixed `241642e`**: identical `_normalizeVIN` helpers in `CVINVehicleNFT`, `CVINVehicleCredential1155` (+ `vinHashOf`/`vehicleForVIN` views) and `CVINVehicleLSP8` — 17 bytes, a–z upper-cased, bitmap check against 0–9/A–Z minus I/O/Q; the ISO 3779 check digit is deliberately **not** enforced (manufa | history |
+| D14 | ERC-721 | `INSPECTOR_ROLE` gates nothing; `deactivateVehicle` is advisory and irreversible | L | document or remove | history |
+| D15 | ERC-4337 | `recoverOwner` leaves the guardian in place (a permanent super-owner); the minimal EntryPoint rolls back the nonce on inner revert | M | document as a property of the minimal harness; consider clearing the guardian on recovery | history |
+| D16 | MOBI VID registries | `revokeIdentity` repeatable (moves `revokedAt`); `changeOwner` ignores the revoked flag and bypasses ownership history; `revokeAttribute` accepts a mismatched value; the OWNER issuer role is registry-wide; `transferRegistryAuthority` emits no event; `nonce` is dead state | M | **fixed `65a143f` (via D21) and the merge `bd90004` (review-2 K-3, K-15)**: `revokeIdentity` single-shot; `changeOwner` reverts for a revoked identity and, for a born vehicle, reverts outright ("MOBIVID: use transferVehicleOwnership") so the ownership history can no longer be bypassed; OWNER-role li | history |
+| D17 | OpenZeppelin 5.x ERC-1155 | self-`setApprovalForAll` accepted | L | upstream behaviour; note only | history |
+| D18 | `CVINVehicleDIDRegistry.setVehicleAttributes` | passes `type(uint256).max` as validity; `EthereumDIDRegistry.setAttribute` computes `block.timestamp + validity` → arithmetic panic; the eight-attribute birth record is **unreachable** through the wrapper | **H** | **fixed `65a143f`**: `PERMANENT_ATTRIBUTE_VALIDITY = 100 * 365 days`; the eight-attribute birth record is reachable through the wrapper (83,290 gas in the L2 test; `erc-1056-uport/demos/attributes.js` asserts all eight `DIDAttributeChanged` with `validTo = now + validity`). Consequence for the chapt | history |
+| D19 | `CVINVehicleDIDRegistry` | after `transferVehicleOwnership` the wrapper stays ERC-1056 `identityOwner` with no release function; the new owner cannot act on the registry directly | M | add a release/hand-back function; document the custody model | history |
+| D20 | `CVINVehicleDIDRegistry.createVehicleDID` | an owner that already has a VIN silently overwrites `didToVIN` (reverse map not one-to-one) | M | require no existing mapping or support many VINs explicitly | history |
+| D21 | `ERC1056Registry` (vehicle profile) | `DIDRevoked` carries no `previousChange`, so `revokeIdentity` **severs the `changed()` linked list** that `did:ethr` resolution walks; `revokeIdentity` repeatable; `changeOwner` not gated by the revoked flag; `updateVehicleKey` adds a key without revoking the old one | **H** (resolution correctness) | **fixed `65a143f`** (decision D-F, revocation terminal): `DIDRevoked(identity, revokedAt, previousChange)`; a second `revokeIdentity` reverts "Identity already revoked"; every mutator including `revokeDelegate`/`revokeAttribute` carries `notRevoked`; the MOBI copy is byte-identical (CI-checked). L2  | history |
+| D22 | `CVINCombinedIdentity` | `addClaim`/`removeClaim` bump `changed` without an ERC-1056 event — the linked list is cut at every claim operation (the adapter range-scans to compensate); `revokeDelegate` stores a timestamp; no EIP-2 low-s guard; no identity-level revocation | **H** (resolution correctness) | **fixed `65a143f`, revised by the merge (`bd90004`, decision M-A)**: the review-2 lineage fixed the same cut the other way (K-6: claim ops no longer advance `changed[]`). Merged semantics: claim ops do **not** advance the chain head and still emit `DIDClaimChanged(…, previousChange)` — the walk is n | history |
+| D23 | `CVIN_SCBasedAccOrID_DID_ERC725Basic` | `execute` is a stub (emits `Executed`, performs no call) — the L1 signed-op figure (28,358 gas) is the cost of an event; `approve` is a public no-op; duplicate `addKey` leaves a dangling `getKeys` entry after `removeKey`; `transferOwnership(0)` unguarded | M | manifest reason corrected to "stub" (`2b38536`, reviewed flag kept). **Open**: implement or remove `execute`; fix key bookkeeping; guard `transferOwnership(0)` | history |
+| D24 | `CVINVehicleERC725XY` | unrestricted DELEGATECALL can overwrite slot 0 (`_owner`) — spec-conformant but bricks the identity; `setData` payable; VIN freely rewritable and duplicable across accounts | M | document the executor hazard; VIN immutability after creation | history |
+| D25 | `CVINVehicleClaimHolder` | no issuer whitelist (an impostor `MANUFACTURER_CERT` is accepted); a `VIN_ATTESTATION` for a different VIN accepted on topic 1; raw-digest signatures rejected while CVIN-Combined rejects EIP-191 — the two claim contracts are signature-incompatible | **H** (veracity) | **D25a/D25b fixed `ad470b6`**: `authorizeIssuer`/`revokeIssuer`/`isAuthorizedIssuer` (owner-only; the owner is exempt as self-issuer); `addClaim` checks signature → issuer authorised → topic-1 VIN binding (`_encodesHolderVin`: the trailing `bytes(vin).length` bytes of the claim data must hash to `vi | history |
+| D26 | both ERC-1056 registries and the hybrid | `changeOwner(id, address(0))` restores self-control instead of locking the identity | M | treat zero as "lock" or reject | history |
+| D27 | `did_resolver.py` (`did:ethr`) | `verificationMethod[].blockchainAccountId` is emitted as `eip155:0x7a69:<address>` — a hex chain id — whereas CAIP-10 / the did:ethr method specification use the decimal chain reference (`eip155:31337:<address>`). Found by the conformance re-run on a registry-minted DID (`docs/conformance/W3C_DID_TE | L (interop) | **fixed by the merge (`bd90004`, review-2 S-10)**: the merged resolver writes the decimal CAIP-10 chain reference (`eip155:31337:…`); conformance inputs regenerated; external suite 335/336 on the merged resolver (`W3C_DID_TEST_SUITE.md` §12) | history |
+
+### C. What is still open after the fix pass, and what each needs
+
+| Item | Sev | Blocked on | Suggested treatment |
+|---|---|---|---|
+| D15 (ERC-4337 guardian persists) | M | author: is "guardian as permanent super-owner" the intended recovery model? | document, or clear the guardian on recovery |
+| D19 (wrapper custody after transfer) | M | author: custody model | release function |
+| D20 (one owner, many VINs) | M | author: policy | require no existing mapping, or support many |
+| D23 (`execute` stub) | M | author: implement or drop the L1 signed-op cell for ERC-725 basic | — |
+| D24 (unrestricted DELEGATECALL) | M | author: document as the spec's executor hazard | VIN immutability after creation |
+| D25c (signature scheme) | design | author decision — recommendation EIP-191 | one scheme across claim contracts |
+| D26 (`changeOwner(0)`) | M | author: lock or reject | — |
+| D22 rest (`revokeDelegate` stores a timestamp; no low-s guard; no identity-level revocation) | L | — | listed under "fixed" in §B although its own text names these parts open (WM-1 audit U-F9) |
+| D33 rest (`benchmarks/run.js` `dirtyMeasured` inert) | M | the next metrics-harness run of record (the fix changes the harness's measured-code hash) | root-anchored pathspecs, as in `run_stamp.js`; N-19 |
+| D8 rest (flat issuer role: any issuer may revoke another's credential) | M | author: per-issuance issuer records would change the credential model | documented in the contract and the ERC-1155 README |
+| D12 rest (`DATA_KEY_VIN` overwritable; no LSP1 probing) | M | author: should the VIN data key be immutable after mint? | immutable VIN key; document the LSP1 gap |
+| D16 rest (`revokeAttribute` value, silent `transferRegistryAuthority`, dead `nonce`) | L | — | document |
+| D14, D17 | L | — | document |
+| D10 follow-up | — | done 2026-10-04 | external DID suite run on a registry-minted `did:ethr`: 335/336, identical to the fixture run (`docs/conformance/W3C_DID_TEST_SUITE.md` §8) |
+
+### F. Found by the adversarial review of 2026-10-09 (after-action report 11) — work milestone WM-1
+
+| Id | Where | Defect | Sev | Status | Figures quoted are |
+|---|---|---|---|---|---|
+| D28 | `cv2x-testbed/sumo/infrastructure_layer.py` | message fields not bound to the credential: a valid RSU could sign SPaT naming another intersection (and a controller an update for another intersection), accepted on cold and warm paths [B1] | H | fixed `f1f9e37` (binding to `intersectionId`/`stationId`; I2 check (h); register #45) | history |
+| D29 | same | replay inside the 1 s freshness window accepted, to the same and to other receivers, though the design promised a replay check [B2] | H | fixed `f1f9e37` (per-receiver replay cache; I2 check (i)). Residual, by design: a fresh message relayed to a receiver that never heard it is not detectable by a replay cache | history |
+| D30 | same | warm path never re-checked credential expiry; the first fix read `expirationDate` while the VC layer writes `validUntil` and was inert until its test failed [B4] | M | fixed `f1f9e37` | history |
+| D31 | same | an unhashable `sender_did` raised outside the guarded block (crash instead of rejection) [B6] | L | fixed `f1f9e37` | history |
+| D32 | `sumo_identity_integration.py` CLI | `--refresh-k 0` silently meant "never re-check" (k = ∞) [B7] | L | fixed `f1f9e37` (rejected) | history |
+| D33 | `1_blockchain-identity/scripts/lib/run_stamp.js`, `sumo_identity_integration.py` `_environment()`, `1_blockchain-identity/benchmarks/run.js` | producing-code "dirty" flags used repository-relative pathspecs from a subdirectory and could never be true [C1; found by the orchestrator in report 11 R0] | M (rigour: runs of record were vouched for by an inert flag) | partly fixed: `b1d3f72` for the run stamp and the harness header, with a CI probe; **open** for `benchmarks/run.js` (N-19, with the next harness run of record). Every affected run was shown clean on other evidence | history |
+| D34 | `docs/testing/check_stamps.py` | `tree_clean` shown under "dirty" without negation: the inventory read inverted for every Python header [C2] | L | fixed `b1d3f72` | history |
+| D35 | `docs/testing/check_docs_numbers.py`, `stale_numbers.yaml` | scanned 7 files; substring history markers ("old " in "cold ") and number formatting let live superseded figures pass; one listed "stale" value was current (#34) [C3, C4] | M | fixed `36e0309` (87 files, normalisation, whole-word markers) | history |
+| D36 | `docs/figures/make_dashboard_data.py` | `--check` did not cover the published page; status parser not anchored; crux evidence counted non-V and missing rows [C5, C7, C8] | M | fixed `36e0309` | history |
+
+### G. Found by the audit that closed work milestone WM-1 (after-action report 12) — 2026-10-10
+
+| Id | Where | Defect | Sev | Status | Figures quoted are |
+|---|---|---|---|---|---|
+| D37 | `infrastructure_layer.py` `canonical()` | a deeply nested message (depth ~100,000) crashes the Python process (segfault in the JSON encoder) instead of being rejected [B-F2] | M | **fixed 2026-10-14** (WM-2 C0, verifier v3, `7d08dce`): message and credential walked without recursion before canonicalisation; deeper than 32 or more than 5,000 values → `malformed`; tests fail on v2 (the 100,000-deep case by segfault); I2 check (l) | history |
+| D38 | `infrastructure_layer.py` `_binding_ok` | field binding fails open: no check when the credential lacks `intersectionId`/`stationId`, and the station check only when the message carries `rsu`; a TMC credential listing SPaT could sign any intersection [B-F3, A-routing, P-F27] | M | **fixed 2026-10-14** (verifier v3): rsu and controller credentials must name stationId and intersectionId; SPaT/MAP carry `rsu` and `intersection`, SignalStateUpdate `intersection`; missing → `binding`; I2 check (k) | history |
+| D39 | `InfrastructureLayer.__init__`, harness CLI | `refresh_every` accepts nan, inf, 1.5, True (nan silently disables the re-check); the CLI crashes on `--refresh-k abc` [B-F4] | M | **fixed 2026-10-14** (verifier v3): `refresh_every` an integer ≥ 1 or None (bool, float, NaN, inf rejected); `--refresh-k abc` is a parser error | history |
+| D40 | credential validity on both paths | checked against the wall clock, not the injected clock or `now` [B-F5, A-routing] | L | **documented 2026-10-14** (verifier v3): credential validity is calendar time, checked against the wall clock on both paths; the injected clock is simulation seconds and drives freshness only | history |
+| D41 | cold path DID check | only the last `:` segment of the DID is compared with the recovered address; method and chain are not validated [B-F8] | L | **fixed 2026-10-14** (verifier v3): the cold path requires `did:ethr:<authority network>:<recovered address>` | history |
+| D42 | I2 gate (harness) | the three warm variants are not asserted warm (`cold` ignored by the pass rule); the committed data show cold False in 30/30 runs [B-F6] | L | **fixed 2026-10-14** (WM-2 C0): the I2 gate (`run_infra_stats.i2_failures`) fails a warm variant that ran cold; the v3 run of record has all three warm in 30/30 runs | history |
+| D43 | `docs/MEASUREMENT_CONDITIONS.md` #29, #30, #34, #35, #36, #39 | **register V rows kept pre-merge harness values after the harness was re-run on 2026-10-09** (ERC-735 create 1,535,776 vs 1,757,881; ERC-1155 lifetime +9.6 %; margins over ERC-1155 1.10× vs 1.20× and over ERC-735 5.1× vs 5.52×); #39's HTTP run measured the pre-merge contracts; WM-1's report said "no | H | fixed 2026-10-10: rows re-stated from run `7a9a996` with history; #39 to U pending a re-run (WM-2 A6); no conclusion changed (frontier and dominance sets identical) | history |
+| D44 | `docs/testing/stale_numbers.yaml` | 1,535,776 removed from the stale list in pass 11 on the strength of the stale #34 [A-F2] | M | fixed 2026-10-10 (restored, with rounded forms) | history |
+| D45 | gas-determinism statements and rule | "deterministic, byte-identical" stated without "for fixed inputs"; I4's two-run range understated the spread [A-F3, B-F9, T-F13] | M | fixed 2026-10-10 (rule and statements qualified; I4 re-reported over 30 runs) | history |
+| D46 | chapter 7 | H5 called "Pareto-optimal" without the scope register #36 requires [A-F4] | H | fixed 2026-10-10 | history |
+| D47 | CI | no guard noticed a deleted test or demo (registers built from recorded runs); PRs into the default branch ran no CI [T-F2, T-F11] | M | partly fixed 2026-10-10: the Hardhat count (`check_test_counts.py`) and the PR triggers; demo count open (WM-2) | history |
+| D48 | stale-figure checker, round 3 | test-count phrasings ("217 tests", "369-test") not matched; ordinary words excused whole lines; arrow rule matched substrings [T-F1, T-F17, B-F7] | M | fixed 2026-10-10 | history |
+| D49 | `run_stamp.js` and the Python header scope | producing code outside the scoped paths (the security harness, `cv2x-testbed/scripts`, post-processing scripts) does not mark a run dirty [T-F10] | M | **fixed 2026-10-12** (WM-2 A2, after-action report 14): one scope table (`tools/run_identity/scopes.json`, generated from `producers.json` by resolving each producer's import closure) read by both helpers; 14 of 20 producers call it (the metrics harness at A6, N-19; the four unstamped producers at A | history |
+| D50 | seven V rows (#21, #26 part, #27, #32, #33, #37, #38) | the producing code changed after the stamped commit (merge, MOBI provider, harness flags); the register did not say so [T-F5] | M | disclosed 2026-10-10 (register note; stamp inventory column); re-runs WM-2 A3b | history |
+| D51 | `cv2x-testbed/identity/erc1056_provider.py` `_ValidityClock` | key validity is decided against the verifier's **wall clock** whenever `validTo` is more than 900 s from it; a revocation sets `validTo` to the chain's block time, so a verifier whose clock is >15 min behind the chain (or a test chain advanced with `evm_increaseTime`) accepts a **revoked key**; `tes | H | **fixed 2026-10-14** (WM-2 C0, `7d08dce`): key validity is decided against the latest block timestamp on every full resolution (one more eth_getBlockByNumber); two regression tests fail on the old provider; the testbed suite passes on a fresh node and on one 2,000 s ahead. Residual on the probe path | history |
+| D52 | `EthereumDIDRegistry` signed operations | the signed digest binds the registry address and nonce but **not the chain id**: replayable on another chain where the registry has the same address and the signer the same nonce (source-based, not executed; upstream ERC-1056 behaviour) [U-F8] | M | documented (threat model G3 narrowed); a fix departs from the upstream bytecode (review-2 K-12 "keep upstream byte-faithful", N-9) — author decision | history |
+| D53 | `EthereumDIDRegistry.changeOwnerSigned` | for identity `0x0`, a stranger's call with v=27, r=s=0 succeeds (ecrecover returns 0 = `identityOwner(0)`), seizing `owners[address(0)]`; impact limited to DID 0x0 [U-F9, executed by the auditor] | L | open: WM-2 C2 (require a non-zero signer); also an upstream-fidelity question (N-9) | history |
+| D54 | `MOBIVIDRegistryV2.attestEvent` | the attester's self-signature adds no authority: any role-holder can attest any vehicle's event, and the same attester can attest twice [U-F10] | M | fixed 2026-10-17 (WM-2 C2, report 22): the attester must be the vehicle's owner or its stored `veriKey` delegate, once per event; the MOBI registry now stores delegations (`validDelegate`); 3 regression tests fail on the old code; attestEvent execution gas 169,361 → 198,694 Superseded alternative: t | history |
+| D55 | tests that could not fail | VC proof options not pinned (signing payload mutant passed 358 tests); odometer rollback had no positive test; forged attestations untested; D2 caught only by demos (Hardhat ids all 1) [U-F3] | M | fixed 2026-10-10: `test_proof_options_signed.py`, `test_aggregator_checks.py`, `balanceCountsTokens.regression.test.js`; each shown to fail on its mutant | history |
+| D56 | `npx hardhat test` | rewrites tracked report files (`L1-asymmetry.*`, `attack_results.json`) as a side effect [U-F11, T-routing] | L | **partly fixed 2026-10-14** (WM-2 A4, after-action report 15): the security matrix now goes to the untracked `runs/security-matrix/<run-id>/` with a manifest and reaches `attack_results.json` only through `npm run security:promote` (`tools/run_identity/promote.py`, 13 refusal tests); a full security | history |
+| D57 | `cv2x-testbed/identity/mobi_vid_provider.py` | `_registered_key_for` defined twice in one class; the first copy is dead code with a stale docstring [U-F13] | L | open: WM-2 G | history |
+| D58 | `docs/MEASUREMENT_CONDITIONS.md` #31 | the row quotes ERC-1056 resolution at h = 50 as "median ≈65–71 ms in-process", but its run of record (`7a9a996`, `tables/scale_latency.csv`, h=50) reads 103.177 / 134.283 ms median / p95; the RPC count (112) and bytes (87 KB) agree [found by the F3 capture, after-action report 16] | M | fixed 2026-10-14: latency re-stated from the run of record, the old value kept as history; no conclusion rests on the millisecond figure (the row's claim is linear growth in RPC calls) | history |
+| D59 | `docs/thesis/chapter6-discussion/README.md` | "the only failures were exactly the 90 injected attacks (3 per run × 30 runs)"; #27 and `v2v_latency_stats.json` say 150 (5 injected attacks × 30 runs) [F2 capture] | L | fixed 2026-10-14 (the sentence now quotes #27) | history |
+| D60 | #33 and `cv2x-testbed/results/lifecycle_parity.*` | the row's headline latencies (birth 14.13 ms …) are from the first run, whose bytecode is gone; the committed files hold the disclosed second run (birth 17.689 ms …). The row says so in its notes, but a reader of the headline gets the first run [F2 capture] | L | open: WM-2 A3b re-states #33 from the committed run (or re-runs it), first-run values as history | history |
+| D61 | `sandbox/options/*/demos/_lib.js`, `sandbox/grand/run.py` | five options (ERC-1155, ERC-4337, ERC-721, LSP8, MOBI VID) mark only mined transactions `onchain`, so their reads and expected reverts count as "off-chain"; the grand runner's three-way split (mined / on-chain no gas / off-chain) is therefore not comparable across options, and only the mined count i | L | open: Phase 2 F3 classifies steps by function and note instead of the flag (`docs/phase2/focus/F3_interaction_modes/`); the grand report's split is labelled as not comparable until then | history |
+| D62 | `docs/SCOPE_CHANGES.md` SC-13 | cites the parity result as "register #30"; it is #33 [scope reconciliation] | L | fixed 2026-10-14 by an appended correction entry (past entries are not edited) | history |
+| D63 | `cv2x-testbed/identity/erc1056_provider.py` probe path (residual of D51) | after the D51 fix, a full resolution decides key validity in chain time, but the probe path judges a cached key's time-based expiry against the chain time learned at the last full resolution plus the 900 s margin; a chain clock that jumps forward by more than the margin between resolutions (possible | L | documented 2026-10-14 (WM-2 C0); a probe that also reads the block timestamp would close it at one extra RPC per probe | history |
+| D64 | `cv2x-testbed/identity/mobi_vid_provider.py` `_generate_vehicle_identity` (lines 576–584) | the testbed derives a vehicle's on-chain identity address from the VIN as the first 20 bytes of an **unsalted** SHA-256 of the VIN. Anyone holding a candidate VIN computes the address and tests it against the chain, and VINs are structured enough to enumerate per make, plant and year; so the salted  | M (blocks SP-3 as written; narrows chapter 6 §6 "On-chain VIN privacy") | open: Phase 2 F1 and WM-2 D1. Until fixed, the VIN-privacy claim is stated for the contract design only, not for the testbed realisation; SP-3's count of standards that store a plaintext VIN (4) is to be re-counted from the realisations (the F1 capture counts 8 of 10 harness realisations, unverified | history |
+| D65 | `cv2x-testbed/sumo/infrastructure_layer.py` verifier v3 | the size and depth walk (D37 fix) runs over the sender's credential on every message, though the warm path does not use the credential; an avoidable cost on the SPaT warm path. Its share of the I1 ratio's move (1.096 → 1.226, #44) is not isolated: SPaT warm moved only 0.182 → 0.184 ms while the BSM  | L | open: a later verifier change walks the credential on the cold path only; it is a code change after a run of record, so any re-run is a disclosed second run under a dated amendment, not a re-roll of I1 | history |
+
+## G.3 E. Cross-reference with the review-2 findings merged on 2026-10-06
+
+The parallel review-2 lineage (`docs/REVIEW_02_CODEBASE.md`, 64 findings K/H/S/T/Q; fixes in
+`docs/review02/`) reached several of the same defects by code review. Mapping, after the merge:
+
+| Review-2 finding | This log | Relation |
+|---|---|---|
+| K-15 `getVehicleDID` 0x prefix | D10 | identical code change, made independently |
+| K-1 `setVehicleAttributes` overflow (+ `did` parameter) | D18 | same root cause; K-1 also changed the ABI — merged (M-C) |
+| K-3 revocation terminal, `changeOwner` closed for born vehicles | D21, D16 | same semantics; K-3's `changeOwner` closure completes D16 |
+| K-13 BIRTH_CERT onto a registered holder | D7 / D8 | strict subset of D7/D8 (K-13 rated the operator bypass Low; D7 closed it as High) |
+| K-6 claim ops and `changed[]` | D22 | same defect, mutually exclusive fixes; merged per M-A |
+| K-8 generation-keyed LSP8 data store | D12 | fixes D12's second half |
+| K-15 OWNER-role scoping (V2) | D16 | closes the "registry-wide OWNER role" part |
+| T-4 MOBI verify key from the record | D11 | same defect; D11b (on-chain anchoring) goes further and is kept |
+| S-10 decimal CAIP-10 chain id | D27 | fixes D27 |
+| K-2 sticky issuer revocation, K-11, K-4, T-1, T-2, T-9, S-1…S-9, Pass-3 replay cache | — | no counterpart here; merged as-is |
+| D13 VIN normalisation, D25a/b issuer registry + VIN binding, D9, D11b | — | no counterpart there; kept |
+
+<!-- ===== content-blocks/CB-APP-H-glossary.md (appendix, extends front matter or back matter) ===== -->
+
+
+# Appendix H — Glossary of terms as this thesis uses them
+
+Terms are defined as the thesis uses them, which is sometimes narrower than the field does. Each entry points to
+the section where the term is first used with that meaning. No numbers appear here; they are in the sections.
+
+## H.1 Measurement vocabulary
+
+| Term | As used here | First used |
+|---|---|---|
+| Claim register | `docs/MEASUREMENT_CONDITIONS.md`: one row per reported figure with its value, source file, commit and status. Every number in the thesis cites a row. | §3.2 |
+| Status V / E / S / U / B | Verified on the trunk / estimated / superseded by a later row / unverified / blocked. Only V rows are quoted as current; S rows appear only with a history marker. | §3.2, Appendix B |
+| Run of record | The single run whose outputs a register row quotes, identified by timestamp and commit in its `meta.json`; valid only from a clean tree after `npm ci`. | §3.2, §5.1 |
+| Fixture | One of three deployment contexts in which gas is measured: the point benchmark, the metrics harness, the testbed registry. Figures from different fixtures are never placed in one table. | §3.4.3 |
+| Point benchmark (M1) | Thirty repetitions of one operation set on fresh deployments; gas variance is zero by construction. | §3.4.1 |
+| Metrics harness (M1-H) | The per-operation and lifecycle harness over all nine standards, with its own run of record. | §3.4.2 |
+| Twelve-gas class | A movement of gas in multiples of 12 caused by calldata zero-byte counts or by the metadata hash after a comments-only change; reported as a property of the EVM, not noise. | `CB-MN-1`, §3.11 |
+| Lineage A / Lineage B | The hub's terms: A is its sandbox comparison; B is this repository's applied vehicular system. Nothing here is compared cell by cell with A. | Front matter |
+| Pre-registration | A threshold committed to the repository before the run that tests it; amendments are dated inside the document and marked post hoc or not. | §3.9, Appendix F |
+| Verdict | PASS or FAIL against the pre-registered threshold as written; never re-thresholded; "reported" where no threshold was registered. | §3.9 |
+| Headroom | The factor by which every verification could slow before the p99 arrival-to-verified time exceeds the application's budget; a host-relative number. | §5.4.4 |
+| Identity share | The fraction of a message class's latency budget consumed by the identity check at p99. | §5.4.4 |
+| Freshness-k | A verifier that re-reads the registry every k-th message; exposure after a revocation is at most k − 1 messages. | §5.4.2, §6.4 |
+| Dominance analysis | Pairwise comparison over six declared criteria; a standard is dominated if another is at least as good on all six and better on one. | §5.6.5 |
+| Charter | A committed rule set (gas charter, latency charter) that the pre-push script enforces, e.g. no cross-host latency comparison. | §3.5 |
+| Guard and probe | A check that fails the build; a probe is the demonstration that it fails on a broken version. A guard without a probe is not evidence. | §4.8 |
+| Freeze (THESIS_FREEZE) | The thesis text of record frozen on a dated commit; this draft does not edit it and labels later work post-freeze. | §1.5 |
+| History marker | A word (superseded, history, was, pre-merge) on a line that quotes a superseded figure, so the stale-figure checker accepts it as a quotation of the past. | Appendix B |
+
+## H.2 Identity vocabulary
+
+| Term | As used here | First used |
+|---|---|---|
+| DID, DID document | A W3C decentralised identifier and the document a resolver returns for it; here `did:ethr` resolved from an ERC-1056 registry. | §2.1.2 |
+| Verifiable credential, presentation | A signed claim set and its holder-signed wrapper, per the VC Data Model; verified off-chain against cached issuer state. | §2.1.2 |
+| Implicit / minted / deployed creation | The three cost classes of identity creation: an event write, a token write, a contract per identity. | §2.2 |
+| Event-log identity | An identity whose state is reconstructed from registry events (ERC-1056); nothing in storage names it. | §2.2, §4.2.1 |
+| Soulbound | A token that the holder cannot transfer; here the ERC-1155 birth credential. | §4.2.3 |
+| Claim holder | A per-identity contract storing issuer-signed claims on-chain (ERC-735). | §4.2.4 |
+| Smart account, EntryPoint, UserOperation | ERC-4337's account contract, the singleton that validates and executes for it, and the signed request it processes. | §4.2.5 |
+| Hybrid (CVIN-Combined) | This thesis's contract: event-log keys with on-chain claims under one owner gate. | §4.2.6 |
+| MOBI VID | The Mobility Open Blockchain Initiative's vehicle identity profile; VID I is the birth record, VID II the lifecycle events. | §2.3, §4.2.7 |
+| Pseudonym pool | A set of delegate keys rotated on a schedule so that messages are not trivially linkable; measured for gas and linkability. | §5.6.4 |
+| Revocation exposure | The messages, seconds or traffic outcomes during which a verifier still trusts a revoked identity. | §6.4 |
+| Identity-dependent transaction, gate | A contract call whose outcome depends on an identity check; the check is a gate of one of four kinds (authentication, authorisation, status, knowledge). | §2.7, §6.5 |
+| Feature asymmetry | The difference between what every standard can do (the measured intersection) and what each also does (the union). | §6.3 |
+
+## H.3 Vehicular vocabulary
+
+| Term | As used here | First used |
+|---|---|---|
+| V2V, V2I, I2I | Vehicle-to-vehicle, vehicle-to-infrastructure and infrastructure-to-infrastructure messaging. | §2.4 |
+| BSM, SPaT, PCM | Basic Safety Message, Signal Phase and Timing, Platoon Control Message: the message classes whose budgets the CAV suite uses. | §2.4.2, §5.4.4 |
+| SCMS | The Security Credential Management System, the incumbent V2X PKI and this thesis's baseline shape. | §2.4.1 |
+| RSU, TMC | Roadside unit and traffic management centre, the infrastructure identities of I1 to I5. | §4.4.3 |
+| SUMO, TraCI | The traffic simulator and its control interface used by the CAV suite; the V2V campaign of record uses a mock mobility model instead. | §3.10, §4.4.4 |
+| Scenario C1 to C6 | Truck platoon with a join, hard-braking warning, signalised intersection, emergency preemption, cooperative merge, congested grid. | §5.4.4 |
+| Arm | One configuration of a scenario (main, attack, no-preemption, flood, refresh-k); thirty seeds each. | §3.10 |
+
+## H.4 Zero-knowledge vocabulary
+
+| Term | As used here | First used |
+|---|---|---|
+| ZK-VIN | A Groth16 circuit proving knowledge of a VIN commitment's opening and a predicate on it, verified on-chain once at registration. | §4.7.2 |
+| Nullifier | The public value that prevents one proof being replayed as a second registration; its anonymity set is not studied. | §4.7.2, §7.5 |
+| Narrowing attack | A verifier that learns a private attribute by a sequence of yes/no predicate queries. | §5.9 |
+| Steward | The custodian agent that answers predicate queries on the vehicle's behalf under a leakage budget. | §4.7.3 |
+| Leakage (bits) | The information about the private attribute a verifier gains from the Steward's answers, bounded per verifier. | §5.9 |
+| zkid | The sigma-protocol primitives (Schnorr-style proofs) used beside Groth16. | §4.7.1 |
+
+<!-- ===== content-blocks/CB-APP-I-figure-atlas.md (appendix, extends App. A; every chapter's figure list) ===== -->
+
+
+# Appendix I — Figure atlas: every committed visual, where it comes from and where it goes
+
+Generated from the tree; do not edit. One row per visual committed under `docs/`, grouped by the family that produces it,
+with the generator that draws it, the manifest that captions it, the chapter the family's own integration notes send it to,
+and whether a chapter may cite it. Titles are taken from the family's manifest where one names the file; numbers in
+captions stay in the manifests, which carry their own register rows. The rule of §3.2 applies to figures as to tables:
+a chapter cites a figure only if every value drawn in it is a register row of status V or a result file of record.
+
+**191 visuals in 14 families.** Visual-trace figures illustrate one seed and are not evidence; X-series items are
+exploratory and not citable until promoted; everything else is generated from results of record and guarded by a `--check`.
+
+## I.0 Families
+
+| Family | Items | Generator | Chapter home | May a chapter cite it? |
+|---|---:|---|---|---|
+| BP Blueprint set (author-directed) | 45 | `docs/blueprints/make_blueprints.py (SVG), render_png.js (PNG)` | Ch. 1 (BP-001); Ch. 3 (BP-401, 104, 106, 102); Ch. 4 (BP-101, 103, 105, 201–205, 601); Ch. 5 (BP-501–503, 403); Ch. 6 (BP-402, 302, 304); appendix: full set | citable: every value read from the results of record; `make_blueprints.py --check` in CI |
+| DWG Technical data package drawings | 7 | `docs/tdp/make_blueprints.py` | Ch. 4 (general arrangement, substrate assembly, verification engine, freshness governor, evidence line); Ch. 3 (threat envelope); Ch. 4 §4.7 (ZK-VIN gate and Steward) | citable: generated from code; `make_blueprints.py --check` in prepush |
+| FOCUS Phase 2 focus figures | 4 | `docs/phase2/focus/make_focus_figures.py` | Ch. 5 §5.2.3 (state vs lifetime gas), §5.7 (read cost vs history), §5.3 (lifecycle parity) | citable: register rows named in the manifest; `--check` in prepush |
+| CAV CAV scenario suite figures | 2 | `docs/cav-scenarios/make_atlas.py` | Ch. 5 §5.4.4 (headroom by scenario; C4 preemption arms) | citable: drawn from `cv2x-testbed/cav/results`; atlas `--check` in prepush |
+| PRES Presentation figures | 8 | `docs/presentation/make_presentation.py` | Ch. 5 (create gas, lifetime, V2V latency, freshness-k, I1 per run, I3 bound); Ch. 3 (register); defence | citable: from the results of record; `--check` in prepush |
+| DASH Dashboards and review figures | 15 | `docs/figures/make_dashboard_data.py, make_verification_figure.py, make_review_figures.py, make_result_cards.py` | Appendix A (verification dashboard); internal review record | dashboards citable (register-driven); review figures descriptive |
+| IDTX IDTx / identity-function-set figures | 17 | `docs/idtx_core/figures/make_idtx_figures.py, make_p2…p6_figures.py` | Ch. 2 §2.7 (taxonomy, primitive stack); Ch. 6 §6.5 (gates, cost vs coverage, compound scenarios) | citable where the manifest names a register row; taxonomy figures are conceptual |
+| ROOTS2 Roots thread, phase 2 | 18 | `docs/roots/phase2/figures/make_phase2_figures_v0-2.py` | Ch. 2 (full-stack atlas, secured-by chains); Ch. 6 §6.9 (measured vs designed, coverage matrix, V2X bottleneck, revocation tail) | v0-2 files current; un-suffixed files are the v0-1 history |
+| ROOTS1 Roots thread, phase 1 (R3 breaking points) | 6 | `see `docs/roots/phase1/README.md`` | Ch. 2 §2.4 (stack requirements, breaking-point heatmap, trilemma, HAA-1 trust boundary, three flows) | conceptual; cite the R3 document, not a number |
+| VIS Visual traces: road frames, contact matrices, attack board, replay | 43 | `cv2x-testbed/sumo/viz/thesis_figures.py, sumo_views.py` | Ch. 4 §4.4.2 (message path, V-1 to V-4); Ch. 5 §5.4 (V-5 to V-16) | illustrative: one seed from a named trace; the evidence is the 30-run statistics (#27, #44–#48). Captions say so. |
+| ILL Illustrations and poster | 6 | `docs/visual/illustrations/make_diagrams.py; docs/visual/poster/build_poster.py` | Ch. 4 (message path, rotation vs DID, verification paths); defence poster | conceptual diagrams; the poster quotes register rows |
+| DECK Defence deck renders | 12 | `docs/visual/deck/build_deck.js` | defence (`CB-TALK-1`) | renders of slides; not cited in chapters |
+| X X-series (exploratory, Claude-initiated) | 7 | `docs/figures/x_series/make_x_series.py` | none until promoted | **not citable** in a chapter until the author promotes an item into an author-directed series |
+| TCS Implementation-side draft figures | 1 | `tools/thesis_code_side/make_decision_matrix.py` | Ch. 6 §6.2 (`CB-06-ALT-1`) | citable: cells read from the security matrix and register |
+
+⟦AUTHOR: which families enter the thesis volume at full size (default: blueprints BP-000 first, as `INTEGRATION.md` says),
+which are cited by reference only, and whether any X-series item is promoted.⟧
+
+## I.BP Blueprint set (author-directed)
+
+Generator: `docs/blueprints/make_blueprints.py (SVG), render_png.js (PNG)`. Chapter home: Ch. 1 (BP-001); Ch. 3 (BP-401, 104, 106, 102); Ch. 4 (BP-101, 103, 105, 201–205, 601); Ch. 5 (BP-501–503, 403); Ch. 6 (BP-402, 302, 304); appendix: full set. Citable: every value read from the results of record; `make_blueprints.py --check` in CI. Per `docs/blueprints/INTEGRATION.md`. Sheets carry a programme-style title block that is the thesis's own.
+
+Caption source: `docs/blueprints/PLAN_1_BLUEPRINT_PROGRAMME.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/blueprints/sheets/BP-000` | svg | Drawing index, legend and how to read a sheet |
+| `docs/blueprints/sheets/BP-001` | svg | General arrangement — the layer ladder, inboard profile |
+| `docs/blueprints/sheets/BP-100` | svg | Primitive and function atlas |
+| `docs/blueprints/sheets/BP-101` | svg | Cryptographic primitive library — parts list |
+| `docs/blueprints/sheets/BP-102` | svg | EVM primitives and the gas schedule the registries pay |
+| `docs/blueprints/sheets/BP-103` | svg | ERC-1056 registry — section through the engine |
+| `docs/blueprints/sheets/BP-104` | svg | The basic digital-ID set — IMinimalSSI F1–F12 and the catalogue ops |
+| `docs/blueprints/sheets/BP-105` | svg | CVIN-Combined hybrid — section through the thesis's own engine |
+| `docs/blueprints/sheets/BP-106` | svg | Nine substrates — comparative sections, state model and create gas |
+| `docs/blueprints/sheets/BP-107` | svg | ERC-721 vehicle NFT — section |
+| `docs/blueprints/sheets/BP-108` | svg | ERC-725 basic proxy — section |
+| `docs/blueprints/sheets/BP-109` | svg | ERC-725 X+Y smart account — section |
+| `docs/blueprints/sheets/BP-110` | svg | ERC-735 claim holder — section |
+| `docs/blueprints/sheets/BP-111` | svg | ERC-1155 soulbound credentials — section |
+| `docs/blueprints/sheets/BP-112` | svg | ERC-4337 account + minimal EntryPoint — section |
+| `docs/blueprints/sheets/BP-113` | svg | LSP8 identifiable asset (minimal) — section |
+| `docs/blueprints/sheets/BP-201` | svg | DID resolution assembly — did:ethr event walk to DID document |
+| `docs/blueprints/sheets/BP-202` | svg | Verifiable credential — structure and the six-stage verify pipeline |
+| `docs/blueprints/sheets/BP-203` | svg | Selective disclosure and presentation — challenge and domain binding |
+| `docs/blueprints/sheets/BP-204` | svg | MOBI VID I birth certificate — VIN privacy data flow |
+| `docs/blueprints/sheets/BP-205` | svg | MOBI VID II lifecycle event and on-chain attestation (found-and-fixed) |
+| `docs/blueprints/sheets/BP-301` | svg | Sequence — vehicle birth registration |
+| `docs/blueprints/sheets/BP-302` | svg | Sequence — V2V BSM verification at 10 Hz with freshness-k cache |
+| `docs/blueprints/sheets/BP-303` | svg | Sequence — ownership transfer and key rotation |
+| `docs/blueprints/sheets/BP-304` | svg | State machine — vehicle identity over its life (17 events, roles) |
+| `docs/blueprints/sheets/BP-305` | svg | Sequence — regular maintenance (use case 2) |
+| `docs/blueprints/sheets/BP-306` | svg | Sequence — insurance claim after an accident (use case 4) |
+| `docs/blueprints/sheets/BP-307` | svg | Sequence — manufacturer recall across a fleet (use case 5) |
+| `docs/blueprints/sheets/BP-308` | svg | Sequence — cross-border import with presentation (use case 6) |
+| `docs/blueprints/sheets/BP-309` | svg | Sequence — fleet management (use case 7) |
+| `docs/blueprints/sheets/BP-310` | svg | Sequence — emissions testing and registration renewal (use case 8) |
+| `docs/blueprints/sheets/BP-311` | svg | Sequence — theft and recovery (use case 9) |
+| `docs/blueprints/sheets/BP-312` | svg | Sequence — autonomous-vehicle data sharing (use case 10) |
+| `docs/blueprints/sheets/BP-313` | svg | Sequence — dealership trade-in and certified resale (use case 11) |
+| `docs/blueprints/sheets/BP-314` | svg | Sequence — end-of-life decommission (use case 12) |
+| `docs/blueprints/sheets/BP-401` | svg | Threat model — adversaries, trust bulkheads, security goals |
+| `docs/blueprints/sheets/BP-402` | svg | Security-guarantee inheritance — what the ledger gives, what the application adds |
+| `docs/blueprints/sheets/BP-403` | svg | Attack matrix — 54 cells, 43/43 applicable defended |
+| `docs/blueprints/sheets/BP-501` | svg | Gas ladder — create-identity cost across the ten substrates |
+| `docs/blueprints/sheets/BP-502` | svg | Latency budget — J2945/1 100 ms, P*(f), the freshness-k curve |
+| `docs/blueprints/sheets/BP-503` | svg | CAV scenario instruments — headroom and verdicts |
+| `docs/blueprints/sheets/BP-601` | svg | Deployment and test harness — the shipyard |
+| `docs/blueprints/sheets/BP-701` | svg | Consensus and finality — deck L2 |
+| `docs/blueprints/sheets/BP-702` | svg | Network and people — deck L1 |
+| `docs/blueprints/sheets/BP-703` | svg | Compute, keys and energy — deck L0 |
+
+## I.DWG Technical data package drawings
+
+Generator: `docs/tdp/make_blueprints.py`. Chapter home: Ch. 4 (general arrangement, substrate assembly, verification engine, freshness governor, evidence line); Ch. 3 (threat envelope); Ch. 4 §4.7 (ZK-VIN gate and Steward). Citable: generated from code; `make_blueprints.py --check` in prepush.
+
+Caption source: `docs/tdp/README.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/tdp/drawings/DWG-001` | svg | SIDE ELEVATION — the seven planes of the testbed, Phase 1 code per plane; a plane depends  |
+| `docs/tdp/drawings/DWG-002` | svg | EXPLODED VIEW — ten substrate cylinders between the JS adapter manifold (benchmarks) and t |
+| `docs/tdp/drawings/DWG-003` | svg | PROCESS FLOW — the message verification engine: eight stations in series; every rejection  |
+| `docs/tdp/drawings/DWG-004` | svg | MECHANISM — the freshness governor: a per-sender message counter that forces a chain re-ch |
+| `docs/tdp/drawings/DWG-005` | svg | PROCESS LINE — how a number travels from a producer to a document, and the inspection stat |
+| `docs/tdp/drawings/DWG-006` | svg | ENVELOPE — adversaries A1-A4 against goals G1-G8 (docs/THREAT_MODEL.md), the lens that tes |
+| `docs/tdp/drawings/DWG-007` | svg | PROCESS FLOW — layer 5: a vehicle proves a VIN predicate without the VIN (ZK-VIN) and a bo |
+
+## I.FOCUS Phase 2 focus figures
+
+Generator: `docs/phase2/focus/make_focus_figures.py`. Chapter home: Ch. 5 §5.2.3 (state vs lifetime gas), §5.7 (read cost vs history), §5.3 (lifecycle parity). Citable: register rows named in the manifest; `--check` in prepush.
+
+Caption source: `docs/phase2/focus/FIGURES.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/phase2/focus/figures/f1_read_cost_vs_history` | svg | F1-2 Read cost against history |
+| `docs/phase2/focus/figures/f1_state_vs_gas` | svg | F1-1 State written and lifetime gas |
+| `docs/phase2/focus/figures/f2_lifecycle_parity` | svg | F2-1 Lifecycle operations, centralized vs on chain |
+| `docs/phase2/focus/figures/f3_write_paths` | svg | F3-1 Direct and relayed writes |
+
+## I.CAV CAV scenario suite figures
+
+Generator: `docs/cav-scenarios/make_atlas.py`. Chapter home: Ch. 5 §5.4.4 (headroom by scenario; C4 preemption arms). Citable: drawn from `cv2x-testbed/cav/results`; atlas `--check` in prepush.
+
+Caption source: `docs/cav-scenarios/CAV_SCENARIO_ATLAS.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/cav-scenarios/figures/c4_preemption_arms` | svg | Preemption arms |
+| `docs/cav-scenarios/figures/headroom_by_scenario` | svg | Headroom by scenario |
+
+## I.PRES Presentation figures
+
+Generator: `docs/presentation/make_presentation.py`. Chapter home: Ch. 5 (create gas, lifetime, V2V latency, freshness-k, I1 per run, I3 bound); Ch. 3 (register); defence. Citable: from the results of record; `--check` in prepush.
+
+Caption source: `docs/presentation/make_presentation.py`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/presentation/figures/f1_create_gas` | png | Create-identity gas, sorted |
+| `docs/presentation/figures/f2_lifetime` | png | Lifetime cost ranking with its sensitivity band |
+| `docs/presentation/figures/f3_v2v_latency` | png | Verification latency with confidence intervals |
+| `docs/presentation/figures/f4_freshness_k` | png | Verify cost falls steeply from k = 1 to k = 5; the one-call probe cuts the k = 1 cost |
+| `docs/presentation/figures/f5_i1_per_run` | png | I1 per run: the hardened SPaT path sits about 10 % above the BSM path in every run |
+| `docs/presentation/figures/f6_i3_bound` | png | I3: per-run maxima never exceed the pre-registered bound k − 1; it is reached in the worst |
+| `docs/presentation/figures/f7_register` | png | The claim register over WM-1 and its audit: five new verified rows (infrastructure), one r |
+| `docs/presentation/figures/f8_review` | png | What the adversarial review found, by reviewer and severity |
+
+## I.DASH Dashboards and review figures
+
+Generator: `docs/figures/make_dashboard_data.py, make_verification_figure.py, make_review_figures.py, make_result_cards.py`. Chapter home: Appendix A (verification dashboard); internal review record. Dashboards citable (register-driven); review figures descriptive.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/figures/contribution_record` | html | contribution record (from the file name) |
+| `docs/figures/master_atlas` | html | master atlas (from the file name) |
+| `docs/figures/result_cards` | html | result cards (from the file name) |
+| `docs/figures/results_dashboard` | html | results dashboard (from the file name) |
+| `docs/figures/review_architecture` | png | review architecture (from the file name) |
+| `docs/figures/review_criteria_matrix` | png | review criteria matrix (from the file name) |
+| `docs/figures/review_roadmap_timeline` | png | review roadmap timeline (from the file name) |
+| `docs/figures/verification_dashboard` | html, png, svg | verification dashboard (from the file name) |
+| `docs/figures/x_series/X-01_operation_gas_heatmap` | png | X 01 operation gas heatmap (from the file name) |
+| `docs/figures/x_series/X-02_fleet_amortisation` | png | X 02 fleet amortisation (from the file name) |
+| `docs/figures/x_series/X-03_rank_reversal_create_vs_lifetime` | png | X 03 rank reversal create vs lifetime (from the file name) |
+| `docs/figures/x_series/X-04_security_cost_frontier` | png | X 04 security cost frontier (from the file name) |
+| `docs/figures/x_series/X-05_freshness_tradeoff` | png | X 05 freshness tradeoff (from the file name) |
+| `docs/figures/x_series/X-06_read_path_calls_vs_latency` | png | X 06 read path calls vs latency (from the file name) |
+| `docs/figures/x_series/X-07_state_vs_history` | png | X 07 state vs history (from the file name) |
+
+## I.IDTX IDTx / identity-function-set figures
+
+Generator: `docs/idtx_core/figures/make_idtx_figures.py, make_p2…p6_figures.py`. Chapter home: Ch. 2 §2.7 (taxonomy, primitive stack); Ch. 6 §6.5 (gates, cost vs coverage, compound scenarios). Citable where the manifest names a register row; taxonomy figures are conceptual.
+
+Caption source: `docs/idtx_core/FIGURES.md`, `docs/idtx_core/figures/FIGURES_P2.md`, `docs/idtx_core/figures/FIGURES_P4.md`, `docs/idtx_core/figures/FIGURES_P5.md`, `docs/idtx_core/figures/FIGURES_P6.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/idtx_core/figures/p1_1_lifecycle_ring` | svg | Lifecycle ring |
+| `docs/idtx_core/figures/p1_2_primitive_stack` | svg | Primitive stack |
+| `docs/idtx_core/figures/p1_3_three_axis_taxonomy` | svg | IDTx three-axis taxonomy |
+| `docs/idtx_core/figures/p1_4_three_worlds` | svg | Same decision, three worlds |
+| `docs/idtx_core/figures/p1_5_inventory_funnel` | svg | Inventory funnel |
+| `docs/idtx_core/figures/p1_6_minimal_to_full` | svg | Minimal set to full SSI |
+| `docs/idtx_core/figures/p2_1_function_system_heatmap` | svg | Function x system heat map |
+| `docs/idtx_core/figures/p2_2_tradeoff_profile` | svg | Trade-off profile |
+| `docs/idtx_core/figures/p4_1_agent_idtx_taxonomy` | svg | Agent-IDTx classes on the taxonomy |
+| `docs/idtx_core/figures/p4_2_ac3_ordering_race` | svg | AC3 revoke-agent-mid-task ordering race |
+| `docs/idtx_core/figures/p4_3_two_objects` | svg | Two objects: alignment vs mechanism performance |
+| `docs/idtx_core/figures/p5_1_cost_vs_coverage` | svg | Cost vs coverage scatter |
+| `docs/idtx_core/figures/p5_2_footprint_vs_read` | svg | Footprint vs read-path tradeoff |
+| `docs/idtx_core/figures/p5_3_cost_ranking` | svg | Lifetime-gas cost ranking |
+| `docs/idtx_core/figures/p6_1_single_idtx_atoms` | svg | The six single-IDTx atoms on the taxonomy |
+| `docs/idtx_core/figures/p6_2_c3_split_brain_platoon` | svg | C3 split-brain platoon: non-uniform revocation-visibility |
+| `docs/idtx_core/figures/p6_3_compound_scenario_map` | svg | The compound scenario map (7 compounds) |
+
+## I.ROOTS2 Roots thread, phase 2
+
+Generator: `docs/roots/phase2/figures/make_phase2_figures_v0-2.py`. Chapter home: Ch. 2 (full-stack atlas, secured-by chains); Ch. 6 §6.9 (measured vs designed, coverage matrix, V2X bottleneck, revocation tail). V0-2 files current; un-suffixed files are the v0-1 history. Figures FIG-R15 and FIG-R16 take every number from `r7_calc_v0-2.py`.
+
+Caption source: `docs/roots/phase2/figures/FIGURES_INDEX_v0-2.md`, `docs/roots/phase2/figures/FIGURES_INDEX.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/roots/phase2/figures/FIG-R10_reverse_anchor_categories` | svg | Reverse-anchor categories: where each RV category starts and which layers its rows anchor  |
+| `docs/roots/phase2/figures/FIG-R10_reverse_anchor_categories_v0-2` | svg | Reverse-anchor categories: where each RV category starts and which layers its rows anchor  |
+| `docs/roots/phase2/figures/FIG-R11_coverage_matrix` | svg | Coverage matrix: 19 RV categories × 22 measurement dimensions |
+| `docs/roots/phase2/figures/FIG-R11_coverage_matrix_v0-2` | svg | Coverage matrix: 19 RV categories × 22 measurement dimensions (four-state, PN-27) |
+| `docs/roots/phase2/figures/FIG-R12_anchor_chain_revocation_v0-2` | svg | Lead anchor chain: revokeCredential and the revocation window W |
+| `docs/roots/phase2/figures/FIG-R12_anchor_chain_vc_endorsement` | svg | Anchor chain (a): VC endorsement — licence class upgrade (class 7 → class 5) |
+| `docs/roots/phase2/figures/FIG-R13_new_breaking_points_heatmap` | svg | New breaking points by sub-layer × attack class (extends Phase 1 FIG-R2) |
+| `docs/roots/phase2/figures/FIG-R13_new_breaking_points_heatmap_v0-2` | svg | New breaking points by sub-layer × attack class (extends Phase 1 FIG-R2) |
+| `docs/roots/phase2/figures/FIG-R14_phase1_phase2_map` | svg | Phase 1 to Phase 2 map: documents, directions and tag ownership |
+| `docs/roots/phase2/figures/FIG-R14_phase1_phase2_map_v0-2` | svg | Phase 1 to Phase 2 map: documents, directions and tag ownership (all R1–R9 issued) |
+| `docs/roots/phase2/figures/FIG-R15_v2x_bottleneck_v0-2` | svg | V2X safety-message path: verification load vs neighbours — hardware and airtime bind befor |
+| `docs/roots/phase2/figures/FIG-R16_revocation_tail_v0-2` | svg | Revocation latency W with intermittent RSU backhaul: mean vs tail quantiles |
+| `docs/roots/phase2/figures/FIG-R7_full_stack_atlas` | svg | Full-stack atlas: LH + L0.1–L7.3 with key IMP/PRO/ALG/HW/SCF items |
+| `docs/roots/phase2/figures/FIG-R7_full_stack_atlas_v0-2` | svg | Full-stack atlas: LH + L0.1–L7.3 with key IMP/PRO/ALG/HW/SCF items |
+| `docs/roots/phase2/figures/FIG-R8_measured_vs_designed` | svg | Measured vs designed — the honesty map, one row per sub-layer |
+| `docs/roots/phase2/figures/FIG-R8_measured_vs_designed_v0-2` | svg | Measured vs designed — the honesty map, one row per sub-layer |
+| `docs/roots/phase2/figures/FIG-R9_secured_by_chains` | svg | Secured-by chains: four vertical traces from function or message to silicon |
+| `docs/roots/phase2/figures/FIG-R9_secured_by_chains_v0-2` | svg | Secured-by chains: four vertical traces from function or message to silicon |
+
+## I.ROOTS1 Roots thread, phase 1 (R3 breaking points)
+
+Generator: `see `docs/roots/phase1/README.md``. Chapter home: Ch. 2 §2.4 (stack requirements, breaking-point heatmap, trilemma, HAA-1 trust boundary, three flows). Conceptual; cite the R3 document, not a number.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/roots/phase1/30_R3_stack_breaking_points/figures/FIG-R1_stack_requirements` | svg | The eight-layer stack with the I2I and identity requirements (R3 Part I) |
+| `docs/roots/phase1/30_R3_stack_breaking_points/figures/FIG-R2_breaking_point_heatmap` | svg | Breaking-point heat-map: layers × attack classes (R3 Part II) |
+| `docs/roots/phase1/30_R3_stack_breaking_points/figures/FIG-R3_trilemma_solutions` | svg | The trilemma as a cost surface, with the programme's solutions placed (R3 Part III) |
+| `docs/roots/phase1/30_R3_stack_breaking_points/figures/FIG-R4_HAA1_trust_boundary` | svg | HAA-1 hybrid anchored architecture with the trust boundaries drawn (R3 Part III, P3 §2) |
+| `docs/roots/phase1/30_R3_stack_breaking_points/figures/FIG-R5_three_flows` | svg | Three identity flows traced down the stack (R3 Part IV) |
+| `docs/roots/phase1/30_R3_stack_breaking_points/figures/FIG-R6_secured_by_graph` | svg | Who secures whom: the dependency graph from an I2I transaction down to the roots (R3 Part  |
+
+## I.VIS Visual traces: road frames, contact matrices, attack board, replay
+
+Generator: `cv2x-testbed/sumo/viz/thesis_figures.py, sumo_views.py`. Chapter home: Ch. 4 §4.4.2 (message path, V-1 to V-4); Ch. 5 §5.4 (V-5 to V-16). Illustrative: one seed from a named trace; the evidence is the 30-run statistics (#27, #44–#48). Captions say so..
+
+Caption source: `docs/visual/FIGURES.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/visual/figures/packet_anatomy/F7_packet_anatomy` | png, svg | One message, anatomised |
+| `docs/visual/figures/pairs/pair_t010` | png | pair t010 (from the file name) |
+| `docs/visual/figures/pairs/pair_t020` | png | pair t020 (from the file name) |
+| `docs/visual/figures/pairs/pair_t030` | png | SUMO beside the identity layer |
+| `docs/visual/figures/pairs/pair_t040` | png | pair t040 (from the file name) |
+| `docs/visual/figures/replay/replay_rogue_t12` | png | replay rogue t12 (from the file name) |
+| `docs/visual/figures/replay/replay_sim_median_end` | png | replay sim median end (from the file name) |
+| `docs/visual/figures/replay/replay_sumo_t45` | png | replay sumo t45 (from the file name) |
+| `docs/visual/figures/replay/replay_viewer_t15` | png | replay viewer t15 (from the file name) |
+| `docs/visual/figures/sim_50v_20s_seed1/F3_latency_strip` | png | Every verification against the budget |
+| `docs/visual/figures/sim_50v_20s_seed1/F5_cold_warm_hist` | png | Cold vs warm |
+| `docs/visual/figures/sim_50v_20s_seed6/F1_road_frame_t000` | png, svg | The road at t = 0 s |
+| `docs/visual/figures/sim_50v_20s_seed6/F1_road_frame_t010` | png, svg | F1 road frame t010 (from the file name) |
+| `docs/visual/figures/sim_50v_20s_seed6/F1_road_frame_t015` | png, svg | The road at t = 15 s |
+| `docs/visual/figures/sim_50v_20s_seed6/F2_contact_matrix_veh_045` | png, svg | Verify once, check every message |
+| `docs/visual/figures/sim_50v_20s_seed6/F3_latency_strip` | png | Every verification against the budget |
+| `docs/visual/figures/sim_50v_20s_seed6/F4_attack_board` | png, svg | Attack board |
+| `docs/visual/figures/sim_50v_20s_seed6/F5_cold_warm_hist` | png, svg | Cold vs warm |
+| `docs/visual/figures/sim_50v_20s_seed6/F6_safety_events` | png, svg | Safety messages ride the verified path |
+| `docs/visual/figures/sim_50v_20s_seed6_rogue_replay/F9_rejections` | png | Rejected, and why |
+| `docs/visual/figures/sim_50v_20s_seed6_rogue_tamper/F9_rejections` | png | Rejected, and why |
+| `docs/visual/figures/sim_50v_20s_seed6_rogue_uncredentialed/F1_road_frame_t012` | png | The rogue on the road |
+| `docs/visual/figures/sim_50v_20s_seed6_rogue_uncredentialed/F2_contact_matrix_veh_035` | png | A receiver hit by the rogue |
+| `docs/visual/figures/sim_50v_20s_seed6_rogue_uncredentialed/F8_cold_stages` | png | Where cold latency goes |
+| `docs/visual/figures/sim_50v_20s_seed6_rogue_uncredentialed/F9_rejections` | png | Rejected, and why |
+| `docs/visual/figures/sumo_coldmap/coldmap_sumo_traci_60s` | png | Where trust is paid for |
+| `docs/visual/figures/sumo_contact_sheet` | png | sumo contact sheet (from the file name) |
+| `docs/visual/figures/sumo_traci_60s/F1_road_frame_t015` | png | The road at t = 15 s |
+| `docs/visual/figures/sumo_traci_60s/F1_road_frame_t045` | png | F1 road frame t045 (from the file name) |
+| `docs/visual/figures/sumo_traci_60s/F2_contact_matrix_highway_flow_trucks.0` | png | F2 contact matrix highway flow trucks.0 (from the file name) |
+| `docs/visual/figures/sumo_traci_60s/F3_latency_strip` | png | Every verification against the budget |
+| `docs/visual/figures/sumo_traci_60s/F4_attack_board` | png | Attack board |
+| `docs/visual/figures/sumo_traci_60s/F5_cold_warm_hist` | png | Cold vs warm |
+| `docs/visual/figures/sumo_traci_60s/F6_safety_events` | png | Safety messages ride the verified path |
+| `docs/visual/sumo_frames/frame_00000` | png | frame 00000 (from the file name) |
+| `docs/visual/sumo_frames/frame_00050` | png | frame 00050 (from the file name) |
+| `docs/visual/sumo_frames/frame_00100` | png | frame 00100 (from the file name) |
+| `docs/visual/sumo_frames/frame_00150` | png | frame 00150 (from the file name) |
+| `docs/visual/sumo_frames/frame_00200` | png | frame 00200 (from the file name) |
+| `docs/visual/sumo_frames/frame_00250` | png | frame 00250 (from the file name) |
+| `docs/visual/sumo_frames/frame_00300` | png | frame 00300 (from the file name) |
+| `docs/visual/sumo_frames/frame_00350` | png | frame 00350 (from the file name) |
+| `docs/visual/sumo_frames/frame_00400` | png | frame 00400 (from the file name) |
+
+## I.ILL Illustrations and poster
+
+Generator: `docs/visual/illustrations/make_diagrams.py; docs/visual/poster/build_poster.py`. Chapter home: Ch. 4 (message path, rotation vs DID, verification paths); defence poster. Conceptual diagrams; the poster quotes register rows. One rejected title illustration is kept as a prompt file only.
+
+Caption source: `docs/visual/illustrations/README.md`, `docs/visual/poster/README.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/visual/illustrations/P1_message_path` | png, svg | hand-built SVG |
+| `docs/visual/illustrations/P2_rotation_vs_did` | png, svg | hand-built SVG |
+| `docs/visual/illustrations/P3_verification_paths` | png, svg | hand-built SVG; steps in the order of the verifiers in |
+| `docs/visual/illustrations/P4_attack_wall` | jpg | Gamma image model, 2026-11-29 |
+| `docs/visual/poster/cvin_v2v_poster_A1` | pdf | cvin v2v poster A1 (from the file name) |
+| `docs/visual/poster/cvin_v2v_poster_A1_preview` | png | cvin v2v poster A1 preview (from the file name) |
+
+## I.DECK Defence deck renders
+
+Generator: `docs/visual/deck/build_deck.js`. Chapter home: defence (`CB-TALK-1`). Renders of slides; not cited in chapters.
+
+Caption source: `docs/visual/deck/README.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/visual/deck/png/slide-01` | png | slide 01 (from the file name) |
+| `docs/visual/deck/png/slide-02` | png | slide 02 (from the file name) |
+| `docs/visual/deck/png/slide-03` | png | slide 03 (from the file name) |
+| `docs/visual/deck/png/slide-04` | png | slide 04 (from the file name) |
+| `docs/visual/deck/png/slide-05` | png | slide 05 (from the file name) |
+| `docs/visual/deck/png/slide-06` | png | slide 06 (from the file name) |
+| `docs/visual/deck/png/slide-07` | png | slide 07 (from the file name) |
+| `docs/visual/deck/png/slide-08` | png | slide 08 (from the file name) |
+| `docs/visual/deck/png/slide-09` | png | slide 09 (from the file name) |
+| `docs/visual/deck/png/slide-10` | png | slide 10 (from the file name) |
+| `docs/visual/deck/png/slide-11` | png | slide 11 (from the file name) |
+| `docs/visual/deck/png/slide-12` | png | slide 12 (from the file name) |
+
+## I.X X-series (exploratory, Claude-initiated)
+
+Generator: `docs/figures/x_series/make_x_series.py`. Chapter home: none until promoted. **not citable** in a chapter until the author promotes an item into an author-directed series. Each carries a red stamp saying so.
+
+Caption source: `docs/figures/x_series/README.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/figures/x_series/X-01_operation_gas_heatmap` | png | 01 operation gas heatmap |
+| `docs/figures/x_series/X-02_fleet_amortisation` | png | 02 fleet amortisation |
+| `docs/figures/x_series/X-03_rank_reversal_create_vs_lifetime` | png | 03 rank reversal |
+| `docs/figures/x_series/X-04_security_cost_frontier` | png | 04 security–cost frontier |
+| `docs/figures/x_series/X-05_freshness_tradeoff` | png | 05 freshness trade-off |
+| `docs/figures/x_series/X-06_read_path_calls_vs_latency` | png | 06 read path |
+| `docs/figures/x_series/X-07_state_vs_history` | png | 07 state vs history |
+
+## I.TCS Implementation-side draft figures
+
+Generator: `tools/thesis_code_side/make_decision_matrix.py`. Chapter home: Ch. 6 §6.2 (`CB-06-ALT-1`). Citable: cells read from the security matrix and register.
+
+Caption source: `docs/thesis-code-side/content-blocks/CB-06-ALT-1-decision-matrix.md`.
+
+| File (stem) | Formats | Title (manifest, else the SVG title, else the file name) |
+|---|---|---|
+| `docs/thesis-code-side/figures/decision_matrix` | svg | Which standard, when: the nine standards and the hybrid on nine criteria (Ch. 6 §6.2) |
+
+<!-- ===== content-blocks/CB-DEF-1-examiner-questions.md (alternate, extends Ch. 7 §7.5, Ch. 3 §3.11, Ch. 5 (the failures), defence preparation) ===== -->
+
+
+# An examiner's question bank, with the answer the evidence supports and where it is
+
+Each question is one a committee member could put from the draft's own limitations, failures and open defects. The
+answer column gives the answer the committed evidence supports, nothing more, and the last column says where the
+reader can check it. Numbers are the register's; the block adds no new ones. Questions marked ◆ have no complete
+answer in the evidence and the honest reply is the one written.
+
+## Q.1 On the method
+
+| # | Question | Answer the evidence supports | Where |
+|---|---|---|---|
+| 1 | Why should I trust gas measured on a local Hardhat node? | Gas is defined by the EVM, so the same bytecode under the same fork rules costs the same on any EVM chain. The local node limits latency and inclusion claims, not gas. The public-testnet witness (M2) was prepared and not run. | §1.5, §3.4, §7.5 |
+| 2 | Your intervals are over thirty seeds on one host. What do they mean on another? | Nothing about another host. The latency charter forbids cross-host comparison; two sessions on different hosts differed by up to 40 % in headroom, and that is why headroom is compared within one session only. | §6.6, §5.4.4, T6 in `CB-03-ALT-2` |
+| 3 | You changed the hypotheses after the freeze. | Chapter 1's hypotheses were frozen 2026-10-30. Items pre-registered after that (the CAV suite, the ZK tier) are labelled post-freeze wherever cited, their thresholds were committed before the runs, and the one re-test (H-6b) is labelled as pre-registered after the pattern was seen. The frozen "all five supported" is withdrawn in §7.3. | §3.9, §7.3, Appendix F |
+| 4 | Six operations across nine standards: aren't you pricing the lowest common denominator? | Yes, by design; the intersection is what makes the table comparable. What each standard does beyond it is treated as a result in §6.3 and the wider basic-identity set (#53, #54) is a second table. | §3.3, §6.3 |
+| 5 | Three different creation figures for ERC-1056 appear in the thesis. Which is right? | All three, for three fixtures (point benchmark, harness, testbed) with different deployment contexts; the text names the fixture at every figure and never mixes them in one table. | §3.11 T3, `CB-APP-C` |
+
+## Q.2 On the results
+
+| # | Question | Answer the evidence supports | Where |
+|---|---|---|---|
+| 6 | H1 said ten times cheaper for update and you found under four. Why keep H1? | H1 is reported as not supported for update. The thesis keeps the hypothesis as stated and the verdict beside it rather than re-thresholding. | §7.3, Table 5.1 |
+| 7 | Your own hybrid is dominated on every criterion. What was the point of building it? | To test H5's second half, which failed. What it shows is tunability: lifetime cost moves between the event-log and claim-holder profiles as the claim fraction moves. That is a design lever, reported as such. | §6.1, #36 |
+| 8 | Is 0.142 ms per message meaningful when the radio is excluded? | It is the identity cost alone and a lower bound on end-to-end latency. Its use is relative: 1.6× PKI, forty times less than a chain read per message, and at most 7.3 % of any application budget on SUMO traffic. | §5.4.1, §6.6, #27, #63 |
+| 9 | H-2 failed. Does the identity layer fit the densest scenario or not? | The pre-registered floor was a factor of ten everywhere; the congested grid leaves 8.5 for SSI and 13.2 for PKI. It fits on the host with margin; a unit ten times slower would not. The floor was the suite's, and it was kept. | §5.4.4 Table 5.5 |
+| 10 | H-6 failed and then you passed H-6b. Isn't that moving the goalposts? | H-6 as written counted a truck that joined after the revocation and refused the member on first contact, which is the check working. H-6 is kept as FAIL; H-6b states what was meant, was pre-registered after the pattern was seen and labelled so, and passed with a per-receiver record. Both verdicts are in the table. | §5.4.4, #65, #68 |
+| 11 | The Steward misses its service level on a large minority of runs. Is it fit for purpose? | It holds leakage under the ceiling on every run and refuses honest requests too often; the trade is visible and reported as a FAIL of Z-E6(b). Fit for purpose depends on which side an operator prefers to err on. | §5.9, §6.8, #61 |
+| 12 | Your PKI baseline has no permission model. Doesn't that make the role-layer comparison one-sided? | Yes. Role-class attack and revocation results are reported as SSI-only, and the suite says what the PKI baseline does and does not test. | §6.4, §7.5, T12 |
+| 13 | I1 is "at the edge of the band, not falsified". The hub says PASS. Which is it? | The same number, 1.197 against a band of [0.80, 1.20]. The register words it conservatively; the hub reads it as inside the band. The ruling is the author's (R-7) and both wordings are recorded. | #44, `HUB_RECONCILIATION_2026-12-12.md` R-7 |
+
+## Q.3 On what is open
+
+| # | Question | Answer the evidence supports | Where |
+|---|---|---|---|
+| 14 | D15: the guardian stays as a permanent super-owner after recovery. Is that a design or a bug? | Open at medium severity, named where it narrows the ERC-4337 recovery claim. Closing it with a time-boxed guardian is listed as future work. ◆ The intended recovery model is the author's to state. | `docs/DEFECT_LOG.md` D15, §6.2, §7.6 |
+| 15 | D64: a plaintext VIN can reach the chain through the testbed's address derivation. | Open; named as the one path on which a plaintext VIN can reach the chain, and listed in future work. The ZK tier addresses the general question; this path is in the testbed, not the contracts. | D64, §7.5 |
+| 16 | D53: a stranger can seize the owner of identity zero on the DID registry. | Open at low impact; the identity `0x0` is not a vehicle, and the finding is recorded against the reference registry as built. ◆ Whether to patch the reference contract or document the property is a decision. | D53 |
+| 17 | D60: the headline lifecycle-parity latencies are from a run whose bytecode is gone. | Recorded; the row of record (#33) is the pre-registered M4 run with n = 50, and the hub's dirty-run row is the subject of ruling R-4. | D60, #33, R-4 |
+| 18 | Seventeen relayed replays of 517 got through on one seed. | Reported as found and not re-thresholded: a per-receiver cache cannot see a replay of a message the receiver never heard. It is one attack class with a known gap. | §7.5, T13 |
+| 19 | The Sepolia witness was never run. Why not? | It needs an RPC and a funded key as environment secrets, neither of which the repository holds; the script is committed and the run is the first item of future work. | §7.6, Appendix A |
+| 20 | Nothing here was measured on a public chain, a radio, or a real vehicle. What has been shown? | That the identity path's own cost fits inside every budget with stated margin on one host, that the cache it relies on has a priced exposure, and that nine standards order themselves by design before any measurement. The boundaries are drawn in §1.5 and nothing is claimed across them. | §1.5, §6.6, §7.7 |
+
+## Q.4 On contribution
+
+| # | Question | Answer the evidence supports | Where |
+|---|---|---|---|
+| 21 | What is new here that a practitioner could not have worked out from the standards' texts? | The size of the span (33.7× at creation), the reversal over a lifetime, the price of freshness in four units that agree, the finding that the hybrid is dominated, and a defect in the attestation path that reading the text did not reveal. | §7.2, §7.4 |
+| 22 | Which contribution would you defend if you could keep only one? | ◆ The author's answer. The evidence supports two candidates: the nine-standard table with its dominance analysis (#25, #36), or the priced revocation exposure on real traffic (#63–#69). | §7.4 |
+| 23 | What would you do differently? | Run the headroom arms on a dedicated host and export traces; run the Sepolia witness first, not last; give the PKI baseline a permission model before the CAV suite; close D15 and D64 before the freeze. | §7.6 |
+
+⟦AUTHOR: question 22, in your words, and whichever of 14, 16 and 22 you want to answer before the defence rather
+than at it.⟧
+
+⟦AUTHOR: add the three questions you most fear. The bank is only as useful as the questions you would not have
+chosen.⟧
+
 <!-- ===== content-blocks/CB-MN-1-twelve-gas.md (method-note, extends Ch. 3 §3.11, Ch. 6 §6.9) ===== -->
 
 
@@ -3118,3 +5633,322 @@ operation does, and all three were seen in this repository:
 
 A reader who meets a figure 12 gas from one in this thesis is almost certainly reading the same measurement under one
 of these three. A figure that differs by more is a code change, and the register's superseded rows say which.
+
+<!-- ===== content-blocks/CB-PAPER-1-nine-standards.md (paper-cut, extends Ch. 5 §5.2 §5.6.5 §5.7, Ch. 6 §6.1–6.3) ===== -->
+
+
+# Paper cut 1 — Nine Blockchain Identity Standards on One Vehicular Operation Set: Exact Gas, Lifetime Reversal, and the Price of the Unused Surface
+
+*Shape: 8 pages, two-column. Register rows in footnote form `[#n]`. No number here is new; every one is in Chapter 5
+or 6 with its row. Section word budgets are given in brackets as a cutting guide. Figures and tables are named by their
+thesis numbers; the paper renumbers them.*
+
+## Abstract [150 words]
+
+We implement nine Ethereum identity standards (ERC-1056, ERC-721, ERC-725, ERC-725xy, ERC-735, ERC-1155, ERC-4337,
+LSP8, a MOBI VID V2 application profile) and one hybrid as vehicle identities under one compiler, one optimiser setting
+and one identical six-operation set, and measure exact gas on a local chain (N = 30, σ = 0 for fixed inputs). Creating
+an identity spans 33.7×, in three cost classes fixed by the design (implicit, minted, deployed), while updating spans
+3.4–3.9×. Account abstraction adds a fixed 46,830 gas per operation. Over a modelled fifteen-year lifetime the order
+reverses: the event-log standard is cheapest by 2.6–8×, and claim-storing standards pay the claim price per event. A
+six-criterion dominance analysis places the hybrid off the frontier, dominated by ERC-4337. A feature-asymmetry audit
+of the declared union (13 options × 14 families) against the exercised surface (92 demos, 1,758 steps) finds twenty of
+the first twenty-six latent defects in features outside the measured intersection. We state when each standard fits
+and release the harness.
+
+## 1. Problem [½ page]
+
+Vehicles need an identity that a verifier can check on the road and a regulator can trace over fifteen years. The
+Ethereum ecosystem offers at least nine standards that could carry it, and the literature compares them by feature
+tables, not by measurement on one workload. The question this paper answers is narrow and reproducible: for the same
+six operations a vehicle identity must support, what does each standard cost in gas, exactly, and does the answer change
+when the workload is a lifetime rather than a birth? A second question follows from doing the first honestly: what
+does each standard carry that the operation set never touches, and what does that surface cost?
+
+Contributions: (i) nine standards plus a hybrid implemented to one operation set under one toolchain, with the
+condition under which every figure is exact [#25, Ch. 3 §3.4]; (ii) a creation/update/lifetime cost structure with
+three classes and a reversal [#25, #30, #35]; (iii) a six-criterion dominance analysis [#36]; (iv) the feature-asymmetry
+method and its defect yield [§6.3]; (v) a decision procedure [§6.2].
+
+## 2. The nine contracts and the operation set [1 page]
+
+One paragraph per standard from Ch. 4 §4.2.1–4.2.7, cut to two sentences each: what the identity *is* (an address with
+an event log; a token; a per-vehicle contract; a smart account; a hybrid; a profile) and what creation means for it.
+Table 4.1 (file, standard, lines, what it adds) as the paper's Table 1.
+
+The operation set: create identity, update attribute, add delegate or claim, revoke, transfer, resolve. Each standard
+maps the six to its own primitives; "—" where no primitive exists is a finding, not a gap in the method (Ch. 3 §3.3,
+and the N/A reasons of the asymmetry block). Resolve is a read and costs no gas; it is measured in time in the thesis
+and omitted here.
+
+## 3. Method [1 page]
+
+**Exactness.** solc 0.8.24, optimiser 200 runs with viaIR, cancun, OpenZeppelin 5.0.2, Hardhat 2.28.6, chainId 31337.
+Thirty runs per cell, σ = 0 for fixed inputs; inputs include the keys, so random keys move calldata by multiples of 12
+gas (the zero-byte rule) and are fixed by seed (Ch. 3 §3.4, CB-MN-1). The ordering is stable under optimiser runs of 1,
+200 and 10,000 and under an HTTP-RPC node (491 of 491 common cells identical [#39]).
+
+**Two fixtures, never mixed.** The point benchmark (Table 5.1) deploys once and measures each operation on a prepared
+identity; the metrics harness (Table 5.2) uses fresh accounts and a fixed dataset and so sees cold-slot effects and a
+different notion of "create" for the deployed class. Every number says which fixture it comes from.
+
+**Lifetime.** A modelled profile (1 birth, 35 appends, 3 transfers, ±50 % band on the recurring load) priced from the
+point benchmark [#30], and a measured 17-event lifecycle on the harness [#35]. Both are reported; they agree on the
+order.
+
+**Dominance.** Six declared criteria: lifetime gas, fresh storage writes, read-path RPC calls at history 50, read-path
+time after the lifecycle, core operations supported, constant-time on-chain credential check [#36].
+
+**Asymmetry.** Per-option manifests declare 14 capability families (M measured / I implemented / — not applicable); an
+L1 test matrix observes 9 mechanisms on 11 options with gas; 92 demos exercise every public function (Ch. 6 §6.3, CB-06-1).
+
+## 4. Results [3 pages]
+
+**4.1 Creation spans 33.7×; update does not.** Table 5.1 as the paper's Table 2. Create: 52,216 (hybrid, first key
+write on an implicit identity) to 1,757,893 (ERC-735, a per-vehicle deployment) [#25]. The three classes appear in order:
+implicit (52k), minted (108k–545k), deployed (519k–1.76 M). Update: 35,116–137,096, with ERC-721 and ERC-725 at 3.4× and
+3.9× of ERC-1056, not 10×; the half of H1 that fails. Transfer is cheapest where it is an owner-key write (28k) and dearest
+where a record moves with the owner (174,670 ERC-721; 200,155 MOBI).
+
+**4.2 Account abstraction costs a fixed 46,830 gas per operation.** 49,343 direct against 96,173 through the EntryPoint
+[#25]; the harness measures +47,116 on its own fixture [#34, #50]; bundler and paymaster costs excluded, so a lower
+bound. The only other relayed write path, ERC-1056's signed attribute, costs +27,622 [#50].
+
+**4.3 A verifiable claim on chain costs several event writes.** 291,977 (hybrid) and 298,358 (ERC-735) for a claim with a
+recovered issuer signature against 54,831 for an ERC-1056 delegate [#25].
+
+**4.4 Footprint.** For the same attribute write: ERC-1056 1 SSTORE, 0 fresh slots, 288 bytes of log; ERC-721 4/4;
+ERC-725 5/4; ERC-735 13/12 [#49]. Over the 17-event lifecycle, fresh-slot writes run from 8 (ERC-1056) to 149 (ERC-735)
+[#35]. Figure: fresh slots per lifecycle, one bar per standard.
+
+**4.5 The lifetime reversal.** Table 5.8 as the paper's Table 3: ERC-1056 1,450,146; ERC-1155 1,865,183; hybrid
+9,831,477; MOBI 9,858,020; ERC-735 11,692,104 [#30]. Measured 17-event totals agree on the order and give ERC-1056
+cheapest by 2.58× over ERC-721 and 3.00× over ERC-725 [#35]. Marginal cost is constant from the second append
+(slope 0; a one-time 17,100-gas cold-slot penalty) [#26]. Which standard is economical depends on whether the workload is
+a birth or a history, and a point benchmark cannot see that.
+
+**4.6 Dominance.** On cost alone the frontier is {ERC-1056, its wrapper}; adding the read path adds ERC-1155 and
+ERC-725xy; on all six criteria it is {ERC-1056, wrapper, ERC-721, ERC-1155, ERC-725xy, ERC-4337}. The hybrid is dominated
+by ERC-4337 on all six and by five substrates on cost alone; ERC-725 and ERC-735 on every set [#36]. On the two-axis
+fidelity-against-gas plane of the MOBI backend sweep the hybrid is the cheapest backend to reach full fidelity (Table
+5.3); the paper reports both planes and says why the six-criterion one is the stronger.
+
+## 5. Asymmetry and defects [1 page]
+
+The comparison measures an intersection of six; the sandbox makes the union explicit: 13 options × 14 families declared,
+92 demos over every public function. MOBI VID V2 exposes 54 public functions, ERC-721 52, ERC-1056 16, bringing an
+identity into existence with none. Three axes organise the asymmetry: creation (implicit, minted, deployed are three
+trust models as well as three cost classes); veracity (five options hold claims a contract can read; four rely on a
+verifier running); cryptography as a design surface (three incompatible signing conventions on four options, so the
+two claim contracts cannot accept each other's claims, D25b). The budget: of the first 26 latent defects found, 20
+lived outside the measured intersection; six were rated high because they touched a thesis claim. The one real
+vulnerability, an authorisation gate where authentication was needed in the MOBI attestation path, cost 77,584
+execution gas to fix [#28]. Table: the union table of CB-06-1 §1, compressed to M/I/— counts per option.
+
+## 6. Related work and limits [½ page]
+
+Related work: the feature-table comparisons of DID methods and the gas studies of single standards (to be cited from
+`SOURCES.md`; the thesis's Chapter 2 §2.4). Limits: one local chain, one compiler setting (ordering shown stable under
+three optimiser settings); gas, not currency; the lifetime is a model over an assumed profile, with a measured 17-event
+lifecycle beside it; the operation set is an intersection by construction; the hybrid is the authors' own and is priced,
+not recommended.
+
+## 7. Which standard, when [½ page]
+
+Ch. 6 §6.2's five bullets as a table (CB-07-ALT-1, Q1): an event-log registry when the workload is history; a soulbound
+credential when the identity must not move and issuers must re-bind it; a smart account when recovery matters more than
+per-operation cost; a claim holder or the profile when a contract must read the attestation; not a transferable NFT for
+the identity itself. The corollary for infrastructure: a roadside-unit identity on ERC-1056 costs 0 to create, 52,606 to
+anchor a key, 35,062 to revoke [#47].
+
+---
+
+**Cutting notes.** The thesis text to lift, in order: §5.2.1 findings 1–5 (verbatim, trimmed), §5.2.3, §5.7 RQ-S1 and
+RQ-S2, §5.6.5, §6.1 paragraph 2, §6.3 paragraphs 1–3, §6.2 bullets. Tables: 5.1, 5.8, and the M/I/— count lines of the
+asymmetry union. One figure to draw: fresh-slot writes per lifecycle (data in #35). Everything else is cut.
+
+⟦AUTHOR: target venue and page limit (the shape assumes 8 pages two-column; a 6-page venue loses §4.4 and §5's table).⟧
+
+⟦AUTHOR: author list and the priority sentence, if any, in your words and bounded by the search in SOURCES.md §8.⟧
+
+<!-- ===== content-blocks/CB-PAPER-2-cav-headroom.md (paper-cut, extends Ch. 5 §5.4.4, Ch. 6 §6.4 §6.6; CB-05-1, CB-05-2) ===== -->
+
+
+# Paper cut 2 — Headroom: Measuring the Identity Path Inside Six Connected-Vehicle Applications on Real Traffic
+
+*Shape: 6–8 pages. Every interval kept. Figures 1 and 2 are the committed SVGs under `docs/cav-scenarios/figures/`.
+Register rows `[#n]`. Section budgets in brackets.*
+
+## Abstract [150 words]
+
+Identity verification is one consumer of a V2X application's latency budget, and its share is usually asserted, not
+measured inside the application. We define *headroom*: the largest factor by which every verification at a receiver
+could slow before the p99 arrival-to-verified time exceeds the class budget, under single-server FIFO verification on
+the message arrivals of real traffic. We measure it for a PKI stack (ECDSA P-256, pseudonym certificates) and an SSI
+stack (W3C credentials, secp256k1, role credentials) inside six SUMO scenarios (platoon, hard-braking warning,
+signalised intersection, emergency preemption, cooperative merge, congested grid), 15 arms, 30 seeds each, with budgets
+taken from 3GPP TS 22.185/22.186 and the 5GAA deployment guide. Identity uses at most 7.3 % of any budget; SSI headroom
+runs from 8.5 to 46.7 and costs 1.55–1.84× PKI; 5,438,171 of 5,438,171 injected attacks are refused; a revocation
+re-check every k messages bounds exposure at k − 1, at a cost we price at five intervals. Two of ten pre-registered
+hypotheses fail and are reported as such.
+
+## 1. Introduction [¾ page]
+
+The published budgets are end-to-end: 100 ms for a basic safety message (TS 22.185), 10 ms for platoon control and
+cooperative lane change at the highest automation degree (TS 22.186), 50 ms for an event warning and 100 ms for signal
+messages (5GAA). Whether an identity layer fits is normally argued from a microbenchmark (one verify takes x ms) and a
+rate. That argument ignores the arrival process: receivers meet bursts, first contacts cost more than warm verifies,
+and a role check costs more than a signature. We measure the identity cost where it is paid, at each receiver inside
+the application, on SUMO traffic, and summarise it as a single number per scenario that an integrator can use: how much
+slower the on-board unit may be than the test host.
+
+Contributions: the headroom measure and its queue model (§2); six scenarios with budgets sourced clause by clause (§3);
+a pre-registered evaluation with its two failures (§4); the exposure-against-cost trade of revocation re-checks at
+five intervals (§5); the physical effect of the identity check on traffic in one scenario (§6).
+
+## 2. The measure [¾ page]
+
+Definitions from the pre-registration §2, verbatim: identity cost of a delivery = sign + verify at that receiver;
+share = p99 identity cost of a class within one run ÷ class budget; headroom H (`cav/vqueue.py`) = the largest slowdown
+of every verification time at which the p99 time from arrival to verified stays within the budget and the receiver's
+utilisation stays below 1, single-server FIFO, with the arrival times of the traffic; signing is not in the queue.
+High-rate class = a critical class with ≥ 1,000 deliveries per stack per run; scenario headroom = the smallest H among
+the scenario's high-rate classes. Event classes (join, warning, signal request, merge) have H reported without a
+threshold because a per-run p99 of a few dozen samples is the worst sample. Statistics: one value per run, median over
+30 seeds with a 95 % bootstrap CI of the median (10,000 resamples); arms of a scenario compared run by run (same seed).
+Both stacks sign and verify every message on the same traffic, order alternating message by message.
+
+## 3. Scenarios, budgets, stacks [1 page]
+
+Table 1 = REQUIREMENTS.md §1 (five budgets with source clause and quote) and §2 (rates: BSM 10 Hz, PCM 30 Hz, SPaT 10 Hz,
+MAP 1 Hz, radio 300 m, CACC gap 0.6 s). Table 2 = one line per scenario from CB-05-1: traffic, high-rate classes, roles,
+attacks, neighbours in range (C1 13, C2 7, C3 19, C4 18, C5 17, C6 40 median). The PKI baseline changes certificate every
+100 messages (a deployed system: about every five minutes), so its first-contact count is pessimistic; it has no
+permission model, so for role-class messages its figures are authentication only, stated as a limit. SUMO 1.28.0 via
+libsumo; Python with coincurve and cryptography; Xeon 2.10 GHz × 4; ideal radio.
+
+## 4. Pre-registered results [1½ pages]
+
+Table 3 = atlas §2 (share, headroom PKI and SSI with intervals, ratio, neighbours). Table 4 = the verdicts (Table 5.6 of
+the thesis): H-1 PASS (16 of 16; largest share 7.3 %, C1 PCM SSI); **H-2 FAIL** (11 of 12; C6 SSI 8.5 [8.1, 8.8] under
+the threshold of 10); H-3 PASS (1.55–1.84); H-4 PASS (5,438,171 of 5,438,171 over 27 attack rows, each for its
+pre-registered reason); H-5 PASS (24 / 4 / 0 accepted after revocation at k = 30 / 5 / 1); **H-6 FAIL as written**
+(role layer 8 of 30 runs) with amendment A2's diagnosis (22 late joiners refusing at first contact) and H-6b PASS (157
+and 180 trusting receivers, 0 refusals; 22 late, 22 refusals); H-7, H-8 (§6); H-9 PASS (0.936 [0.885, 0.958]); H-10 PASS
+(SSI 1.065, PKI 1.055). The two failures are results: H-2 says the design threshold of ten is not met in the densest
+scenario under SSI; H-6's failure is a test that counted first-contact refusals as trust, and the re-test as worded
+passes. Both are reported with their amendments and dates. Figure 1 = the atlas's headroom figure.
+
+**The finding to lead with.** Headroom orders by load, not by cryptography: warm verify is 0.139–0.180 ms under SSI in
+every scenario, while headroom spans 8.5 to 46.7. Whether an identity layer fits an application is a property of the
+application's arrival process read against its budget.
+
+## 5. Revocation: exposure against cost [1 page]
+
+Four measurements of one quantity agree [Ch. 6 §6.4]. In messages: a re-check every k accepts at most k − 1 after a
+revocation (H-5; I3 of the testbed [#46]; K-1 of the sweep at k = 1, 3, 10, 30 [#69]). In seconds: 25 messages is 0.80 s on
+a 30 Hz layer and 2.43 s on a 10 Hz one. In headroom: Table 5 = CB-05-2's two tables (SSI keeps 0.604 / 0.792 / 0.876 /
+0.904 of platoon-control headroom at k = 1 / 3 / 10 / 30, and 0.381 / 0.650 / 0.789 / 0.858 in the grid). In traffic:
+with no re-check a revoked platoon member is trusted to the end of the run by every receiver that already trusted it
+(450 messages, 15 s). No swept interval keeps 0.90 of the platoon's headroom and bounds exposure to one second on both
+layers (K-3 FAIL); the operator trades one against the other and the paper gives the table rather than a choice. A
+status check that adds 10 ms to every first contact leaves the platoon no headroom at all (atlas §3: 10.2 → 0.7).
+
+## 6. The physical effect of the check [½ page]
+
+Figure 2 = `c4_preemption_arms.svg`. Verified preemption: emergency-vehicle travel 60.1 s [60.1, 60.2]; without
+preemption ≥ 95.0 s (30 of 30 unfinished); without the identity check the same 60.1 s but 55 green grants per run to
+an intruder at 3 signals and +1.70 s [1.66, 1.83] of mean waiting on the cross streets (H-7, H-8 PASS). The identity
+check is what stops the intruder, and its absence is measurable in traffic, not only in security terms.
+
+## 7. Limits [½ page]
+
+Ideal radio (figures are the identity cost alone and lower bounds on the total); headroom is a ratio against this host
+and implementation and should not be compared across hosts (the same arm in two sessions gave SSI 7.3 and 10.2; the
+same re-check 0.936 and 0.789); the PKI baseline has no permission model and a 100-message certificate interval;
+budgets are whole end-to-end budgets; mobility is SUMO's; C2 gates no action; encoding is JSON with no on-air size
+claimed; the suite's own thresholds (a tenth, a factor of ten, 0.90, 1.0 s) are design choices, not a standard's.
+
+---
+
+**Cutting notes.** Lift the atlas's §1 bullets for the abstract's numbers, §2 and its detail table for Table 3, §4 for the
+exposure table, §5 for Figure 2's caption, §7 for the attack table, §9 for limits; the pre-registration §2 and §3 for the
+measure and thresholds; RECHECK_SWEEP §3–§4 for Table 5. Nothing in the paper is outside those files.
+
+⟦AUTHOR: venue (ITS, VNC, VTC) and whether the PKI baseline needs a permission model before submission; if it does,
+the role-class comparisons in §4 become SSI-only and the paper says so.⟧
+
+<!-- ===== content-blocks/CB-TALK-1-ten-minutes.md (alternate, extends Ch. 7 §7.1–7.3 (the thesis as a ten-minute talk track)) ===== -->
+
+
+# Ten minutes: a talk track for the defence or a seminar
+
+*Twelve slides, about fifty seconds each. Every number carries its row. Speaker text in prose; what the slide shows in
+italics. Cut slides 6 and 9 for a seven-minute version.*
+
+**1. The question (0:00).** *One line: "Which blockchain identity standard should carry a vehicle's identity, and at
+what cost?"* Nine Ethereum standards could carry it. They are compared in the literature by feature tables. I compared
+them by building all nine to one operation set and measuring, then putting the result into a vehicle's receive path on
+real traffic. Everything I will show is a number in a committed file with a register row; the rows are on the slides.
+
+**2. What was built (0:50).** *Table 4.1: nine contracts plus the MOBI profile and a hybrid; one W3C layer; a testbed
+with twelve lifecycle use cases; a SUMO suite; a ZK tier.* Seventeen Solidity files under one compiler setting, a
+resolver and issuer scored by an executable checker, 564 Hardhat and 380 Python tests, 92 demos over every public
+function, and 69 register rows, each with a status.
+
+**3. Creation spans 33.7×, update does not (1:40).** *Table 5.1, the create and update columns.* Creating an identity
+costs 52,216 gas on an implicit identity and 1,757,893 on a per-vehicle deployment [#25]: three classes, fixed by the
+design. Updating spans only 3.4–3.9×. The hypothesis that update would separate the standards as creation does is not
+supported, and I say so.
+
+**4. The lifetime reversal (2:30).** *Table 5.8 and the measured 17-event totals.* Over a lifetime the order turns
+over: the event-log standard is cheapest by 2.6× to 8× [#30, #35], and the standards that store claims pay the claim
+price on every event. Whether a standard is economical depends on whether your workload is a birth or a history, and a
+point benchmark cannot see that.
+
+**5. No standard dominates, and neither does mine (3:20).** *The six-criterion frontier [#36].* On cost alone the
+frontier is the event-log registry and its wrapper. On six criteria it is six standards. The hybrid I proposed is
+dominated by ERC-4337 on all six. On the two-axis plane of fidelity against gas it is the cheapest to reach full
+fidelity; the six-criterion result is the stronger one and I report it as the finding.
+
+**6. The unused surface has a price (4:10).** *The union table: 13 options × 14 families; 92 demos.* The comparison
+measures six operations; the standards declare fourteen capability families. Of the first 26 latent defects the demos
+found, 20 lived in features outside what was measured. One was real: an authorisation gate where authentication was
+needed in the attestation path; its fix cost 77,584 gas [#28]. Implemented surface is not free even when never called.
+
+**7. Security: 43 of 43, and what cannot be expressed (5:00).** *The 60-cell matrix.* Every applicable attack is
+defended on every standard that can express the operation [#28]. The differences are the N/A cells: only ERC-4337
+recovers a key on chain; the transferable tokens move the identity with the token; implicit creation makes Sybil
+enrolment free; four standards hold the VIN in plaintext.
+
+**8. Does it keep up with traffic? (5:50).** *Table 5.5: six scenarios, headroom 8.5 to 46.7.* Verifying a cached
+credential costs 0.142 ms per message, 1.6× PKI [#27]. Inside six SUMO applications identity takes at most 7.3 % of any
+budget [#63]. The headroom, how much slower the on-board unit may be, runs from 8.5 in a congested grid to 46.7 on a
+highway, and that spread is the application's load, not the cryptography: warm verify is 0.14–0.18 ms everywhere.
+
+**9. The cost of knowing (6:40).** *CB-05-2's table: exposure against headroom at five intervals.* All of that rests on a
+cache, and a cache is a revocation exposure. Re-check every k messages and a revoked identity is accepted at most k − 1
+more times, measured three ways [#46, #66, #69]. The price: every message keeps 0.60 of platoon headroom, every tenth
+0.88, every thirtieth 0.90; and 25 messages is 0.8 s on one layer and 2.4 s on another. No interval is free, and I give
+the table rather than a choice.
+
+**10. The check has a physical effect (7:30).** *Figure 2: emergency preemption under three policies.* With the
+identity check an emergency vehicle crosses the corridor in 60.1 s and no intruder is granted a green. Without
+preemption it does not finish. Without the check it still crosses in 60.1 s, but an intruder takes 55 greens a run and
+cross-street waiting rises by 1.7 s [#67]. The check is what stops the intruder, and its absence is measurable in
+traffic.
+
+**11. The VIN and the zero-knowledge tier (8:20).** *Table 5.9.* An unsalted VIN hash is reversed in 3.6 s [#62]. A
+Groth16 proof of set membership costs 301,660 gas at admission [#58] and 18 ms to verify off chain, so it belongs at
+registration, not per message. The custodian that bounds what verifiers learn by asking holds leakage to 3 bits and
+serves too few honest requests; that pre-registered expectation fails and the trade is open.
+
+**12. What I claim (9:10).** *The hypotheses as they fell (Table 7.3).* Two hypotheses are not supported and one
+partly; the frozen chapter's "all five supported" is withdrawn. What stands: a cost structure in three classes with a
+lifetime reversal, a security matrix with its N/A cells as the decision, a headroom measure that puts the identity cost
+inside the application, and a priced exposure for the cache every fast design needs. Thank you.
+
+⟦AUTHOR: slide 12's closing sentence in your words, and whether slide 5 should lead with the two-axis plane (the
+hybrid's strength) or the six-criterion result (its weakness); the draft leads with the weakness.⟧
+
+⟦AUTHOR: the one-sentence origin story for slide 1 or 2, from the 2020 CVIN work, if you want it in the talk.⟧

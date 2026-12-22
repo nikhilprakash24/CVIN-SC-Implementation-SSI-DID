@@ -56,7 +56,15 @@ CHECKS=(
   "docs/cav-scenarios/make_recheck_sweep.py --check"
   "tools/thesis_code_side/make_security_v2v_appendix.py --check"
   "tools/thesis_code_side/make_prereg_appendix.py --check"
+  "tools/thesis_code_side/make_contracts_walkthrough.py --check"
+  "tools/thesis_code_side/make_asymmetry_block.py --check"
+  "tools/thesis_code_side/make_defects_appendix.py --check"
+  "tools/thesis_code_side/make_decision_matrix.py --check"
   "tools/thesis_code_side/make_sessions_index.py --check"
+  "tools/thesis_code_side/make_slot_index.py --check"
+  "tools/thesis_code_side/make_figure_appendix.py --check"
+  "tools/thesis_code_side/make_lists_of_figures_tables.py --check"
+  "tools/thesis_code_side/check_citations.py --check"
   "tools/thesis_code_side/make_reading_copy.py --check"
 )
 for c in "${CHECKS[@]}"; do
