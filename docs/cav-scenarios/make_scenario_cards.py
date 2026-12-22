@@ -68,24 +68,31 @@ def card(path):
     roles = [e for e in enroll if e["vtype"].startswith("role:")]
     L = [f"## {h['scenario'].split('_')[0].upper()}. {h['title']}" + ("" if h["arm"] == "main" else f", arm {h['arm']}"), ""]
     a = L.append
+    recheck = f"every {h['refresh_k']} messages" if h["refresh_k"] else "never"
+    commit = h["environment"]["git_commit"]
+    n_edges, n_sig = len(h["edges"]), len(signals)
     a(f"**Trace:** `cv2x-testbed/cav/traces/{path.name}` (arm `{h['arm']}`, seed {h['seed']}, "
-      f"re-check {'every ' + str(h['refresh_k']) + ' messages' if h['refresh_k'] else 'never'}, code `{h['environment']['git_commit']}`).")
+      f"re-check {recheck}, code `{commit}`).")
     a("")
-    a(f"- **Road:** {len(h['edges'])} edge{'s' if len(h['edges']) != 1 else ''} inside {max(xs) - min(xs):.0f} m by {max(ys) - min(ys):.0f} m; "
-      f"{len(signals)} signalised junction{'s' if len(signals) != 1 else ''}. Lane shapes are in the trace header.")
+    a(f"- **Road:** {n_edges} edge{'s' if n_edges != 1 else ''} inside {max(xs) - min(xs):.0f} m by {max(ys) - min(ys):.0f} m; "
+      f"{n_sig} signalised junction{'s' if n_sig != 1 else ''}. Lane shapes are in the trace header.")
+    n_veh = sum(1 for e in enroll if e["vtype"] == "vehicle")
     a(f"- **Run:** {h['duration_s']:.0f} s in steps of {h['step_ms']} ms ({n_step} position frames); "
-      f"{sum(1 for e in enroll if e['vtype'] == 'vehicle')} vehicles enrolled, at most {peak} on the road at once; radio range {h['radius_m']:.0f} m.")
+      f"{n_veh} vehicles enrolled, at most {peak} on the road at once; radio range {h['radius_m']:.0f} m.")
     if roles:
-        a("- **Roles:** " + "; ".join(
-            f"`{e['id']}` ({e['role']}{', fixed station' if e['x'] is not None else ''}{', issued by a rogue authority' if e['rogue_issuer'] else ''}: may sign {', '.join(e['permitted']) or 'nothing'})"
-            for e in roles) + ".")
+        def role(e):
+            fixed = ", fixed station" if e["x"] is not None else ""
+            rogue = ", issued by a rogue authority" if e["rogue_issuer"] else ""
+            return f"`{e['id']}` ({e['role']}{fixed}{rogue}: may sign {', '.join(e['permitted']) or 'nothing'})"
+        a("- **Roles:** " + "; ".join(role(e) for e in roles) + ".")
     a("")
     a("| Message | Layer | Period | Budget | Sent | Accepted | Refused (reason) |")
     a("|---|---|---|---|---|---|---|")
     for name, c in h["classes"].items():
         bad = ", ".join(f"{n} {r}" for r, n in sorted(why[name].items())) or "0"
-        a(f"| {name} | {c['kind']} | {'event' if c['period_s'] is None else f'{c['period_s'] * 1000:.0f} ms'} | "
-          f"{'none' if c['budget_ms'] is None else f'{c['budget_ms']:.0f} ms'} | {tx[name]} | {rx_ok[name]} | {bad} |")
+        period = "event" if c["period_s"] is None else f"{c['period_s'] * 1000:.0f} ms"
+        budget = "none" if c["budget_ms"] is None else f"{c['budget_ms']:.0f} ms"
+        a(f"| {name} | {c['kind']} | {period} | {budget} | {tx[name]} | {rx_ok[name]} | {bad} |")
     a("")
     if attacks:
         a("**Injected messages** (forged or replayed, presented to a receiver):")
