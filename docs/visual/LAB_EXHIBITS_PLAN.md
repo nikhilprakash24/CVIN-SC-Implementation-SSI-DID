@@ -140,6 +140,11 @@ node docs/visual/lab/shots.js                      # play every tour, check it, 
 node docs/visual/lab/shots.js --no-shots e9        # checks only, one exhibit
 ```
 
+LaTeX: `lab/stills/stills.tex` has one figure block per tour still, with
+caption and label, written by the same script. CI runs
+`build_lab_data.py --check`, so a changed result file fails until the record
+data is rebuilt.
+
 Stills: `lab/stills/STILLS.md` lists the 38 tour stills and 14 whole-page
 captures with the caption for each. The page also has a "Save still" button
 that downloads the current frame with its caption and provenance line.
