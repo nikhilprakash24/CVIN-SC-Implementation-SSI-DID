@@ -6,7 +6,7 @@ Every part of this implementation is one component with an id. The map places ea
 
 ![The stack map](STACK_MAP.svg)
 
-Components: 32. Dossiers written: 1. The remaining dossiers are written in the phase named in each row.
+Components: 32. Dossiers written: 15. The remaining dossiers are written in the phase named in each row.
 
 ## L7 — Application and identity-to-identity communication
 
@@ -36,25 +36,25 @@ Components: 32. Dossiers written: 1. The remaining dossiers are written in the p
 | Id | Component | Standard it implements or approximates | Dossier | Runner stages | Register rows | Drawings |
 |---|---|---|---|---|---|---|
 | **W-14** | ERC-1056 registry and the vehicle profile — The upstream-faithful event-log DID registry (identities exist before any transaction) and the VIN-binding wrapper | ERC-1056 Ethereum Lightweight Identity; DIF ethr-did-registry; did:ethr | [W-14_erc1056_registry.md](W-14_erc1056_registry.md) | `hardhat-tree`, `gas-benchmark`, `freshness-k` | #1, #2, #6, #25, #30, #32, #47 | BP-103, BP-106, BP-201, BP-501 |
-| **W-15** | CVIN-Combined hybrid — The thesis's own substrate: an ERC-1056-style event identity with ERC-735-style on-chain claims, paying the claim price only when a claim is needed | thesis-defined composition of ERC-1056 and ERC-735 | pending (phase 2) | `hardhat-tree`, `gas-benchmark` | #25, #29, #30, #34 | BP-105, BP-106 |
-| **W-16** | ERC-721 vehicle NFT — The vehicle as a non-fungible token with VIN binding, roles and records; thin and monolithic variants | ERC-721 | pending (phase 2) | `hardhat-tree`, `gas-benchmark` | #3, #6, #25 | BP-106 |
-| **W-17** | ERC-725 proxy account — The 2018 proxy-account form: one owner, key store, execute | ERC-725 (proxy account, early form) | pending (phase 2) | `hardhat-tree`, `gas-benchmark` | #25, #29 | BP-106 |
-| **W-18** | ERC-725 X/Y account — Generic executor (X) and key-value data store (Y) as the vehicle's account | ERC-725X and ERC-725Y | pending (phase 2) | `hardhat-tree`, `gas-benchmark` | #25 | BP-106 |
-| **W-19** | ERC-735 claim holder — Claims signed by issuers and held on chain by the identity | ERC-735 | pending (phase 2) | `hardhat-tree`, `gas-benchmark` | #25 | BP-106 |
-| **W-20** | ERC-1155 soulbound credential — Multi-token credentials bound to the vehicle; transfer blocked so the identity cannot be stolen by moving it | ERC-1155 | pending (phase 2) | `hardhat-tree`, `gas-benchmark` | #25, #28 | BP-106, BP-403 |
-| **W-21** | ERC-4337 vehicle account and minimal EntryPoint — Account abstraction: UserOperations validated by the account, guardian recovery; a representative EntryPoint | ERC-4337 (EntryPoint is a minimal representative; gas is a lower bound) | pending (phase 2) | `hardhat-tree`, `gas-benchmark` | #25, #28 | BP-106, BP-403 |
-| **W-22** | LSP8 identifiable digital asset — LUKSO's identifiable asset with a data store per token, as the vehicle identity | LSP8 (representative; no LUKSO package) | pending (phase 2) | `hardhat-tree`, `gas-benchmark` | #25 | BP-106 |
-| **W-23** | MOBI VID registries (on chain) — VID I birth registration and VID II lifecycle events with owner-consented, chain-bound attestation (found and fixed); the ERC-1056 copy the layer uses | MOBI VID I and II as an application profile on ERC-1056 | pending (phase 2) | `hardhat-tree`, `gas-benchmark`, `mobi-vid-suite` | #25, #28, #34 | BP-204, BP-205 |
-| **W-24** | ZkVinGate and the Groth16 verifier — An identity-dependent transaction admitted only with a valid ZK-VIN proof; per-scope nullifier; generated verifier | Groth16 on-chain verification (snarkjs-generated verifier) | pending (phase 2) | `zk-contracts` | #58 | — |
-| **W-25** | IDTx prototype (IdtxExecutor) — Identity-dependent transactions against the unmodified ERC-1056 registry: owner, delegate and commitment dependencies | thesis-defined (Phase 2 F1) | pending (phase 2) | `idtx-tests` | — | — |
+| **W-15** | CVIN-Combined hybrid — The thesis's own substrate: an ERC-1056-style event identity with ERC-735-style on-chain claims, paying the claim price only when a claim is needed | thesis-defined composition of ERC-1056 and ERC-735 | [W-15_cvin_combined.md](W-15_cvin_combined.md) | `hardhat-tree`, `gas-benchmark` | #25, #29, #30, #34 | BP-105, BP-106 |
+| **W-16** | ERC-721 vehicle NFT — The vehicle as a non-fungible token with VIN binding, roles and records; thin and monolithic variants | ERC-721 | [W-16_erc721_vehicle_nft.md](W-16_erc721_vehicle_nft.md) | `hardhat-tree`, `gas-benchmark` | #3, #6, #25 | BP-106 |
+| **W-17** | ERC-725 proxy account — The 2018 proxy-account form: one owner, key store, execute | ERC-725 (proxy account, early form) | [W-17_erc725_proxy.md](W-17_erc725_proxy.md) | `hardhat-tree`, `gas-benchmark` | #25, #29 | BP-106 |
+| **W-18** | ERC-725 X/Y account — Generic executor (X) and key-value data store (Y) as the vehicle's account | ERC-725X and ERC-725Y | [W-18_erc725xy_account.md](W-18_erc725xy_account.md) | `hardhat-tree`, `gas-benchmark` | #25 | BP-106 |
+| **W-19** | ERC-735 claim holder — Claims signed by issuers and held on chain by the identity | ERC-735 | [W-19_erc735_claim_holder.md](W-19_erc735_claim_holder.md) | `hardhat-tree`, `gas-benchmark` | #25 | BP-106 |
+| **W-20** | ERC-1155 soulbound credential — Multi-token credentials bound to the vehicle; transfer blocked so the identity cannot be stolen by moving it | ERC-1155 | [W-20_erc1155_soulbound.md](W-20_erc1155_soulbound.md) | `hardhat-tree`, `gas-benchmark` | #25, #28 | BP-106, BP-403 |
+| **W-21** | ERC-4337 vehicle account and minimal EntryPoint — Account abstraction: UserOperations validated by the account, guardian recovery; a representative EntryPoint | ERC-4337 (EntryPoint is a minimal representative; gas is a lower bound) | [W-21_erc4337_account.md](W-21_erc4337_account.md) | `hardhat-tree`, `gas-benchmark` | #25, #28 | BP-106, BP-403 |
+| **W-22** | LSP8 identifiable digital asset — LUKSO's identifiable asset with a data store per token, as the vehicle identity | LSP8 (representative; no LUKSO package) | [W-22_lsp8_asset.md](W-22_lsp8_asset.md) | `hardhat-tree`, `gas-benchmark` | #25 | BP-106 |
+| **W-23** | MOBI VID registries (on chain) — VID I birth registration and VID II lifecycle events with owner-consented, chain-bound attestation (found and fixed); the ERC-1056 copy the layer uses | MOBI VID I and II as an application profile on ERC-1056 | [W-23_mobi_vid_registries.md](W-23_mobi_vid_registries.md) | `hardhat-tree`, `gas-benchmark`, `mobi-vid-suite` | #25, #28, #34 | BP-204, BP-205 |
+| **W-24** | ZkVinGate and the Groth16 verifier — An identity-dependent transaction admitted only with a valid ZK-VIN proof; per-scope nullifier; generated verifier | Groth16 on-chain verification (snarkjs-generated verifier) | [W-24_zkvin_gate.md](W-24_zkvin_gate.md) | `zk-contracts` | #58 | — |
+| **W-25** | IDTx prototype (IdtxExecutor) — Identity-dependent transactions against the unmodified ERC-1056 registry: owner, delegate and commitment dependencies | thesis-defined (Phase 2 F1) | [W-25_idtx_prototype.md](W-25_idtx_prototype.md) | `idtx-tests` | — | — |
 
 ## L1 to L4 — Primitives, authenticated data, agreement, execution
 
 | Id | Component | Standard it implements or approximates | Dossier | Runner stages | Register rows | Drawings |
 |---|---|---|---|---|---|---|
-| **W-26** | Cryptographic primitives and libraries — secp256k1 ECDSA with recovery, keccak-256, EIP-191, P-256, AES-256-GCM, Poseidon; coincurve, cryptography, OpenZeppelin ECDSA, noble | SEC 2; EIP-191 and EIP-2; FIPS 186; NIST SP 800-38D | pending (phase 2) | `vc-suite`, `zk-tests` | #27, #55 | BP-101 |
-| **W-27** | Chain and execution environment — Hardhat network (chain 31337), EVM cancun, solc 0.8.24 with optimizer and viaIR, the gas schedule, block gas limit; Besu consortium as designed, Sepolia as the pending witness | Ethereum execution semantics; EIP-170 (disabled here); EIP-2028 calldata pricing | pending (phase 2) | `compile` | #25, #47 | BP-102 |
-| **W-28** | Authenticated data and storage — The event log and the changed() linked list the resolver walks; contract mappings; the bounded replay cache; the revocation registry | Ethereum receipts, logs and storage tries; thesis-defined caches | pending (phase 2) | `hardhat-tree` | #29, #30, #31 | BP-103, BP-201 |
+| **W-26** | Cryptographic primitives and libraries — secp256k1 ECDSA with recovery, keccak-256, EIP-191, P-256, AES-256-GCM, Poseidon; coincurve, cryptography, OpenZeppelin ECDSA, noble | SEC 2; EIP-191 and EIP-2; FIPS 186; NIST SP 800-38D | [W-26_crypto_primitives.md](W-26_crypto_primitives.md) | `vc-suite`, `zk-tests` | #27, #55 | BP-101 |
+| **W-27** | Chain and execution environment — Hardhat network (chain 31337), EVM cancun, solc 0.8.24 with optimizer and viaIR, the gas schedule, block gas limit; Besu consortium as designed, Sepolia as the pending witness | Ethereum execution semantics; EIP-170 (disabled here); EIP-2028 calldata pricing | [W-27_chain_environment.md](W-27_chain_environment.md) | `compile` | #25, #47 | BP-102 |
+| **W-28** | Authenticated data and storage — The event log and the changed() linked list the resolver walks; contract mappings; the bounded replay cache; the revocation registry | Ethereum receipts, logs and storage tries; thesis-defined caches | [W-28_authenticated_data.md](W-28_authenticated_data.md) | `hardhat-tree` | #29, #30, #31 | BP-103, BP-201 |
 
 ## Measurement and process (cross-cutting)
 
