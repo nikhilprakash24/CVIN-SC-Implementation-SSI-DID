@@ -214,5 +214,8 @@ routine ones per half second). Positions are thinned and interpolated in R4,
 R5 and R6. Signal heads are one dot per approach. Only the SSI-stack file of
 each run is committed, so there is no PKI side by side.
 
-Not done from the hand-off list: the grouped attack board in
-`viz/thesis_figures.py`, and changes to `replay/replay.html`.
+The grouped attack board from the hand-off list is
+`figures/cav_attack_board.py`. It is a new script in this layer and reads the
+results of record, so `viz/thesis_figures.py` and the harness scope are not
+edited. Not done: changes to `replay/replay.html`; the R exhibits cover that
+need.

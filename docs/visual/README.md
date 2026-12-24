@@ -13,6 +13,7 @@
 | Live in-browser run with real signatures and attacks (plan: `LAB_PLAN.md`) | `lab/lab.html` |
 | Lab exhibits: 14 runnable exhibits, three depths, tours (plan and as-built: `LAB_EXHIBITS_PLAN.md`) | `lab/exhibits.html` |
 | Real runs: six CAV scenarios played back from SUMO traces (R1 to R6 on the exhibits page) | `lab/real.js`, `lab/cav_*.js` |
+| Attack board for the six CAV scenarios, grouped, from the results of record | `figures/cav_attack_board.py`, `figures/cav/` |
 | Stills from every exhibit, with captions | `lab/stills/STILLS.md` |
 | One command: harness, figures, replay | `run_visual.sh` |
 | Interactive replay viewer (open, pick a trace from `traces/`) | `replay/replay.html` |
