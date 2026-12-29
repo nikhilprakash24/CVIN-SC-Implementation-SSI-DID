@@ -88,12 +88,20 @@ body[data-depth="glance"] .d-walk,body[data-depth="glance"] .d-bench,body[data-d
 body[data-proad="0"] #road,body[data-proad="0"] #legend,body[data-proad="0"] #runRow{display:none}
 body[data-pextra="0"] #extraWrap,body[data-pseq="0"] #pSeq,body[data-plog="0"] #pLog,body[data-plat="0"] #pLat,body[data-pmat="0"] #pMat{display:none}
 body[data-ex="e12"] #extraCv{display:none}
+#route{border:1.5px solid var(--ink);padding:10px 12px;margin:0 0 14px;background:var(--paper2)}
+.rbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.rbar label{font-size:11.5px}
+#rPick{max-width:100%;min-height:36px}#rCtl{display:none;gap:8px;align-items:center;flex-wrap:wrap}body[data-route="1"] #rCtl{display:flex}
+#rPos{font:12px var(--mono)}.rkeys{font-size:11.5px}
+.rsay{font-size:17px;line-height:1.4;margin:10px 0 6px;max-width:70ch}
+.rcite{margin:6px 0;padding-left:18px;font-size:13.5px}.rcite b{font-family:var(--mono)}
+#route details{font-size:14px;margin-top:6px}#route summary{cursor:pointer;font-weight:700}#route details p{margin:6px 0 0;max-width:70ch}
+@media(max-width:640px){.rkeys{display:none}}
 </style>
 
 <div class="wrap">
 <p class="stencil muted" style="font-size:11.5px;margin:0 0 6px">CVIN · vehicle identity · runnable figures</p>
 <h1><span>Lab</span> exhibits</h1>
-<div class="note">Fourteen exhibits, one question each. E1 to E13 run a re-implementation in your browser: the signatures are real, the credential formats are simplified, and the timings are your browser's. E14 replays a trace from the thesis harness. Thesis numbers appear only in each exhibit's record table, read from the repository's result files.</div>
+<div class="note">Twenty exhibits, one question each. R1 to R6 replay single recorded SUMO runs. Pick a demonstration route below for a guided order with notes. E1 to E13 run a re-implementation in your browser: the signatures are real, the credential formats are simplified, and the timings are your browser's. E14 replays a trace from the thesis harness. Thesis numbers appear only in each exhibit's record table, read from the repository's result files.</div>
 
 <div class="bar">
   <div id="exNav" aria-label="Exhibits"></div>
@@ -105,6 +113,11 @@ body[data-ex="e12"] #extraCv{display:none}
   </div>
 </div>
 
+<section id="route" aria-label="Demonstration route">
+  <div class="rbar"><label for="rPick" class="stencil">Demonstration route</label><select id="rPick"></select>
+  <span id="rCtl"><button id="rPrev">Back</button><button id="rNext" class="primary">Start</button><span id="rPos" class="muted"></span><span class="muted rkeys">keys: [ ] stops, n next step</span></span></div>
+  <div id="routeBody"></div>
+</section>
 <section id="stage">
   <div id="exNo"></div>
   <h2 id="q"></h2>
@@ -174,5 +187,7 @@ node docs/visual/lab/shots.js                   # retake every still in docs/vis
 <script src="engine.js"></script>
 <script src="exhibits.js"></script>
 <script src="real.js"></script>
+<script src="routes.js"></script>
+<script src="demo.js"></script>
 <script src="stage.js"></script>
-<script>window.labReady = Stage.init();</script>
+<script>window.labReady = Stage.init().then(() => Demo.init());</script>

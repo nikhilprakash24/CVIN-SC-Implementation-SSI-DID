@@ -92,6 +92,13 @@ const CHECKS = {
     }
     lines.push('', 'End of tour: ' + hero.replace(/\|/g, '·'), '', 'Checks: ' + res.map(r => (r[1] ? 'pass' : 'FAIL') + ' ' + r[0]).join('; ') + '.', '');
   }
+  if (!only.length) { // demonstration routes: every stop must open its exhibit at its depth
+    errs.length = 0;
+    const rr = await page.evaluate(async () => { const out = []; for (const r of window.LAB_ROUTES) { await Demo.pick(r.id); let ok = Demo.at === -1; for (let i = 0; i < r.stops.length; i++) { await Demo.go(i); ok = ok && Stage.ex.id === r.stops[i].ex && document.body.dataset.depth === r.stops[i].depth && document.querySelectorAll('#routeBody .rcite li').length === r.stops[i].cite.length; } await Demo.go(r.stops.length); out.push([r.id, r.stops.length, ok]); } return out; });
+    if (!noShots) { await page.evaluate(async () => { await Demo.pick('security', 1); await Stage.tourNext(); }); await page.setViewportSize({ width: 1100, height: 1100 }); await page.evaluate(() => document.getElementById('route').scrollIntoView({ block: 'start' })); await page.screenshot({ path: path.join(OUT, 'bench', 'route_security_stop2.png'), scale: 'css' }); await page.setViewportSize({ width: 1100, height: 900 }); }
+    for (const r of rr) { const ok = r[2] && !errs.length; bad += !ok; console.log(`route ${r[0].padEnd(10)} ${ok ? 'ok  ' : 'FAIL'} ${r[1]} stops`); }
+    errs.forEach(e => console.log('       error: ' + e.slice(0, 200)));
+  }
   if (!noShots && !only.length) { fs.writeFileSync(path.join(OUT, 'STILLS.md'), lines.join('\n')); fs.writeFileSync(path.join(OUT, 'stills.tex'), tex.join('\n')); }
   if (!noShots) { // flat graphics: a 128-colour palette cuts the files by about four fifths
     const r = require('child_process').spawnSync('python3', ['-c', `

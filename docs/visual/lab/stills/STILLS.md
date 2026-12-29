@@ -13,7 +13,7 @@ Layout and outcomes repeat with the seed. Timings on a still are from the machin
 | `e1_2_cached.png` | 2 of 3 | Seconds later most lines are thin. The receiver kept the sender's key and now checks one signature. |
 | `bench/e1_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
 
-End of tour: 3.40 ms then 1.80 ms · SSI verify time in this browser: first contact, then cached. Thesis values are in the record table.
+End of tour: 4.00 ms then 1.90 ms · SSI verify time in this browser: first contact, then cached. Thesis values are in the record table.
 
 Checks: pass first contacts and cached checks both happen; pass record table complete; pass no page errors.
 
@@ -58,7 +58,7 @@ Checks: pass some receiver kept trusting, but fewer than k times; pass sweep bel
 | `e4_2_disagreement.png` | 2 of 2 | One signature is good and the other is broken. A single-stack receiver would accept. This one flags the disagreement. |
 | `bench/e4_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
 
-End of tour: 1.06 × · dual verify cost against its SSI side alone, cached, this browser. Of record: 1.65 to 1.68, bound 2
+End of tour: 1.11 × · dual verify cost against its SSI side alone, cached, this browser. Of record: 1.65 to 1.68, bound 2
 
 Checks: pass disagreement flagged; pass every dual message with one bad signature refused; pass record table complete; pass no page errors.
 
@@ -87,7 +87,7 @@ Checks: pass SSI vehicles show one identifier; pass some PKI vehicle shows sever
 | `e6_4_revoked_member.png` | 4 of 4 | T5 is revoked. Members refuse it at their next re-check and it drops out. |
 | `bench/e6_bench.png` | end of tour | Whole page at bench depth: every view and the record table |
 
-End of tour: 1.60 ms · cached check of one control message in this browser, against a 10 ms budget. Thesis share of that budget is in the record table.
+End of tour: 1.90 ms · cached check of one control message in this browser, against a 10 ms budget. Thesis share of that budget is in the record table.
 
 Checks: pass T7 joined; pass ghost refused; pass revoked member dropped; pass exposure below k; pass record table complete; pass no page errors.
 

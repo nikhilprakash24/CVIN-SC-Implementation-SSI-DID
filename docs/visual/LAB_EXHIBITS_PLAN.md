@@ -219,3 +219,30 @@ The grouped attack board from the hand-off list is
 results of record, so `viz/thesis_figures.py` and the harness scope are not
 edited. Not done: changes to `replay/replay.html`; the R exhibits cover that
 need.
+
+## 11. Demonstration routes (added 2026-12-29)
+
+This answers open choice 1 (first audience). The page keeps one default and
+adds a route per audience, so the choice is made at the start of a
+demonstration and not in the build.
+
+| Route | Audience | Stops |
+|---|---|---|
+| `committee` | a mixed committee | E1, R4, E2, E3, E14 |
+| `security` | security or cryptography examiner | E2, E3, R1, E8, E4, E5 |
+| `transport` | transportation or V2X examiner | R4, R3, R2, R1, R6 |
+| `systems` | distributed systems or ledger examiner | E1, E12, E13, E3, R6 |
+| `limits` | a sceptic, or the limitations section | E2, E3, E5, E11, E4, R3 |
+
+A route shows a presenter strip above the stage: the line to say, the record
+rows to cite with their values, and the question to expect with its answer.
+Each stop opens its exhibit at the depth that suits the audience. A route is
+linkable: `exhibits.html#route=security` or `#route=security,3` for a stop.
+
+Source: `lab/routes.json`. `build_lab_data.py` writes `lab/routes.js` and
+`DEMO_GUIDE.md` from it, filling cited values from the results of record, and
+refuses an unknown record key. `shots.js` walks every stop of every route.
+
+The lines and answers are drafts in the author's voice. They state only what
+the exhibits and the record tables show. The author should rehearse and edit
+them in `routes.json`.
