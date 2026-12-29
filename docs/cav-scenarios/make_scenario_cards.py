@@ -84,8 +84,9 @@ def card(path):
     a("|---|---|---|---|---|---|---|")
     for name, c in h["classes"].items():
         bad = ", ".join(f"{n} {r}" for r, n in sorted(why[name].items())) or "0"
-        a(f"| {name} | {c['kind']} | {'event' if c['period_s'] is None else f'{c['period_s'] * 1000:.0f} ms'} | "
-          f"{'none' if c['budget_ms'] is None else f'{c['budget_ms']:.0f} ms'} | {tx[name]} | {rx_ok[name]} | {bad} |")
+        period = "event" if c["period_s"] is None else f"{c['period_s'] * 1000:.0f} ms"
+        budget = "none" if c["budget_ms"] is None else f"{c['budget_ms']:.0f} ms"
+        a(f"| {name} | {c['kind']} | {period} | {budget} | {tx[name]} | {rx_ok[name]} | {bad} |")
     a("")
     if attacks:
         a("**Injected messages** (forged or replayed, presented to a receiver):")
