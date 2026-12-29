@@ -96,6 +96,9 @@ const CHECKS = {
     errs.length = 0;
     const rr = await page.evaluate(async () => { const out = []; for (const r of window.LAB_ROUTES) { await Demo.pick(r.id); let ok = Demo.at === -1; for (let i = 0; i < r.stops.length; i++) { await Demo.go(i); ok = ok && Stage.ex.id === r.stops[i].ex && document.body.dataset.depth === r.stops[i].depth && document.querySelectorAll('#routeBody .rcite li').length === r.stops[i].cite.length; } await Demo.go(r.stops.length); out.push([r.id, r.stops.length, ok]); } return out; });
     if (!noShots) { await page.evaluate(async () => { await Demo.pick('security', 1); await Stage.tourNext(); }); await page.setViewportSize({ width: 1100, height: 1100 }); await page.evaluate(() => document.getElementById('route').scrollIntoView({ block: 'start' })); await page.screenshot({ path: path.join(OUT, 'bench', 'route_security_stop2.png'), scale: 'css' }); await page.setViewportSize({ width: 1100, height: 900 }); }
+    // show mode: one key advances through a whole route to its closing card
+    const sh = await page.evaluate(async () => { await Demo.pick('limits'); await Demo.setShow(true); let n = 0; while (await Demo.advance() && n++ < 200); const r = [Demo.at === Demo.route.stops.length, document.body.dataset.card === '1', n]; await Demo.setShow(false); await Demo.pick(''); return r; });
+    { const ok = sh[0] && sh[1] && !errs.length; bad += !ok; console.log(`show mode        ${ok ? 'ok  ' : 'FAIL'} ${sh[2]} presses to the closing card`); }
     for (const r of rr) { const ok = r[2] && !errs.length; bad += !ok; console.log(`route ${r[0].padEnd(10)} ${ok ? 'ok  ' : 'FAIL'} ${r[1]} stops`); }
     errs.forEach(e => console.log('       error: ' + e.slice(0, 200)));
   }

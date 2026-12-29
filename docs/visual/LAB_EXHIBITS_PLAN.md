@@ -246,3 +246,17 @@ refuses an unknown record key. `shots.js` walks every stop of every route.
 The lines and answers are drafts in the author's voice. They state only what
 the exhibits and the record tables show. The author should rehearse and edit
 them in `routes.json`.
+
+### Show mode (added 2026-12-29)
+
+A route can be shown to a room. Show mode hides the page chrome and the
+presenter's lines, enlarges the question, caption and headline number, fits
+the road to the screen, and keeps the cited record values on screen. One key
+(right arrow, space or a slide clicker) advances a tour step and then the
+next stop. It opens on a title card with the route's stops and closes on the
+route's takeaways. Other keys: `p` notes, `a` autoplay, `f` full screen.
+
+`lab/show_record.js` records a route on autoplay. `lab/show/committee.mp4`
+is the committee route, about three minutes, as a backup for a live
+demonstration. It shows browser timings and single recorded runs, so it is
+an illustration and not a result of record.

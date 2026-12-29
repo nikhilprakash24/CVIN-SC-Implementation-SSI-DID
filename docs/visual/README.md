@@ -15,6 +15,7 @@
 | Real runs: six CAV scenarios played back from SUMO traces (R1 to R6 on the exhibits page) | `lab/real.js`, `lab/cav_*.js` |
 | Attack board for the six CAV scenarios, grouped, from the results of record | `figures/cav_attack_board.py`, `figures/cav/` |
 | Demonstration guide: five routes through the lab for professors, with lines to say, rows to cite and questions to expect | `DEMO_GUIDE.md`, `lab/routes.json`, `lab/exhibits.html#route-committee` |
+| Show mode for a room (key `s` on the exhibits page) and a recorded backup of the committee route | `lab/demo.js`, `lab/show_record.js`, `lab/show/committee.mp4` |
 | Stills from every exhibit, with captions | `lab/stills/STILLS.md` |
 | One command: harness, figures, replay | `run_visual.sh` |
 | Interactive replay viewer (open, pick a trace from `traces/`) | `replay/replay.html` |

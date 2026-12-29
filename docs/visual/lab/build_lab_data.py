@@ -268,6 +268,11 @@ def routes(rec):
           "Each route is a walk through `docs/visual/lab/exhibits.html` for one kind of audience. Open the page with the link",
           "under the route name: it shows the same notes beside the exhibit, one stop at a time.", "",
           "How to run a stop: say the line, press **Next step** until the tour ends, point at the record table, then take the question.",
+          "", "**Show mode.** Press `s`, or the Show mode button, for a clean screen for the room. The right arrow, space or a slide clicker",
+          "advances one tour step and moves to the next stop when the tour is done. Left goes back a stop. `p` shows your notes,",
+          "`a` runs the route by itself, `f` is full screen, `Esc` leaves. The clock turns orange when the route runs over its time.",
+          "A recording of the committee route on autoplay is in `lab/show/committee.mp4`, as a backup if the live page fails.",
+          "Remake it with `node docs/visual/lab/show_record.js committee`.", "",
           "E exhibits are a browser re-implementation. R exhibits replay one recorded SUMO run. Only the record tables are measured results.", "",
           "| Route | For | Stops | Time |", "|---|---|---|---|"]
     for rt in src["routes"]:
