@@ -21,7 +21,7 @@
   async function go(i) {
     at = Math.max(-1, Math.min(route.stops.length, i));
     const st = route.stops[at]; if (st) { window.Stage.setDepth(st.depth); await window.Stage.load(st.ex, false); }
-    history.replaceState(null, '', '#route=' + route.id + (at >= 0 ? ',' + (at + 1) : '')); show();
+    history.replaceState(null, '', '#route-' + route.id + (at >= 0 ? '-' + (at + 1) : '')); show();
     if (st) $('route').scrollIntoView({ block: 'start' });
   }
   async function pick(id, i) { route = R.find(r => r.id === id) || null; $('rPick').value = route ? route.id : ''; if (route) await go(i == null ? -1 : i); else { history.replaceState(null, '', location.pathname + location.search); show(); } }
@@ -31,7 +31,7 @@
       R.forEach(r => sel.append(new Option(r.name + ' · ' + r.stops.length + ' stops · ' + r.minutes + ' min', r.id)));
       sel.onchange = () => pick(sel.value); $('rPrev').onclick = () => go(at - 1); $('rNext').onclick = () => go(at + 1);
       addEventListener('keydown', e => { if (!route || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === ']') go(at + 1); if (e.key === '[') go(at - 1); if (e.key === 'n') window.Stage.tourNext(); });
-      const m = /^#route=([a-z]+)(?:,(\d+))?/.exec(H0); show();
+      const m = /^#route[-=]([a-z]+)(?:[-,](\d+))?/.exec(H0); show();
       if (m) await pick(m[1], m[2] ? +m[2] - 1 : -1);
     },
     get route() { return route; }, get at() { return at; }, go, pick,

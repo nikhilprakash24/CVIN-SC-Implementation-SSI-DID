@@ -237,7 +237,7 @@ demonstration and not in the build.
 A route shows a presenter strip above the stage: the line to say, the record
 rows to cite with their values, and the question to expect with its answer.
 Each stop opens its exhibit at the depth that suits the audience. A route is
-linkable: `exhibits.html#route=security` or `#route=security,3` for a stop.
+linkable: `exhibits.html#route-security` or `#route-security-3` for a stop.
 
 Source: `lab/routes.json`. `build_lab_data.py` writes `lab/routes.js` and
 `DEMO_GUIDE.md` from it, filling cited values from the results of record, and

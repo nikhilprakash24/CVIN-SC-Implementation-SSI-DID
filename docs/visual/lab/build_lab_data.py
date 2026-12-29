@@ -274,7 +274,7 @@ def routes(rec):
         md.append(f"| [{rt['name']}](#{rt['id']}) | {rt['who']} | {len(rt['stops'])} | {rt['minutes']} min |")
     for rt in src["routes"]:
         md += ["", f'<a id="{rt["id"]}"></a>', f"## {rt['name']} ({rt['minutes']} minutes)", "",
-               f"**For:** {rt['who']}", "", f"**Open the page at:** `exhibits.html#route={rt['id']}`", "", f"**Opening line:** {rt['open']}", ""]
+               f"**For:** {rt['who']}", "", f"**Open the page at:** `exhibits.html#route-{rt['id']}`", "", f"**Opening line:** {rt['open']}", ""]
         for i, st in enumerate(rt["stops"], 1):
             md += [f"### Stop {i}: {st['ex'].upper()}, {st['depth']} depth", "", f"**Say:** {st['say']}", ""]
             if st["cite"]:

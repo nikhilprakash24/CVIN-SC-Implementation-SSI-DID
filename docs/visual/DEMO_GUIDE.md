@@ -21,7 +21,7 @@ E exhibits are a browser re-implementation. R exhibits replay one recorded SUMO 
 
 **For:** A mixed committee or a first meeting. Nobody needs the detail yet.
 
-**Open the page at:** `exhibits.html#route=committee`
+**Open the page at:** `exhibits.html#route-committee`
 
 **Opening line:** Vehicles tell each other where they are ten times a second. This work asks who signed each message, and what it costs to check.
 
@@ -94,7 +94,7 @@ E exhibits are a browser re-implementation. R exhibits replay one recorded SUMO 
 
 **For:** A professor of security or applied cryptography. Expect questions about the threat model and about what is not defended.
 
-**Open the page at:** `exhibits.html#route=security`
+**Open the page at:** `exhibits.html#route-security`
 
 **Opening line:** I will show each attack against the real verification path, then the two that identity does not stop.
 
@@ -187,7 +187,7 @@ E exhibits are a browser re-implementation. R exhibits replay one recorded SUMO 
 
 **For:** A professor of transportation, vehicular networks or control. Expect questions about the traffic model and the radio.
 
-**Open the page at:** `exhibits.html#route=transport`
+**Open the page at:** `exhibits.html#route-transport`
 
 **Opening line:** Six driving scenarios run on SUMO with every message signed and verified. I will show three as recorded runs.
 
@@ -265,7 +265,7 @@ E exhibits are a browser re-implementation. R exhibits replay one recorded SUMO 
 
 **For:** A professor of distributed systems or blockchains. Expect questions about what is on the ledger and when it is read.
 
-**Open the page at:** `exhibits.html#route=systems`
+**Open the page at:** `exhibits.html#route-systems`
 
 **Opening line:** The ledger is the slow path. Messages are checked without touching it.
 
@@ -346,7 +346,7 @@ E exhibits are a browser re-implementation. R exhibits replay one recorded SUMO 
 
 **For:** A sceptical examiner, or the limitations part of a defence. Every stop is a failure or a limit.
 
-**Open the page at:** `exhibits.html#route=limits`
+**Open the page at:** `exhibits.html#route-limits`
 
 **Opening line:** Here is everything in the lab that fails, is not defended, or is not modelled.
 
