@@ -273,6 +273,8 @@ def routes(rec):
           "`a` runs the route by itself, `f` is full screen, `Esc` leaves. The clock turns orange when the route runs over its time.",
           "A recording of the committee route on autoplay is in `lab/show/committee.mp4`, as a backup if the live page fails.",
           "Remake it with `node docs/visual/lab/show_record.js committee`.", "",
+          "**Handouts.** `lab/show/handout_<route>.pdf` is a printed sheet for the people watching: a still, the question, the",
+          "measured values and the expected question for each stop. Remake them with `node docs/visual/lab/make_handout.js`.", "",
           "E exhibits are a browser re-implementation. R exhibits replay one recorded SUMO run. Only the record tables are measured results.", "",
           "| Route | For | Stops | Time |", "|---|---|---|---|"]
     for rt in src["routes"]:
