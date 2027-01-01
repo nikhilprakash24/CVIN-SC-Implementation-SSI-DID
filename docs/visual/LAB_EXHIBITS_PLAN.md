@@ -177,3 +177,86 @@ Findings the exhibits keep visible, on purpose:
 - E3: with no re-check a revoked vehicle is trusted indefinitely.
 - E5: a vehicle with one decentralized identifier is linkable by a listener.
 - E11: the record table includes the two grid checks that did not pass.
+
+## 10. Real runs (added 2026-12-22)
+
+The CAV scenario session handed over traces of the six CAV scenarios in the
+trace format of this layer (`docs/cav-scenarios/HANDOFF_VISUAL.md`). Six
+exhibits now play them back in plan view.
+
+| Exhibit | Scenario | Trace | What it shows |
+|---|---|---|---|
+| R1 | C1 platoon | re-check every 10, beside no re-check | join, forged platoon messages refused, revoked member refused; chart of the two arms |
+| R2 | C2 hard brake | main | the warning spreading; replayed and altered copies refused |
+| R3 | C3 intersection | main | signal heads, phase messages, four kinds of forged signal message refused |
+| R4 | C4 priority corridor | main | three grants to the emergency vehicle; the intruder refused |
+| R5 | C5 ramp merge | main | requests and answers; altered and replayed answers refused |
+| R6 | C6 grid | main | first contacts when messaging starts, then cached checks |
+
+How it works: `build_lab_data.py` cuts each trace down to `lab/cav_<key>.js`
+(lane shapes, thinned positions, signal states, and per half second the
+message counts, a sample of links and the forged messages). `lab/real.js`
+draws it. Nothing is computed in the browser. Each data file loads only when
+its exhibit is opened.
+
+Rules kept:
+
+- **Not results of record.** The traces are one run each on a shared host, as
+  their README says. Every R exhibit and still says so, quotes no timing, and
+  carries the suite's measured rows in its record table.
+- **Counts must equal the trace.** `shots.js` checks sent, delivered, first
+  contacts, refusals, forged messages and after-revocation counts against the
+  trace totals at the end of each tour.
+- **Engine untouched.** Nothing under `cv2x-testbed/cav/` is edited.
+
+Limits: links are a sample (all refusals and role messages, up to thirty
+routine ones per half second). Positions are thinned and interpolated in R4,
+R5 and R6. Signal heads are one dot per approach. Only the SSI-stack file of
+each run is committed, so there is no PKI side by side.
+
+The grouped attack board from the hand-off list is
+`figures/cav_attack_board.py`. It is a new script in this layer and reads the
+results of record, so `viz/thesis_figures.py` and the harness scope are not
+edited. Not done: changes to `replay/replay.html`; the R exhibits cover that
+need.
+
+## 11. Demonstration routes (added 2026-12-29)
+
+This answers open choice 1 (first audience). The page keeps one default and
+adds a route per audience, so the choice is made at the start of a
+demonstration and not in the build.
+
+| Route | Audience | Stops |
+|---|---|---|
+| `committee` | a mixed committee | E1, R4, E2, E3, E14 |
+| `security` | security or cryptography examiner | E2, E3, R1, E8, E4, E5 |
+| `transport` | transportation or V2X examiner | R4, R3, R2, R1, R6 |
+| `systems` | distributed systems or ledger examiner | E1, E12, E13, E3, R6 |
+| `limits` | a sceptic, or the limitations section | E2, E3, E5, E11, E4, R3 |
+
+A route shows a presenter strip above the stage: the line to say, the record
+rows to cite with their values, and the question to expect with its answer.
+Each stop opens its exhibit at the depth that suits the audience. A route is
+linkable: `exhibits.html#route-security` or `#route-security-3` for a stop.
+
+Source: `lab/routes.json`. `build_lab_data.py` writes `lab/routes.js` and
+`DEMO_GUIDE.md` from it, filling cited values from the results of record, and
+refuses an unknown record key. `shots.js` walks every stop of every route.
+
+The lines and answers are drafts in the author's voice. They state only what
+the exhibits and the record tables show. The author should rehearse and edit
+them in `routes.json`.
+
+### Show mode (added 2026-12-29)
+
+A route can be shown to a room. Show mode hides the page chrome and the
+presenter's lines, enlarges the question, caption and headline number, fits
+the road to the screen, and keeps the cited record values on screen. One key
+(right arrow, space or a slide clicker) advances a tour step and then the
+next stop. It opens on a title card with the route's stops and closes on the
+route's takeaways. Other keys: `p` notes, `a` autoplay, `f` full screen.
+
+`lab/show_record.js` records a route on autoplay. `lab/show/committee.mp4`
+is the committee route, about three minutes, as a backup for a live
+demonstration. It shows browser timings and single recorded runs, so it is
+an illustration and not a result of record.

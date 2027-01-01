@@ -1,5 +1,5 @@
 <title>CVIN lab exhibits</title>
-<meta name="claude:search" content="Fourteen runnable exhibits of vehicle identity: first contact, attacks, revocation, platoon, signals, emergency priority, toll lane, and a replay of the thesis trace.">
+<meta name="claude:search" content="Twenty runnable exhibits of vehicle identity for connected vehicles: first contact, attacks, revocation, platoon, signals, emergency priority, toll lane, and replays of recorded SUMO runs. Pick a demonstration route for a guided order with presenter notes, record values and expected questions. Monochrome academic style with one accent colour.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{
@@ -88,12 +88,46 @@ body[data-depth="glance"] .d-walk,body[data-depth="glance"] .d-bench,body[data-d
 body[data-proad="0"] #road,body[data-proad="0"] #legend,body[data-proad="0"] #runRow{display:none}
 body[data-pextra="0"] #extraWrap,body[data-pseq="0"] #pSeq,body[data-plog="0"] #pLog,body[data-plat="0"] #pLat,body[data-pmat="0"] #pMat{display:none}
 body[data-ex="e12"] #extraCv{display:none}
+#route{border:1.5px solid var(--ink);padding:10px 12px;margin:0 0 14px;background:var(--paper2)}
+.rbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.rbar label{font-size:11.5px}
+#rPick{max-width:100%;min-height:36px}#rCtl{display:none;gap:8px;align-items:center;flex-wrap:wrap}body[data-route="1"] #rCtl{display:flex}
+#rPos{font:12px var(--mono)}.rkeys{font-size:11.5px}
+.rsay{font-size:17px;line-height:1.4;margin:10px 0 6px;max-width:70ch}
+.rcite{margin:6px 0;padding-left:18px;font-size:13.5px}.rcite b{font-family:var(--mono)}
+#route details{font-size:14px;margin-top:6px}#route summary{cursor:pointer;font-weight:700}#route details p{margin:6px 0 0;max-width:70ch}
+@media(max-width:640px){.rkeys{display:none}}
+#rShowCtl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}.showonly{display:none}
+#rClock{font:700 14px var(--mono);font-variant-numeric:tabular-nums}#rClock.over{color:var(--spray)}.rhint{font-size:11.5px}
+.rtitle{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.14em;margin:10px 0 0}
+.rstops{margin:8px 0;padding-left:22px;font-size:14px}.rstops b{font-family:var(--mono);margin-right:4px}
+body[data-auto="1"] #rAuto{background:var(--spray);color:#fff;border-color:var(--spray)}
+body[data-show="1"] .showonly{display:inline-block}
+body[data-show="1"][data-auto="1"] #rShow,body[data-show="1"][data-auto="1"] #rNotes,body[data-show="1"][data-auto="1"] #rFull,body[data-show="1"][data-auto="1"] .rhint{display:none}
+body[data-show="1"] .wrap>p.stencil,body[data-show="1"] h1,body[data-show="1"] .note,body[data-show="1"] .bar,body[data-show="1"] footer,body[data-show="1"] .d-bench,body[data-show="1"] #actions,body[data-show="1"] #actHelp,body[data-show="1"] #runRow,body[data-show="1"] #bStill,body[data-show="1"] #bNext,body[data-show="1"] #bTour,body[data-show="1"] .rbar label,body[data-show="1"] .rkeys,body[data-show="1"] #rPrev,body[data-show="1"] #rNext{display:none}
+body[data-show="1"] .wrap{max-width:1500px;padding-top:8px}
+body[data-show="1"] #route{border-width:0 0 1px;background:none;padding:4px 0 8px;margin-bottom:4px}
+body[data-show="1"] #rPick{border:0;background:none;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;min-height:0;padding:0;appearance:none;max-width:60ch}
+body[data-show="1"] #rShowCtl button{padding:3px 8px;font-size:11px;min-height:0}
+body[data-show="1"]:not([data-notes="1"]) .rsay:not(.card),body[data-show="1"]:not([data-notes="1"]) #route details,body[data-show="1"]:not([data-notes="1"]) .rfor{display:none}
+body[data-show="1"][data-notes="1"] .rsay:not(.card){font-size:15px;border-left:3px solid var(--spray);padding-left:10px}
+body[data-show="1"] .rcite{display:flex;flex-wrap:wrap;gap:4px 26px;list-style:none;padding:0;margin:8px 0 0;font-size:clamp(13px,1.05vw,16px)}
+body[data-show="1"] .rcite b{font-size:1.15em}
+body[data-show="1"] #q{font-size:clamp(22px,2.3vw,34px);max-width:60ch;margin:2px 0 4px}
+body[data-show="1"] #stage{padding-top:6px}body[data-show="1"] #stage .btnrow.d-walk{margin:0 0 4px}
+body[data-show="1"] #caption{font-size:clamp(17px,1.5vw,22px);max-width:90ch;min-height:2.6em;margin-bottom:2px}
+body[data-show="1"] #hero{font-size:clamp(22px,2.3vw,34px)}body[data-show="1"] #heroLabel{font-size:clamp(13px,1.1vw,17px)}
+body[data-show="1"][data-card="1"] .wrap>:not(#route){display:none}
+body[data-show="1"][data-card="1"] #routeBody{min-height:70vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px}
+body[data-show="1"][data-card="1"] .rtitle{font-size:clamp(14px,1.4vw,20px);color:var(--spray)}
+body[data-show="1"][data-card="1"] .rsay.card{font:700 clamp(26px,3.4vw,50px)/1.2 var(--mono);max-width:26ch;margin:14px 0 22px}
+body[data-show="1"][data-card="1"] .rstops{font-size:clamp(15px,1.5vw,22px);line-height:1.6}
+@media(max-width:640px){.rhint{display:none!important}}
 </style>
 
 <div class="wrap">
 <p class="stencil muted" style="font-size:11.5px;margin:0 0 6px">CVIN · vehicle identity · runnable figures</p>
 <h1><span>Lab</span> exhibits</h1>
-<div class="note">Fourteen exhibits, one question each. E1 to E13 run a re-implementation in your browser: the signatures are real, the credential formats are simplified, and the timings are your browser's. E14 replays a trace from the thesis harness. Thesis numbers appear only in each exhibit's record table, read from the repository's result files.</div>
+<div class="note">Twenty exhibits, one question each. R1 to R6 replay single recorded SUMO runs. Pick a demonstration route below for a guided order with notes. E1 to E13 run a re-implementation in your browser: the signatures are real, the credential formats are simplified, and the timings are your browser's. E14 replays a trace from the thesis harness. Thesis numbers appear only in each exhibit's record table, read from the repository's result files.</div>
 
 <div class="bar">
   <div id="exNav" aria-label="Exhibits"></div>
@@ -105,6 +139,12 @@ body[data-ex="e12"] #extraCv{display:none}
   </div>
 </div>
 
+<section id="route" aria-label="Demonstration route">
+  <div class="rbar"><label for="rPick" class="stencil">Demonstration route</label><select id="rPick"></select>
+  <span id="rCtl"><button id="rPrev">Back</button><button id="rNext" class="primary">Start</button><span id="rPos" class="muted"></span><span class="muted rkeys">keys: [ ] stops, n next step</span></span>
+  <span id="rShowCtl"><button id="rShow" title="A clean screen for the room. Key: s">Show mode</button><button id="rAuto" class="showonly" title="Run by itself. Key: a">Autoplay</button><button id="rNotes" class="showonly" title="Presenter notes. Key: p">Notes</button><button id="rFull" class="showonly" title="Key: f">Full screen</button><span id="rClock" class="showonly"></span><span class="muted showonly rhint">right arrow or clicker: next · left: back · p notes · a autoplay · Esc leave</span></span></div>
+  <div id="routeBody"></div>
+</section>
 <section id="stage">
   <div id="exNo"></div>
   <h2 id="q"></h2>
@@ -173,5 +213,8 @@ node docs/visual/lab/shots.js                   # retake every still in docs/vis
 <script src="trace.js"></script>
 <script src="engine.js"></script>
 <script src="exhibits.js"></script>
+<script src="real.js"></script>
+<script src="routes.js"></script>
+<script src="demo.js"></script>
 <script src="stage.js"></script>
-<script>window.labReady = Stage.init();</script>
+<script>window.labReady = Stage.init().then(() => Demo.init());</script>

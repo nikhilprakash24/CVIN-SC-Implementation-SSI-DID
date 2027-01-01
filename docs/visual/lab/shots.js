@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const HERE = __dirname, OUT = path.join(HERE, 'stills');
-const args = process.argv.slice(2), only = args.filter(a => /^e\d+$/.test(a)), noShots = args.includes('--no-shots');
+const args = process.argv.slice(2), only = args.filter(a => /^[er]\d+$/.test(a)), noShots = args.includes('--no-shots');
 
 // What must be true at the end of each tour. Reads the live world.
 const CHECKS = {
@@ -32,6 +32,7 @@ const CHECKS = {
   e11: W => [['flood sent', W.stats.atk > 50], ['flood fully refused', W.stats.atkRej === W.stats.atk]],
   e12: W => [['seven writes', W.flags.ledger.length === 7], ['two refusals', W.flags.tries.filter(t => t.why).length === 2]],
   e13: W => [['four admitted', W.flags.ok === 4], ['two denied', W.flags.no === 2], ['two plates read', W.flags.plate === 2]],
+  real: W => { const F = W.flags, T = W.D.totals, n = Object.values(T.atk).reduce((s, a) => s + a[0], 0); return [['sent equals trace', F.tx === T.tx], ['deliveries equal trace', F.rx === T.rx], ['first contacts and refusals equal trace', F.cold === T.cold && F.rej === T.rej], ['forged messages equal trace, all refused', F.atkN === n && F.atkRej === n], ['after-revocation counts equal trace', F.rv[0] === T.rv[0] && F.rv[1] === T.rv[1]], ['vehicles on screen', W.actors.some(a => !a.hidden && !a.fixed)]]; },
   e14: W => { const F = W.flags, T = W.TR.counts; return [['sent equals trace', F.tx === T.tx], ['deliveries equal trace', F.rx === T.rx], ['first, cached, rejected equal trace', F.cold === T.cold && F.warm === T.warm && F.rej === T.rejected]]; },
 };
 
@@ -62,18 +63,18 @@ const CHECKS = {
           let s = document.getElementById('shotStyle'); if (!s) { s = document.createElement('style'); s.id = 'shotStyle'; document.head.append(s); }
           s.textContent = '#stage .btnrow{display:none}#stage{padding:14px}';
           let f = document.getElementById('shotFoot'); if (!f) { f = document.createElement('p'); f.id = 'shotFoot'; f.style.cssText = 'font:11px ui-monospace,monospace;color:var(--muted);margin:10px 0 0'; document.getElementById('stage').append(f); }
-          f.textContent = (id === 'e14' ? 'playback of a committed harness trace' : 'browser re-implementation, not a result of record') + ' · CVIN lab ' + id.toUpperCase() + ' · tour step ' + (i + 1) + ' · seed ' + Stage.knob.seed + ' · t = ' + Stage.W.t.toFixed(1) + ' s';
+          f.textContent = (id === 'e14' ? 'playback of a committed harness trace' : id[0] === 'r' ? 'playback of one traced SUMO run, not a result of record' : 'browser re-implementation, not a result of record') + ' · CVIN lab ' + id.toUpperCase() + ' · tour step ' + (i + 1) + ' · seed ' + Stage.knob.seed + ' · t = ' + Stage.W.t.toFixed(1) + ' s';
         }, [id, i]);
         await page.locator('#stage').screenshot({ path: path.join(OUT, file) });
         await page.evaluate(() => { document.getElementById('shotStyle').textContent = ''; document.getElementById('shotFoot').textContent = ''; });
         lines.push(`| \`${file}\` | ${i + 1} of ${meta.steps.length} | ${st.cap} |`);
         const esc = t => t.replace(/[&%$#_]/g, c => '\\' + c).replace(/"([^"]*)"/g, "``$1''");
         tex.push('\\begin{figure}[htbp]', '  \\centering', `  \\includegraphics[width=\\linewidth]{\\labstills/${file}}`,
-          `  \\caption[${esc(meta.name)}: ${st.shot.replace(/_/g, ' ')}]{${esc(st.cap)} Interaction lab, exhibit ${id.toUpperCase()}, tour step ${i + 1} of ${meta.steps.length}, seed 6. ${id === 'e14' ? 'Playback of a committed harness trace.' : 'Browser re-implementation for illustration; the results of record are in the cited tables.'}}`,
+          `  \\caption[${esc(meta.name)}: ${st.shot.replace(/_/g, ' ')}]{${esc(st.cap)} Interaction lab, exhibit ${id.toUpperCase()}, tour step ${i + 1} of ${meta.steps.length}, seed 6. ${id === 'e14' ? 'Playback of a committed harness trace.' : id[0] === 'r' ? 'Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.' : 'Browser re-implementation for illustration; the results of record are in the cited tables.'}}`,
           `  \\label{fig:lab-${id}-${st.shot.replace(/_/g, '-')}}`, '\\end{figure}', '');
       }
     }
-    const res = await page.evaluate(fn => new Function('W', 'return (' + fn + ')(W)')(Stage.W), CHECKS[id].toString());
+    const res = await page.evaluate(fn => new Function('W', 'return (' + fn + ')(W)')(Stage.W), (CHECKS[id] || CHECKS.real).toString());
     if (id === 'e3') console.log('       sweep ' + JSON.stringify(await page.evaluate(() => Stage.ex.state.sweep)));
     const hero = await page.evaluate(() => document.getElementById('hero').textContent + ' | ' + document.getElementById('heroLabel').textContent);
     res.push(['record table complete', meta.rec === meta.rows], ['no page errors', errs.length === 0]);
@@ -90,6 +91,16 @@ const CHECKS = {
       lines.push(`| \`bench/${id}_bench.png\` | end of tour | Whole page at bench depth: every view and the record table |`);
     }
     lines.push('', 'End of tour: ' + hero.replace(/\|/g, '·'), '', 'Checks: ' + res.map(r => (r[1] ? 'pass' : 'FAIL') + ' ' + r[0]).join('; ') + '.', '');
+  }
+  if (!only.length) { // demonstration routes: every stop must open its exhibit at its depth
+    errs.length = 0;
+    const rr = await page.evaluate(async () => { const out = []; for (const r of window.LAB_ROUTES) { await Demo.pick(r.id); let ok = Demo.at === -1; for (let i = 0; i < r.stops.length; i++) { await Demo.go(i); ok = ok && Stage.ex.id === r.stops[i].ex && document.body.dataset.depth === r.stops[i].depth && document.querySelectorAll('#routeBody .rcite li').length === r.stops[i].cite.length; } await Demo.go(r.stops.length); out.push([r.id, r.stops.length, ok]); } return out; });
+    if (!noShots) { await page.evaluate(async () => { await Demo.pick('security', 1); await Stage.tourNext(); }); await page.setViewportSize({ width: 1100, height: 1100 }); await page.evaluate(() => document.getElementById('route').scrollIntoView({ block: 'start' })); await page.screenshot({ path: path.join(OUT, 'bench', 'route_security_stop2.png'), scale: 'css' }); await page.setViewportSize({ width: 1100, height: 900 }); }
+    // show mode: one key advances through a whole route to its closing card
+    const sh = await page.evaluate(async () => { await Demo.pick('limits'); await Demo.setShow(true); let n = 0; while (await Demo.advance() && n++ < 200); const r = [Demo.at === Demo.route.stops.length, document.body.dataset.card === '1', n]; await Demo.setShow(false); await Demo.pick(''); return r; });
+    { const ok = sh[0] && sh[1] && !errs.length; bad += !ok; console.log(`show mode        ${ok ? 'ok  ' : 'FAIL'} ${sh[2]} presses to the closing card`); }
+    for (const r of rr) { const ok = r[2] && !errs.length; bad += !ok; console.log(`route ${r[0].padEnd(10)} ${ok ? 'ok  ' : 'FAIL'} ${r[1]} stops`); }
+    errs.forEach(e => console.log('       error: ' + e.slice(0, 200)));
   }
   if (!noShots && !only.length) { fs.writeFileSync(path.join(OUT, 'STILLS.md'), lines.join('\n')); fs.writeFileSync(path.join(OUT, 'stills.tex'), tex.join('\n')); }
   if (!noShots) { // flat graphics: a 128-colour palette cuts the files by about four fifths

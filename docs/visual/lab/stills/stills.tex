@@ -267,3 +267,178 @@
   \caption[Play the record: totals]{The trace ends. The counters equal the totals in the file. Interaction lab, exhibit E14, tour step 4 of 4, seed 6. Playback of a committed harness trace.}
   \label{fig:lab-e14-totals}
 \end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r1_1_platoon.png}
+  \caption[Real run: platoon: platoon]{A real SUMO run. Six trucks hold a platoon and exchange control messages thirty times a second. Interaction lab, exhibit R1, tour step 1 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r1-platoon}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r1_2_joined.png}
+  \caption[Real run: platoon: joined]{At 29 s the seventh truck joins. Its request carried a platoon-role credential and the leader verified it. Interaction lab, exhibit R1, tour step 2 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r1-joined}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r1_3_ghost.png}
+  \caption[Real run: platoon: ghost]{From 30 s a car forges join requests and control messages. Every one is refused: its credential does not hold. Interaction lab, exhibit R1, tour step 3 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r1-ghost}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r1_4_revoked.png}
+  \caption[Real run: platoon: revoked]{At 45 s the credential of p3 is revoked. Receivers reach their next status check within ten messages and refuse it. Interaction lab, exhibit R1, tour step 4 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r1-revoked}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r1_5_totals.png}
+  \caption[Real run: platoon: totals]{End of the run. Without a re-check the same truck was accepted every time, to the end. Interaction lab, exhibit R1, tour step 5 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r1-totals}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r2_1_cruise.png}
+  \caption[Real run: hard brake: cruise]{A real SUMO run. Traffic cruises and exchanges routine safety messages. Interaction lab, exhibit R2, tour step 1 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r2-cruise}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r2_2_braking.png}
+  \caption[Real run: hard brake: braking]{At 30 s the lead vehicle brakes hard and warns. Thick links are the warning reaching vehicles in range. Interaction lab, exhibit R2, tour step 2 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r2-braking}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r2_3_refused.png}
+  \caption[Real run: hard brake: refused]{A second later the warning is replayed and an altered copy is sent. Each is refused. Interaction lab, exhibit R2, tour step 3 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r2-refused}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r2_4_totals.png}
+  \caption[Real run: hard brake: totals]{End of the run. Interaction lab, exhibit R2, tour step 4 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r2-totals}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r3_1_signals.png}
+  \caption[Real run: intersection: signals]{A real SUMO run. The roadside unit at the centre sends signal phase messages to every vehicle in range. Interaction lab, exhibit R3, tour step 1 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r3-signals}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r3_2_forged.png}
+  \caption[Real run: intersection: forged]{From 20 s forged signal messages reach the vehicles. Each cross marks a receiver refusing one. Interaction lab, exhibit R3, tour step 2 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r3-forged}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r3_3_phase_change.png}
+  \caption[Real run: intersection: phase change]{The phase changes at 45 s. Vehicles follow the genuine messages only. Interaction lab, exhibit R3, tour step 3 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r3-phase-change}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r3_4_totals.png}
+  \caption[Real run: intersection: totals]{End of the run. The table gives each forgery and the reason it was refused. Interaction lab, exhibit R3, tour step 4 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r3-totals}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r4_1_intruder.png}
+  \caption[Real run: green corridor: intruder]{A real SUMO run. From 16 s the intruder asks the first controller for priority. Refused: its emergency credential comes from an untrusted issuer. Interaction lab, exhibit R4, tour step 1 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r4-intruder}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r4_2_grant_j1.png}
+  \caption[Real run: green corridor: grant j1]{At 29 s the first controller grants priority to the real emergency vehicle. Interaction lab, exhibit R4, tour step 2 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r4-grant-j1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r4_3_grant_j2.png}
+  \caption[Real run: green corridor: grant j2]{At 45 s the second controller grants. Interaction lab, exhibit R4, tour step 3 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r4-grant-j2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r4_4_grant_j3.png}
+  \caption[Real run: green corridor: grant j3]{At 61 s the third controller grants. Interaction lab, exhibit R4, tour step 4 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r4-grant-j3}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r4_5_totals.png}
+  \caption[Real run: green corridor: totals]{End of the run. No request from the intruder was granted. Interaction lab, exhibit R4, tour step 5 of 5, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r4-totals}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r5_1_merge_zone.png}
+  \caption[Real run: ramp merge: merge zone]{A real SUMO run. Ramp vehicles approach the highway from the lower left. Interaction lab, exhibit R5, tour step 1 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r5-merge-zone}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r5_2_tampered.png}
+  \caption[Real run: ramp merge: tampered]{At 22 s an altered answer reaches a ramp vehicle. Refused. Interaction lab, exhibit R5, tour step 2 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r5-tampered}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r5_3_replayed.png}
+  \caption[Real run: ramp merge: replayed]{At 24 s old answers are replayed to four ramp vehicles. Refused. Interaction lab, exhibit R5, tour step 3 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r5-replayed}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r5_4_totals.png}
+  \caption[Real run: ramp merge: totals]{End of the run. Interaction lab, exhibit R5, tour step 4 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r5-totals}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r6_2_first_contacts.png}
+  \caption[Real run: urban grid: first contacts]{Messaging starts at 30 s. Every vehicle in range is a stranger: thick links are first contacts. Interaction lab, exhibit R6, tour step 2 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r6-first-contacts}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r6_3_dense.png}
+  \caption[Real run: urban grid: dense]{Fifteen seconds later almost every check is a cached one. New first contacts appear as vehicles meet. Interaction lab, exhibit R6, tour step 3 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r6-dense}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\labstills/r6_4_totals.png}
+  \caption[Real run: urban grid: totals]{End of the run. Interaction lab, exhibit R6, tour step 4 of 4, seed 6. Playback of one traced SUMO run of the CAV suite; the results of record are in the cited tables.}
+  \label{fig:lab-r6-totals}
+\end{figure}

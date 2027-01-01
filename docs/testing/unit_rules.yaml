@@ -72,6 +72,7 @@ subject_by_path:            # substring of the path -> subject (sandbox slug for
   - [cv2x-testbed/tests/test_x3_used_car_sale, scenario-used-car-sale]  # WP 1.4 (X3) atomic used-car sale
   - [cv2x-testbed/tests/test_cav_queue, pipeline]          # CAV scenario suite: the verification-queue replay
   - [cv2x-testbed/tests/test_cav_scenarios, v2v-path]      # CAV scenario suite: scenarios on real SUMO
+  - [cv2x-testbed/tests/test_cav_trace, pipeline]          # CAV scenario suite: the trace export and its no-change gate
   - [cv2x-testbed/tests/test_x2_rental_handoff, scenario-x2]  # WP 3.2 (X2) rental handoff
   - [cv2x-testbed/tests/test_anchor_log, scenario-anchor-log]  # WP 4.2 (P15) Merkle batch anchoring
   - [cv2x-testbed/tests/test_x6_plug_and_charge, scenario-x6]  # WP 4.3 (X6) sovereign Plug & Charge
@@ -102,6 +103,7 @@ class_by_path:              # whole-file class, checked before the title rules
   - [test_lifecycle_use_cases, I]
   - [test_lifecycle_parity, I]
   - [test_cav_scenarios, I]
+  - [test_cav_trace, I]
   - [test_experiment_records_are_well_formed, D]
   - [test_experiment_harness, D]
   - [test_t12_comparison_framework, D]
@@ -196,6 +198,7 @@ file_op_defaults:           # applied when no op rule fires
   - [test_cost_model, pipeline-stats]
   - [test_cav_queue, pipeline-stats]
   - [test_cav_scenarios, M3]
+  - [test_cav_trace, pipeline-stats]
   - [test_steward, misc]
   - [test_x4_dual_stack, M3]
   - [test_m1_pq_hybrid, M3]

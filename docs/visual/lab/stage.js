@@ -162,6 +162,7 @@ window.Stage = (() => {
   function drawRoad() {
     if (!ex || ex.panels && ex.panels.road === 0) return;
     const [g, w, h] = fit($('road')), C = colors(), b = ex.bounds, pad = 24;
+    if (w < 2 * pad + 20) return; // hidden or not laid out yet
     let sx = (w - 2 * pad) / (b[2] - b[0]), sy = (h - 2 * pad) / (b[3] - b[1]);
     if (!ex.stretch) sx = sy = Math.min(sx, sy);
     const ox = (w - sx * (b[2] - b[0])) / 2 - b[0] * sx, oy = (h - sy * (b[3] - b[1])) / 2 - b[1] * sy;

@@ -64,6 +64,8 @@ the checksum manifest must verify.
   trace file. Your replay reads a trace file. A small export would let your replay draw C1 to C6.
 - **The cost:** the export is an engine change, so all 15 arms re-run (about five hours for the ten latency arms).
   This is decision CAV-3, recommended only together with B-2, so that #27 and the suite re-run in one pass.
+  **Superseded 2026-12-22:** the suite now writes traces in the visual layer's format from a subclass of the unchanged
+  engine, with no re-run; the hand-off is `docs/cav-scenarios/HANDOFF_VISUAL.md`.
 - **What you can do now without a decision:** `run_one.py` runs any scenario, arm and seed. A reader script outside
   the engine's scope, on the model of `h6_retest.py`, can pull the trace from a fresh run and write your format. It
   makes no result stale. Its output is a drawing, not a result of record.
